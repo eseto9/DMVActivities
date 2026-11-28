@@ -28,6 +28,8 @@ Every run searches **all nine areas**, going source by source through each area'
 | **Annapolis** | Visit Annapolis, Downtown Annapolis Partnership, Annapolis Rec & Parks, Annapolis Town Center, Historic Annapolis houses, Annapolis Maritime Museum, Quiet Waters Park, London Town, Jug Bay, Anne Arundel County parks and library, Rams Head comedy, Maryland Live! comedy, Annapolis Film Festival, Eventbrite Annapolis |
 | **Frederick** | Visit Frederick, Downtown Frederick Partnership (First Saturdays), City of Frederick and Frederick County parks (Catoctin, Gambrill, Cunningham Falls maple festival), Civil War Medicine museum, Heritage Frederick, Weinberg Center (non-theatre), Delaplaine Arts Center classes, Frederick Fairgrounds, Sugarloaf Mountain, Eventbrite Frederick |
 
+**Local Instagram and TikTok creators:** @kateo.dc, @clockoutdc and @yourdcbestie get checked every week for events, places and restaurant openings. Their posts are only leads: each pick is confirmed on the venue's own page (date, time, price, real photo) before it goes in, and drink-focused posts are skipped.
+
 **Also checked across the whole region:** tourism sites (Visit Baltimore, Visit Annapolis, Visit Frederick, Visit Fairfax, Visit Montgomery, Visit Alexandria, Stay Arlington, Visit Prince William, Visit Loudoun, Visit Howard County), NOVA Parks, and venue pages for comedy, sports and non-music events: DC Improv, DC Comedy Loft, Hotbed, Magooby's, Rams Head comedy, Capital One Arena, CFG Bank Arena, Capital One Hall, MGM and Live! Casino.
 
 ### New restaurant openings
