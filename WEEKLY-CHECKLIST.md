@@ -6,6 +6,13 @@ What the automatic update does every **Wednesday at 7 PM** for the Date Nights i
 - Check weekly plan usage; skip the whole run if it's above 80%.
 - Pull the latest version from GitHub. Stop if there are unsaved local changes.
 
+## How hours and prices get checked
+- Hours and prices come from the venue's own site or its ticket page, not from Google, Yelp or search results.
+- If a site blocks the update, it opens the page in a real browser instead of skipping or guessing.
+- For prices it goes through the ticket flow like a customer would, picking a date, a time and 2 adults, and reads the price. It stops before any personal details or payment and never buys anything.
+- It writes exact prices; "About $X" only when the venue posts no price at all.
+- It doesn't call a place closed or not open yet without checking its booking calendar and recent posts.
+
 ## 2. Re-check what's already listed
 - Re-open every upcoming event's source page and confirm the **date, time and price** still match. Fix anything that changed.
 - Remove events that were cancelled, sold out, or are already over. Multi-day runs with some dates left get "Sold out" noted on the price.
