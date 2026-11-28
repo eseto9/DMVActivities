@@ -28,6 +28,16 @@ Every run searches **all nine areas**, going source by source through each area'
 | **Annapolis** | Visit Annapolis, Downtown Annapolis Partnership, Annapolis Rec & Parks, Annapolis Town Center, Historic Annapolis houses, Annapolis Maritime Museum, Quiet Waters Park, London Town, Jug Bay, Anne Arundel County parks and library, Rams Head comedy, Maryland Live! comedy, Annapolis Film Festival, Eventbrite Annapolis |
 | **Frederick** | Visit Frederick, Downtown Frederick Partnership (First Saturdays), City of Frederick and Frederick County parks (Catoctin, Gambrill, Cunningham Falls maple festival), Civil War Medicine museum, Heritage Frederick, Weinberg Center (non-theatre), Delaplaine Arts Center classes, Frederick Fairgrounds, Sugarloaf Mountain, Eventbrite Frederick |
 
+**Weekly roundups and newsletters** (added Nov 28, 2026):
+- **Rockville & Bethesda:** Montgomery Community Media calendar, the County Executive's weekly bulletin, VisArts Rockville classes, AFI Silver special screenings, CulturalDMV
+- **Tysons & Fairfax:** Out & About Fairfax (Thursday newsletter), ArtsFairfax calendar, FFXnow events calendar, Prince William Living
+- **DC and region:** 51st.news, NBC4 The Weekend Scene, WTOP things to do, 730DC, SZN'D, DMV Side Quests, The DMV List, TOGETHER!, Da MoVies, City Cast DC, Hill Rag, East City Art, The Georgetowner, Washington Informer, Smithsonian Associates, District Fray, Axios DC
+- **Arlington & Alexandria:** Arlington Arts bulletin, Old Town Crier
+- **Baltimore & Howard:** Baltimore Fishbowl, Baltimore Chronicle, Baltimore Beat, Fulton Flyer
+- **Annapolis:** Eye On Annapolis, What's Up? This Weekend
+- **Prince George's:** Hyattsville Wire
+- **Frederick:** Frederick News-Post 72 Hours
+
 **Local Instagram and TikTok creators** get checked every week for events, places and restaurant openings:
 - **Your picks:** @kateo.dc, @clockoutdc, @yourdcbestie
 - **DC events and date ideas:** @notboredindc (and its newsletter), @dcnowevents, @dcfrolics, @highvibedc, @thedistrictnative, @explorewithishaa, @boredgyal_ayo on TikTok, and Talia Cadet's monthly DMV Event Guide
