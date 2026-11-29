@@ -253,6 +253,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 /* ---- tile grid ---- */
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}
 .tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+#restLists .tile,#anyList .tile{content-visibility:auto;contain-intrinsic-size:auto 340px}
+.secn{font-size:.8rem;font-weight:700;color:var(--muted);background:var(--chip);border-radius:999px;padding:2px 8px;vertical-align:middle;margin-left:4px}
+.more{display:block;margin:14px auto 4px;font:inherit;font-weight:600;font-size:.92rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 20px;cursor:pointer}
+.more span{color:var(--muted);font-weight:400}
+.more:hover{border-color:var(--blossom);color:var(--blossom)}
 .tile.pinned{border-color:var(--blossom);box-shadow:0 0 0 2px var(--blossom-soft)}
 .topen{cursor:pointer;display:flex;flex-direction:column;flex:1;color:inherit}
 .topen:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
@@ -265,7 +270,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .tmeta .time{font-size:.78rem;font-weight:600}
 .tmeta .crowd{font-size:.74rem;font-weight:600;color:var(--muted)}
 .tmeta .price{font-size:.76rem;padding:2px 8px}
-.tile .save{position:absolute;top:8px;right:8px;width:34px;height:34px;font-size:1rem;background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(4px)}
+.tile .save{position:absolute;top:8px;right:8px;width:34px;height:34px;font-size:1rem;background:color-mix(in srgb,var(--surface) 92%,transparent)}
 .tile .save[aria-pressed="true"]{background:#E0242F;border-color:#E0242F;color:#fff}
 .tdetail{padding:0 10px 12px;font-size:.9rem}
 .tdetail .time{display:block;font-size:.82rem;color:var(--river)}
@@ -1173,7 +1178,7 @@ TH.volunteer=["#DCEFD8","#8CC98A",`<path d="M32 50 C14 38 10 28 16 21 c5 -6 13 -
 function thumb(it){ const [a,b,ic]=TH[it.c]||TH.culture; const g="g"+it.id.replace(/[^a-z0-9]/gi,""); const im=it.img?`<img class="tbg" src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><img class="tfg" src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.previousElementSibling&&this.previousElementSibling.remove();this.remove()">`:""; return `<div class="thumb" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="64" height="64" fill="url(#${g})"/>${ic}</svg>${im}</div>`; }
 
 const RESTCATS=[["all","All"],["soon","Opening soon"],["new","Just opened"],["closing","Closing"]];
-let rcat="all",rq="";
+let rcat="all",rq="",restLim={};const RBATCH=24;
 const RQUICK=[["Pizza","pizza"],["Sushi & Japanese","sushi|japanese|ramen|izakaya"],["Korean","korean"],["Chinese","chinese|dumpling|sichuan|hunan|cantonese"],["Thai","thai"],["Vietnamese","vietnam|pho|banh"],["Indian","indian|biryani|desi|himalayan|nepal"],["Mexican & tacos","mexican|taco|taqueria|burrito|tex-mex"],["Latin","peruv|colombi|salvador|arepa|empanada|latin|cuban|brazil"],["Middle Eastern","middle eastern|lebanese|mediterranean|persian|afghan|turkish|shawarma|kabob|kebab|halal|greek|falafel"],["Italian","italian|pasta|trattoria|osteria"],["Burgers","burger"],["Chicken","chicken|wings"],["Seafood","seafood|crab|oyster|fish"],["BBQ & steak","bbq|barbecue|smokehouse|steak"],["Bagels & bakery","bagel|bakery|bake|pastr|bread|croissant"],["Coffee & tea","coffee|espresso|tea|boba|matcha"],["Dessert","dessert|ice cream|gelato|cookie|donut|doughnut|cake|creamery|sweet|chocolate"],["Vegetarian","vegan|vegetarian|plant"],["Breakfast & brunch","breakfast|brunch"]];
 const rqTerms=q=>q.toLowerCase().split(/\s+/).filter(Boolean);
 const rqOk=r=>{if(!rq)return true;const hay=(r.name+" "+(r.cuisine||"")+" "+(r.n||"")).toLowerCase();return rqTerms(rq).every(t=>t.split("|").some(a=>a&&hay.includes(a)));};
@@ -1721,7 +1726,7 @@ function renderRest(){
   const soon=l.filter(r=>!shut(r)&&r.status!=="new").sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||((a.date?0:1)-(b.date?0:1))||(a.date||a.sk||"9").localeCompare(b.date||b.sk||"9")||a.name.localeCompare(b.name));
   const cut=iso(addD(TODAY,-183));
   const fresh=l.filter(r=>r.status==="new"&&(!r.date||r.date>=cut)).sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||(b.date||"").localeCompare(a.date||""));
-  const sec=(title,arr)=>`<h3 class="sec">${title}</h3>`+(arr.length?`<div class="list">${arr.map(restCard).join("")}</div>`:`<div class="emptymonth">${rq?"No matches here.":"Nothing here for this area yet."}</div>`);
+  const sec=(title,arr)=>{const lim=restLim[title]||RBATCH,left=arr.length-lim;return `<h3 class="sec">${title} <span class="secn">${arr.length}</span></h3>`+(arr.length?`<div class="list">${arr.slice(0,lim).map(restCard).join("")}</div>`+(left>0?`<button class="more" data-sec="${esc(title)}">Show ${Math.min(left,RBATCH)} more <span>(${left} left)</span></button>`:""):`<div class="emptymonth">${rq?"No matches here.":"Nothing here for this area yet."}</div>`);};
   {const rc=document.getElementById("restCount");if(rc)rc.textContent=rq?`${l.length} match${l.length===1?"":"es"}`:"";}
   const ccut=iso(addD(TODAY,-46));
   const closing=l.filter(r=>r.status==="closing").sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||(a.date||"9").localeCompare(b.date||"9"));
@@ -1741,15 +1746,16 @@ document.getElementById("restChips").innerHTML=RESTCATS.map(([k,l])=>`<button da
 {const qi=document.getElementById("restQ"),qk=document.getElementById("restQuick");
   qk.innerHTML=RQUICK.map(([l,q])=>`<button data-q="${q}" aria-pressed="false">${l}</button>`).join("");
   const sync=()=>qk.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===rq));
-  let qt=0;qi.addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{const v=qi.value.trim(),m=RQUICK.find(([l])=>l.toLowerCase()===v.toLowerCase());rq=m?m[1]:v;sync();renderRest();},120);});
-  qk.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const on=rq===b.dataset.q;rq=on?"":b.dataset.q;qi.value=on?"":b.textContent;if(!on)rq=b.dataset.q;sync();renderRest();});}
-document.getElementById("restChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;rcat=b.dataset.c;document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));renderRest();});
+  let qt=0;qi.addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{restLim={};const v=qi.value.trim(),m=RQUICK.find(([l])=>l.toLowerCase()===v.toLowerCase());rq=m?m[1]:v;sync();renderRest();},120);});
+  qk.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;restLim={};const on=rq===b.dataset.q;rq=on?"":b.dataset.q;qi.value=on?"":b.textContent;if(!on)rq=b.dataset.q;sync();renderRest();});}
+document.getElementById("restLists").addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;const k=b.dataset.sec;restLim[k]=(restLim[k]||RBATCH)+RBATCH;renderRest();});
+document.getElementById("restChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;restLim={};rcat=b.dataset.c;document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));renderRest();});
 document.getElementById("anyChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;acat=b.dataset.c;document.querySelectorAll("#anyChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===acat));renderAny();});
 function placeAreas(v){const host={calView:"chips",anyView:"anyChips",restView:"restChips"}[v],a=document.getElementById("areas");a.hidden=!host;if(host)document.getElementById(host).prepend(a);}
 document.querySelector(".views").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;placeAreas(b.dataset.v);document.querySelectorAll(".views button").forEach(x=>{x.setAttribute("aria-pressed",x===b);document.getElementById(x.dataset.v).hidden=x!==b;});});
 function renderAreas(){const sel=document.getElementById("areaSel");sel.innerHTML=AREAS.map(([k,l])=>`<option value="${k}"${k===area?" selected":""}>${l}</option>`).join("");document.getElementById("areas").classList.toggle("on",area!=="all");}
 renderAreas();
-document.getElementById("areaSel").addEventListener("change",e=>{area=e.target.value;selKey=null;openId=null;try{localStorage.setItem("dmvArea",area);}catch(x){}renderAreas();render();});
+document.getElementById("areaSel").addEventListener("change",e=>{area=e.target.value;restLim={};selKey=null;openId=null;try{localStorage.setItem("dmvArea",area);}catch(x){}renderAreas();render();});
 document.getElementById("bigs").addEventListener("click",e=>{const b=e.target.closest(".bigcard");if(!b)return;selKey=b.dataset.k;start=clampStart(P(selKey));openId=b.dataset.id;render();const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center",behavior:"smooth"});});
 document.getElementById("chips").innerHTML=`<div class="catrow" role="group" aria-label="Type of event">${CATS.map(([k,l,i])=>`<button data-c="${k}" aria-pressed="${k===cat}"><span class="ci" aria-hidden="true">${i}</span>${l}<span class="cn"></span></button>`).join("")}</div><button class="freet" id="freeTgl" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Free only</button>`;
 document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="freeTgl"){freeOnly=!freeOnly;b.setAttribute("aria-pressed",freeOnly);render();return;}if(!b.dataset.c)return;cat=b.dataset.c;document.querySelectorAll("#chips .catrow button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cat));render();});
