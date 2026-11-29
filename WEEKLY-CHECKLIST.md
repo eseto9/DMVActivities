@@ -105,7 +105,7 @@ Eventbrite's search pages get swept for food festivals, festivals, fairs, market
 - **Cheap movie Tuesday:** once a month, re-check each chain's Tuesday deal and holiday blackouts. That covers LOOK Dine-In, Landmark, Warehouse Cinemas, AMC, Regal, Paragon Founders Row, University Mall, Alamo and Cinemark, with theaters near Rockville, Bethesda and Tysons listed first.
 
 ## Map locations
-Every new event, place and restaurant gets map coordinates from its street address, using the free U.S. Census address lookup (only public venue addresses are sent). They power "Make it a date: dinner nearby": in DC it only suggests restaurants within about a mile of the event, and elsewhere within a few miles.
+Every new event, place and restaurant gets map coordinates from its street address, using the free U.S. Census address lookup (only public venue addresses are sent). They power "Make it a date: dinner nearby": in DC it only suggests restaurants within about a mile of the event, and in the suburbs only ones within about a 15-minute drive.
 
 ## 5. Photos
 - Every event, place and movie needs a photo, with no Eventbrite flyer images.
