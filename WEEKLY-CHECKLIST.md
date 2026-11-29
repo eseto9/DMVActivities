@@ -104,6 +104,9 @@ Eventbrite's search pages get swept for food festivals, festivals, fairs, market
 - **Movies:** rebuild as the top 10 in theaters from last weekend's box office (Box Office Mojo, or The Numbers as backup), plus notable films opening in the next ~10 weeks. Each gets its Wikipedia poster and an estimated date it leaves theaters. Films in theaters show their US box office: last weekend's rank and gross, and the total so far.
 - **Cheap movie Tuesday:** once a month, re-check each chain's Tuesday deal and holiday blackouts. That covers LOOK Dine-In, Landmark, Warehouse Cinemas, AMC, Regal, Paragon Founders Row, University Mall, Alamo and Cinemark, with theaters near Rockville, Bethesda and Tysons listed first.
 
+## Map locations
+Every new event, place and restaurant gets map coordinates from its street address, using the free U.S. Census address lookup (only public venue addresses are sent). They power "Make it a date: dinner nearby": in DC it only suggests restaurants within about a mile of the event, and elsewhere within a few miles.
+
 ## 5. Photos
 - Every event, place and movie needs a photo, with no Eventbrite flyer images.
 - Wizards and Capitals games use the opponent's team logo.
