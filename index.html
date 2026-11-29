@@ -278,6 +278,17 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .tdetail .note{margin:4px 0 6px;white-space:pre-line}
 .dpanel{grid-column:1/-1;position:relative;background:var(--surface);border:2px solid var(--ink);border-radius:16px;overflow:hidden}
 .dpanel .tile{border:0;border-radius:0;box-shadow:none}
+.pair{margin:14px 0 4px;padding:12px;border-radius:14px;background:linear-gradient(135deg,var(--blossom-soft),color-mix(in srgb,#FFE3B0 55%,var(--surface)))}
+.pairh{font-weight:800;font-size:.95rem;margin-bottom:8px}
+.pairl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.pairc{display:flex;gap:10px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer}
+.pairc:hover{border-color:var(--blossom)}
+.pairc img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+.pairc span{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.pairc b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pairc small{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pairc em{font-style:normal;font-size:.74rem;font-weight:700;color:var(--river)}
+.pairc em.last{color:#B03024}
 .pclose{position:absolute;top:10px;left:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 85%,transparent);color:var(--ink);font-size:1rem;cursor:pointer}
 .tile.active{outline:3px solid var(--ink);outline-offset:-3px}
 .tile.open{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,230px) 1fr;grid-template-rows:auto 1fr;align-items:start}
@@ -1630,9 +1641,22 @@ function tile(o){
       </span>
     </div>
     ${o.heart===false?"":`<button class="save" data-id="${o.id}"${o.day?` data-day="${o.day}"`:""}${o.multi?' data-multi="1"':""} aria-pressed="${on}" aria-label="${on?"Unheart":"Heart"} ${esc(o.t)}">${on?"♥":"♡"}</button>`}
-    <div class="tdetail"${open?"":" hidden"}>${o.town&&o.w?`<div class="addr">${esc(o.w)}</div>`:""}${o.when?`<span class="time">${esc(o.when)}</span>`:""}${o.hours&&o.hours!==o.time?`<div class="hours">🕒 ${esc(o.hours)}</div>`:""}${o.estNote?`<div class="est">Price not published; our guess</div>`:""}<p class="note">${esc(o.note||"")}</p>${o.sms?`<a class="txt" href="sms:?&body=${esc(encodeURIComponent(smsText(o)))}">💬 Text it</a>`:""}${o.u?`<div class="src">${o.srcPre||""} <a href="${o.u}" target="_blank" rel="noopener">${esc(o.src||"Details")}</a></div>`:""}</div>
+    <div class="tdetail"${open?"":" hidden"}>${o.town&&o.w?`<div class="addr">${esc(o.w)}</div>`:""}${o.when?`<span class="time">${esc(o.when)}</span>`:""}${o.hours&&o.hours!==o.time?`<div class="hours">🕒 ${esc(o.hours)}</div>`:""}${o.estNote?`<div class="est">Price not published; our guess</div>`:""}<p class="note">${esc(o.note||"")}</p>${open&&o.pair?pairHtml(o.pair):""}${o.sms?`<a class="txt" href="sms:?&body=${esc(encodeURIComponent(smsText(o)))}">💬 Text it</a>`:""}${o.u?`<div class="src">${o.srcPre||""} <a href="${o.u}" target="_blank" rel="noopener">${esc(o.src||"Details")}</a></div>`:""}</div>
   </article>`;
 }
+const SNACK=/dessert|pretzel|coffee|espresso|tea|tea house|teahouse|boba|juice|smoothie|ice cream|gelato|donut|doughnut|cookie|bakery|bagel|creamery|candy|chocolate|kiosk|acai|italian ice|soda|frozen yogurt|crepe|cake/i;
+function pairFor(p){
+  const near=r=>{const t=townOf(r);if(t===p.town)return 3;const a=areasOf(r);return p.areas.some(x=>x!=="*"&&a.includes(x))?1:0;};
+  const cut=iso(addD(P(p.day),-183));
+  return RESTAURANTS.map(r=>{let st=r.status,ok=false,tag="";
+      if(st==="closing"&&(!r.date||r.date>=p.day)){ok=true;tag=r.date?"Last chance: closes "+fmtD(r.date):"Closing soon";}
+      else if((st==="new"||st==="dated")&&r.date&&r.date<=p.day&&r.date>=cut){ok=true;tag="Opened "+fmtD(r.date);}
+      else if(st==="new"&&!r.date){ok=true;tag=r.when||"Just opened";}
+      return ok?{r,tag,sc:near(r)}:null;})
+    .filter(x=>x&&x.sc>0&&!SNACK.test((x.r.cuisine||"")+" "+x.r.name)).sort((a,b)=>(b.sc-a.sc)||((b.r.status==="closing")-(a.r.status==="closing"))||(b.r.date||"").localeCompare(a.r.date||"")).slice(0,3);
+}
+function pairHtml(p){const l=pairFor(p);if(!l.length)return "";
+  return `<div class="pair"><div class="pairh">🍽️ Make it a date: dinner nearby</div><div class="pairl">${l.map(({r,tag})=>`<button class="pairc" data-rname="${esc(r.name)}">${r.img?`<img src="${esc(r.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span><b>${esc(r.name)}</b><small>${esc(r.cuisine||"Restaurant")} · ${esc(townOf(r))}</small><em class="${r.status==="closing"?"last":""}">${esc(tag)}</em></span></button>`).join("")}</div></div>`;}
 function card(it,ctx){
   const ds=ctx.all?upDays(it):inWin(it);const k=ctx.day||ds[0]||it.days[0];
   const span=ds.length>1?`${ds.length} dates, ${fmtD(ds[0])} – ${fmtD(ds[ds.length-1])}`:fmtD(k);
@@ -1642,7 +1666,7 @@ function card(it,ctx){
   const lt=it.days.length===1?(k===tk?"Only today":"One day only"):(ctx.day?k===last:ds.includes(last))?(ctx.day?(k===tk?"Last day: today":"Last day"):"Last day "+fmtD(last)):"";
   const badge=(lt?`<span class="lastb" title="${it.days.length===1?"Happens on this one date only":"Its final date"}">${lt.startsWith("Last")?"⏳ ":"★ "}${lt}</span>`:"")+(wet?`<span class="rainb" title="Outdoors and rain is in the forecast">☔ Rain likely</span>`:"")+(it.so?`<span class="sob" title="Usually sells out; book early">🎟 Sells out</span>`:"");
   const sdate=ctx.day?fmtD(k):ctx.all?span:(it.days.length>1?(ds.length>=6?"Every day this week":ds.map(fmtD).join(", "))+(it.days.length>ds.length?` (runs ${fmtD(it.days[0])} – ${fmtD(it.days[it.days.length-1])})`:""):fmtD(k));
-  return tile({id:it.id,day:k,multi:it.days.length>1,badge,sms:1,sdate,stime:timeStr(it,k),sprice:(it.est?"About ":"")+priceStr(it,k),snote:it.n,on:ctx.day?savedOn(it,ctx.day):savedAnyOf(it,ds),c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:ctx.all?totalPpl(it):it.crowd,crowdT:ctx.all&&ds.length>1?"Estimated people in total across all dates":"",time:timeStr(it,k),hours:it.tfull||(typeof it.time=="string"?"":timeStr(it)),price:(it.est?"Est. ":"")+priceStr(it,k),priceCls:it.est?" est":isFree(it)?" free":"",estNote:it.est,when,note:it.n,u:it.u,src:it.s,srcPre:it.est?"Date and time via":"Confirmed via"});
+  return tile({pair:{town:townOf(it),areas:areasOf(it),day:k},id:it.id,day:k,multi:it.days.length>1,badge,sms:1,sdate,stime:timeStr(it,k),sprice:(it.est?"About ":"")+priceStr(it,k),snote:it.n,on:ctx.day?savedOn(it,ctx.day):savedAnyOf(it,ds),c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:ctx.all?totalPpl(it):it.crowd,crowdT:ctx.all&&ds.length>1?"Estimated people in total across all dates":"",time:timeStr(it,k),hours:it.tfull||(typeof it.time=="string"?"":timeStr(it)),price:(it.est?"Est. ":"")+priceStr(it,k),priceCls:it.est?" est":isFree(it)?" free":"",estNote:it.est,when,note:it.n,u:it.u,src:it.s,srcPre:it.est?"Date and time via":"Confirmed via"});
 }
 function render(){
   const end=addD(start,6),keys=weekKeys(),sm=start.getMonth(),em=end.getMonth();
@@ -1747,6 +1771,10 @@ document.getElementById("restChips").innerHTML=RESTCATS.map(([k,l])=>`<button da
   const sync=()=>qk.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===rq));
   let qt=0;qi.addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{restLim={};const v=qi.value.trim(),m=RQUICK.find(([l])=>l.toLowerCase()===v.toLowerCase());rq=m?m[1]:v;sync();renderRest();},120);});
   qk.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;restLim={};const on=rq===b.dataset.q;rq=on?"":b.dataset.q;qi.value=on?"":b.textContent;if(!on)rq=b.dataset.q;sync();renderRest();});}
+document.addEventListener("click",e=>{const b=e.target.closest(".pairc");if(!b)return;e.preventDefault();e.stopPropagation();
+  const qi=document.getElementById("restQ");rq=b.dataset.rname.toLowerCase();qi.value=b.dataset.rname;rcat="all";restLim={};
+  document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));
+  document.querySelector('.views button[data-v="restView"]').click();renderRest();document.getElementById("restView").scrollIntoView({behavior:"smooth",block:"start"});},true);
 document.getElementById("restLists").addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;const k=b.dataset.sec;restLim[k]=(restLim[k]||RBATCH)+RBATCH;renderRest();});
 document.getElementById("restChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;restLim={};rcat=b.dataset.c;document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));renderRest();});
 document.getElementById("anyChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;acat=b.dataset.c;document.querySelectorAll("#anyChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===acat));renderAny();});
