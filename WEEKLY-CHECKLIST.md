@@ -62,6 +62,8 @@ New restaurants get added as an event on their **opening day**, but only when a 
 ### Restaurants tab
 The Restaurants tab lists new places in two groups: **Opening soon** (with the expected month, or the exact date once it's announced) and **Just opened** (the last ~60 days). Each week it adds new ones, updates dates, moves places to Just opened once they open, and drops ones older than about two months.
 
+It also tracks closings: places announcing a last day show under "Closing soon: last chance", and places that closed in the last ~45 days show under "Recently closed".
+
 ### Eventbrite sweep
 Eventbrite's search pages get swept for food festivals, festivals, fairs, markets and food tours in DC, Baltimore, Fairfax, Arlington, Alexandria, Columbia, Rockville, Sterling and National Harbor. Each event page is then checked for exact time, price and sold-out status.
 
