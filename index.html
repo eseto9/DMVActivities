@@ -37,7 +37,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .wrap{max-width:1280px;margin:0 auto;padding:28px 18px 56px}
 @media (min-width:900px){.wrap{padding:32px 32px 64px}
  .wrap .list{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
- .wrap .banner{height:170px}
+ .wrap .banner{height:140px}
  .wrap .day.sday{min-height:132px}.wrap .sday.today::before{font-size:.7rem;top:-10px;padding:2px 9px}
  .wrap .sday .dw{font-size:.95rem}.wrap .sday .dn{font-size:1.6rem}.wrap .sday .wxsvg{height:72px;margin:2px 0 0}.wrap .sday .temps{font-size:1.15rem}.wrap .sday .rain{font-size:.85rem}
  .wrap .bigcard{flex-basis:210px}
@@ -102,12 +102,19 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .thumb svg{width:100%;height:100%;display:block}
 .cal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
 @media (max-width:360px){.cal-head{flex-wrap:wrap}.cal{padding-left:10px;padding-right:10px}.strip{gap:2px}.sday .dw{font-size:.62rem}.sday .dn{font-size:.95rem}.sday .temps{font-size:.8rem}}
-.cal-head h2{margin:0;font-size:clamp(1.9rem,7.5vw,3rem);line-height:.9;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.cal-head h2{margin:0;font-size:clamp(1.7rem,5.5vw,2.5rem);line-height:.9;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
 .total{margin-top:8px;font-size:.9rem;font-weight:600;color:var(--blossom)}
 .cal-head h2 small{display:block;font-size:.95rem;font-weight:400;letter-spacing:0;color:var(--muted);margin-top:6px}
 .nav{display:flex;gap:6px}
 .nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.1rem;cursor:pointer}
 .nav button:disabled{opacity:.35;cursor:default}
+.cal>.cal-head{position:relative;z-index:1;margin:-58px 0 10px;padding:12px 14px;border-radius:18px;align-items:center;
+  background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);
+  border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 12px 26px -18px rgba(27,35,64,.5)}
+.cal>.cal-head .total{margin-top:6px}
+.cal>.cal-head .nav button{background:var(--surface)}
+@media (max-width:560px){.cal>.cal-head{padding:10px;gap:6px;margin-top:-50px}.cal>.cal-head .nav{gap:4px}.cal>.cal-head .nav button{width:34px;height:34px;font-size:1rem}.cal>.cal-head .nav .txt{width:auto;padding:0 10px;font-size:.82rem}.cal>.cal-head h2 small{font-size:.82rem}.cal>.cal-head .total{font-size:.82rem}
+ #chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:2px 18px}#chips::-webkit-scrollbar{display:none}#chips>*{flex:0 0 auto}#chips button{white-space:nowrap}}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .dow{font-size:.75rem;color:var(--muted);padding:4px 0}
 .day{position:relative;aspect-ratio:1;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:.95rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
@@ -144,8 +151,12 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .bigcard .btitle{font-weight:600;font-size:.92rem;line-height:1.25;padding:0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bigcard .btown{font-size:.78rem;color:var(--muted);padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips button[aria-pressed="true"]{background:var(--blossom);border-color:var(--blossom);color:#fff}
-.status{font-size:.9rem;color:var(--muted);margin:10px 0 4px;min-height:1.4em}
-.status button{font:inherit;color:var(--blossom);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.status{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:22px 0 12px;min-height:1.4em;color:var(--muted);font-size:.92rem}
+.status h3{margin:0;font-size:clamp(1.35rem,3.5vw,1.7rem);font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.status .lmeta{color:var(--muted)}
+.status .lacts{display:inline-flex;gap:6px;margin-left:auto}
+.status button{font:inherit;font-size:.85rem;font-weight:600;color:var(--blossom);background:var(--blossom-soft);border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
+@media (max-width:560px){.status .lacts{margin-left:0}}
 h3.sec{font-size:1.25rem;margin:28px 0 8px;letter-spacing:-.01em}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .price{font-size:.82rem;padding:3px 9px;border-radius:999px;background:var(--chip)}
@@ -309,8 +320,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
       </div>
       <div class="strip" id="strip" aria-label="This week"></div>
     </div>
-    <section class="bigwrap" id="bigWrap"><h3 class="sec">Coming up</h3><div class="bigs" id="bigs"></div></section>
     <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+    <section class="bigwrap" id="bigWrap"><h3 class="sec">Coming up</h3><div class="bigs" id="bigs"></div></section>
     <div class="status" id="status"></div>
     <div class="list" id="list"></div>
   </section>
@@ -1618,11 +1629,11 @@ function render(){
   const st=document.getElementById("status");let list,ctx;
   const todayBtn=inRange&&!keys.includes(iso(TODAY))?` <button id="goToday">Back to today</button>`:"";
   if(selKey&&keys.includes(selKey)){list=inW.filter(it=>it.days.includes(selKey));ctx={day:selKey};
-    st.innerHTML=`${list.length} event${list.length===1?"":"s"} on ${fmtD(selKey)}${WX[selKey]?" · "+wxText(WX[selKey]):""}. <button id="clearDay">${area!=="all"?"Show every date":"Show all 7 days"}</button>${todayBtn}`;}
+    st.innerHTML=`<h3>${P(selKey).toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})}</h3><span class="lmeta">${list.length} event${list.length===1?"":"s"}${WX[selKey]?" · "+wxText(WX[selKey]):""}</span><span class="lacts"><button id="clearDay">${area!=="all"?"Show every date":"Show all 7 days"}</button>${todayBtn}</span>`;}
   else if(area!=="all"){list=ITEMS.filter(it=>catOk(it)&&upDays(it).length);ctx={all:1};
     const an=AREAS.find(a=>a[0]===area)[1];
-    st.innerHTML=`Everything in ${esc(an)}, every date through ${MS[RMAX.getMonth()]} ${RMAX.getDate()}: ${list.length} event${list.length===1?"":"s"}, each listed once. Biggest crowds first (people across all its dates). Tap a date above to see just that day.`;}
-  else{list=inW;ctx={};st.innerHTML=`Everything ${MS[sm]} ${start.getDate()} – ${MS[em]} ${end.getDate()}. Tap a date to narrow it.${todayBtn}`;}
+    st.innerHTML=`<h3>Everything in ${esc(an)}</h3><span class="lmeta">${list.length} event${list.length===1?"":"s"} through ${MS[RMAX.getMonth()]} ${RMAX.getDate()}, each listed once · biggest crowds first · tap a date to see just that day</span>`;}
+  else{list=inW;ctx={};st.innerHTML=`<h3>${MS[sm]} ${start.getDate()} – ${MS[em]} ${end.getDate()}</h3><span class="lmeta">${list.length} event${list.length===1?"":"s"} · tap a date to narrow it</span>${todayBtn?`<span class="lacts">${todayBtn}</span>`:""}`;}
   const tuePin=ctx.day&&P(ctx.day).getDay()===2;
   const hk=it=>ctx.day?savedOn(it,ctx.day):savedAnyOf(it,inWin(it));
   const wetSel=ctx.day&&wetDay(ctx.day);
