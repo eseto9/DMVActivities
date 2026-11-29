@@ -174,15 +174,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .mstat.shut{background:color-mix(in srgb,#C0392B 14%,var(--surface));color:#B03024}
 
 /* ---- week strip ---- */
-.wkslide{position:relative;margin:16px 6px 2px;padding-bottom:20px}
-.wkslide input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:8px;margin:0;border-radius:999px;cursor:pointer;
-  background:linear-gradient(90deg,var(--blossom) 0 var(--p,0%),var(--chip) var(--p,0%) 100%);outline-offset:6px}
-.wkslide input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--surface);border:3px solid var(--blossom);box-shadow:0 3px 10px rgba(27,35,64,.3);cursor:grab}
-.wkslide input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--surface);border:3px solid var(--blossom);box-shadow:0 3px 10px rgba(27,35,64,.3);cursor:grab}
-.wkmarks{position:absolute;left:0;right:0;top:14px;height:16px;font-size:.72rem;color:var(--muted);font-weight:600}
-.wkmarks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.wkmarks span.now{color:var(--blossom)}
-@media (max-width:560px){.wkslide{display:none}}
+@media (min-width:561px){
+ .strip.all{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;gap:8px;padding:12px 2px 10px;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+ .strip.all .day.sday{flex:0 0 calc((100% - 48px)/7);scroll-snap-align:start}
+ .strip.all .day.sday.past{opacity:.55}
+}
 .strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding-top:10px;touch-action:pan-y;user-select:none}
 .day.sday{overflow:hidden;aspect-ratio:auto;min-height:118px;padding:6px 5px 7px;gap:1px;border-radius:14px;justify-content:flex-start;align-items:stretch;background:var(--surface);border:1px solid var(--line)}
 .sday .top{display:flex;justify-content:space-between;align-items:baseline;gap:2px;line-height:1}
@@ -314,7 +310,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
         </div>
       </div>
       <div class="strip" id="strip" aria-label="This week"></div>
-      <div class="wkslide"><input type="range" id="wkRange" min="0" step="1" value="0" aria-label="Slide through the weeks"><div class="wkmarks" id="wkMarks" aria-hidden="true"></div></div>
     </div>
     <section class="bigwrap" id="bigWrap"><h3 class="sec">Coming up</h3><div class="bigs" id="bigs"></div></section>
     <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
@@ -1508,7 +1503,9 @@ const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const RMIN=new Date(MONTHS[0].y,MONTHS[0].m,1),RMAX=new Date(MONTHS[MONTHS.length-1].y,MONTHS[MONTHS.length-1].m+1,0);
 const clampStart=d=>d<RMIN?RMIN:d>addD(RMAX,-6)?addD(RMAX,-6):d;
 const inRange=TODAY>=RMIN&&TODAY<=RMAX;
-let stripEnd=false;
+let stripEnd=false,stripUser=false,stripIgnore=false;
+const WIDE=matchMedia("(min-width:561px)");
+const ALLK=(()=>{const a=[];for(let d=new Date(RMIN);d<=RMAX;d=addD(d,1))a.push(iso(d));return a;})();
 let start=clampStart(TODAY),selKey=inRange?iso(TODAY):null,WX={};
 const wxIcon=c=>c===0?"☀️":c<=2?"⛅":c===3?"☁️":c<=48?"🌫️":c<=57?"🌦️":c<=67?"🌧️":c<=77?"🌨️":c<=82?"🌧️":c<=86?"🌨️":"⛈️";
 const WX_SUN=`<g class="spin"><circle cx="32" cy="32" r="11" fill="#F6B428"/><g stroke="#F6B428" stroke-width="3.5" stroke-linecap="round"><path d="M32 9v6M32 49v6M9 32h6M49 32h6M15.7 15.7l4.3 4.3M44 44l4.3 4.3M15.7 48.3l4.3-4.3M44 20l4.3-4.3"/></g></g>`;
@@ -1609,15 +1606,16 @@ function render(){
   document.getElementById("mTitle").innerHTML=`${sm===em?MN[sm]:MS[sm]+"–"+MS[em]}<small>${MS[sm]} ${start.getDate()} – ${MS[em]} ${end.getDate()}, ${end.getFullYear()}</small>`;
   document.getElementById("prevW").disabled=start<=RMIN;
   document.getElementById("nextW").disabled=end>=RMAX;
-  {const r=document.getElementById("wkRange");if(r){const v=Math.round((start-RMIN)/864e5);r.value=v;r.style.setProperty("--p",(r.max>0?v/r.max*100:0)+"%");}}
   const inW=ITEMS.filter(it=>catOk(it)&&it.days.some(k=>keys.includes(k)));
   document.getElementById("total").textContent=`${inW.length} event${inW.length===1?"":"s"} this week`;
-  const cnt=keys.map(k=>inW.filter(it=>it.days.includes(k)).length);
-  const stripEl=document.getElementById("strip");
-  stripEl.innerHTML=keys.map((k,i)=>{const d=P(k),n=cnt[i],w=WX[k];
+  const wide=WIDE.matches,skeys=wide?ALLK:keys;
+  const cnt=skeys.map(k=>ITEMS.filter(it=>catOk(it)&&it.days.includes(k)).length);
+  const stripEl=document.getElementById("strip"),keepX=stripEl.scrollLeft;stripEl.classList.toggle("all",wide);
+  stripEl.innerHTML=skeys.map((k,i)=>{const d=P(k),n=cnt[i],w=WX[k];
     const cls=["day","sday"];if(!w)cls.push("nofx");if(+d===+TODAY)cls.push("today");if(d<TODAY)cls.push("past");if(ITEMS.some(it=>it.days.includes(k)&&savedOn(it,k)))cls.push("saved");
     return `<button class="${cls.join(" ")}" data-k="${k}" aria-pressed="${selKey===k}" aria-label="${DOW[d.getDay()]} ${MN[d.getMonth()]} ${d.getDate()}: ${w?wxText(w)+", ":""}${n} event${n===1?"":"s"}${cls.includes("saved")?", includes something you hearted":""}"><span class="top"><span class="dw"><span class="dwl">${DOW[d.getDay()]}</span><span class="dws">${DOW[d.getDay()].slice(0,2)}</span></span><span class="dn">${d.getDate()}</span></span>${w?`${wxSvg(w.c)}<span class="temps"><span class="hi">▲${w.hi}°</span><span class="lo">▼${w.lo}°</span></span>${w.pp>=30?`<span class="rain">💧${w.pp}%</span>`:""}`:""}</button>`;}).join("");
-  const sk=iso(start)+"|"+selKey;if(stripEl.scrollWidth>stripEl.clientWidth+2&&stripEl.dataset.sk!==sk){stripEl.dataset.sk=sk;if(stripEnd){stripEnd=false;stripEl.scrollLeft=stripEl.scrollWidth;}else{const t=stripEl.querySelector('[aria-pressed="true"]')||stripEl.querySelector(".today");stripEl.scrollLeft=t?Math.max(0,t.offsetLeft-stripEl.firstElementChild.offsetLeft-(t===stripEl.firstElementChild?0:20)):0;}}
+  if(wide){const c=stripEl.children,pitch=c.length>1?c[1].offsetLeft-c[0].offsetLeft:0;stripIgnore=true;stripEl.scrollLeft=stripUser?keepX:Math.round((start-RMIN)/864e5)*pitch;requestAnimationFrame(()=>{stripIgnore=false;});setTimeout(()=>{stripIgnore=false;},60);}
+  else{const sk=iso(start)+"|"+selKey;if(stripEl.scrollWidth>stripEl.clientWidth+2&&stripEl.dataset.sk!==sk){stripEl.dataset.sk=sk;if(stripEnd){stripEnd=false;stripEl.scrollLeft=stripEl.scrollWidth;}else{const t=stripEl.querySelector('[aria-pressed="true"]')||stripEl.querySelector(".today");stripEl.scrollLeft=t?Math.max(0,t.offsetLeft-stripEl.firstElementChild.offsetLeft-(t===stripEl.firstElementChild?0:20)):0;}}}
   const st=document.getElementById("status");let list,ctx;
   const todayBtn=inRange&&!keys.includes(iso(TODAY))?` <button id="goToday">Back to today</button>`:"";
   if(selKey&&keys.includes(selKey)){list=inW.filter(it=>it.days.includes(selKey));ctx={day:selKey};
@@ -1706,10 +1704,6 @@ document.getElementById("bigs").addEventListener("click",e=>{const b=e.target.cl
 document.getElementById("chips").innerHTML=CATS.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===cat}">${l}</button>`).join("");
 document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cat));render();});
 placeAreas("calView");
-{const r=document.getElementById("wkRange"),mx=Math.round((addD(RMAX,-6)-RMIN)/864e5);r.max=mx;
-  const pc=d=>Math.max(0,Math.min(100,Math.round((d-RMIN)/864e5)/mx*100));
-  const tp=pc(TODAY);document.getElementById("wkMarks").innerHTML=MONTHS.slice(1).filter(({y,m})=>Math.abs(pc(new Date(y,m,1))-tp)>7).map(({y,m})=>`<span style="left:${pc(new Date(y,m,1))}%">${MS[m]}</span>`).join("")+(TODAY>=RMIN&&TODAY<=RMAX?`<span class="now" style="left:${pc(TODAY)}%">Today</span>`:"");
-  r.addEventListener("input",()=>{r.style.setProperty("--p",(r.value/mx*100)+"%");const ns=clampStart(addD(RMIN,+r.value));if(+ns!==+start){start=ns;selKey=null;render();}});}
 {const today=iso(TODAY),ev=ITEMS.filter(it=>it.days.some(k=>k>=today)).length,rs=RESTAURANTS.length,mv=MOVIES.filter(m=>m.date<=today).length;
   const st=[[ev,"events with dates through March","calView"],[ANYTIME.length,"places to go any day","anyView"],[rs,"restaurant openings & closings","restView"],[mv,"movies in theaters now","movView"]];
   const h=document.getElementById("heroStats");h.innerHTML=st.map(([n,l,v])=>`<button class="hstat" data-v="${v}"><b>${n}</b><span>${l}</span></button>`).join("");
@@ -1718,7 +1712,9 @@ const shiftWeek=n=>{const ns=clampStart(addD(start,n));if(+ns===+start)return;st
 document.getElementById("prevW").onclick=()=>shiftWeek(-7);
 document.getElementById("nextW").onclick=()=>shiftWeek(7);
 const strip=document.getElementById("strip");let tx=null,ty=null;
-strip.addEventListener("click",e=>{const b=e.target.closest(".sday");if(!b)return;selKey=selKey===b.dataset.k?null:b.dataset.k;render();});
+strip.addEventListener("click",e=>{const b=e.target.closest(".sday");if(!b)return;const k=b.dataset.k;if(!weekKeys().includes(k)){start=clampStart(addD(P(k),-3));stripUser=false;}selKey=selKey===k?null:k;render();});
+let stripT=0;strip.addEventListener("scroll",()=>{if(!WIDE.matches||stripIgnore)return;clearTimeout(stripT);stripT=setTimeout(()=>{const c=strip.children;if(c.length<2)return;const pitch=c[1].offsetLeft-c[0].offsetLeft;const ns=clampStart(addD(RMIN,Math.round(strip.scrollLeft/pitch)));if(+ns!==+start){start=ns;selKey=null;stripUser=true;render();stripUser=false;}},140);},{passive:true});
+WIDE.addEventListener("change",()=>render());
 let edgeL=false,edgeR=false;
 strip.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;edgeL=strip.scrollLeft<=2;edgeR=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2;},{passive:true});
 strip.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=ty=null;if(strip.scrollWidth>strip.clientWidth+2){if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){if(dx<0&&edgeR)shiftWeek(7);else if(dx>0&&edgeL){stripEnd=true;shiftWeek(-7);}}return;}if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))shiftWeek(dx<0?7:-7);});
