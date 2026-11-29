@@ -156,7 +156,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .rquick button{font:inherit;font-size:.82rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer}
 .rquick button[aria-pressed="true"]{background:var(--blossom);border-color:var(--blossom);color:#fff}
 @media (max-width:560px){.rquick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:2px 18px}.rquick::-webkit-scrollbar{display:none}.rquick button{flex:0 0 auto;white-space:nowrap}
- #chips .catrow{flex-wrap:nowrap;overflow:visible}#chips .catrow button{flex:0 0 auto;white-space:nowrap}}
+ #chips .catrow button{flex:0 0 auto;white-space:nowrap}}
 .chips button{padding:6px 13px;font-size:.88rem}
 .areas{position:relative;display:inline-flex;align-items:center;margin:0 0 12px;max-width:100%}
 .areas label{position:absolute;left:14px;pointer-events:none;font-size:1rem}
@@ -344,8 +344,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
       </div>
       <div class="strip" id="strip" aria-label="This week"></div>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
     <section class="bigwrap" id="bigWrap"><h3 class="sec">Coming up</h3><div class="bigs" id="bigs"></div></section>
+    <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
     <div class="status" id="status"></div>
     <div class="list" id="list"></div>
   </section>
