@@ -140,7 +140,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 #chips .ci{font-size:.95em;line-height:1}
 #chips .cn{font-size:.72rem;font-weight:700;min-width:1.6em;padding:1px 6px;border-radius:999px;background:var(--chip);color:var(--muted);text-align:center}
 #chips .catrow button[aria-pressed="true"] .cn{background:color-mix(in srgb,#fff 25%,transparent);color:inherit}
-#chips .catrow button.zero{opacity:.5}
+#chips .catrow button[hidden]{display:none}
 .freet{font:inherit;font-size:.92rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
 .freet .sw{position:relative;width:34px;height:20px;border-radius:999px;background:var(--chip);border:1px solid var(--line);transition:background .15s}
 .freet .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
@@ -1651,7 +1651,7 @@ function render(){
   document.getElementById("prevW").disabled=start<=RMIN;
   document.getElementById("nextW").disabled=end>=RMAX;
   const inW=ITEMS.filter(it=>catOk(it)&&it.days.some(k=>keys.includes(k)));
-  {const base=ITEMS.filter(it=>areaOk(it)&&(!freeOnly||isFree(it))&&it.days.some(k=>keys.includes(k)));document.querySelectorAll("#chips .catrow button").forEach(b=>{const c=b.dataset.c,n=c==="all"?base.length:base.filter(it=>it.c===c).length;b.querySelector(".cn").textContent=n;b.classList.toggle("zero",n===0&&c!=="all");});}
+  {const dk=selKey&&keys.includes(selKey)?[selKey]:keys;const base=ITEMS.filter(it=>areaOk(it)&&(!freeOnly||isFree(it))&&it.days.some(k=>dk.includes(k)));document.querySelectorAll("#chips .catrow button").forEach(b=>{const c=b.dataset.c,n=c==="all"?base.length:base.filter(it=>it.c===c).length;b.querySelector(".cn").textContent=n;b.hidden=n===0&&c!=="all"&&c!==cat;});}
   document.getElementById("total").textContent=`${inW.length} event${inW.length===1?"":"s"} this week`;
   const wide=WIDE.matches,skeys=wide?winKeys():keys;
   const cnt=skeys.map(k=>ITEMS.filter(it=>catOk(it)&&it.days.includes(k)).length);
