@@ -285,7 +285,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   </section>
   <section id="restView" hidden>
     <h3 class="sec">Restaurants</h3>
-    <p class="status">New restaurants around the DMV: what's opening soon (with the date once it's announced), what opened in the past two months, and favorites that are closing (go one last time) or just closed. Tap a card for details.</p>
+    <p class="status">New restaurants around the DMV: what's opening soon (with the date once it's announced), what opened in the past six months, and favorites that are closing (go one last time) or just closed. Tap a card for details.</p>
     <div class="chips" id="restChips" role="group" aria-label="Filter restaurants"></div>
     <div id="restLists"></div>
   </section>
@@ -1417,7 +1417,7 @@ function renderRest(){
   const l=RESTAURANTS.filter(r=>areaOk(r)).map(r=>r.status==="dated"&&r.date&&r.date<today?{...r,status:"new",when:"Opened "+fmtD(r.date)}:r.status==="closing"&&r.date&&r.date<today?{...r,status:"closed",when:"Closed "+fmtD(r.date)}:r);
   const shut=r=>r.status==="closing"||r.status==="closed";
   const soon=l.filter(r=>!shut(r)&&r.status!=="new").sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||((a.date?0:1)-(b.date?0:1))||(a.date||a.sk||"9").localeCompare(b.date||b.sk||"9")||a.name.localeCompare(b.name));
-  const cut=iso(addD(TODAY,-61));
+  const cut=iso(addD(TODAY,-183));
   const fresh=l.filter(r=>r.status==="new"&&(!r.date||r.date>=cut)).sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||(b.date||"").localeCompare(a.date||""));
   const sec=(title,arr)=>`<h3 class="sec">${title}</h3>`+(arr.length?`<div class="list">${arr.map(restCard).join("")}</div>`:`<div class="emptymonth">Nothing here for this area yet.</div>`);
   const ccut=iso(addD(TODAY,-46));
