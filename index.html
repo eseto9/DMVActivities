@@ -114,7 +114,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .cal>.cal-head .total{margin-top:6px}
 .cal>.cal-head .nav button{background:var(--surface)}
 @media (max-width:560px){.cal>.cal-head{padding:10px;gap:6px;margin-top:-50px}.cal>.cal-head .nav{gap:4px}.cal>.cal-head .nav button{width:34px;height:34px;font-size:1rem}.cal>.cal-head .nav .txt{width:auto;padding:0 10px;font-size:.82rem}.cal>.cal-head h2 small{font-size:.82rem}.cal>.cal-head .total{font-size:.82rem}
- #chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:2px 18px}#chips::-webkit-scrollbar{display:none}#chips>*{flex:0 0 auto}#chips button{white-space:nowrap}}
+ #chips{flex-wrap:wrap}#chips>.areas{flex:1 1 0;min-width:0}#chips .freet{flex:0 0 auto}#chips .catrow{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}#chips .catrow::-webkit-scrollbar{display:none}#chips button{white-space:nowrap}}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .dow{font-size:.75rem;color:var(--muted);padding:4px 0}
 .day{position:relative;aspect-ratio:1;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:.95rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
@@ -133,6 +133,30 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .day.sday.today{overflow:visible}
 .sday.today::before{content:"Today";position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#E8742C;color:#fff;font-size:.6rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap;z-index:2;line-height:1.3}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 6px}
+#chips{align-items:center;gap:8px 10px}
+#chips .catrow{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%;min-width:0;order:3}
+#chips .freet{order:2}
+#chips .catrow button{display:inline-flex;align-items:center;gap:6px}
+#chips .ci{font-size:.95em;line-height:1}
+#chips .cn{font-size:.72rem;font-weight:700;min-width:1.6em;padding:1px 6px;border-radius:999px;background:var(--chip);color:var(--muted);text-align:center}
+#chips .catrow button[aria-pressed="true"] .cn{background:color-mix(in srgb,#fff 25%,transparent);color:inherit}
+#chips .catrow button.zero{opacity:.5}
+.freet{font:inherit;font-size:.92rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
+.freet .sw{position:relative;width:34px;height:20px;border-radius:999px;background:var(--chip);border:1px solid var(--line);transition:background .15s}
+.freet .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.freet[aria-pressed="true"]{border-color:#2E9E6A;color:#1F7A50}
+.freet[aria-pressed="true"] .sw{background:#2EB67D;border-color:#2EB67D}
+.freet[aria-pressed="true"] .sw::after{transform:translateX(14px)}
+.rsearch{position:relative;display:flex;align-items:center;margin:14px 0 8px}
+.rsearch input{font:inherit;font-size:1rem;width:100%;padding:12px 110px 12px 42px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);outline:none;box-shadow:0 6px 18px -14px rgba(27,35,64,.5)}
+.rsearch input:focus{border-color:var(--blossom);box-shadow:0 0 0 3px var(--blossom-soft)}
+.rsearch .rsi{position:absolute;left:15px;font-size:1rem;opacity:.7;pointer-events:none}
+.rsearch .rcount{position:absolute;right:16px;font-size:.82rem;font-weight:600;color:var(--blossom);pointer-events:none}
+.rquick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.rquick button{font:inherit;font-size:.82rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer}
+.rquick button[aria-pressed="true"]{background:var(--blossom);border-color:var(--blossom);color:#fff}
+@media (max-width:560px){.rquick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:2px 18px}.rquick::-webkit-scrollbar{display:none}.rquick button{flex:0 0 auto;white-space:nowrap}
+ #chips .catrow{flex-wrap:nowrap;overflow:visible}#chips .catrow button{flex:0 0 auto;white-space:nowrap}}
 .chips button{padding:6px 13px;font-size:.88rem}
 .areas{position:relative;display:inline-flex;align-items:center;margin:0 0 12px;max-width:100%}
 .areas label{position:absolute;left:14px;pointer-events:none;font-size:1rem}
@@ -347,6 +371,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
     <h3 class="sec">Restaurants</h3>
     <p class="status">New restaurants around the DMV: what's opening soon (with the date once it's announced), what opened in the past six months, and favorites that are closing (go one last time) or just closed. Tap a card for details.</p>
     <div class="chips" id="restChips" role="group" aria-label="Filter restaurants"></div>
+    <div class="rsearch"><span class="rsi" aria-hidden="true">🔎</span><input type="search" id="restQ" placeholder="Search by food: sushi, pizza, Korean, bagels…" aria-label="Search restaurants by type of food" autocomplete="off"><span class="rcount" id="restCount"></span></div>
+    <div class="rquick" id="restQuick" role="group" aria-label="Popular kinds of food"></div>
     <div id="restLists"></div>
   </section>
   <section id="movView" hidden>
@@ -1147,7 +1173,10 @@ TH.volunteer=["#DCEFD8","#8CC98A",`<path d="M32 50 C14 38 10 28 16 21 c5 -6 13 -
 function thumb(it){ const [a,b,ic]=TH[it.c]||TH.culture; const g="g"+it.id.replace(/[^a-z0-9]/gi,""); const im=it.img?`<img class="tbg" src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><img class="tfg" src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.previousElementSibling&&this.previousElementSibling.remove();this.remove()">`:""; return `<div class="thumb" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="64" height="64" fill="url(#${g})"/>${ic}</svg>${im}</div>`; }
 
 const RESTCATS=[["all","All"],["soon","Opening soon"],["new","Just opened"],["closing","Closing"]];
-let rcat="all";
+let rcat="all",rq="";
+const RQUICK=[["Pizza","pizza"],["Sushi & Japanese","sushi|japanese|ramen|izakaya"],["Korean","korean"],["Chinese","chinese|dumpling|sichuan|hunan|cantonese"],["Thai","thai"],["Vietnamese","vietnam|pho|banh"],["Indian","indian|biryani|desi|himalayan|nepal"],["Mexican & tacos","mexican|taco|taqueria|burrito|tex-mex"],["Latin","peruv|colombi|salvador|arepa|empanada|latin|cuban|brazil"],["Middle Eastern","middle eastern|lebanese|mediterranean|persian|afghan|turkish|shawarma|kabob|kebab|halal|greek|falafel"],["Italian","italian|pasta|trattoria|osteria"],["Burgers","burger"],["Chicken","chicken|wings"],["Seafood","seafood|crab|oyster|fish"],["BBQ & steak","bbq|barbecue|smokehouse|steak"],["Bagels & bakery","bagel|bakery|bake|pastr|bread|croissant"],["Coffee & tea","coffee|espresso|tea|boba|matcha"],["Dessert","dessert|ice cream|gelato|cookie|donut|doughnut|cake|creamery|sweet|chocolate"],["Vegetarian","vegan|vegetarian|plant"],["Breakfast & brunch","breakfast|brunch"]];
+const rqTerms=q=>q.toLowerCase().split(/\s+/).filter(Boolean);
+const rqOk=r=>{if(!rq)return true;const hay=(r.name+" "+(r.cuisine||"")+" "+(r.n||"")).toLowerCase();return rqTerms(rq).every(t=>t.split("|").some(a=>a&&hay.includes(a)));};
 const RESTAURANTS=[
 {id:"r-maman-joon-tysons",name:"Maman Joon",status:"soon",sk:"2026-12-14",when:"Expected December",cuisine:"Persian",w:"Tysons Corner Center first-floor food court (former Gagawa space), 1961 Chain Bridge Rd, Tysons",p:"$$",n:"Persian kebabs, stews and rice dishes returning to Tysons Corner Center, this time in the first-floor food court; mall owner Macerich expects a December opening.",u:"https://www.ffxnow.com/2026/11/18/milk-honey-opens-at-tysons-corner-center-with-new-express-concept/",s:"FFXnow",img:"https://www.ffxnow.com/files/2026/11/Diners-in-front-of-Maman-Joon-coming-soon-sign-at-Tysons-Corner-Center-1536x1152.jpeg"},
 {id:"r-layered-tysons",name:"Layered",status:"soon",sk:"2027-02-01",when:"Expected by year-end",cuisine:"French pastry café with Asian flavors",w:"Tysons Corner Center, first floor across from Zara, 1961 Chain Bridge Rd, Tysons",p:"$",n:"First expansion of the Fairfax City café from the Chateau de Chantilly owners, known for fruit-shaped French desserts with matcha and yuzu flavors; the Tysons shop will have launch-exclusive desserts.",u:"https://www.ffxnow.com/2026/09/22/fairfax-citys-layered-cafe-to-open-first-expansion-at-tysons-corner-center/",s:"FFXnow",img:"https://www.ffxnow.com/files/2026/09/Layered-coming-soon-to-Tysons-Corner-Center.JPEG"},
@@ -1497,7 +1526,8 @@ const RESTAURANTS=[
 ];
 const ANYCATS=[["all","All"],["active","Active"],["food","Food & markets"],["culture","Culture"],["scenic","Scenic"],["free","Free"]];
 let acat="all";
-const CATS=[["all","All"],["food","Food & drink"],["sports","Wizards & Caps"],["volunteer","Volunteer"],["holiday","Holiday & lights"],["culture","Culture"],["class","Classes"],["outdoors","Outdoors"],["free","Free"]];
+const CATS=[["all","All","✨"],["food","Food & drink","🍽️"],["holiday","Holiday & lights","🎄"],["culture","Culture","🎨"],["outdoors","Outdoors","🌲"],["class","Classes","✏️"],["sports","Wizards & Caps","🏒"],["volunteer","Volunteer","🤝"]];
+let freeOnly=false;
 const MONTHS=[{y:2026,m:10},{y:2026,m:11},{y:2027,m:0},{y:2027,m:1},{y:2027,m:2}];
 const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -1542,7 +1572,7 @@ const priceStr=(it,k)=> typeof it.p==="string"?it.p:(k?val(it.p,k):(it.p.dow?(it
 const wetDay=k=>{const w=k&&WX[k];return !!w&&(w.c>=51||w.pp>=60);};
 const timeStr=(it,k)=> typeof it.time==="string"?it.time:(k?val(it.time,k):(it.time.dow?"Mon–Thu "+it.time.dow[1]+"; Fri–Sat "+it.time.dow[5]+"; Sun "+it.time.dow[0]:Object.entries(it.time).map(([d,t])=>DOW[P(d).getDay()]+" "+t).join(", ")));
 const isFree=it=>!it.est&&/^free/i.test(priceStr(it));
-const catOk=it=>areaOk(it)&&(cat==="all"||(cat==="free"?isFree(it):it.c===cat));
+const catOk=it=>areaOk(it)&&(cat==="all"||it.c===cat)&&(!freeOnly||isFree(it));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ROADS="(?!\\s+(?:Rd|Ave|St|Pike|Blvd|Dr|Hwy|Ct|Ln|Pkwy|Cir|Way|Trail|Point)\\b)";
 const TOWNS=[
@@ -1617,6 +1647,7 @@ function render(){
   document.getElementById("prevW").disabled=start<=RMIN;
   document.getElementById("nextW").disabled=end>=RMAX;
   const inW=ITEMS.filter(it=>catOk(it)&&it.days.some(k=>keys.includes(k)));
+  {const base=ITEMS.filter(it=>areaOk(it)&&(!freeOnly||isFree(it))&&it.days.some(k=>keys.includes(k)));document.querySelectorAll("#chips .catrow button").forEach(b=>{const c=b.dataset.c,n=c==="all"?base.length:base.filter(it=>it.c===c).length;b.querySelector(".cn").textContent=n;b.classList.toggle("zero",n===0&&c!=="all");});}
   document.getElementById("total").textContent=`${inW.length} event${inW.length===1?"":"s"} this week`;
   const wide=WIDE.matches,skeys=wide?winKeys():keys;
   const cnt=skeys.map(k=>ITEMS.filter(it=>catOk(it)&&it.days.includes(k)).length);
@@ -1645,9 +1676,9 @@ function render(){
   renderBig();renderAny();renderRest();renderMovies();
 }
 function areaAll(list,ctx){
-  const any=ANYTIME.filter(it=>areaOk(it)&&(cat==="all"||(cat==="free"?/^free/i.test(it.p):it.c===cat))).sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||((b.crowd||0)-(a.crowd||0)));
+  const any=ANYTIME.filter(it=>areaOk(it)&&(cat==="all"||it.c===cat)&&(!freeOnly||/^free/i.test(it.p))).sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||((b.crowd||0)-(a.crowd||0)));
   const today=iso(TODAY),cut=iso(addD(TODAY,-61));
-  const rs=cat==="all"||cat==="food"?RESTAURANTS.filter(r=>areaOk(r)).map(r=>r.status==="dated"&&r.date&&r.date<today?{...r,status:"new",when:"Opened "+fmtD(r.date)}:r).filter(r=>r.status!=="new"||!r.date||r.date>=cut).sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||((a.status==="new"?0:1)-(b.status==="new"?0:1))||(a.date||a.sk||"9").localeCompare(b.date||b.sk||"9")||a.name.localeCompare(b.name)):[];
+  const rs=(cat==="all"||cat==="food")&&!freeOnly?RESTAURANTS.filter(r=>areaOk(r)).map(r=>r.status==="dated"&&r.date&&r.date<today?{...r,status:"new",when:"Opened "+fmtD(r.date)}:r).filter(r=>r.status!=="new"||!r.date||r.date>=cut).sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||((a.status==="new"?0:1)-(b.status==="new"?0:1))||(a.date||a.sk||"9").localeCompare(b.date||b.sk||"9")||a.name.localeCompare(b.name)):[];
   const sec=(t,n,html)=>`<h3 class="sec asec">${t} <small>${n}</small></h3>`+(n?html:`<div class="emptymonth">Nothing here for this area and filter yet.</div>`);
   return `<div class="areaall">`+sec("Events",list.length,`<div class="list">${list.map(it=>card(it,ctx)).join("")}</div>`)
     +sec("Any day",any.length,`<div class="list">${any.map(anyCard).join("")}</div>`)
@@ -1685,12 +1716,13 @@ function restCard(r){
 }
 function renderRest(){
   const el=document.getElementById("restLists");if(!el)return;const today=iso(TODAY);
-  const l=RESTAURANTS.filter(r=>areaOk(r)).map(r=>r.status==="dated"&&r.date&&r.date<today?{...r,status:"new",when:"Opened "+fmtD(r.date)}:r.status==="closing"&&r.date&&r.date<today?{...r,status:"closed",when:"Closed "+fmtD(r.date)}:r);
+  const l=RESTAURANTS.filter(r=>areaOk(r)&&rqOk(r)).map(r=>r.status==="dated"&&r.date&&r.date<today?{...r,status:"new",when:"Opened "+fmtD(r.date)}:r.status==="closing"&&r.date&&r.date<today?{...r,status:"closed",when:"Closed "+fmtD(r.date)}:r);
   const shut=r=>r.status==="closing"||r.status==="closed";
   const soon=l.filter(r=>!shut(r)&&r.status!=="new").sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||((a.date?0:1)-(b.date?0:1))||(a.date||a.sk||"9").localeCompare(b.date||b.sk||"9")||a.name.localeCompare(b.name));
   const cut=iso(addD(TODAY,-183));
   const fresh=l.filter(r=>r.status==="new"&&(!r.date||r.date>=cut)).sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||(b.date||"").localeCompare(a.date||""));
-  const sec=(title,arr)=>`<h3 class="sec">${title}</h3>`+(arr.length?`<div class="list">${arr.map(restCard).join("")}</div>`:`<div class="emptymonth">Nothing here for this area yet.</div>`);
+  const sec=(title,arr)=>`<h3 class="sec">${title}</h3>`+(arr.length?`<div class="list">${arr.map(restCard).join("")}</div>`:`<div class="emptymonth">${rq?"No matches here.":"Nothing here for this area yet."}</div>`);
+  {const rc=document.getElementById("restCount");if(rc)rc.textContent=rq?`${l.length} match${l.length===1?"":"es"}`:"";}
   const ccut=iso(addD(TODAY,-46));
   const closing=l.filter(r=>r.status==="closing").sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||(a.date||"9").localeCompare(b.date||"9"));
   const closed=l.filter(r=>r.status==="closed"&&(!r.date||r.date>=ccut)).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
@@ -1706,6 +1738,11 @@ function renderMovies(){const el=document.getElementById("movRow");if(!el)return
   el.innerHTML=l.length?l.map(m=>{const out=m.date<=today;const d=P(m.date);return tile({sms:1,ask:"Want to see this?",sdate:out?"In theaters now"+(m.leaves?", until about "+MS[P(m.leaves).getMonth()]+" "+P(m.leaves).getDate():""):"Opens "+fmtD(m.date),snote:[m.genre,m.rating].filter(Boolean).join(" · ")+(m.n?". "+m.n:""),id:m.id,c:"culture",img:m.img,t:m.t,movie:true,heart:false,badge:`<span class="mstat${out?"":" soon"}">${out?(m.bo&&m.bo.rank?"#"+m.bo.rank+" in theaters":"In theaters"):"Opens "+MS[d.getMonth()]+" "+d.getDate()}</span>`+(out&&m.bo&&boLine(m.bo)?`<span class="bo" title="US box office">💰 ${boLine(m.bo)}</span>`:""),time:"",price:undefined,w:[m.genre,m.rating].filter(Boolean).join(" · "),time:m.leaves?(out?"Until about "+MS[P(m.leaves).getMonth()]+" "+P(m.leaves).getDate():""):"",when:(out&&m.bo&&boLine(m.bo)?`Box office: ${m.bo.wk!=null?fmtM(m.bo.wk)+" "+(m.bo.lbl||"weekend")+" ("+m.bo.wkend+(m.bo.rank?", #"+m.bo.rank:"")+")":""}${m.bo.wk!=null&&m.bo.tot!=null?"; ":""}${m.bo.tot!=null?fmtM(m.bo.tot)+" total in the US through "+fmtD(m.bo.asof):""}. `:"")+(out?"In theaters since "+MS[d.getMonth()]+" "+d.getDate():"Opens "+fmtD(m.date))+(m.leaves?"; expected to leave theaters around "+fmtD(m.leaves)+(m.leavesNote?" ("+m.leavesNote+")":""):""),note:m.n,u:m.u,src:"Details"});}).join(""):`<div class="emptymonth">No movies listed yet.</div>`;}
 document.getElementById("anyChips").innerHTML=ANYCATS.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===acat}">${l}</button>`).join("");
 document.getElementById("restChips").innerHTML=RESTCATS.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===rcat}">${l}</button>`).join("");
+{const qi=document.getElementById("restQ"),qk=document.getElementById("restQuick");
+  qk.innerHTML=RQUICK.map(([l,q])=>`<button data-q="${q}" aria-pressed="false">${l}</button>`).join("");
+  const sync=()=>qk.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===rq));
+  let qt=0;qi.addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{const v=qi.value.trim(),m=RQUICK.find(([l])=>l.toLowerCase()===v.toLowerCase());rq=m?m[1]:v;sync();renderRest();},120);});
+  qk.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const on=rq===b.dataset.q;rq=on?"":b.dataset.q;qi.value=on?"":b.textContent;if(!on)rq=b.dataset.q;sync();renderRest();});}
 document.getElementById("restChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;rcat=b.dataset.c;document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));renderRest();});
 document.getElementById("anyChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;acat=b.dataset.c;document.querySelectorAll("#anyChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===acat));renderAny();});
 function placeAreas(v){const host={calView:"chips",anyView:"anyChips",restView:"restChips"}[v],a=document.getElementById("areas");a.hidden=!host;if(host)document.getElementById(host).prepend(a);}
@@ -1714,8 +1751,8 @@ function renderAreas(){const sel=document.getElementById("areaSel");sel.innerHTM
 renderAreas();
 document.getElementById("areaSel").addEventListener("change",e=>{area=e.target.value;selKey=null;openId=null;try{localStorage.setItem("dmvArea",area);}catch(x){}renderAreas();render();});
 document.getElementById("bigs").addEventListener("click",e=>{const b=e.target.closest(".bigcard");if(!b)return;selKey=b.dataset.k;start=clampStart(P(selKey));openId=b.dataset.id;render();const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center",behavior:"smooth"});});
-document.getElementById("chips").innerHTML=CATS.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===cat}">${l}</button>`).join("");
-document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cat));render();});
+document.getElementById("chips").innerHTML=`<div class="catrow" role="group" aria-label="Type of event">${CATS.map(([k,l,i])=>`<button data-c="${k}" aria-pressed="${k===cat}"><span class="ci" aria-hidden="true">${i}</span>${l}<span class="cn"></span></button>`).join("")}</div><button class="freet" id="freeTgl" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Free only</button>`;
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="freeTgl"){freeOnly=!freeOnly;b.setAttribute("aria-pressed",freeOnly);render();return;}if(!b.dataset.c)return;cat=b.dataset.c;document.querySelectorAll("#chips .catrow button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cat));render();});
 placeAreas("calView");
 const shiftWeek=n=>{const ns=clampStart(addD(start,n));if(+ns===+start)return;start=ns;selKey=null;render();};
 document.getElementById("prevW").onclick=()=>shiftWeek(-7);
