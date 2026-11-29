@@ -1679,7 +1679,7 @@ function renderGrid(){
 }
 function anyCard(it){return tile({sms:1,sdate:"Any day"+(it.hrs?` (today ${it.hrs[TODAY.getDay()]})`:""),stime:it.time,sprice:it.p,snote:it.n,id:it.id,c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:it.crowd,time:it.hrs?`Today ${it.hrs[TODAY.getDay()]}`:it.time,hours:it.time,price:it.p,priceCls:/^free/i.test(it.p)?" free":"",when:"Any day",note:it.n,u:it.u,src:it.s,srcPre:"Confirmed via"});}
 function restCard(r){
-  const town=townOf(r),badge=`<span class="mstat${r.status==="new"?"":r.status==="closing"||r.status==="closed"?" shut":" soon"}">${r.status==="closing"?"Closing · ":r.status==="closed"?"Closed · ":""}${esc(r.cuisine||"Restaurant")}</span>`;
+  const town=townOf(r),badge=`<span class="mstat${r.status==="new"?"":r.status==="closing"||r.status==="closed"?" shut":" soon"}">${r.status==="closing"?"Closing · ":r.status==="closed"?"Closed · ":r.status==="new"?"Opened · ":"Opening · "}${esc(r.cuisine||"Restaurant")}</span>`;
   return tile({id:r.id,c:"food",img:r.img,t:r.name,w:r.w,town,badge,time:r.when,price:r.p,priceCls:"",when:r.when+(r.hours?" · "+r.hours:""),note:r.n,u:r.u,src:r.s,srcPre:"Via",
     sms:1,ask:r.status==="new"?"Want to try this new place?":r.status==="closing"?"Want to go before it closes?":"Want to try this when it opens?",sdate:r.when,stime:r.hours||"",sprice:r.p,snote:(r.cuisine?r.cuisine+". ":"")+(r.n||"")});
 }
@@ -1694,7 +1694,10 @@ function renderRest(){
   const ccut=iso(addD(TODAY,-46));
   const closing=l.filter(r=>r.status==="closing").sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||(a.date||"9").localeCompare(b.date||"9"));
   const closed=l.filter(r=>r.status==="closed"&&(!r.date||r.date>=ccut)).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-  el.innerHTML=(rcat==="all"||rcat==="soon"?sec("Opening soon",soon):"")+(rcat==="all"||rcat==="new"?sec("Just opened",fresh):"")+(rcat==="all"||rcat==="closing"?sec("Closing soon: last chance",closing)+sec("Recently closed",closed):"");
+  if(rcat==="all"){const dk=r=>r.date||r.sk||"";const up=[...soon,...closing].sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||((dk(a)?0:1)-(dk(b)?0:1))||dk(a).localeCompare(dk(b))||a.name.localeCompare(b.name));
+    const past=[...fresh,...closed].sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||dk(b).localeCompare(dk(a)));
+    el.innerHTML=sec("Coming up, soonest first",up)+sec("Already happened, newest first",past);return;}
+  el.innerHTML=(rcat==="soon"?sec("Opening soon",soon):"")+(rcat==="new"?sec("Just opened",fresh):"")+(rcat==="closing"?sec("Closing soon: last chance",closing)+sec("Recently closed",closed):"");
 }
 function renderAny(){const l=ANYTIME.filter(it=>areaOk(it)).filter(it=>acat==="all"||(acat==="free"?/^free/i.test(it.p):it.c===acat)).sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||((b.crowd||0)-(a.crowd||0)));document.getElementById("anyList").innerHTML=l.length?l.map(anyCard).join(""):`<div class="emptymonth">Nothing in this category.</div>`;}
 const fmtM=n=>n>=1e9?"$"+(n/1e9).toFixed(2)+"B":n>=1e6?"$"+(n/1e6).toFixed(n>=1e8?0:1)+"M":"$"+Math.round(n/1e3)+"K";
