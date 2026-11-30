@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Date Nights in the DMV</title>
+<title>Date Nights in the DMV: things to do together in DC, Maryland &amp; Virginia</title>
+<meta name="description" content="Hand-picked date ideas around Washington DC, Maryland and Virginia, checked every week with real times, real prices and the forecast. Events, new restaurants, any-day ideas and movies.">
+<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111416" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://eseto9.github.io/DMVActivities/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Date Nights in the DMV">
+<meta property="og:title" content="What should we do tonight? | Date Nights in the DMV">
+<meta property="og:description" content="Hand-picked date ideas around Washington DC, Maryland and Virginia, checked every week with real times, real prices and the forecast. Events, new restaurants, any-day ideas and movies.">
+<meta property="og:url" content="https://eseto9.github.io/DMVActivities/">
+<meta property="og:image" content="https://eseto9.github.io/DMVActivities/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Date Nights in the DMV: What should we do tonight?">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Date Nights in the DMV","url":"https://eseto9.github.io/DMVActivities/","description":"Hand-picked date ideas around Washington DC, Maryland and Virginia, checked every week with real times, real prices and the forecast. Events, new restaurants, any-day ideas and movies."}</script>
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -83,6 +101,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
 .banner{display:none}
 .thumb{width:64px;height:64px;border-radius:12px;overflow:hidden;margin-bottom:8px;position:relative;background:var(--chip)}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transition:transform .5s ease}
+.thumb.fill img{object-fit:cover}
 .thumb img.tbg{object-fit:cover;filter:blur(16px) brightness(.85) saturate(.9);transform:scale(1.2)}
 .thumb svg{width:100%;height:100%;display:block}
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
@@ -336,6 +355,56 @@ body.hasback .wrap{padding-bottom:110px}
 .tile:not(.open) .save{width:32px;height:32px;top:50%;transform:translateY(-50%);right:8px}
 .tile:not(.open) .save:hover{transform:translateY(-50%) scale(1.06)}
 }
+/* ---- our picks ---- */
+.ourpicks{margin:4px 0 28px}
+.ourpicks[hidden]{display:none}
+.oph{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin-bottom:12px}
+.oph h3{margin:0;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.oph span{font-size:.82rem;color:var(--muted)}
+.opl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.opcard{display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.opcard:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.opcard:hover .thumb img:not(.tbg){transform:scale(1.04)}
+.opcard .thumb{width:100%;height:auto;aspect-ratio:16/9;border-radius:0;margin:0}
+.opb{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px;min-width:0}
+.opw{font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.opt{font-family:var(--serif);font-size:1.45rem;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.opm{font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opp{align-self:flex-start;font-size:.74rem;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--chip);margin-top:4px}
+.opp.free{background:var(--blossom-soft);color:var(--blossom);font-weight:600}
+@media (max-width:760px){.opl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px 6px;gap:12px}.opl::-webkit-scrollbar{display:none}.opcard{flex:0 0 78%;scroll-snap-align:start}.opt{font-size:1.3rem}}
+/* ---- list / map toggle + map ---- */
+.vtog{display:inline-flex;padding:3px;border-radius:10px;background:var(--chip);margin-left:auto}
+.status .vtog button{border:0;background:transparent;color:var(--muted);border-radius:7px;padding:5px 14px;font-weight:500}
+.status .vtog button:hover{color:var(--ink)}
+.status .vtog button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+.status .lacts+.vtog{margin-left:0}
+#list[hidden]{display:none!important}
+#mapBox{position:relative;z-index:0;isolation:isolate;margin-top:12px}
+#mapBox[hidden]{display:none}
+#mapEl{height:min(70vh,560px);border-radius:16px;border:1px solid var(--line);overflow:hidden}
+#mapEl.leaflet-container{font:inherit;background:var(--bg)}
+#mapEl .leaflet-tile-pane{filter:grayscale(.85) sepia(.12) brightness(1.04) contrast(.92)}
+#mapEl.dk .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.8) brightness(.82) contrast(.9)}
+#mapEl .leaflet-bar{border:1px solid var(--line);box-shadow:var(--shadow)}#mapEl .leaflet-bar a{background:var(--surface);color:var(--ink);border-bottom-color:var(--line)}#mapEl .leaflet-bar a:hover{background:var(--chip)}
+#mapEl .leaflet-control-attribution{background:color-mix(in srgb,var(--surface) 85%,transparent);color:var(--muted)}#mapEl .leaflet-control-attribution a{color:var(--blossom)}
+.mapnote{margin-top:8px;font-size:.8rem;color:var(--muted)}
+.mpin i{display:block;width:18px;height:18px;border-radius:50%;background:var(--blossom);border:3px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.mpin.free i{background:var(--gold)}
+#mapEl .leaflet-popup-content-wrapper,#mapEl .leaflet-popup-tip{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg)}
+#mapEl .leaflet-popup-content-wrapper{border-radius:14px}
+#mapEl .leaflet-popup-content{margin:12px}
+#mapEl .leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.mpop{display:flex;flex-direction:column;gap:3px;font-size:.8rem;line-height:1.35}
+.mpop img{width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:4px}
+.mpop b{font-size:.92rem;font-weight:600}
+.mpop small{font-size:.76rem;color:var(--muted)}
+.mpop .mgo{margin-top:6px;font:inherit;font-size:.8rem;font-weight:600;padding:7px 12px;border-radius:999px;border:0;background:var(--blossom);color:var(--on-accent);cursor:pointer}
+/* ---- share ---- */
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.acts a.txt{margin:0}
+.shr{font:inherit;font-size:.86rem;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.shr:hover{border-color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -372,7 +441,9 @@ body.hasback .wrap{padding-bottom:110px}
     <section class="bigwrap" id="bigWrap"><h3 class="sec">Coming up</h3><div class="bigs" id="bigs"></div></section>
     <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
     <div class="status" id="status"></div>
+    <div class="ourpicks" id="ourPicks" hidden></div>
     <div class="list" id="list"></div>
+    <div id="mapBox" hidden><div id="mapEl"></div><div class="mapnote" id="mapNote"></div></div>
   </section>
   <dialog class="caldlg" id="calDlg" aria-label="Full calendar">
     <div class="cal-head">
@@ -513,7 +584,7 @@ const ITEMS=[
  {id:"bh-fells-point-olde-tyme-christmas",ll:[39.28098,-76.59502],crowd:8000,out:1,t:"Fell's Point Olde Tyme Christmas and Lighted Boat Parade",w:"Broadway Square and Broadway Pier, 1600 Thames St, Fells Point, Baltimore",days:["2026-12-05"],time:"5:45 PM tree; 6 PM boat parade",tfull:"9 AM Santa arrives by tugboat; 1-4 PM pet photos and hot drinks; ~5:45 PM tree lighting; 6 PM lighted boat parade (parade sails 5-9 PM)",p:"Free",c:"holiday",n:"Neighborhood tree lighting at dusk, then decorated boats parade past the Fells Point waterfront.",img:"https://images.squarespace-cdn.com/content/v1/60fc4f56f2aa0242cad6b96f/d9686c2c-be14-4ae4-9f90-e2ce85c35ef1/Copy+of+FINAL+2026+OTC+for+Web+%281%29.png",u:"https://fellspointmainstreet.org",s:"Fell's Point Main Street"},
  {id:"bh-charm-city-lights",ll:[39.32347,-76.64708],crowd:2000,out:1,t:"Charm City Lights walk-through",w:"Druid Hill Park, 1876 Mansion House Dr, Baltimore",days:R("2026-11-28","2026-12-27"),time:"5:00-9:30 PM Thu-Sun",p:"$10 adults",c:"holiday",n:"Walk among 250,000+ lights and a 50-foot tree in Druid Hill Park; heated igloo lounges rent extra.",img:"https://www.eventeny.com/event-pics/1271287-cover-y16cz67n39dm1793642727-1200.jpg",u:"https://baltimore.org/event/charm-city-lights-2/",s:"Visit Baltimore"},
  {id:"bh-krampus-hampden-yule-market",ll:[39.33065,-76.63584],crowd:3000,out:1,t:"Krampus Hampden Yule Market",w:"Roosevelt Park, 1221 W 36th St, Hampden, Baltimore",days:["2026-11-28"],time:"10:00 AM-5:00 PM",p:"Free",c:"holiday",n:"Darkly festive holiday market of 30+ vendors selling creepy decor, oddities and crafts; cosplay encouraged.",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/HGM_Krampus_1.jpg/1280px-HGM_Krampus_1.jpg",u:"https://baltimore.org/event/krampus-hampden-yule-market/",s:"Hampden Village Merchants Association"},
- {id:"bh-festival-of-trees-2026",ll:[39.44729,-76.62931],crowd:8000,t:"Kennedy Krieger Festival of Trees",w:"Cow Palace, Maryland State Fairgrounds, 2200 York Rd, Timonium",days:R("2026-11-27","2026-11-29"),time:"10:00 AM-7:00 PM",p:"$15 adults",c:"holiday",n:"37th year: hundreds of designer-decorated trees, wreaths and gingerbread houses plus holiday vendors.",img:"https://www.kennedykrieger.org/sites/default/files/library/images/festival-of-trees/FOT-Desktop-Hero-2026%20%281%29.jpg",u:"https://www.kennedykrieger.org/festivaloftrees",s:"Kennedy Krieger Institute"},
+ {id:"bh-festival-of-trees-2026",ll:[39.44729,-76.62931],crowd:8000,t:"Kennedy Krieger Festival of Trees",w:"Cow Palace, Maryland State Fairgrounds, 2200 York Rd, Timonium",days:R("2026-11-27","2026-11-29"),time:"10:00 AM-7:00 PM",p:"$15 adults",c:"holiday",n:"37th year: hundreds of designer-decorated trees, wreaths and gingerbread houses plus holiday vendors.",img:"https://www.kennedykrieger.org/sites/default/files/library/images/festival-of-trees/FOT-Desktop-Hero-2026%20%281%29.jpg",ifocus:"right",u:"https://www.kennedykrieger.org/festivaloftrees",s:"Kennedy Krieger Institute"},
  {id:"bh-zion-christkindlmarkt",ll:[39.29133,-76.61023],crowd:2000,t:"Zion Church Christkindlmarkt",w:"Zion Lutheran Church, 400 E Lexington St, Downtown Baltimore",days:["2026-11-28", "2026-11-29"],time:"Sat 10-5; Sun 11-4",p:"$2",c:"holiday",n:"29th annual German Christmas market beside City Hall with the Christkind, St. Nikolaus, zither and alphorns.",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/ZionLexingtonsnow.JPG/1280px-ZionLexingtonsnow.JPG",u:"https://baltimore.org/event/zion-church-29th-annual-christkindlmarkt/",s:"Visit Baltimore"},
  {id:"bh-station-north-holiday-market",crowd:1500,t:"Station North Holiday Market",w:"Historic North Avenue Market, 12-30 W North Ave, Station North, Baltimore",days:["2026-12-12"],time:"12:00-5:00 PM",p:"Free",c:"food",n:"5th annual one-day indoor/outdoor market of Baltimore artists and makers with local food and live performances.",img:"https://static1.squarespace.com/static/678d8cecf2ef7554a2addbe3/t/680bdd52647983315cc1fbd7/1745608018626/StationNorthArtsDistrict.jpg?format=1500w",u:"https://baltimore.org/event/station-north-holiday-market-3",s:"Station North Arts District"},
  {id:"bh-nye-inner-harbor-fireworks",ll:[39.28418,-76.61295],crowd:40000,out:1,t:"New Year's Eve fireworks at the Inner Harbor",w:"Inner Harbor promenade, 401 Light St, Baltimore",days:["2026-12-31"],time:"6 PM shows; midnight fireworks",p:"Free",c:"holiday",n:"Live performances from 6 PM lead to a midnight waterfront fireworks show; the ice rink stays open until 12.",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Baltimore_Inner_Harbor_Skyline_Night_Panorama.jpg/1280px-Baltimore_Inner_Harbor_Skyline_Night_Panorama.jpg",u:"https://baltimore.org/event/new-years-eve-in-baltimore/",s:"Visit Baltimore"},
@@ -1195,7 +1266,12 @@ const TH = {
 TH.sports=TH.active;
 TH.class=["#E8E0FA","#B9A5F0",`<rect x="16" y="14" width="32" height="36" rx="4" fill="#fff"/><path d="M22 24 h20 M22 31 h20 M22 38 h12" stroke="#7B61D1" stroke-width="2.5" stroke-linecap="round"/>`];
 TH.volunteer=["#DCEFD8","#8CC98A",`<path d="M32 50 C14 38 10 28 16 21 c5 -6 13 -4 16 2 c3 -6 11 -8 16 -2 c6 7 2 17 -16 29z" fill="#fff"/><path d="M20 44 q12 -6 24 0" stroke="#4E8F4C" stroke-width="2" fill="none"/>`];
-function thumb(it){ const [a,b,ic]=TH[it.c]||TH.culture; const g="g"+it.id.replace(/[^a-z0-9]/gi,""); const im=it.img?`<img class="tbg" src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><img class="tfg" src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.previousElementSibling&&this.previousElementSibling.remove();this.remove()">`:""; return `<div class="thumb" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="64" height="64" fill="url(#${g})"/>${ic}</svg>${im}</div>`; }
+// Fill the frame when it trims at most ~10% off each side (small thumbnails a bit more); otherwise show the whole picture on a blurred copy so no text is cut.
+function thumbFit(img){const t=img.parentElement;if(!t)return;if(t.dataset.focus){img.style.objectPosition=t.dataset.focus;t.classList.add("fill");return;}const b=t.getBoundingClientRect();if(!b.width||!b.height||!img.naturalWidth)return;
+  const ar=img.naturalWidth/img.naturalHeight,fr=b.width/b.height,k=Math.max(ar/fr,fr/ar),lim=b.width<140?1.45:1.25;
+  if(k<=lim){t.classList.add("fill");t.querySelectorAll(".tbg").forEach(x=>x.remove());}
+  else if(!t.querySelector(".tbg")){const bg=document.createElement("img");bg.className="tbg";bg.alt="";bg.referrerPolicy="no-referrer";bg.src=img.src;t.insertBefore(bg,img);}}
+function thumb(it){ const [a,b,ic]=TH[it.c]||TH.culture; const g="g"+it.id.replace(/[^a-z0-9]/gi,""); const im=it.img?`<img class="tfg" src="${esc(it.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="thumbFit(this)" onerror="this.remove()">`:""; return `<div class="thumb"${it.ifocus?` data-focus="${esc(it.ifocus)}"`:""} aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="64" height="64" fill="url(#${g})"/>${ic}</svg>${im}</div>`; }
 
 const RESTCATS=[["all","All"],["soon","Opening soon"],["new","Just opened"],["closing","Closing"]];
 let rcat="all",rq="",restLim={};const RBATCH=24;
@@ -1636,11 +1712,13 @@ const inWin=it=>{const ks=weekKeys();return it.days.filter(k=>ks.includes(k));};
 const upDays=it=>{const t=iso(TODAY);return it.days.filter(k=>k>=t);};
 const totalPpl=it=>it.id==="cheapmovietue"?0:(it.crowd||0)*Math.max(1,upDays(it).length);
 const fmtCrowd=n=>n>=1000?"~"+(n>=10000?Math.round(n/1000):Math.round(n/100)/10)+"k":"~"+n;
+const SITE=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|\[::1\])/.test(location.hostname)?location.origin+location.pathname:"https://eseto9.github.io/DMVActivities/";
+const shareUrl=h=>SITE+"#"+h;
 function smsText(o){
   const town=o.town&&o.w&&!o.w.toLowerCase().includes(o.town.split(",")[0].toLowerCase())?", "+o.town:"";
   return [o.ask||"Want to go to this?","",o.t,
     o.sdate?"📅 "+o.sdate:"",o.stime?"🕒 "+o.stime:"",o.sprice?"💵 "+o.sprice:"",
-    o.movie?"":o.w?"📍 "+o.w+town:(o.town?"📍 "+o.town:""),(o.snote||"").split(/(?<=[.!?])\s/)[0],o.u||""].filter((x,i)=>x||i===1).join("\n").replace(/\n{3,}/g,"\n\n");
+    o.movie?"":o.w?"📍 "+o.w+town:(o.town?"📍 "+o.town:""),(o.snote||"").split(/(?<=[.!?])\s/)[0],o.share?shareUrl(o.share):(o.u||"")].filter((x,i)=>x||i===1).join("\n").replace(/\n{3,}/g,"\n\n");
 }
 const PIN=`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
 function tile(o){
@@ -1648,13 +1726,13 @@ function tile(o){
   const on=o.on!==undefined?o.on:saved.has(o.id),open=!!o.forceOpen;
   return `<article class="tile${on?" pinned":""}${open?" open":""}${o.movie?" movie":""}" data-id="${o.id}">
     <div class="topen" role="button" tabindex="0" data-open="${o.id}" aria-expanded="${openId===o.id}" aria-label="${esc(o.t)}, show details">
-      ${thumb({img:o.img,c:o.c||"culture",id:o.id})}
+      ${thumb({img:o.img,c:o.c||"culture",id:o.id,ifocus:o.ifocus})}
       <span class="tbody"><span class="t4">${esc(o.t)}</span>${o.town||o.w?`<span class="where">${o.town?PIN:""}<span>${esc(o.town||o.w)}</span></span>`:""}
         <span class="tmeta">${o.badge||""}${o.crowd&&o.id!=="cheapmovietue"?`<span class="crowd" title="${o.crowdT||"Estimated people going"}">${fmtCrowd(o.crowd)} people</span>`:""}${o.time?`<span class="time">${esc(o.time)}</span>`:""}${o.price!==undefined?`<span class="price${o.priceCls||""}">${esc(o.price)}</span>`:""}</span>
       </span>
     </div>
     ${o.heart===false?"":`<button class="save" data-id="${o.id}"${o.day?` data-day="${o.day}"`:""}${o.multi?' data-multi="1"':""} aria-pressed="${on}" aria-label="${on?"Unheart":"Heart"} ${esc(o.t)}">${on?"♥":"♡"}</button>`}
-    <div class="tdetail"${open?"":" hidden"}>${o.town&&o.w?`<div class="addr">${esc(o.w)}</div>`:""}${o.when?`<span class="time">${esc(o.when)}</span>`:""}${o.hours&&o.hours!==o.time?`<div class="hours">Hours: ${esc(o.hours)}</div>`:""}${o.estNote?`<div class="est">Price not published; our guess</div>`:""}<p class="note">${esc(o.note||"")}</p>${open&&o.pair?pairHtml(o.pair):""}${o.sms?`<a class="txt" href="sms:?&body=${esc(encodeURIComponent(smsText(o)))}">Text it to your date</a>`:""}${o.u?`<div class="src">${o.srcPre||""} <a href="${o.u}" target="_blank" rel="noopener">${esc(o.src||"Details")}</a></div>`:""}</div>
+    <div class="tdetail"${open?"":" hidden"}>${o.town&&o.w?`<div class="addr">${esc(o.w)}</div>`:""}${o.when?`<span class="time">${esc(o.when)}</span>`:""}${o.hours&&o.hours!==o.time?`<div class="hours">Hours: ${esc(o.hours)}</div>`:""}${o.estNote?`<div class="est">Price not published; our guess</div>`:""}<p class="note">${esc(o.note||"")}</p>${open&&o.pair?pairHtml(o.pair):""}${o.sms||o.share?`<div class="acts">${o.sms?`<a class="txt" href="sms:?&body=${esc(encodeURIComponent(smsText(o)))}">Text it to your date</a>`:""}${o.share?`<button class="shr" data-share="${esc(o.share)}" data-title="${esc(o.t)}">Share link</button>`:""}</div>`:""}${o.u?`<div class="src">${o.srcPre||""} <a href="${o.u}" target="_blank" rel="noopener">${esc(o.src||"Details")}</a></div>`:""}</div>
   </article>`;
 }
 const SNACK=/dessert|pretzel|coffee|espresso|tea|tea house|teahouse|boba|juice|smoothie|ice cream|gelato|donut|doughnut|cookie|bakery|bagel|creamery|candy|chocolate|kiosk|acai|italian ice|soda|frozen yogurt|crepe|cake/i;
@@ -1684,7 +1762,7 @@ function card(it,ctx){
   const lt=it.days.length===1?(k===tk?"Only today":"One day only"):(ctx.day?k===last:ds.includes(last))?(ctx.day?(k===tk?"Last day: today":"Last day"):"Last day "+fmtD(last)):"";
   const badge=(lt?`<span class="lastb" title="${it.days.length===1?"Happens on this one date only":"Its final date"}">${lt}</span>`:"")+(wet?`<span class="rainb" title="Outdoors and rain is in the forecast">Rain likely</span>`:"")+(it.so?`<span class="sob" title="Usually sells out; book early">Sells out</span>`:"");
   const sdate=ctx.day?fmtD(k):ctx.all?span:(it.days.length>1?(ds.length>=6?"Every day this week":ds.map(fmtD).join(", "))+(it.days.length>ds.length?` (runs ${fmtD(it.days[0])} – ${fmtD(it.days[it.days.length-1])})`:""):fmtD(k));
-  return tile({pair:{town:townOf(it),areas:areasOf(it),day:k,ll:it.ll},id:it.id,day:k,multi:it.days.length>1,badge,sms:1,sdate,stime:timeStr(it,k),sprice:(it.est?"About ":"")+priceStr(it,k),snote:it.n,on:ctx.day?savedOn(it,ctx.day):savedAnyOf(it,ds),c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:ctx.all?totalPpl(it):it.crowd,crowdT:ctx.all&&ds.length>1?"Estimated people in total across all dates":"",time:timeStr(it,k),hours:it.tfull||(typeof it.time=="string"?"":timeStr(it)),price:(it.est?"Est. ":"")+priceStr(it,k),priceCls:it.est?" est":isFree(it)?" free":"",estNote:it.est,when,note:it.n,u:it.u,src:it.s,srcPre:it.est?"Date and time via":"Confirmed via"});
+  return tile({ifocus:it.ifocus,share:`e=${it.id}&d=${k}`,pair:{town:townOf(it),areas:areasOf(it),day:k,ll:it.ll},id:it.id,day:k,multi:it.days.length>1,badge,sms:1,sdate,stime:timeStr(it,k),sprice:(it.est?"About ":"")+priceStr(it,k),snote:it.n,on:ctx.day?savedOn(it,ctx.day):savedAnyOf(it,ds),c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:ctx.all?totalPpl(it):it.crowd,crowdT:ctx.all&&ds.length>1?"Estimated people in total across all dates":"",time:timeStr(it,k),hours:it.tfull||(typeof it.time=="string"?"":timeStr(it)),price:(it.est?"Est. ":"")+priceStr(it,k),priceCls:it.est?" est":isFree(it)?" free":"",estNote:it.est,when,note:it.n,u:it.u,src:it.s,srcPre:it.est?"Date and time via":"Confirmed via"});
 }
 function render(){
   const end=addD(start,6),keys=weekKeys(),sm=start.getMonth(),em=end.getMonth();
@@ -1711,6 +1789,7 @@ function render(){
     const an=AREAS.find(a=>a[0]===area)[1];
     st.innerHTML=`<h3>Everything in ${esc(an)}</h3><span class="lmeta">${list.length} event${list.length===1?"":"s"} through ${MS[RMAX.getMonth()]} ${RMAX.getDate()}, each listed once · biggest crowds first · tap a date to see just that day</span>`;}
   else{list=inW;ctx={};st.innerHTML=`<h3>${MS[sm]} ${start.getDate()} – ${MS[em]} ${end.getDate()}</h3><span class="lmeta">${list.length} event${list.length===1?"":"s"} · tap a date to narrow it</span>${todayBtn?`<span class="lacts">${todayBtn}</span>`:""}`;}
+  st.insertAdjacentHTML("beforeend",`<span class="vtog" role="group" aria-label="Show as"><button data-lv="list" aria-pressed="${!mapOn}">List</button><button data-lv="map" aria-pressed="${mapOn}">Map</button></span>`);
   const tuePin=ctx.day&&P(ctx.day).getDay()===2;
   const hk=it=>ctx.day?savedOn(it,ctx.day):savedAnyOf(it,inWin(it));
   const wetSel=ctx.day&&wetDay(ctx.day);
@@ -1718,9 +1797,59 @@ function render(){
   else list.sort((a,b)=>(hk(b)-hk(a))||(tuePin?((b.id==="cheapmovietue")-(a.id==="cheapmovietue")):0)||(wetSel?((a.out?1:0)-(b.out?1:0)):0)||((b.crowd||0)-(a.crowd||0))||inWin(a)[0].localeCompare(inWin(b)[0]));
   document.getElementById("list").innerHTML=ctx.all?areaAll(list,ctx):list.length?list.map(it=>card(it,ctx)).join(""):`<div class="emptymonth">${ctx.day?"Nothing confirmed for this day yet.":"Nothing confirmed for these days and this filter yet."}</div>`;
   if(document.getElementById("calDlg").open)renderGrid();
+  renderOurPicks(list,ctx);
+  document.getElementById("list").hidden=mapOn;document.getElementById("mapBox").hidden=!mapOn;if(mapOn)drawMap(list,ctx);
+  renderBig();renderVisible();
   placePanel();
-  renderBig();renderAny();renderRest();renderMovies();
 }
+function renderVisible(){if(!document.getElementById("anyView").hidden)renderAny();if(!document.getElementById("restView").hidden)renderRest();if(!document.getElementById("movView").hidden)renderMovies();}
+function renderOurPicks(list,ctx){const el=document.getElementById("ourPicks");
+  if(ctx.all||list.length<6){el.hidden=true;el.innerHTML="";return;}
+  const sc=it=>{const ds=ctx.day?[ctx.day]:inWin(it),k=ds[0],last=it.days[it.days.length-1];let s=Math.log10((it.crowd||0)+10);const why=[];
+    if(it.days.length===1){s+=.9;why.push("One day only");}else if(ds.includes(last)){s+=.7;why.push("Last chance");}
+    if(it.so){s+=.4;why.push("Sells out");}
+    if(it.big)s+=.6;
+    if(it.out&&ds.every(wetDay))s-=1.5;
+    if(it.est)s-=.3;
+    if(it.id==="cheapmovietue")s-=9;
+    if(!why.length)why.push(isFree(it)?"Free":(it.crowd||0)>=1000?"Crowd favorite":"Hidden gem");
+    return {it,k,s,why:why[0]};};
+  const top=list.map(sc).sort((a,b)=>b.s-a.s).slice(0,3);
+  const lbl=ctx.day?"for "+P(ctx.day).toLocaleDateString("en-US",{weekday:"long"}):"this week";
+  el.hidden=false;
+  el.innerHTML=`<div class="oph"><h3>Our picks ${lbl}</h3><span>Three standouts from the list below</span></div><div class="opl">${top.map(({it,k,why})=>`<button class="opcard" data-id="${it.id}" data-k="${k}">${thumb(it)}<span class="opb"><span class="opw">${esc(why)}</span><span class="opt">${esc(it.t)}</span><span class="opm">${esc(townOf(it))} · ${ctx.day?"":esc(fmtD(k))+" · "}${esc(timeStr(it,k))}</span><span class="opp${isFree(it)?" free":""}">${esc((it.est?"Est. ":"")+priceStr(it,k))}</span></span></button>`).join("")}</div>`;}
+let mapOn=false,LMAP=null,LLAYER=null,LTILE="";
+function loadLeaflet(){if(window.L)return Promise.resolve();if(loadLeaflet.p)return loadLeaflet.p;
+  return loadLeaflet.p=new Promise((res,rej)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(c);
+    const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";sc.onload=res;sc.onerror=()=>{loadLeaflet.p=null;rej();};document.head.appendChild(sc);});}
+const darkNow=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;};
+async function drawMap(list,ctx){const note=document.getElementById("mapNote");
+  try{await loadLeaflet();}catch(e){note.textContent="The map couldn’t load. Check your connection and try again.";return;}
+  if(!mapOn)return;
+  if(!LMAP){LMAP=L.map("mapEl",{scrollWheelZoom:false});LMAP.attributionControl.setPrefix(false);LLAYER=L.layerGroup().addTo(LMAP);}
+  const tk=darkNow()?"dark_all":"light_all";
+  if(LTILE!==tk){LMAP.eachLayer(l=>{if(l instanceof L.TileLayer)LMAP.removeLayer(l);});LTILE=tk;
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(LMAP);document.getElementById("mapEl").classList.toggle("dk",tk==="dark_all");}
+  LLAYER.clearLayers();const pts=[];
+  list.filter(it=>it.ll).forEach(it=>{const k=ctx.day||(ctx.all?upDays(it)[0]:inWin(it)[0]);
+    const m=L.marker(it.ll,{title:it.t,icon:L.divIcon({className:"mpin"+(isFree(it)?" free":""),html:"<i></i>",iconSize:[18,18],iconAnchor:[9,9],popupAnchor:[0,-8]})});
+    m.bindPopup(`<div class="mpop">${it.img?`<img src="${esc(it.img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<b>${esc(it.t)}</b><small>${esc(townOf(it))}</small><small>${esc(fmtD(k))} · ${esc(timeStr(it,k))}</small><small>${esc((it.est?"Est. ":"")+priceStr(it,k))}</small><button class="mgo" data-id="${it.id}" data-k="${k}">See details</button></div>`,{minWidth:200,maxWidth:240});
+    LLAYER.addLayer(m);pts.push(it.ll);});
+  const miss=list.length-pts.length;
+  note.textContent=pts.length?`${pts.length} on the map. Green pins cost money, gold pins are free.${miss?` ${miss} without an exact spot are in the List.`:""}`:"None of these have an exact location yet. Switch back to List.";
+  setTimeout(()=>{LMAP.invalidateSize();if(pts.length)LMAP.fitBounds(pts,{padding:[34,34],maxZoom:14});else LMAP.setView([38.95,-77.1],9);},0);}
+function setHash(){const o=openId&&TILES[openId],h=o&&o.share?"#"+o.share:"";try{history.replaceState(history.state,"",location.pathname+location.search+h);}catch(e){}}
+function openFromHash(){const h=new URLSearchParams(location.hash.slice(1));let id;
+  const allAreas=()=>{if(area!=="all"){area="all";renderAreas();}};
+  if((id=h.get("e"))){const it=ITEMS.find(x=>x.id===id);if(!it)return;const t=iso(TODAY);let d=h.get("d");if(!d||!it.days.includes(d))d=it.days.find(k=>k>=t)||it.days[it.days.length-1];
+    if(!areaOk(it))allAreas();cat="all";freeOnly=false;document.getElementById("freeTgl").setAttribute("aria-pressed","false");document.querySelectorAll("#chips .catrow button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));
+    if(document.getElementById("calView").hidden)document.getElementById("vCal").click();mapOn=false;selKey=d;start=clampStart(P(d));openId=id;render();}
+  else if((id=h.get("a"))){const it=ANYTIME.find(x=>x.id===id);if(!it)return;if(!areaOk(it))allAreas();acat="all";document.querySelectorAll("#anyChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));
+    document.getElementById("vAny").click();openId=id;placePanel();}
+  else if((id=h.get("r"))){const r=RESTAURANTS.find(x=>x.id===id);if(!r)return;if(!areaOk(r))allAreas();rcat="all";restLim={};rq=r.name.toLowerCase();document.getElementById("restQ").value=r.name;
+    document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));document.getElementById("vRest").click();openId=id;placePanel();}
+  else return;
+  setTimeout(()=>{const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center"});},80);}
 function areaAll(list,ctx){
   const any=ANYTIME.filter(it=>areaOk(it)&&(cat==="all"||it.c===cat)&&(!freeOnly||/^free/i.test(it.p))).sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||((b.crowd||0)-(a.crowd||0)));
   const today=iso(TODAY),cut=iso(addD(TODAY,-61));
@@ -1754,10 +1883,10 @@ function renderGrid(){
   }
   document.getElementById("grid").innerHTML=g;
 }
-function anyCard(it){return tile({sms:1,sdate:"Any day"+(it.hrs?` (today ${it.hrs[TODAY.getDay()]})`:""),stime:it.time,sprice:it.p,snote:it.n,id:it.id,c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:it.crowd,time:it.hrs?`Today ${it.hrs[TODAY.getDay()]}`:it.time,hours:it.time,price:it.p,priceCls:/^free/i.test(it.p)?" free":"",when:"Any day",note:it.n,u:it.u,src:it.s,srcPre:"Confirmed via"});}
+function anyCard(it){return tile({share:"a="+it.id,sms:1,sdate:"Any day"+(it.hrs?` (today ${it.hrs[TODAY.getDay()]})`:""),stime:it.time,sprice:it.p,snote:it.n,id:it.id,c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:it.crowd,time:it.hrs?`Today ${it.hrs[TODAY.getDay()]}`:it.time,hours:it.time,price:it.p,priceCls:/^free/i.test(it.p)?" free":"",when:"Any day",note:it.n,u:it.u,src:it.s,srcPre:"Confirmed via"});}
 function restCard(r){
   const town=townOf(r),badge=`<span class="mstat${r.status==="new"?"":r.status==="closing"||r.status==="closed"?" shut":" soon"}">${r.status==="closing"?"Closing · ":r.status==="closed"?"Closed · ":r.status==="new"?"Opened · ":"Opening · "}${esc(r.cuisine||"Restaurant")}</span>`;
-  return tile({id:r.id,c:"food",img:r.img,t:r.name,w:r.w,town,badge,time:r.when,price:r.p,priceCls:"",when:r.when+(r.hours?" · "+r.hours:""),note:r.n,u:r.u,src:r.s,srcPre:"Via",
+  return tile({share:"r="+r.id,id:r.id,c:"food",img:r.img,t:r.name,w:r.w,town,badge,time:r.when,price:r.p,priceCls:"",when:r.when+(r.hours?" · "+r.hours:""),note:r.n,u:r.u,src:r.s,srcPre:"Via",
     sms:1,ask:r.status==="new"?"Want to try this new place?":r.status==="closing"?"Want to go before it closes?":"Want to try this when it opens?",sdate:r.when,stime:r.hours||"",sprice:r.p,snote:(r.cuisine?r.cuisine+". ":"")+(r.n||"")});
 }
 function renderRest(){
@@ -1808,11 +1937,17 @@ document.getElementById("restLists").addEventListener("click",e=>{const b=e.targ
 document.getElementById("restChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;restLim={};rcat=b.dataset.c;document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));renderRest();});
 document.getElementById("anyChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;acat=b.dataset.c;document.querySelectorAll("#anyChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===acat));renderAny();});
 function placeAreas(v){const host={calView:"chips",anyView:"anyChips",restView:"restChips"}[v],a=document.getElementById("areas");a.hidden=!host;if(host)document.getElementById(host).prepend(a);}
-document.querySelector(".views").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(backTo&&!backBtn.hidden&&b.dataset.v!=="restView"&&e.isTrusted){backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");}placeAreas(b.dataset.v);document.querySelectorAll(".views button").forEach(x=>{x.setAttribute("aria-pressed",x===b);document.getElementById(x.dataset.v).hidden=x!==b;});});
+document.querySelector(".views").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(backTo&&!backBtn.hidden&&b.dataset.v!=="restView"&&e.isTrusted){backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");}placeAreas(b.dataset.v);document.querySelectorAll(".views button").forEach(x=>{x.setAttribute("aria-pressed",x===b);document.getElementById(x.dataset.v).hidden=x!==b;});renderVisible();});
 function renderAreas(){const sel=document.getElementById("areaSel");sel.innerHTML=AREAS.map(([k,l])=>`<option value="${k}"${k===area?" selected":""}>${l}</option>`).join("");document.getElementById("areas").classList.toggle("on",area!=="all");}
 renderAreas();
 document.getElementById("areaSel").addEventListener("change",e=>{area=e.target.value;restLim={};selKey=null;openId=null;try{localStorage.setItem("dmvArea",area);}catch(x){}renderAreas();render();});
-document.getElementById("bigs").addEventListener("click",e=>{const b=e.target.closest(".bigcard");if(!b)return;selKey=b.dataset.k;start=clampStart(P(selKey));openId=b.dataset.id;render();const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center",behavior:"smooth"});});
+const openInList=(id,k,keepDay)=>{mapOn=false;if(!keepDay){selKey=k;start=clampStart(P(k));}openId=id;render();setHash();const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center",behavior:"smooth"});};
+document.getElementById("ourPicks").addEventListener("click",e=>{const b=e.target.closest(".opcard");if(b)openInList(b.dataset.id,b.dataset.k,true);});
+document.addEventListener("click",e=>{const b=e.target.closest(".mgo");if(b)openInList(b.dataset.id,b.dataset.k,true);});
+document.addEventListener("click",async e=>{const b=e.target.closest(".shr");if(!b)return;const url=shareUrl(b.dataset.share);
+  if(navigator.share){try{await navigator.share({title:b.dataset.title,url});}catch(x){}return;}
+  try{await navigator.clipboard.writeText(url);b.textContent="Link copied";}catch(x){prompt("Copy this link:",url);}setTimeout(()=>{b.textContent="Share link";},2000);});
+document.getElementById("bigs").addEventListener("click",e=>{const b=e.target.closest(".bigcard");if(!b)return;selKey=b.dataset.k;start=clampStart(P(selKey));openId=b.dataset.id;render();setHash();const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center",behavior:"smooth"});});
 document.getElementById("chips").innerHTML=`<div class="catrow" role="group" aria-label="Type of event">${CATS.map(([k,l,i])=>`<button data-c="${k}" aria-pressed="${k===cat}"><span class="ci" aria-hidden="true">${i}</span>${l}<span class="cn"></span></button>`).join("")}</div><button class="freet" id="freeTgl" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Free only</button>`;
 document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="freeTgl"){freeOnly=!freeOnly;b.setAttribute("aria-pressed",freeOnly);render();return;}if(!b.dataset.c)return;cat=b.dataset.c;document.querySelectorAll("#chips .catrow button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cat));render();});
 placeAreas("calView");
@@ -1851,7 +1986,7 @@ document.getElementById("months").addEventListener("click",e=>{const b=e.target.
 document.getElementById("prev").onclick=()=>{if(mi>0){mi--;renderGrid();}};
 document.getElementById("next").onclick=()=>{if(mi<MONTHS.length-1){mi++;renderGrid();}};
 document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b||!b.dataset.k)return;selKey=b.dataset.k;start=clampStart(P(selKey));dlg.close();render();});
-document.getElementById("status").addEventListener("click",e=>{if(e.target.id==="clearDay"){selKey=null;render();}if(e.target.id==="goToday"){start=clampStart(TODAY);selKey=iso(TODAY);render();}});
+document.getElementById("status").addEventListener("click",e=>{const lv=e.target.closest("[data-lv]");if(lv){const on=lv.dataset.lv==="map";if(on!==mapOn){mapOn=on;if(mapOn)openId=null;render();setHash();}return;}if(e.target.id==="clearDay"){selKey=null;render();}if(e.target.id==="goToday"){start=clampStart(TODAY);selKey=iso(TODAY);render();}});
 document.body.addEventListener("click",e=>{
   const hm=e.target.closest("#hmenu button");
   if(hm){const {id,day}=hmenu.dataset;saved.add(hm.dataset.h==="all"?id:id+"@"+day);if(hm.dataset.h==="all")[...saved].forEach(x=>{if(x.startsWith(id+"@"))saved.delete(x);});closeHmenu();persist();render();return;}
@@ -1863,11 +1998,12 @@ document.body.addEventListener("click",e=>{
       const r=h.getBoundingClientRect();hmenu.hidden=false;const w=hmenu.offsetWidth;
       hmenu.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+scrollX+"px";hmenu.style.top=r.bottom+6+scrollY+"px";return;}
     saved.add(id);persist();render();return;}
-  if(e.target.closest(".pclose")){openId=null;placePanel();return;}
-  const o=e.target.closest(".topen");if(o&&!o.closest(".dpanel")){openId=openId===o.dataset.open?null:o.dataset.open;const d=placePanel();if(d){const r=d.getBoundingClientRect();if(r.bottom>innerHeight)d.scrollIntoView({block:"nearest",behavior:"smooth"});}}
+  if(e.target.closest(".pclose")){openId=null;placePanel();setHash();return;}
+  const o=e.target.closest(".topen");if(o&&!o.closest(".dpanel")){openId=openId===o.dataset.open?null:o.dataset.open;const d=placePanel();setHash();if(d){const r=d.getBoundingClientRect();if(r.bottom>innerHeight)d.scrollIntoView({block:"nearest",behavior:"smooth"});}}
 });
 document.body.addEventListener("keydown",e=>{const o=e.target.closest&&e.target.closest(".topen");if(o&&(e.key==="Enter"||e.key===" ")){e.preventDefault();o.click();}});
-persist();render();loadWx();
+persist();render();openFromHash();loadWx();
+window.addEventListener("hashchange",()=>{if(/^#[ear]=/.test(location.hash))openFromHash();});
 </script>
 </body>
 </html>

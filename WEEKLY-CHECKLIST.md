@@ -111,6 +111,7 @@ Every new event, place and restaurant gets map coordinates from its street addre
 - Every event, place and movie needs a photo, with no Eventbrite flyer images.
 - Wizards and Capitals games use the opponent's team logo.
 - Up to 10 broken images get fixed each week.
+- A wide banner photo with a blank side gets `ifocus:"right"` (or "left") so the card shows the photo part.
 
 ## 6. Check, publish and report
 - Keep the calendar covering about 4 months ahead and drop past months.
@@ -154,4 +155,4 @@ Checked November 29, 2026 against the .com registry (Verisign RDAP): each name b
 
 **Already taken:** dmvdatenights.com, dmvdatenight.com, dmvweekend.com, dmvplans.com, dmvafterdark.com, whatsupdmv.com.
 
-To use one, buy it at a registrar (for example Cloudflare or Porkbun, usually about $10–12 a year for a .com). Then add a `CNAME` file with the domain to the repo and set the custom domain in the repo's GitHub Pages settings.
+To use one, buy it at a registrar (for example Cloudflare or Porkbun, usually about $10–12 a year for a .com). Then add a `CNAME` file with the domain to the repo and set the custom domain in the repo's GitHub Pages settings. Also change the four `https://eseto9.github.io/DMVActivities/` addresses at the top of `index.html` (canonical, og:url, og:image and the WebSite tag) to the new domain, so shared links and previews use it.
