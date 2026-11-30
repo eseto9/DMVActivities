@@ -1718,7 +1718,7 @@ function smsText(o){
   const town=o.town&&o.w&&!o.w.toLowerCase().includes(o.town.split(",")[0].toLowerCase())?", "+o.town:"";
   return [o.ask||"Want to go to this?","",o.t,
     o.sdate?"📅 "+o.sdate:"",o.stime?"🕒 "+o.stime:"",o.sprice?"💵 "+o.sprice:"",
-    o.movie?"":o.w?"📍 "+o.w+town:(o.town?"📍 "+o.town:""),(o.snote||"").split(/(?<=[.!?])\s/)[0],o.share?shareUrl(o.share):(o.u||"")].filter((x,i)=>x||i===1).join("\n").replace(/\n{3,}/g,"\n\n");
+    o.movie?"":o.w?"📍 "+o.w+town:(o.town?"📍 "+o.town:""),(o.snote||"").split(/(?<=[.!?])\s/)[0],o.u||""].filter((x,i)=>x||i===1).join("\n").replace(/\n{3,}/g,"\n\n");
 }
 const PIN=`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
 function tile(o){
