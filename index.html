@@ -1964,21 +1964,22 @@ strip.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouc
 document.getElementById("calView").addEventListener("keydown",e=>{if(e.target.closest(".strip")){if(e.key==="ArrowLeft")shiftWeek(-7);if(e.key==="ArrowRight")shiftWeek(7);}});
 const dlg=document.getElementById("calDlg");
 function placePanel(){
+  const src=openId&&[...document.querySelectorAll(".list > .tile")].find(t=>t.dataset.id===openId&&t.offsetParent);
+  let last=src;if(src)for(const t of src.parentElement.querySelectorAll(":scope > .tile"))if(t.offsetTop===src.offsetTop)last=t;
+  const cur=document.querySelector(".dpanel");
+  if(src&&TILES[openId]&&cur&&cur.dataset.for===openId&&last.nextElementSibling===cur){src.classList.add("active");return cur;}
   document.querySelectorAll(".dpanel").forEach(e=>e.remove());
   document.querySelectorAll(".tile.active").forEach(e=>e.classList.remove("active"));
-  if(!openId)return null;
-  const src=[...document.querySelectorAll(".list > .tile")].find(t=>t.dataset.id===openId&&t.offsetParent);
   if(!src||!TILES[openId])return null;
   src.classList.add("active");
-  let last=src;for(const t of src.parentElement.querySelectorAll(":scope > .tile"))if(t.offsetTop===src.offsetTop)last=t;
-  const div=document.createElement("div");div.className="dpanel";
+  const div=document.createElement("div");div.className="dpanel";div.dataset.for=openId;
   div.innerHTML=`<button class="pclose" aria-label="Close details">✕</button>`+tile({...TILES[openId],forceOpen:true});
   last.after(div);return div;
 }
 const hmenu=document.createElement("div");hmenu.id="hmenu";hmenu.hidden=true;document.body.appendChild(hmenu);
 function closeHmenu(){hmenu.hidden=true;}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeHmenu();});
-let rsz;window.addEventListener("resize",()=>{clearTimeout(rsz);rsz=setTimeout(placePanel,150);});
+let rsz,lastW=innerWidth;window.addEventListener("resize",()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(rsz);rsz=setTimeout(placePanel,150);});
 document.getElementById("openCal").onclick=()=>{const d=selKey?P(selKey):start;mi=Math.max(0,MONTHS.findIndex(M=>M.y===d.getFullYear()&&M.m===d.getMonth()));renderGrid();dlg.showModal();};
 document.getElementById("closeDlg").onclick=()=>dlg.close();
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
