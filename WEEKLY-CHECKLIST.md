@@ -123,3 +123,35 @@ Every new event, place and restaurant gets map coordinates from its street addre
   - anything skipped and why
   - per-area counts
   - whether the push worked
+
+## Domain name ideas
+
+Checked November 29, 2026 against the .com registry (Verisign RDAP): each name below had **no registration**, so it should be available to buy. That can change any time, so check with a registrar before deciding.
+
+**Top picks**
+- **dmvtonight.com**: short, and matches the "What should we do tonight?" headline
+- **gotplansdmv.com**: friendly, and works as a question ("Got plans?")
+- **datenightsdmv.com**: closest to the current name, Date Nights in the DMV
+- **dmvnightout.com**: clear and easy to say out loud
+
+**Also available**
+- dmvnights.com
+- tonightindmv.com
+- thedmvtonight.com
+- nightoutdmv.com
+- dmvgoingout.com / goingoutdmv.com
+- dmvdatebook.com / datebookdmv.com
+- dmvdatelist.com
+- dmvdatehq.com
+- districtdatenights.com
+- capitaldatenights.com
+- dmvevenings.com
+- dmvweeknight.com
+- dmvwhattodo.com
+- dmvtogether.com
+- dmvoutings.com
+- plansdmv.com
+
+**Already taken:** dmvdatenights.com, dmvdatenight.com, dmvweekend.com, dmvplans.com, dmvafterdark.com, whatsupdmv.com.
+
+To use one, buy it at a registrar (for example Cloudflare or Porkbun, usually about $10–12 a year for a .com). Then add a `CNAME` file with the domain to the repo and set the custom domain in the repo's GitHub Pages settings.
