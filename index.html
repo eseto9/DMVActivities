@@ -1920,13 +1920,16 @@ document.getElementById("restChips").innerHTML=RESTCATS.map(([k,l])=>`<button da
   const sync=()=>qk.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===rq));
   let qt=0;qi.addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{restLim={};const v=qi.value.trim(),m=RQUICK.find(([l])=>l.toLowerCase()===v.toLowerCase());rq=m?m[1]:v;sync();renderRest();},120);});
   qk.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;restLim={};const on=rq===b.dataset.q;rq=on?"":b.dataset.q;qi.value=on?"":b.textContent;if(!on)rq=b.dataset.q;sync();renderRest();});}
+try{history.scrollRestoration="manual";}catch(e){}
 let backTo=null;const backBtn=document.createElement("button");backBtn.id="backEvt";backBtn.hidden=true;document.body.appendChild(backBtn);
 function goBackToEvent(fromPop){if(!backTo)return;const b=backTo;backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");
   rq=b.rq;document.getElementById("restQ").value=b.rqVal;restLim={};
   document.querySelector('.views button[data-v="calView"]').click();
-  start=b.start;selKey=b.selKey;openId=b.openId;render();
-  const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center"});else window.scrollTo(0,b.y);
-  if(!fromPop&&history.state&&history.state.dmvBack)history.back();}
+  start=b.start;selKey=b.selKey;openId=b.openId;mapOn=false;render();setHash();
+  if(!fromPop&&history.state&&history.state.dmvBack)history.back();
+  // land on the event's open card (after the history step, which would otherwise restore an old scroll spot)
+  const land=()=>{const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"start"});else window.scrollTo(0,b.y);};
+  land();requestAnimationFrame(land);setTimeout(land,120);setTimeout(land,400);}
 backBtn.addEventListener("click",()=>goBackToEvent(false));
 window.addEventListener("popstate",()=>{if(backTo)goBackToEvent(true);});
 document.addEventListener("click",e=>{const b=e.target.closest(".pairc");if(!b)return;e.preventDefault();e.stopPropagation();
