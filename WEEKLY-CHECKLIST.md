@@ -1,6 +1,6 @@
 # Weekly update checklist
 
-What the automatic update does every **Wednesday around 7:15 PM** for the Date Nights in the DMV calendar. It's timed just before the weekly usage reset (8 PM) to use up leftover usage, and only runs if there's enough left to finish: weekly usage **88% or below** and the 5-hour window **50% or below**. It ends by committing and pushing to GitHub.
+What the automatic update does every **Wednesday around 7:15 PM** for the DMV Tonight calendar (formerly Date Nights in the DMV). It's timed just before the weekly usage reset (8 PM) to use up leftover usage, and only runs if there's enough left to finish: weekly usage **88% or below** and the 5-hour window **50% or below**. It ends by committing and pushing to GitHub.
 
 ## 1. Before anything else
 - Check usage; skip the whole run if weekly is above 88% or the 5-hour window is above 50% (a run needs roughly 5–10% weekly and 30–50% of a 5-hour window).
@@ -131,9 +131,9 @@ Every new event, place and restaurant gets map coordinates from its street addre
 Checked November 29, 2026 against the .com registry (Verisign RDAP): each name below had **no registration**, so it should be available to buy. That can change any time, so check with a registrar before deciding.
 
 **Top picks**
-- **dmvtonight.com**: short, and matches the "What should we do tonight?" headline
+- **dmvtonight.com**: matches the site's name, DMV Tonight (renamed Nov 30, 2026), and the "What should we do tonight?" headline
 - **gotplansdmv.com**: friendly, and works as a question ("Got plans?")
-- **datenightsdmv.com**: closest to the current name, Date Nights in the DMV
+- **datenightsdmv.com**: matches the site's old name, Date Nights in the DMV
 - **dmvnightout.com**: clear and easy to say out loud
 
 **Also available**
