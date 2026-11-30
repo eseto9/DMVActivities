@@ -1,9 +1,9 @@
 # Weekly update checklist
 
-What the automatic update does every **Wednesday at 7 PM** for the Date Nights in the DMV calendar. It only runs if your weekly Claude plan usage is at **80% or below**. It ends by committing and pushing to GitHub.
+What the automatic update does every **Wednesday around 7:15 PM** for the Date Nights in the DMV calendar. It's timed just before the weekly usage reset (8 PM) to use up leftover usage, and only runs if there's enough left to finish: weekly usage **88% or below** and the 5-hour window **50% or below**. It ends by committing and pushing to GitHub.
 
 ## 1. Before anything else
-- Check weekly plan usage; skip the whole run if it's above 80%.
+- Check usage; skip the whole run if weekly is above 88% or the 5-hour window is above 50% (a run needs roughly 5–10% weekly and 30–50% of a 5-hour window).
 - Pull the latest version from GitHub. Stop if there are unsaved local changes.
 
 ## How hours and prices get checked
@@ -119,7 +119,7 @@ Every new event, place and restaurant gets map coordinates from its street addre
 - Check for garbled accents (like "cafÃ©" instead of "café") and fix them.
 - Make sure the page loads with no errors, then commit and push to GitHub. It never force-pushes, and it skips the commit if nothing changed.
 - Report back with:
-  - usage at the start
+  - usage at the start and the end (also logged to usage-log.txt in the task folder)
   - a table of added events
   - what changed or was removed
   - anything skipped and why
