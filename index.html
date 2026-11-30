@@ -1668,7 +1668,14 @@ function wxSvg(c,k=""){
 const wxCls=c=>c===0?"wx-sun":c<=2?"wx-part":c===3?"wx-cloud":c<=48?"wx-fog":c<=67||(c>=80&&c<=82)?"wx-rain":c<=77||c<=86?"wx-snow":"wx-storm";
 const wxText=w=>`${w.hi}°/${w.lo}°${w.pp>=30?`, ${w.pp}% chance of rain`:""}`;
 async function loadWx(){try{let c=null;try{c=JSON.parse(localStorage.getItem("dmvWx")||"null");}catch(e){}
-  if(c&&Date.now()-c.t<3600e3)WX=c.d;else{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=38.9&longitude=-77.04&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=16");const j=await r.json();WX={};j.daily.time.forEach((k,i)=>WX[k]={c:j.daily.weather_code[i],hi:Math.round(j.daily.temperature_2m_max[i]),lo:Math.round(j.daily.temperature_2m_min[i]),pp:j.daily.precipitation_probability_max[i]||0});try{localStorage.setItem("dmvWx",JSON.stringify({t:Date.now(),d:WX}));}catch(e){}}
+  if(c&&c.v===2&&Date.now()-c.t<3600e3)WX=c.d;else{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=38.9&longitude=-77.04&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&hourly=weather_code,precipitation_probability&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=16");const j=await r.json();WX={};
+    // Icon and rain chance describe 8 AM to midnight (date-night hours), not overnight rain that is over by morning
+    const H={};(j.hourly&&j.hourly.time||[]).forEach((t,i)=>{const h=+t.slice(11,13);if(h<8)return;const k=t.slice(0,10);(H[k]=H[k]||[]).push({c:j.hourly.weather_code[i],pp:j.hourly.precipitation_probability[i]});});
+    const dayWx=(k,i)=>{const hs=H[k];if(!hs||hs.length<8)return {c:j.daily.weather_code[i],pp:j.daily.precipitation_probability_max[i]||0};
+      const pp=Math.max(0,...hs.map(x=>x.pp||0)),wet=hs.filter(x=>x.c>=51);let c;
+      if(wet.length)c=Math.max(...wet.map(x=>x.c));else{const n={};hs.forEach(x=>{n[x.c]=(n[x.c]||0)+1;});c=+Object.keys(n).sort((a,b)=>n[b]-n[a]||b-a)[0];}
+      return {c,pp};};
+    j.daily.time.forEach((k,i)=>{const d=dayWx(k,i);WX[k]={c:d.c,hi:Math.round(j.daily.temperature_2m_max[i]),lo:Math.round(j.daily.temperature_2m_min[i]),pp:d.pp};});try{localStorage.setItem("dmvWx",JSON.stringify({v:2,t:Date.now(),d:WX}));}catch(e){}}
   render();}catch(e){}}
 const val=(v,k)=> typeof v==="string"?v:(v[k]||(v.dow?v.dow[P(k).getDay()]:""));
 const priceStr=(it,k)=> typeof it.p==="string"?it.p:(k?val(it.p,k):(it.p.dow?(it.p.dow[1]===it.p.dow[5]?it.p.dow[1]:`Mon–Thu ${it.p.dow[1]}, Fri–Sat ${it.p.dow[5]}, Sun ${it.p.dow[0]}`):Object.values(it.p).join(" / ")));
