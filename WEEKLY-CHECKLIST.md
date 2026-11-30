@@ -116,6 +116,7 @@ Every new event, place and restaurant gets map coordinates from its street addre
 ## 6. Check, publish and report
 - Keep the calendar covering about 4 months ahead and drop past months.
 - Update the "Checked" date in the footer.
+- Check for garbled accents (like "cafÃ©" instead of "café") and fix them.
 - Make sure the page loads with no errors, then commit and push to GitHub. It never force-pushes, and it skips the commit if nothing changed.
 - Report back with:
   - usage at the start
