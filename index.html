@@ -30,7 +30,7 @@
 :root{
   --bg:#F1F4F2; --surface:#FFFFFF; --ink:#1D2125; --muted:#5F6368; --line:#DCE3DF;
   --blossom:#2E5B53; --blossom-soft:#E4ECE8; --river:#2E5B53; --river-soft:#E4ECE8;
-  --gold:#946F31; --gold-soft:#F4EDDF; --gold-ink:#7A5B28; --badge:#2E5B53; --badge-gold:#D2AE6E; --toast-heart:#E07A6C; --sk-b:#D3DCD7; --sk-b2:#C6D1CB; --sk-w:#DFE6E2; --sk-lit:#E2B65C; --chip:#E5EBE8; --heart:#B5473A; --on-accent:#FFFFFF;
+  --gold:#946F31; --gold-soft:#F4EDDF; --gold-ink:#7A5B28; --badge:#2E5B53; --badge-gold:#D2AE6E; --toast-heart:#E07A6C; --sk-b:#E2E9E5; --sk-b2:#D9E2DD; --sk-w:#ECF1EE; --sk-lit:#EDCB82; --chip:#E5EBE8; --heart:#B5473A; --on-accent:#FFFFFF;
   --rain:#3F6283; --rain-soft:#E6ECF2; --warn:#9A3F30; --warn-soft:#F5E6E2;
   --shadow:0 1px 2px rgba(20,24,28,.04),0 6px 20px -10px rgba(20,24,28,.12);
   --shadow-lg:0 2px 4px rgba(20,24,28,.04),0 18px 40px -18px rgba(20,24,28,.22);
@@ -45,7 +45,7 @@
   :root:not([data-theme="light"]){
     --bg:#111416; --surface:#181C1F; --ink:#ECE9E2; --muted:#9B9EA2; --line:#2A2F33;
     --blossom:#8DBDB1; --blossom-soft:#1E2D2A; --river:#8DBDB1; --river-soft:#1E2D2A;
-    --gold:#D2AE6E; --gold-soft:#2C261B; --gold-ink:#D2AE6E; --badge:#2E5B53; --badge-gold:#D2AE6E; --toast-heart:#B5473A; --sk-b:#1C2327; --sk-b2:#222B30; --sk-w:#263037; --sk-lit:#E2B65C; --chip:#22272A; --heart:#E07A6C; --on-accent:#0F1D1A;
+    --gold:#D2AE6E; --gold-soft:#2C261B; --gold-ink:#D2AE6E; --badge:#2E5B53; --badge-gold:#D2AE6E; --toast-heart:#B5473A; --sk-b:#171D21; --sk-b2:#1B2226; --sk-w:#20292E; --sk-lit:#8F7442; --chip:#22272A; --heart:#E07A6C; --on-accent:#0F1D1A;
     --rain:#9DBBDA; --rain-soft:#1C2732; --warn:#EBA597; --warn-soft:#352220;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px -10px rgba(0,0,0,.5);
     --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 18px 40px -18px rgba(0,0,0,.7);
@@ -55,7 +55,7 @@
 :root[data-theme="dark"]{
   --bg:#111416; --surface:#181C1F; --ink:#ECE9E2; --muted:#9B9EA2; --line:#2A2F33;
   --blossom:#8DBDB1; --blossom-soft:#1E2D2A; --river:#8DBDB1; --river-soft:#1E2D2A;
-  --gold:#D2AE6E; --gold-soft:#2C261B; --gold-ink:#D2AE6E; --badge:#2E5B53; --badge-gold:#D2AE6E; --toast-heart:#B5473A; --sk-b:#1C2327; --sk-b2:#222B30; --sk-w:#263037; --sk-lit:#E2B65C; --chip:#22272A; --heart:#E07A6C; --on-accent:#0F1D1A;
+  --gold:#D2AE6E; --gold-soft:#2C261B; --gold-ink:#D2AE6E; --badge:#2E5B53; --badge-gold:#D2AE6E; --toast-heart:#B5473A; --sk-b:#171D21; --sk-b2:#1B2226; --sk-w:#20292E; --sk-lit:#8F7442; --chip:#22272A; --heart:#E07A6C; --on-accent:#0F1D1A;
   --rain:#9DBBDA; --rain-soft:#1C2732; --warn:#EBA597; --warn-soft:#352220;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px -10px rgba(0,0,0,.5);
   --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 18px 40px -18px rgba(0,0,0,.7);
@@ -103,15 +103,15 @@ body.nomotion .ha-ring::after,body.nomotion .wxsvg *{animation-play-state:paused
 
 /* ---- hero ---- */
 .hero{position:relative;padding:44px 0 8px;isolation:isolate}
-.skyline{position:relative;left:50%;width:100vw;transform:translateX(-50%);height:76px;margin:18px 0 0;pointer-events:none}
+.skyline{position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);top:var(--skt,0px);height:var(--skh,220px);pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
 .skyline svg{display:block;width:100%;height:100%}
 .skyline .b{fill:var(--sk-b)}.skyline .b2{fill:var(--sk-b2)}
-.skyline .w{fill:var(--sk-w);transition:fill 1.2s ease}
+.skyline .w{fill:var(--sk-w)}
 .skyline.night .w.l{fill:var(--sk-lit)}
-.skyline .ln{stroke:var(--sk-b);fill:none}
-.skyline .lamp{fill:var(--sk-w)}.skyline.night .lamp{fill:#F3E3B5}
-.skyline::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
-@media (max-width:640px){.skyline{height:58px;margin-top:14px}}
+.skyline .ln{stroke:var(--sk-b2);fill:none}
+.skyline .lamp{fill:var(--sk-w)}.skyline.night .lamp{fill:var(--sk-lit)}
+.skyline .red{fill:var(--sk-b2)}.skyline.night .red{fill:#D9776A}
+.hero-top{position:relative}
 body{overflow-x:clip}
 
 .hero-top{display:flex;align-items:center;justify-content:space-between;gap:16px 40px;margin:0}
@@ -568,10 +568,10 @@ body.hasback .wrap{padding-bottom:110px}
     <a class="iglink" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener" aria-label="DMV Tonight on Instagram" title="Follow @dmvactivitiestonight on Instagram"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
   </div>
   <header class="hero">
+    <div class="skyline" id="skyline" aria-hidden="true"></div>
         <div class="hero-top"><div class="hero-copy"><h1>What should we do <em>tonight?</em></h1>
     <p class="lede">Hand-picked things to do around the DMV, with real times and prices.</p>
     </div><div class="heroart" id="heroArt"></div></div>
-    <div class="skyline" id="skyline" aria-hidden="true"></div>
     <div class="herofilt" id="heroFilt"></div>
     <section class="tonight" id="tonight" aria-label="Top picks" hidden></section>
     <a class="tnfollow" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>New picks every day on Instagram: <b>@dmvactivitiestonight</b></span></a>
@@ -1955,7 +1955,7 @@ const HERO={calView:["What should we do ","tonight?","Hand-picked things to do a
   movView:["What should we watch ","tonight?","What's in theaters now and what's opening soon."]};
 let curView="calView",tnRMode="new";try{const m=localStorage.getItem("dmvTnRest");if(m==="soon"||m==="closing")tnRMode=m;}catch(x){}
 function heroFor(v){const was=curView;curView=HERO[v]?v:"calView";const h=HERO[curView],h1=document.querySelector(".hero h1"),ld=document.querySelector(".hero .lede");
-  if(h1)h1.innerHTML=`${h[0]}<em>${h[1]}</em>`;if(ld)ld.textContent=h[2];if(typeof window.heroArtSet==="function")window.heroArtSet(curView==="restView"?FOOD_ART:HERO_ART);renderTonight();if(was!==curView)swapIn([h1,ld,document.getElementById("tonight")],40);}
+  if(h1)h1.innerHTML=`${h[0]}<em>${h[1]}</em>`;if(ld)ld.textContent=h[2];if(typeof window.heroArtSet==="function")window.heroArtSet(curView==="restView"?FOOD_ART:HERO_ART);renderTonight();if(was!==curView)swapIn([h1,ld,document.getElementById("tonight")],40);if(typeof window.skylineFit==="function")window.skylineFit();}
 function renderRestPicks(el){
   const t=iso(TODAY),wk=iso(addD(TODAY,14)),b2=iso(addD(TODAY,-14)),B=restBuckets(RESTAURANTS.filter(r=>areaOk(r)));
   const sets={new:B.fresh.filter(r=>!r.date||r.date>=b2),soon:B.soon.filter(r=>(r.date||r.sk||"9")<=wk),closing:B.closing};
@@ -2037,25 +2037,57 @@ const FOOD_ART=[["Pizza", "<path d=\"M20 30 Q60 12 100 30 L60 108 Z\" fill=\"#E8
 (function motionPref(){const b=document.getElementById("motionBtn");let off=false;try{off=localStorage.getItem("dmvNoMotion")==="1";}catch(x){}
   const set=v=>{document.body.classList.toggle("nomotion",v);if(b){b.setAttribute("aria-pressed",String(v));b.textContent=v?"Play animations":"Pause animations";}};set(off);
   if(b)b.addEventListener("click",()=>{off=!off;set(off);try{localStorage.setItem("dmvNoMotion",off?"1":"0");}catch(x){}});if(b&&matchMedia("(prefers-reduced-motion: reduce)").matches)b.hidden=true;})();
-/* ---- skyline: generic DMV rooftops; windows light up after sunset in DC ---- */
+/* ---- DC skyline behind the hero; windows light up after sunset in DC ---- */
 (function skyline(){try{const host=document.getElementById("skyline");if(!host)return;
   let seed=20261201;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
-  const W=2400,H=90,o=[];const rect=(x,y,w,h,c)=>o.push(`<rect class="${c}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`);
-  const wins=(x,y,w,h,cols,rows)=>{const gx=w/(cols+1),gy=h/(rows+1);for(let i=1;i<=cols;i++)for(let j=1;j<=rows;j++)o.push(`<rect class="w${rnd()<.42?" l":""}" x="${(x+gx*i-1.6).toFixed(1)}" y="${(y+gy*j-2).toFixed(1)}" width="3.2" height="4"/>`);};
-  const rowhouses=(x,n)=>{for(let k=0;k<n;k++){const w=26+rnd()*8,h=30+rnd()*12,bx=x+k*(w+1);rect(bx,H-h,w,h,"b");o.push(`<path class="b" d="M${bx-1} ${H-h} L${bx+w/2} ${H-h-10-rnd()*5} L${bx+w+1} ${H-h} Z"/>`);wins(bx,H-h,w,h-6,2,2);x+=0;}return x+n*31;};
-  const tower=(x,w,h,cls)=>{rect(x,H-h,w,h,cls||"b");if(rnd()<.5)rect(x+w*.35,H-h-6,w*.3,6,cls||"b");wins(x,H-h,w,h-4,Math.max(2,Math.round(w/9)),Math.max(2,Math.round(h/11)));return x+w;};
-  const wheel=(cx)=>{const r=30,cy=H-r-12;o.push(`<circle class="ln" cx="${cx}" cy="${cy}" r="${r}" stroke-width="2.2"/><circle class="ln" cx="${cx}" cy="${cy}" r="3" stroke-width="2"/>`);
-    for(let i=0;i<12;i++){const a=i*Math.PI/6,x2=cx+r*Math.cos(a),y2=cy+r*Math.sin(a);o.push(`<path class="ln" d="M${cx} ${cy} L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width="1"/><rect class="w${i%3?"":" l"}" x="${(x2-2.5).toFixed(1)}" y="${(y2-2).toFixed(1)}" width="5" height="5" rx="1"/>`);}
-    o.push(`<path class="ln" d="M${cx} ${cy} L${cx-16} ${H} M${cx} ${cy} L${cx+16} ${H}" stroke-width="2.4"/>`);return cx+40;};
-  const lights=(x)=>{for(const dx of[0,64]){rect(x+dx,H-70,2.6,70,"b");rect(x+dx-9,H-76,20,8,"b");o.push(`<rect class="lamp" x="${x+dx-7}" y="${H-74}" width="16" height="4"/>`);}return x+80;};
-  const water=(x)=>{o.push(`<path class="ln" d="M${x+4} ${H} L${x+10} ${H-40} M${x+30} ${H} L${x+24} ${H-40}" stroke-width="2"/>`);o.push(`<path class="b" d="M${x} ${H-40} Q${x+17} ${H-50} ${x+34} ${H-40} L${x+34} ${H-56} Q${x+17} ${H-66} ${x} ${H-56} Z"/>`);return x+44;};
-  const crane=(x)=>{o.push(`<path class="ln" d="M${x} ${H} V${H-74} M${x-26} ${H-70} H${x+60} M${x} ${H-74} L${x+48} ${H-70} M${x+46} ${H-70} V${H-52}" stroke-width="2"/>`);rect(x-24,H-72,10,6,"b");return x+70;};
-  let x=0;const seq=[()=>x=rowhouses(x,6),()=>x=tower(x+6,44,58),()=>x=tower(x+2,30,40,"b2"),()=>x=lights(x+20),()=>x=tower(x+10,52,48),()=>x=rowhouses(x+4,5),()=>x=wheel(x+44),()=>x=tower(x+16,36,66,"b2"),()=>x=tower(x+2,48,44),()=>x=water(x+14),()=>x=rowhouses(x+6,7),()=>x=crane(x+20),()=>x=tower(x+4,58,54),()=>x=tower(x+2,34,36,"b2"),()=>x=rowhouses(x+6,6)];
-  while(x<W)for(const f of seq){if(x>=W)break;f();}
+  const W=2400,H=200,o=[];const f=v=>(+v).toFixed(1);
+  const rect=(x,y,w,h,c)=>o.push(`<rect class="${c}" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"/>`);
+  const path=(d,c)=>o.push(`<path class="${c}" d="${d}"/>`);
+  const win=(x,y,lit,w=3.4,h=4.6)=>o.push(`<rect class="w${lit?" l":""}" x="${f(x)}" y="${f(y)}" width="${w}" height="${h}"/>`);
+  const grid=(x,y,w,h,cols,rows,p=.35)=>{const gx=w/(cols+1),gy=h/(rows+1);for(let i=1;i<=cols;i++)for(let j=1;j<=rows;j++)win(x+gx*i-1.7,y+gy*j-2.3,rnd()<p);};
+  const cols=(x,y,w,h,n)=>{const g=w/n;for(let i=0;i<n;i++)rect(x+g*i+g*.3,y,g*.4,h,"w");};
+  const rowhouses=(x0,x1,lo,hi)=>{let x=x0;while(x<x1){const w=24+rnd()*10,h=lo+rnd()*(hi-lo);rect(x,H-h,w,h,"b");
+      if(rnd()<.55)path(`M${f(x-1)} ${f(H-h)} L${f(x+w/2)} ${f(H-h-9-rnd()*6)} L${f(x+w+1)} ${f(H-h)} Z`,"b");else rect(x-1,H-h-3,w+2,3,"b2");
+      if(rnd()<.25){rect(x+w-9,H-h-14,9,14,"b");path(`M${f(x+w-10)} ${f(H-h-14)} L${f(x+w-4.5)} ${f(H-h-24)} L${f(x+w+1)} ${f(H-h-14)} Z`,"b");}
+      grid(x,H-h,w,h-8,2,Math.max(2,Math.round(h/16)));x+=w+1.5;}};
+  // Georgetown-style rowhouses, left
+  rowhouses(0,560,34,66);
+  // Key Bridge arches over a strip of river
+  rect(560,186,190,14,"b2");for(let i=0;i<5;i++){const ax=566+i*36;path(`M${ax} 186 Q${ax+16} 160 ${ax+32} 186 Z`,"b");}rect(560,168,190,6,"b");
+  // Smithsonian Castle
+  rect(770,150,170,50,"b2");rect(790,108,22,42,"b2");for(let i=0;i<4;i++)rect(790+i*6,103,3.5,5,"b2");
+  rect(842,92,28,58,"b2");path("M840 92 L856 64 L872 92 Z","b2");rect(904,124,14,26,"b2");path("M902 124 L911 110 L920 124 Z","b2");grid(770,150,170,44,9,2,.25);
+  // Lincoln Memorial
+  rect(980,182,150,18,"b");rect(990,150,130,32,"b");cols(994,154,122,26,12);rect(986,140,138,10,"b");rect(996,132,118,8,"b");
+  // Washington Monument
+  path("M1176 200 L1181 46 L1186 36 L1191 46 L1196 200 Z","b2");o.push(`<circle class="red" cx="1182.5" cy="52" r="1.6"/><circle class="red" cx="1189.5" cy="52" r="1.6"/>`);
+  // the Capitol
+  rect(1250,164,300,36,"b");rect(1250,158,300,6,"b2");grid(1250,164,300,32,16,2,.4);
+  rect(1330,140,140,24,"b");path("M1374 140 L1400 124 L1426 140 Z","b");cols(1376,142,48,20,6);
+  rect(1360,104,80,36,"b2");cols(1362,108,76,28,10);rect(1354,98,92,6,"b");
+  path("M1360 98 Q1360 54 1400 48 Q1440 54 1440 98 Z","b");path("M1372 98 Q1374 66 1400 60","ln");
+  rect(1393,36,14,12,"b2");path("M1392 36 Q1400 28 1408 36 Z","b2");rect(1398.6,20,2.8,9,"b2");o.push(`<circle class="b2" cx="1400" cy="19" r="2.2"/>`);
+  // Old Post Office clock tower
+  rect(1600,138,110,62,"b2");grid(1600,138,110,56,6,3,.3);rect(1642,66,26,72,"b2");path("M1638 66 L1655 34 L1672 66 Z","b2");
+  o.push(`<circle class="w l" cx="1655" cy="80" r="5"/>`);for(const yy of[96,112,126])win(1653,yy,rnd()<.5,4,8);
+  // Jefferson Memorial across the water
+  rect(1740,186,170,14,"b2");rect(1772,164,106,22,"b");cols(1776,166,98,18,9);path("M1772 164 Q1825 120 1878 164 Z","b");path("M1810 164 L1825 152 L1840 164 Z","b2");
+  // Nationals Park lights
+  for(const lx of[1940,2010]){rect(lx,104,3,96,"b2");rect(lx-11,96,25,10,"b2");o.push(`<rect class="lamp" x="${lx-9}" y="98" width="21" height="5"/>`);}
+  rect(1930,176,100,24,"b");
+  // National Cathedral towers in the distance
+  rect(2060,120,22,80,"b2");rect(2100,96,30,104,"b2");rect(2148,120,22,80,"b2");for(const tx of[2060,2100,2148]){const tw=tx===2100?30:22;for(let i=0;i<4;i++)rect(tx+i*(tw/4)+1,tx===2100?88:112,3,8,"b2");}
+  win(2110,120,rnd()<.5,10,18);
+  // more rowhouses, right
+  rowhouses(2180,2400,30,60);
   host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" focusable="false">${o.join("")}</svg>`;
+  const hero=host.parentElement;
+  const fit=()=>{const top=hero.querySelector(".hero-top");if(!top)return;const hb=hero.getBoundingClientRect(),tb=top.getBoundingClientRect();const narrow=innerWidth<=640;
+    const h=narrow?150:230,bottom=tb.bottom-hb.top+(narrow?10:18);hero.style.setProperty("--skh",h+"px");host.style.setProperty("--skh",h+"px");host.style.setProperty("--skt",Math.round(bottom-h)+"px");};
   const dcHour=()=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());return +p.find(q=>q.type==="hour").value+(+p.find(q=>q.type==="minute").value)/60;};
   const upd=()=>{const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),set=18.75+1.9*Math.cos(2*Math.PI*(doy-172)/365),rise=24.4-set,h=dcHour();host.classList.toggle("night",h>=set-.25||h<rise+.25);};
-  upd();setInterval(upd,300000);}catch(e){}})();
+  fit();upd();addEventListener("resize",()=>{clearTimeout(fit.t);fit.t=setTimeout(fit,120);});setInterval(upd,300000);window.skylineFit=fit;
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);}catch(e){}})();
 (function heroArt(){const el=document.getElementById("heroArt");if(!el)return;
   const st=(x,y,c)=>`<svg class="ha-spark" style="left:${x}px;top:${y}px" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="${c}"/></svg>`;
   let set=HERO_ART;const itemsHtml=l=>l.map(([n,s],i)=>`<div class="ha-item${i?"":" on"}"><svg viewBox="0 0 120 120">${s}</svg></div>`).join("");

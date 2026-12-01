@@ -242,8 +242,8 @@ Filter chips are full pills, and navigation arrows and the heart button are circ
 ### Activity badge
 - A decorative cycling illustration (Rock Creek Green disc, gold ring) to the right of the headline and intro. Motion is limited to a slow 60 s ring spin and a 6 s cross-fade. It has a pause button on its corner. It is not interactive and never uses off-palette colors.
 
-### Skyline (signature)
-- A thin, low-contrast row of generic DMV rooftops under the hero intro, full bleed: rowhouses with peaked roofs, office blocks, a Ferris wheel, a water tower, stadium light poles and a crane. Never monuments, obelisks, domes or crescents. Buildings use the soft --sk-b tokens; after sunset in DC (computed from the date) a share of the windows and the stadium lamps light up in warm gold. No animation.
+### DC skyline (signature)
+- A very pale, full-bleed DC skyline behind the hero headline and intro (faded out at the top, ending just above the filters): Georgetown rowhouses, Key Bridge arches, the Smithsonian Castle, the Lincoln Memorial, the Washington Monument with its two red aircraft lights, the Capitol, the Old Post Office clock tower, the Jefferson Memorial, Nationals Park lights and the National Cathedral towers. Fills use the --sk-b tokens, pale enough that text over it keeps full contrast. After sunset in DC (computed from the date) some windows, the stadium lamps and the clock face glow warm, and the Monument lights turn red. No animation. This skyline is the one approved exception to the no-domes/obelisks rule (user, 2026-12-01).
 
 ### Motion
 - Tab and picks changes ease in (340 ms, cubic-bezier(.16,1,.3,1), cards staggered 45 ms). Open cards grow in from their row (360 ms). Hearting gives a ring burst and a short "Saved" note. The tapped day's weather icon pops once. Every effect is off with Pause animations or reduce-motion.
@@ -262,7 +262,7 @@ Filter chips are full pills, and navigation arrows and the heart button are circ
 
 ### Don't:
 - **Don't** use logos or promotional art as card images.
-- **Don't** use obelisks, monuments, domes or crescents in any brand or decorative graphic.
+- **Don't** use obelisks, monuments, domes or crescents in the brand mark, icons, badge art or any other decorative graphic. The one exception is the DC skyline behind the hero (user, 2026-12-01). Never crescents anywhere.
 - **Don't** put the display face in buttons, tags or body copy, and don't set any heading in italics.
 - **Don't** go back to a cream or beige page background.
 - **Don't** add a second interaction accent color.

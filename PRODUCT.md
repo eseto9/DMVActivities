@@ -43,7 +43,7 @@ Every listing is checked by hand each week against the venue's own site or booki
 
 - The name is **DMV Tonight**, renamed from "Date nights in the DMV" on Nov 30, 2026. Wording stays audience-neutral: it's for friends, dates and family, not only couples.
 - The brand mark is a calendar page reading "DMV" under a red "TONIGHT" header, defined in `../DMV Tonight social/brand/mark.js`. It's used for the favicon, the apple-touch icon, og.png, the Instagram profile picture and the carousels.
-- Never use obelisks, monuments, domes or crescents in the brand.
+- Never use obelisks, monuments, domes or crescents in the brand (logo, icons, carousel art). Exception: the pale DC landmark skyline behind the site's hero headline, which the owner approved on 2026-12-01. Never crescents anywhere.
 - Voice: plain, direct, local ("What should we do tonight?", "Send a text").
 
 ## Evidence on Hand
