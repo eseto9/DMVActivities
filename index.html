@@ -172,6 +172,7 @@ body{overflow-x:clip}
 .hs-slide.on .hs-fg{transform:scale(1.06)}
 .hs-slide.whole .hs-fg{object-fit:contain;padding:52px 0 100px;box-sizing:border-box}
 .hs-slide.whole.on .hs-fg{transform:scale(1.02)}
+.hs-slide.whole.shape .hs-fg{padding:46px 0 64px}
 .hs-badges{position:absolute;left:14px;top:14px;right:14px;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .hs-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 9px;border-radius:999px;background:#fff;color:#1D2125;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .hs-badge svg{width:15px;height:15px;flex:none}
@@ -663,7 +664,7 @@ section > p.status{display:block;text-wrap:pretty}
 .tile.open .pshort,.tile:not(.open) .pfull{display:none}
 .price{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .price.free{background:var(--blossom-soft);color:var(--blossom);font-weight:600}
-.price.est{cursor:help;background:var(--gold-soft);color:var(--gold-ink);border:1px dashed color-mix(in srgb,var(--gold) 60%,transparent)}
+.price.est{background:var(--gold-soft);color:var(--gold-ink);border:1px dashed color-mix(in srgb,var(--gold) 60%,transparent)}
 .tag{font-size:.78rem;color:var(--muted)}
 .est{font-size:.78rem;color:var(--gold-ink)}
 .save{width:36px;height:36px;border-radius:50%;border:0;background:var(--surface);cursor:pointer;color:var(--muted);font-size:1.05rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:transform .15s,color .15s}
@@ -2537,6 +2538,7 @@ function hsPicks(on){const late=new Date().getHours()>=21;let tk=iso(TODAY),tl="
   const ids=new Set(T.map(x=>x.it.id)),seen=new Map(),wk=weekendKeys().filter(d=>d!==tk);
   for(const d of wk)for(const it of on(d)){if(!it.img||ids.has(it.id))continue;const s=tnScore(it,d),o=seen.get(it.id);if(!o||s>o.s)seen.set(it.id,{it,k:d,s,g:"w"});}
   const W=[...seen.values()].sort((a,b)=>b.s-a.s).slice(0,4);return {list:T.concat(W),wk};}
+function hsFit(img){const sl=img.closest(".hs-slide"),box=document.getElementById("hShow");if(!sl||!box||sl.classList.contains("whole")||!img.naturalWidth)return;const b=box.getBoundingClientRect();if(!b.width||!b.height)return;const ar=img.naturalWidth/img.naturalHeight,fr=b.width/b.height;if(Math.max(ar/fr,fr/ar)>1.5)sl.classList.add("whole","shape");}
 function hsWx(k,day){const w=WX[k];if(!w||w.hi==null)return "";return (day?DOW[P(k).getDay()]+" ":"")+w.hi+"°"+(w.pp>=40?`, ${w.pp}% rain`:"");}
 function hsOne(it,k){const r=timeRange(timeStr(it,k)),night=!r||r.s>=16;if(it.days.length===1)return night?"One night only":"One day only";if(it.days[it.days.length-1]===k)return "Last day";return "";}
 function hsSaved(x){return saved.has(x.it.id)||saved.has(x.it.id+"@"+x.k);}
@@ -2555,7 +2557,7 @@ function heroShow(on){const el=document.getElementById("hShow");if(!el)return;co
   if(!list.length){el.hidden=true;el.innerHTML="";HS.sig="";HS.list=[];clearTimeout(HS.t);return;}
   if(sig!==HS.sig){const cur=HS.list[HS.i];HS.sig=sig;HS.list=list;let ni=cur?list.findIndex(x=>x.it.id===cur.it.id&&x.k===cur.k):-1;HS.i=ni<0?0:ni;
     el.innerHTML=list.map((x,n)=>{const it=x.it,src=imgSized(it.img,960),whole=it.fit==="contain",pos=it.ifocus==="right"?"right center":it.ifocus==="left"?"left center":it.ifocus==="top"?"center top":"center";
-      return `<div class="hs-slide${whole?" whole":""}${n===HS.i?" on":""}" aria-hidden="${n===HS.i?"false":"true"}"><img class="hs-blur" src="${esc(src)}" alt="" loading="${n<2?"eager":"lazy"}" decoding="async" referrerpolicy="no-referrer"><img class="hs-fg" src="${esc(src)}"${src!==it.img?` data-orig="${esc(it.img)}"`:""} alt="${esc(it.t)}" loading="${n<2?"eager":"lazy"}"${n===0?' fetchpriority="high"':""} decoding="async" referrerpolicy="no-referrer" style="object-position:${pos}" onerror="imgErr(this)"></div>`;}).join("")+`<div class="hs-badges"></div><button class="hs-arr prev" type="button" aria-label="Previous pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="hs-arr next" type="button" aria-label="Next pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button><div class="hs-cap"></div>`;
+      return `<div class="hs-slide${whole?" whole":""}${n===HS.i?" on":""}" aria-hidden="${n===HS.i?"false":"true"}"><img class="hs-blur" src="${esc(src)}" alt="" loading="${n<2?"eager":"lazy"}" decoding="async" referrerpolicy="no-referrer"><img class="hs-fg" src="${esc(src)}"${src!==it.img?` data-orig="${esc(it.img)}"`:""} alt="${esc(it.t)}" loading="${n<2?"eager":"lazy"}"${n===0?' fetchpriority="high"':""} decoding="async" referrerpolicy="no-referrer" style="object-position:${pos}" onload="hsFit(this)" onerror="imgErr(this)"></div>`;}).join("")+`<div class="hs-badges"></div><button class="hs-arr prev" type="button" aria-label="Previous pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="hs-arr next" type="button" aria-label="Next pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button><div class="hs-cap"></div>`;
     el.hidden=false;hsCap();hsTimer();}
   else{const h=el.querySelector(".hs-heart"),x=HS.list[HS.i];if(h&&x){const o=hsSaved(x);if(h.getAttribute("aria-pressed")!==String(o)){h.setAttribute("aria-pressed",o);h.setAttribute("aria-label",(o?"Remove from saved: ":"Save ")+x.it.t);h.innerHTML=o?HEART_F:HEART_O;}}}
   if(HS.mode!==null&&HS.mode!==tnMode){const gi=HS.list.findIndex(x=>x.g===(tnMode==="weekend"?"w":"t"));if(gi>=0&&gi!==HS.i)hsGo(gi);}HS.mode=tnMode;}
