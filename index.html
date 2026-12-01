@@ -2520,7 +2520,7 @@ function render(){
       st.insertAdjacentHTML("beforeend",`<button class="freet" id="overTgl" type="button" aria-pressed="${hideOver}" title="Events today whose end time has passed"><span class="sw" aria-hidden="true"></span>Hide what’s over (${over.length})</button>`);}}
   {const parts=[];if(area!=="all")parts.push(esc(AREAS.find(a=>a[0]===area)[1]));if(cat!=="all")parts.push(esc((CATS.find(c=>c[0]===cat)||[])[1]||cat));if(freeOnly)parts.push("Free only");if(when!=="any")parts.push({day:"Daytime",eve:"Evening"}[when]);
     if(parts.length)st.insertAdjacentHTML("beforeend",`<span class="fecho">Filtered: ${parts.join(" · ")} <button id="clearFilt" type="button">Clear filters</button>${area!=="all"&&!ctx.all?`<button type="button" data-areaevery="1">Every date in ${esc(AREAS.find(a=>a[0]===area)[1])}</button>`:""}${ctx.all&&!ctx.q?`<button type="button" data-areaback="1">Back to this week</button>`:""}</span>`);}
-  st.insertAdjacentHTML("beforeend",`<span class="vtog" role="group" aria-label="Show as"><button data-lv="list" aria-pressed="${!mapOn}">List</button><button data-lv="map" aria-pressed="${mapOn}">Map</button></span>`);
+  if(MAP_ON)st.insertAdjacentHTML("beforeend",`<span class="vtog" role="group" aria-label="Show as"><button data-lv="list" aria-pressed="${!mapOn}">List</button><button data-lv="map" aria-pressed="${mapOn}">Map</button></span>`);
   const tuePin=ctx.day&&P(ctx.day).getDay()===2;
   const hk=it=>ctx.day?savedOn(it,ctx.day):savedAnyOf(it,inWin(it));
   const wetSel=ctx.day&&wetDay(ctx.day);
@@ -2645,11 +2645,13 @@ function applyStateHash(h){const p=new URLSearchParams(h.slice(1));if(![...p.key
   const a=p.get("area");area=a&&AREAS.some(x=>x[0]===a)?a:"all";renderAreas();areaEvery=p.get("every")==="1"&&area!=="all";if(areaEvery)selKey=null;
   freeOnly=p.get("free")==="1";document.getElementById("freeTgl")?.setAttribute("aria-pressed",String(freeOnly));
   const c=p.get("cat");cat=c&&CATS.some(x=>x[0]===c)?c:"all";document.querySelectorAll("#chips .catrow button[data-c]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cat));
-  const wv=p.get("when");when=wv==="eve"?"eve":["day","morn","aft"].includes(wv)?"day":"any";const so=p.get("sort");sortMode=["time","free"].includes(so)?so:"best";mapOn=p.get("map")==="1";openId=null;render();return true;}
+  const wv=p.get("when");when=wv==="eve"?"eve":["day","morn","aft"].includes(wv)?"day":"any";const so=p.get("sort");sortMode=["time","free"].includes(so)?so:"best";mapOn=MAP_ON&&p.get("map")==="1";openId=null;render();return true;}
 /* ---- a big, easy clear button on each search bar ---- */
 document.querySelectorAll(".rsearch input[type=search]").forEach(inp=>{const w=inp.closest(".rsearch");const b=document.createElement("button");b.type="button";b.className="qx";b.setAttribute("aria-label","Clear search");b.innerHTML='<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>';inp.insertAdjacentElement("afterend",b);
   const sync=()=>w.classList.toggle("hasq",!!inp.value);inp.addEventListener("input",sync);inp.addEventListener("rsync",sync);new MutationObserver(sync).observe(w,{subtree:true,childList:true});setInterval(()=>{if(w.classList.contains("hasq")!==!!inp.value)sync();},500);sync();
   b.addEventListener("click",()=>{inp.value="";inp.dispatchEvent(new Event("input",{bubbles:true}));inp.dispatchEvent(new Event("search",{bubbles:true}));sync();inp.focus();});});
+/* Map view is hidden for now (user, Dec 1): set to true to bring the List/Map toggle back */
+const MAP_ON=false;
 function savedIds(){return new Set([...saved].map(x=>x.split("@")[0]));}
 function updSavedCount(){const ids=savedIds();const n=ITEMS.filter(x=>ids.has(x.id)&&x.days.some(k=>k>=iso(TODAY))).length+ANYTIME.filter(x=>ids.has(x.id)).length+RESTAURANTS.filter(x=>ids.has(x.id)).length;const c=document.getElementById("savedCount");if(c){c.hidden=!n;c.textContent=n;}const b=document.getElementById("savedBtn");if(b)b.setAttribute("aria-label",n?`Saved picks (${n})`:"Saved picks");}
 function renderSaved(){updSavedCount();const el=document.getElementById("savedList"),v=document.getElementById("savedView");if(!el||!v||v.hidden)return;const tk=iso(TODAY);
