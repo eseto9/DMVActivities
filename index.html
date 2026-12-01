@@ -1374,7 +1374,17 @@ function thumbFit(img){const t=img.parentElement;if(!t)return;if(t.dataset.focus
   const ar=img.naturalWidth/img.naturalHeight,fr=b.width/b.height,k=Math.max(ar/fr,fr/ar),lim=b.width<140?1.45:1.25;
   if(k<=lim){t.classList.add("fill");t.querySelectorAll(".tbg").forEach(x=>x.remove());}
   else if(!t.querySelector(".tbg")){const bg=document.createElement("img");bg.className="tbg";bg.alt="";bg.referrerPolicy="no-referrer";bg.src=img.src;t.insertBefore(bg,img);}}
-function thumb(it){ const [a,b,ic]=TH[it.c]||TH.culture; const g="g"+it.id.replace(/[^a-z0-9]/gi,""); const im=it.img?`<img class="tfg" src="${esc(it.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="thumbFit(this)" onerror="this.remove()">`:""; return `<div class="thumb"${it.ifocus?` data-focus="${esc(it.ifocus)}"`:""} aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="64" height="64" fill="url(#${g})"/>${ic}</svg>${im}</div>`; }
+// Ask Wikimedia for a right-sized copy instead of the full-size original (falls back to the original on error)
+function imgSized(u,w){try{
+  let m=u.match(/^(https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/thumb\/.+\/)(\d+)px-([^/?#]+)$/);
+  if(m)return +m[2]>w?m[1]+w+"px-"+m[3]:u;
+  m=u.match(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/([0-9a-f])\/([0-9a-f]{2})\/([^/?#]+\.(?:jpe?g|png|webp|tiff?))$/i);
+  if(m)return `https://upload.wikimedia.org/wikipedia/commons/thumb/${m[1]}/${m[2]}/${m[3]}/${w}px-${m[3]}`;
+  m=u.match(/^(https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/[^?]+)\?width=(\d+)$/);
+  if(m)return +m[2]>w?m[1]+"?width="+w:u;
+}catch(e){}return u;}
+function imgErr(img){const o=img.dataset.orig;if(o&&img.src!==o){img.removeAttribute("data-orig");img.src=o;return;}img.remove();}
+function thumb(it){ const [a,b,ic]=TH[it.c]||TH.culture; const g="g"+it.id.replace(/[^a-z0-9]/gi,""); const src=it.img?imgSized(it.img,it.hiRes?960:500):"";const im=it.img?`<img class="tfg" src="${esc(src)}"${src!==it.img?` data-orig="${esc(it.img)}"`:""} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="thumbFit(this)" onerror="imgErr(this)">`:""; return `<div class="thumb"${it.ifocus?` data-focus="${esc(it.ifocus)}"`:""} aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="64" height="64" fill="url(#${g})"/>${ic}</svg>${im}</div>`; }
 
 const RESTCATS=[["all","All"],["soon","Opening soon"],["new","Just opened"],["closing","Closing"]];
 let rcat="all",rq="",restLim={};const RBATCH=24;
@@ -1837,7 +1847,7 @@ function tile(o){
   const on=o.on!==undefined?o.on:saved.has(o.id),open=!!o.forceOpen;
   return `<article class="tile${on?" pinned":""}${open?" open":""}${o.movie?" movie":""}" data-id="${o.id}">
     <div class="topen" role="button" tabindex="0" data-open="${o.id}" aria-expanded="${openId===o.id}" aria-label="${esc(o.t)}, show details">
-      ${thumb({img:o.img,c:o.c||"culture",id:o.id,ifocus:o.ifocus})}
+      ${thumb({img:o.img,c:o.c||"culture",id:o.id,ifocus:o.ifocus,hiRes:open})}
       <span class="tbody"><span class="t4">${esc(o.t)}</span>${o.town||o.w?`<span class="where">${o.town?PIN:""}<span>${esc(o.town||o.w)}</span></span>`:""}
         <span class="tmeta">${o.badge||""}${o.crowd&&o.id!=="cheapmovietue"?`<span class="crowd" title="${o.crowdT||"Estimated people going"}">${fmtCrowd(o.crowd)} people</span>`:""}${o.time?`<span class="time">${esc(o.time)}</span>`:""}${o.price!==undefined?`<span class="price${o.priceCls||""}">${esc(o.price)}</span>`:""}</span>
       </span>
