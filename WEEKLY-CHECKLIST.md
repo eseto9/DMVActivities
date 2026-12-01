@@ -94,7 +94,7 @@ Eventbrite's search pages get swept for food festivals, festivals, fairs, market
 
 ### What every new event needs
 - A confirmed **date, clock time and price** (or "Free") from the official or ticketing page. Big events without a published price can go in with a gold "Est." price.
-- A **real photo**: never Eventbrite's flyer image. The venue's or organizer's own photo comes first, then a Wikimedia Commons photo of the venue, park or neighborhood.
+- A **real photo**: never Eventbrite's flyer image. The venue's or organizer's own photo comes first, then a Wikimedia Commons photo of the venue, park or neighborhood. Last resort, never a blank tile: the venue's or organizer's own official image (a rendering or a branded social image, like Founders Row's), with `fit:"contain"` so its lettering shows whole. Still never Eventbrite's image (the user, Dec 1, 2026).
 - A **crowd estimate**, which sets the sort order.
 - A town the page recognizes, so the area filter works.
 - An **outdoors** flag if it's mainly outside, so rainy days can warn about it and move indoor events up.
