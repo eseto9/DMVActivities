@@ -2008,7 +2008,7 @@ function tile(o){
       </span>
     </div>
     ${o.heart===false?"":`<button class="save" data-id="${o.id}"${o.day?` data-day="${o.day}"`:""}${o.multi?' data-multi="1"':""} aria-pressed="${on}" aria-label="${on?"Unheart":"Heart"} ${esc(o.t)}">${on?HEART_F:HEART_O}</button>`}
-    <div class="tdetail"${open?"":" hidden"}>${o.when||o.town&&o.w?`<div class="facts">${o.when?`<div class="fact when">${CAL_ICO}<span>${esc(o.when)}${o.time&&!o.movie&&!o.when.includes(o.time)?` · ${esc(o.time)}`:""}</span></div>`:""}${o.town&&o.w?`<div class="fact addr">${PIN}<span>${esc(o.w)}</span></div>`:""}</div>`:""}${o.hours&&o.hours!==o.time?`<div class="hours">Hours: ${esc(o.hours)}</div>`:""}${o.estNote?`<div class="est">Price not published; our guess</div>`:""}${o.pick||""}<p class="note">${esc(o.note||"")}</p>${o.sms||o.u?`<div class="acts">${o.sms?`<a class="txt" href="sms:?&body=${esc(encodeURIComponent(smsText(o)))}" title="Send a text message" aria-label="Send a text message"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1-.2 1.4-.9 2.7-1.9 3.6 2.1 0 4-.7 5.4-1.8 1 .2 2 .4 3.1.4 5.5 0 10-3.6 10-8.3S17.5 3 12 3z"/></svg>Send a text</a>`:""}${o.movie?`<a class="evlink" href="https://www.google.com/search?q=${encodeURIComponent(o.t+" showtimes near me")}" target="_blank" rel="noopener">Showtimes near you${EXT_ICO}</a>`:""}${o.u?`<a class="evlink" href="${o.u}" target="_blank" rel="noopener" title="${esc((o.srcPre||"Via")+" "+(o.src||"the source"))}">${o.movie?"Official movie site":o.src?(o.srcPre==="Confirmed via"?"Confirmed on ":o.srcPre==="Via"?"Read on ":o.srcPre==="Date and time via"?"Date & time from ":"More on ")+esc(o.src):/^[ra]=/.test(o.share||"")?"Website":"Event page"}${EXT_ICO}</a>`:""}</div>`:""}${open&&o.pair?pairHtml(o.pair):""}${!o.u&&o.src?`<div class="src">${o.srcPre||""} ${esc(o.src)}</div>`:""}</div>
+    <div class="tdetail"${open?"":" hidden"}>${o.when||o.town&&o.w?`<div class="facts">${o.when?`<div class="fact when">${CAL_ICO}<span>${esc(o.when)}${o.time&&!o.movie&&!o.when.includes(o.time)?` · ${esc(o.time)}`:""}</span></div>`:""}${o.town&&o.w?`<div class="fact addr">${PIN}<span>${esc(o.w)}</span></div>`:""}</div>`:""}${o.hours&&o.hours!==o.time?`<div class="hours">Hours: ${esc(o.hours)}</div>`:""}${o.estNote?`<div class="est">Price not published; our guess</div>`:""}<p class="note">${esc(o.note||"")}</p>${o.pick||""}${o.sms||o.u?`<div class="acts">${o.sms?`<a class="txt" href="sms:?&body=${esc(encodeURIComponent(smsText(o)))}" title="Send a text message" aria-label="Send a text message"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1-.2 1.4-.9 2.7-1.9 3.6 2.1 0 4-.7 5.4-1.8 1 .2 2 .4 3.1.4 5.5 0 10-3.6 10-8.3S17.5 3 12 3z"/></svg>Send a text</a>`:""}${o.movie?`<a class="evlink" href="https://www.google.com/search?q=${encodeURIComponent(o.t+" showtimes near me")}" target="_blank" rel="noopener">Showtimes near you${EXT_ICO}</a>`:""}${o.u?`<a class="evlink" href="${o.u}" target="_blank" rel="noopener" title="${esc((o.srcPre||"Via")+" "+(o.src||"the source"))}">${o.movie?"Official movie site":o.src?(o.srcPre==="Confirmed via"?"Confirmed on ":o.srcPre==="Via"?"Read on ":o.srcPre==="Date and time via"?"Date & time from ":"More on ")+esc(o.src):/^[ra]=/.test(o.share||"")?"Website":"Event page"}${EXT_ICO}</a>`:""}</div>`:""}${open&&o.pair?pairHtml(o.pair):""}${!o.u&&o.src?`<div class="src">${o.srcPre||""} ${esc(o.src)}</div>`:""}</div>
   </article>`;
 }
 const SNACK=/dessert|pretzel|coffee|espresso|tea|tea house|teahouse|boba|juice|smoothie|ice cream|gelato|donut|doughnut|cookie|bakery|bagel|creamery|candy|chocolate|kiosk|acai|italian ice|soda|frozen yogurt|crepe|cake/i;
@@ -2091,12 +2091,60 @@ function whyFor(it,k){const tk=iso(TODAY),last=it.days[it.days.length-1],left=it
   if(it.days.length>=6&&k!==last)tips.push(`Can’t make it? It runs through ${fmtD(last)}.`);
   if(!why.length)add("Our pick","It’s the strongest pick we have for that day.");
   return {why,tips:tips.slice(0,4)};}
+/* ---- the pitch: a short argument for going, built from the listing ---- */
+function pitchFor(it,k){const tk=iso(TODAY),last=it.days[it.days.length-1],left=it.days.filter(d=>d>=k).length,c=it.crowd||0,w=WX[k],wet=!!(it.out&&w&&wetDay(k));
+  const cap=t=>t?t[0].toUpperCase()+t.slice(1):t,list=a=>a.length<3?a.join(" and "):a.slice(0,-1).join(", ")+", and "+a[a.length-1];
+  const blob=[it.time,it.tfull,it.n,it.w,priceStr(it,k)].filter(x=>typeof x==="string").join(" "),timed=/timed/i.test(blob);
+  const r=timeRange(timeStr(it,k)),night=!r||r.s>=16,when=k===tk?(night?"Tonight":"Today"):fmtD(k);
+  const ppl=c>=1000?(Math.round(c/500)*500).toLocaleString("en-US"):"";
+  const out=[];
+  // 1. why now
+  let S="";if(it.days.length===1)S=`${when} is the only ${night?"night":"day"} it happens`;
+  else if(k===last)S=`This is your last chance, because ${k===tk?(night?"tonight":"today"):fmtD(k)} is its final date`;
+  else if(left<=3)S=`It wraps up ${fmtD(last)}, so there are only ${left} chances left`;
+  const HL="it’s one of the season’s headline events in the DMV",n=c>=5000?"about "+ppl:"around "+ppl;
+  if(S&&ppl&&it.big)out.push(`${S}, and with ${n} people expected, ${HL}.`);
+  else if(S&&ppl)out.push(`${S}, and ${n} people are expected to be there.`);
+  else if(S&&it.big)out.push(`${S}, and ${HL}.`);
+  else if(S)out.push(S+".");
+  else if(ppl&&it.big)out.push(`With ${n} people expected, ${HL}.`);
+  else if(ppl)out.push(c>=5000?`It’s one of the biggest draws around, with ${n} people expected.`:`It’s a real crowd-pleaser, with ${n} people expected.`);
+  else if(it.big)out.push(cap(HL)+".");
+  // 2. why it's worth it
+  const perks=[];const tb=(it.t||"")+" "+(it.n||"");const yrs=tb.match(/(\d{1,3})(?:st|nd|rd|th)\s+(?:annual|year)|(\d{1,3})(?:-plus)?[- ]year/i);
+  if(yrs&&+(yrs[1]||yrs[2])>=5)perks.push(`it’s been a local tradition for ${+(yrs[1]||yrs[2])} years`);else if(/\b(annual|tradition|once a year|every year)\b/i.test(tb))perks.push("it only comes around once a year");
+  if(isFree(it))perks.push("it won’t cost you a thing");else{const m=priceStr(it,k).match(/\$(\d+)/);if(m&&+m[1]<=15&&!it.est)perks.push(`it’s only $${m[1]}`);}
+  if(it.out&&w&&!wet)perks.push(`the forecast looks dry with a high of ${w.hi}°`);
+  const indoor=!it.out&&/\bindoors?\b|museum|gallery|theat(?:er|re)|arena|\bhall\b|atrium|convention|resort|bowling/i.test(blob);
+  if(indoor&&w&&(wetDay(k)||w.lo<=40))perks.push(`${wetDay(k)?"the rain":"the cold"} won’t matter because it’s indoors`);
+  if(r){const h=r.s,dow=P(k).getDay(),wkday=dow>=1&&dow<=4,H12=(Math.floor(h)%12||12)+(h%1?":"+String(Math.round(h%1*60)).padStart(2,"0"):"")+(h>=12?" PM":" AM");
+    if(wkday&&h>=17&&h<=19)perks.push(`you can head straight there after work since it starts at ${H12}`);
+    else if(!wkday&&h>=10&&h<=13)perks.push("the daytime hours leave your evening free");
+    else if(h>=20)perks.push(`there’s time for dinner first since it doesn’t start until ${H12}`);}
+  if(perks.length){const lead=["On top of that,","Better yet,","Plus,"][[...it.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3];out.push(out.length?`${lead} ${list(perks)}.`:cap(list(perks))+".");}
+  // 3. how to do it right
+  const acts=[];
+  if(it.so)acts.push("grab tickets now because it usually sells out");else if(timed)acts.push("book an entry time ahead");
+  if(c>=3000&&!timed)acts.push("get there early to beat the crowds");
+  if(wet)acts.push("check the venue’s site for weather updates before you head out");else if(it.out&&w&&w.lo<=40)acts.push(`bring a warm layer for the ${w.lo}° chill`);
+  const pr=pairFor({town:townOf(it),areas:areasOf(it),day:k,ll:it.ll})[0];let dinner="";
+  if(pr){const rr=pr.r,nm=rr.name.replace(/\s*\(.*\)$/,""),d=(pr.tag.match(/closes (.+)$/)||[])[1];
+    dinner=rr.status==="closing"?`make a night of it with dinner at ${nm} before it closes${d?" on "+d:" for good"}`:`make a night of it with dinner at ${nm}, a new spot nearby`;}
+  const a2=acts.slice(0,dinner?2:3);if(dinner)a2.push(dinner);
+  if(a2.length)out.push(cap(a2.length===1?a2[0]:a2.slice(0,-1).join(", ")+", then "+a2[a2.length-1])+".");
+  // 4. fallbacks
+  const dw=P(k).getDay(),calm=k===tk&&it.days.length>=6&&dw>=1&&dw<=4&&(it.so||c>=3000);
+  if(calm)out.push("Weeknights are calmer than weekends here, so tonight is a smart night to go.");
+  else if(it.days.length>=6&&k!==last&&!S)out.push(`Can’t make it ${k===tk?(night?"tonight":"today"):"then"}? It runs through ${fmtD(last)}.`);
+  if(it.est)out.push("The price is our best estimate until the venue posts it.");
+  if(!out.length)out.push("It’s the strongest pick we have for that day.");
+  return out;}
 const whyShort=(it,k,n=2)=>{const w=whyFor(it,k).why.filter(x=>!/^Headline/.test(x.short));const rest=w.filter(x=>!/night only|^Headline/.test(x.short));return (rest.length>=n?rest:w).slice(0,n).map(x=>x.short).join(" · ");};
 const whyTip=(it,k)=>whyFor(it,k).tips[0]||"";
 const firstSentence=t=>{const m=String(t||"").match(/^.+?[.!?](?=\s|$)/);return m?m[0]:"";};
-function whyLine(it,k){const {why,tips}=whyFor(it,k);const lead=firstSentence(it.n);return (lead?lead+" ":"")+why.slice(0,4).map(x=>x.long).join(" ")+(tips[0]?" "+tips[0]:"");}
+function whyLine(it,k){const lead=firstSentence(it.n);return (lead?lead+" ":"")+pitchFor(it,k).slice(0,3).join(" ");}
 function pickHtml(it,k){const {why,tips}=whyFor(it,k);
-  return `<div class="whybox"><div class="whyh">Why it’s a pick</div><p>${esc(why.slice(0,6).map(x=>x.long).join(" "))}</p>${tips.length?`<div class="whyh">Our tips</div><p>${esc(tips.join(" "))}</p>`:""}</div>`;}
+  return `<div class="whybox"><div class="whyh">Why go</div><p>${esc(pitchFor(it,k).join(" "))}</p></div>`;}
 /* ---- time ranges: "5:30–10pm", "Noon–8pm", "10am-5pm" ---- */
 function timeRange(ts){ts=String(ts||"");const m=ts.match(/(noon|\d{1,2}(?::\d\d)?)\s*(am|pm|a\.m\.|p\.m\.)?\s*[–-]\s*(noon|midnight|\d{1,2}(?::\d\d)?)\s*(am|pm|a\.m\.|p\.m\.)?/i);
   const hv=(v,pm)=>{if(/noon/i.test(v))return 12;if(/midnight/i.test(v))return 24;const [h,mi]=v.split(":");let x=+h+(+mi||0)/60;if(pm&&x<12)x+=12;return x;};
@@ -2163,7 +2211,7 @@ function renderTonight(){const el=document.getElementById("tonight");if(!el)retu
     all=top.length?`<button class="tnall" type="button" data-k="${k}">See everything ${lab==="Tonight"?"today":"tomorrow"}</button>`:"";}
   TN_IDS=new Set(top.map(x=>x.it.id));el.hidden=false;el.setAttribute("aria-label",head+" picks");
   const seg=`<div class="tnseg" role="group" aria-label="Show picks for"><button type="button" data-tn="tonight" aria-pressed="${tnMode!=="weekend"}">${lab}</button><button type="button" data-tn="weekend" aria-pressed="${tnMode==="weekend"}">This weekend</button></div>`;
-  const cards=top.length?`<div class="tnl">${top.map(({it,k:d})=>`<button class="tncard" type="button" data-id="${it.id}" data-k="${d}">${thumb(it)}<span class="tnb"><span class="tnt">${esc(it.t)}</span><span class="tnm">${esc(townOf(it))} · ${tnMode==="weekend"?esc(DOW[P(d).getDay()])+" ":""}${esc(timeStr(it,d))}</span><span class="price${it.est?" est":isFree(it)?" free":""}">${esc(shortPrice((it.est?"Est. ":"")+priceStr(it,d)))}</span></span><span class="tnwhy"><b>Why:</b> ${esc(whyLine(it,d))}</span></button>`).join("")}</div>`
+  const cards=top.length?`<div class="tnl">${top.map(({it,k:d})=>`<button class="tncard" type="button" data-id="${it.id}" data-k="${d}">${thumb(it)}<span class="tnb"><span class="tnt">${esc(it.t)}</span><span class="tnm">${esc(townOf(it))} · ${tnMode==="weekend"?esc(DOW[P(d).getDay()])+" ":""}${esc(timeStr(it,d))}</span><span class="price${it.est?" est":isFree(it)?" free":""}">${esc(shortPrice((it.est?"Est. ":"")+priceStr(it,d)))}</span></span><span class="tnwhy"><b>Why go:</b> ${esc(whyLine(it,d))}</span></button>`).join("")}</div>`
     :`<p class="tnnone">${EMPTY_CAL}Nothing confirmed for ${tnMode==="weekend"?"this weekend":"tonight or tomorrow"}${area!=="all"?" in this area":""}${freeOnly?" for free":""} yet. Pick a day below or try the Places tab.</p>`;
   document.querySelectorAll("#strip .sday").forEach(t=>t.classList.toggle("inpick",tnMode==="weekend"&&wk.includes(t.dataset.k)));
   el.innerHTML=`<div class="tnh">${seg}<span class="tndate">${esc(sub)}</span></div>${cards}${tnPanel(top.map(x=>x.it.id))}<div class="tnfoot">${all}</div>`;if(tnOpen){tnOpen.fresh=false;el.querySelector(`.tncard[data-id="${tnOpen.id}"]`)?.classList.add("active");}}
