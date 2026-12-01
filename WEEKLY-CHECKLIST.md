@@ -109,6 +109,10 @@ Eventbrite's search pages get swept for food festivals, festivals, fairs, market
 ## Map locations
 Every new event, place and restaurant gets map coordinates from its street address, using the free U.S. Census address lookup (only public venue addresses are sent). They power "Make it a date: dinner nearby": in DC it only suggests restaurants within about a mile of the event, and in the suburbs only ones within about a 15-minute drive.
 
+## 4b. "Why go" pitches
+- Big events, events with 1,000+ people, and likely top picks get a hand-written `why` pitch: 2-3 sentences that make a real case for going, each with its own shape, using only facts from the listing.
+- No dates, weekdays or weather in the pitch; the site adds a live note ("Tonight is its last night", "Rain is likely").
+
 ## 5. Photos
 - Every event, place and movie needs a photo, with no Eventbrite flyer images.
 - Wizards and Capitals games use the opponent's team logo.
