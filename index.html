@@ -191,7 +191,8 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 :root:not([data-view]) .fnote[data-for="calView"],:root[data-view="calView"] .fnote[data-for="calView"],:root[data-view="restView"] .fnote[data-for="restView"],:root[data-view="anyView"] .fnote[data-for="anyView"],:root[data-view="movView"] .fnote[data-for="movView"]{display:inline}
 :root[data-view="calView"] footer .igfoot,:root:not([data-view]) footer .igfoot{display:none}
 .restbar{margin:16px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-@media (max-width:640px){#calView{display:flex;flex-direction:column}#calView>.bigwrap{order:2}#calView>.followend{order:3;align-self:flex-start}#calView>#mapBox{order:1}
+#calView[hidden],#anyView[hidden],#restView[hidden],#movView[hidden]{display:none!important}
+@media (max-width:640px){#calView{display:flex;flex-direction:column}#calView>.restbar{order:2}#calView>.bigwrap{order:2}#calView>.followend{order:3;align-self:flex-start}#calView>#mapBox{order:1}
 #anyChips,#restChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}#anyChips::-webkit-scrollbar,#restChips::-webkit-scrollbar{display:none}#anyChips>*,#restChips>*{flex:0 0 auto}}
 .restbar:empty{display:none}
 .tnfollow:hover b{text-decoration-thickness:2px}
@@ -239,7 +240,12 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 .months::-webkit-scrollbar{display:none}
 .months button{flex:0 0 auto;font:inherit;font-size:.86rem;border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:8px;cursor:pointer}
 .months button[aria-current="true"]{background:var(--blossom-soft);color:var(--blossom);font-weight:600}
-.cal-head h2 small.checked{margin-top:4px;font-size:.78rem;color:var(--muted)}
+.howpick{margin-top:6px;font-size:.8rem;color:var(--muted)}
+.howpick summary{cursor:pointer;color:var(--blossom);font-weight:600;width:max-content;list-style:none;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;padding:4px 0}
+.howpick summary::-webkit-details-marker{display:none}
+.howpick p{margin:6px 0 0;max-width:34em;line-height:1.5}
+.cal-head h2 small.checked{margin-top:4px;font-size:.78rem;color:var(--muted);white-space:normal;line-height:1.35}
+.cal-head>div:first-child{min-width:0;flex:1 1 auto}
 .cal{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;margin-top:32px;box-shadow:var(--shadow)}
 .banner{display:none}
 .thumb{width:64px;height:64px;border-radius:12px;overflow:hidden;margin-bottom:8px;position:relative;background:var(--chip)}
@@ -531,6 +537,7 @@ body.hasback .wrap{padding-bottom:110px}
 .rainb,.sob,.lastb,.bo{font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
 .rainb{background:var(--rain-soft);color:var(--rain)}
 .bo{background:none;color:var(--muted);font-weight:500;padding-left:0;padding-right:0}
+.tile:not(.open) .bo{display:none}
 .sob{background:var(--warn-soft);color:var(--warn)}
 .lastb{background:var(--gold-soft);color:var(--gold-ink)}
 .tile.movie .tbody{gap:4px}
@@ -638,7 +645,7 @@ body.hasback .wrap{padding-bottom:110px}
     <div class="cal">
       <div class="banner" id="banner" aria-hidden="true"></div>
       <div class="cal-head">
-        <div><h2 id="mTitle"></h2><div class="total" id="total"></div></div>
+        <div><h2 id="mTitle"></h2><div class="total" id="total"></div><details class="howpick"><summary>How we pick</summary><p>Every listing is checked by hand each week against the venue’s own site, with a real date, time and price. Nothing TBA or sold out. Estimates are marked in gold. Hearts save picks on this device and keep them at the top.</p></details></div>
         <div class="nav">
           <button id="prevW" aria-label="Earlier week">‹</button>
           <button id="openCal" class="txt" aria-haspopup="dialog">Month</button>
@@ -1487,7 +1494,7 @@ function imgSized(u,w){try{
   m=u.match(/^(https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/[^?]+)\?width=(\d+)$/);
   if(m)return +m[2]>w?m[1]+"?width="+w:u;
 }catch(e){}return u;}
-function imgErr(img){const o=img.dataset.orig;if(o&&img.src!==o){img.removeAttribute("data-orig");img.src=o;return;}img.remove();}
+function imgErr(img){const o=img.dataset.orig;if(o&&img.src!==o){img.removeAttribute("data-orig");img.src=o;return;}const t=img.closest(".tile.open");if(t)t.classList.add("nomedia");img.remove();}
 const PLACEHOLDER='<svg class="ph" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid slice"><rect width="64" height="64" fill="var(--chip)"/><g transform="translate(22 21)" fill="none" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"><rect x="1" y="3" width="18" height="17" rx="3.5"/><path d="M1 8.5h18M6 1v4M14 1v4"/></g></svg>';
 function thumb(it){ const [a,b,ic]=TH[it.c]||TH.culture; const g="g"+it.id.replace(/[^a-z0-9]/gi,""); const src=it.img?imgSized(it.img,it.hiRes?960:500):"";const im=it.img?`<img class="tfg" src="${esc(src)}"${src!==it.img?` data-orig="${esc(it.img)}"`:""} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="thumbFit(this)" onerror="imgErr(this)">`:""; return `<div class="thumb"${it.ifocus?` data-focus="${esc(it.ifocus)}"`:""}${it.fit?` data-fit="${esc(it.fit)}"`:""} aria-hidden="true">${PLACEHOLDER}${im}</div>`; }
 
