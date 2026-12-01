@@ -23,14 +23,14 @@ A visit succeeds when:
 
 ## Positioning
 
-Every listing is checked by hand each week against the venue's own site or booking flow. Each one has a confirmed date, clock time and price ("Free" counts), and nothing is listed as TBA or sold out. The list is curated to one person's taste, not scraped. Each event can suggest a nearby restaurant ("Make it a date"), within about 1.2 miles in DC or about 15 minutes' drive in the suburbs.
+DMV Tonight is the complete guide to what's going on in the DMV, not a hand-picked short list (repositioned on 2026-12-01). The goal is every event that can be confirmed: festivals, classes, family and kids' events, races and fitness, games, culture and more. Every listing is still checked each week against the venue's own site or booking flow, with a confirmed date, clock time and price ("Free" counts), and nothing is listed as TBA or sold out. The top three picks and Coming up are highlights within the full list. Each event can suggest a nearby restaurant ("Make it a date"), within about 1.2 miles in DC or about 15 minutes' drive in the suburbs.
 
 ## Operating Context
 
 - One static `index.html` (plain HTML/CSS/JS, no build step), hosted on GitHub Pages at https://eseto9.github.io/DMVActivities/ from eseto9/DMVActivities, branch `main`.
 - A weekly scheduled refresh (Wednesdays) re-checks events and adds new ones. A daily 5 PM task builds an Instagram carousel from the site's data, and the owner posts it by hand.
 - Tabs: Calendar, Restaurants, Places (any-day ideas with daily hours; renamed from "Any day" on 2026-12-01), Movies. The Calendar tab has a week strip that shows weather, a Coming up row of events you shouldn't miss, category chips, a Free toggle, an area filter, Our picks, a List/Map toggle, hearts, and direct links (`#e=`, `#a=`, `#r=`).
-- Content rules: food festivals, fairs, chef events, trivia and game nights, comedy, non-cooking classes, outdoor winter activities, holiday lights, culture, dated volunteer shifts, and Wizards and Capitals home games. Never alcohol-centric events, meditation or wellness, drag, running races, cooking classes, live-music concerts, theatre, or kid-focused events.
+- Content rules: food festivals, fairs, chef events, trivia and game nights, comedy, non-cooking classes, outdoor winter activities, holiday lights, culture, dated volunteer shifts, and Wizards and Capitals home games. Since 2026-12-01 also family and kids' events, and fitness and wellness (running races, yoga, meditation, cooking classes). Still never alcohol-centric events, drag, live-music concerts, theatre, or basketball other than the Wizards.
 
 ## Capabilities and Constraints
 
@@ -54,8 +54,8 @@ Every listing is checked by hand each week against the venue's own site or booki
 
 ## Product Principles
 
-1. **Trust beats volume.** A shorter list of confirmed, priced, timed things beats a long list of maybes.
+1. **Complete and confirmed.** List everything that can be confirmed with a real time and price; never pad with maybes. Volume is fine when the page helps people sort it (picks, ranking, search, filters).
 2. **Answer tonight first.** The fastest path is: open the site, pick a day, see what's worth doing.
 3. **Make the plan whole.** Events link to nearby food and to a text you can send, so a find turns into a plan.
-4. **Local and personal.** The list reflects real taste, not a scraped feed.
+4. **Local, not scraped.** Every listing is read on the venue's own site and written up in a local voice; the picks carry the point of view.
 5. **Ready to share before scaling.** It should look good enough that a stranger arriving from Instagram trusts it.

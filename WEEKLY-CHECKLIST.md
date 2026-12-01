@@ -81,15 +81,16 @@ Eventbrite's search pages get swept for food festivals, festivals, fairs, market
 - **Volunteering:** dated shifts you can do together, like food banks, DC Central Kitchen, park cleanups, Wreaths Across America and MLK Day of Service. Keeps 4–8 on the calendar.
 - **Other:** arcades, duckpin, bowling, mini golf, roller skating, outdoor movies, harbor cruises, flower shows, arena shows like Monster Jam
 
+- **Family & kids** (since Dec 1, 2026): holiday kids' events, Santa breakfasts, kids' workshops, museum family days, nature-center and library family programs, noon-year countdowns, family skate nights. Category `family`.
+- **Fitness & wellness** (since Dec 1, 2026): running races and fun runs, polar plunges, yoga and meditation events, cooking classes, climbing intro nights. Category `fitness` (cooking classes go in `class`).
+
+The site is now the complete DMV guide, so the goal is coverage: every event that meets the standard below, not a short list.
+
 ### Never added
 - Events where alcohol is the main thing: beer, wine or spirits festivals, bar crawls, brewery or distillery tours, tastings. Drinks mentioned in passing are fine.
-- Meditation and wellness
 - Drag shows
-- Running races: 5Ks, marathons, turkey trots, fun runs
-- Cooking classes
 - Live-music concerts
 - Theater, musicals, ballet and opera
-- Kid-focused events
 - Basketball other than the Wizards
 
 ### What every new event needs
