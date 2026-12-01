@@ -2096,7 +2096,7 @@ const whyTip=(it,k)=>whyFor(it,k).tips[0]||"";
 const firstSentence=t=>{const m=String(t||"").match(/^.+?[.!?](?=\s|$)/);return m?m[0]:"";};
 function whyLine(it,k){const {why,tips}=whyFor(it,k);const lead=firstSentence(it.n);return (lead?lead+" ":"")+why.slice(0,4).map(x=>x.long).join(" ")+(tips[0]?" "+tips[0]:"");}
 function pickHtml(it,k){const {why,tips}=whyFor(it,k);
-  return `<div class="whybox"><div class="whyh">Why it’s a pick</div><ul>${why.slice(0,6).map(x=>`<li>${esc(x.long)}</li>`).join("")}</ul>${tips.length?`<div class="whyh">Our tips</div><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}</div>`;}
+  return `<div class="whybox"><div class="whyh">Why it’s a pick</div><p>${esc(why.slice(0,6).map(x=>x.long).join(" "))}</p>${tips.length?`<div class="whyh">Our tips</div><p>${esc(tips.join(" "))}</p>`:""}</div>`;}
 /* ---- time ranges: "5:30–10pm", "Noon–8pm", "10am-5pm" ---- */
 function timeRange(ts){ts=String(ts||"");const m=ts.match(/(noon|\d{1,2}(?::\d\d)?)\s*(am|pm|a\.m\.|p\.m\.)?\s*[–-]\s*(noon|midnight|\d{1,2}(?::\d\d)?)\s*(am|pm|a\.m\.|p\.m\.)?/i);
   const hv=(v,pm)=>{if(/noon/i.test(v))return 12;if(/midnight/i.test(v))return 24;const [h,mi]=v.split(":");let x=+h+(+mi||0)/60;if(pm&&x<12)x+=12;return x;};
