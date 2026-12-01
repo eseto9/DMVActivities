@@ -17,7 +17,7 @@ What the automatic update does every **Wednesday around 7:15 PM** for the DMV To
 - Re-open every upcoming event's source page and confirm the **date, time and price** still match. Fix anything that changed.
 - Remove events that were cancelled, sold out, or are already over. Multi-day runs with some dates left get "Sold out" noted on the price.
 - Re-check events with an estimated price ("Est."). Swap in the real price once it's published.
-- Re-check 5–8 **Any day** places (rotating) for hours and prices. Remove anything that closed.
+- Re-check 5–8 **Places** tab entries (rotating) for hours and prices. Remove anything that closed.
 
 ## 3. Find new events in every area
 
@@ -101,8 +101,8 @@ Eventbrite's search pages get swept for food festivals, festivals, fairs, market
 - A **Sells out** tag only for events that really do sell out or fill up, like timed-entry light shows, candlelight tours, owl prowls and headline comedians.
 - A **can't-miss** flag only if it truly is one. The Coming up row holds about 15–25 at a time.
 
-## 4. Any day, Movies and Cheap movie Tuesday
-- **Any day:** add 2–4 new places each week with confirmed hours, price and a typical-day crowd estimate. Idea sources include the DC Hotspots "DC Date Ideas (A–Z)" pages, Washingtonian's "50 Great Date Ideas" and the Date Nights DC hub.
+## 4. Places, Movies and Cheap movie Tuesday
+- **Places** (the tab was called "Any day" before Dec 1, 2026): add 2–4 new places each week with confirmed hours, price and a typical-day crowd estimate. Idea sources include the DC Hotspots "DC Date Ideas (A–Z)" pages, Washingtonian's "50 Great Date Ideas" and the Date Nights DC hub.
 - **Movies:** rebuild as the top 10 in theaters from last weekend's box office (Box Office Mojo, or The Numbers as backup), plus notable films opening in the next ~10 weeks. Each gets its Wikipedia poster and an estimated date it leaves theaters. Films in theaters show their US box office: last weekend's rank and gross, and the total so far.
 - **Cheap movie Tuesday:** once a month, re-check each chain's Tuesday deal and holiday blackouts. That covers LOOK Dine-In, Landmark, Warehouse Cinemas, AMC, Regal, Paragon Founders Row, University Mall, Alamo and Cinemark, with theaters near Rockville, Bethesda and Tysons listed first.
 

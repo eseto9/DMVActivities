@@ -500,7 +500,7 @@ body.hasback .wrap{padding-bottom:110px}
 .tile:not(.open) .where{font-size:.77rem}
 .tile:not(.open) .tmeta{gap:3px 7px;margin-top:3px}
 .tile:not(.open) .tmeta .time,.tile:not(.open) .tmeta .crowd{font-size:.74rem}
-.tile:not(.open) .tmeta .price{font-size:.72rem;padding:4px 8px;line-height:1.2}
+.tile:not(.open) .tmeta .price{font-size:.72rem;padding:4px 8px;line-height:1.35}
 .tile:not(.open) .save{width:32px;height:32px;top:50%;transform:translateY(-50%);right:8px}
 .tile:not(.open) .save:hover{transform:translateY(-50%) scale(1.06)}
 }
@@ -562,7 +562,7 @@ body.hasback .wrap{padding-bottom:110px}
     <div class="views" role="group" aria-label="View">
       <button id="vCal" data-v="calView" aria-pressed="true">Calendar</button>
       <button id="vRest" data-v="restView" aria-pressed="false">Restaurants</button>
-      <button id="vAny" data-v="anyView" aria-pressed="false">Any day</button>
+      <button id="vAny" data-v="anyView" aria-pressed="false">Places</button>
       <button id="vMov" data-v="movView" aria-pressed="false">Movies</button>
     </div>
     <a class="iglink" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener" aria-label="DMV Tonight on Instagram" title="Follow @dmvactivitiestonight on Instagram"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
@@ -609,7 +609,7 @@ body.hasback .wrap{padding-bottom:110px}
     <div class="grid" id="grid"></div>
   </dialog>
   <section id="anyView" hidden>
-    <h2 class="sec">Any day</h2>
+    <h2 class="sec">Places</h2>
     <p class="status">No date needed. Open most days, with hours and prices checked. Sorted by about how many people visit on a typical day. Tap a card for details. Heart one and it stays at the top.</p>
     <div class="chips" id="anyChips" role="group" aria-label="Filter any-day ideas"></div>
     <div class="list" id="anyList"></div>
@@ -1951,7 +1951,7 @@ function restLine(){const t=iso(TODAY),cut=iso(addD(TODAY,-14)),soon=iso(addD(TO
   return "";}
 const HERO={calView:["What should we do ","tonight?","Hand-picked things to do around the DMV, with real times and prices."],
   restView:["What should we eat ","tonight?","New restaurants around the DMV: what just opened, what's opening soon, and last chances."],
-  anyView:["What should we do ","anytime?","Places worth a visit whenever you're free, with hours and prices."],
+  anyView:["Where should we ","go?","Places worth a visit whenever you're free, with today's hours and prices."],
   movView:["What should we watch ","tonight?","What's in theaters now and what's opening soon."]};
 let curView="calView",tnRMode="new";try{const m=localStorage.getItem("dmvTnRest");if(m==="soon"||m==="closing")tnRMode=m;}catch(x){}
 function heroFor(v){const was=curView;curView=HERO[v]?v:"calView";const h=HERO[curView],h1=document.querySelector(".hero h1"),ld=document.querySelector(".hero .lede");
@@ -1992,7 +1992,7 @@ function renderTonight(){const el=document.getElementById("tonight");if(!el)retu
   el.hidden=false;el.setAttribute("aria-label",head+" picks");
   const seg=`<div class="tnseg" role="group" aria-label="Show picks for"><button type="button" data-tn="tonight" aria-pressed="${tnMode!=="weekend"}">${lab}</button><button type="button" data-tn="weekend" aria-pressed="${tnMode==="weekend"}">This weekend</button></div>`;
   const cards=top.length?`<div class="tnl">${top.map(({it,k:d})=>`<button class="tncard" type="button" data-id="${it.id}" data-k="${d}">${thumb(it)}<span class="tnb"><span class="tnt">${esc(it.t)}</span><span class="tnm">${esc(townOf(it))} · ${tnMode==="weekend"?esc(DOW[P(d).getDay()])+" ":""}${esc(timeStr(it,d))}</span><span class="price${it.est?" est":isFree(it)?" free":""}">${esc((it.est?"Est. ":"")+priceStr(it,d))}</span></span></button>`).join("")}</div>`
-    :`<p class="tnnone">${EMPTY_CAL}Nothing confirmed for ${tnMode==="weekend"?"this weekend":"tonight or tomorrow"}${area!=="all"?" in this area":""}${freeOnly?" for free":""} yet. Pick a day below or try the Any day tab.</p>`;
+    :`<p class="tnnone">${EMPTY_CAL}Nothing confirmed for ${tnMode==="weekend"?"this weekend":"tonight or tomorrow"}${area!=="all"?" in this area":""}${freeOnly?" for free":""} yet. Pick a day below or try the Places tab.</p>`;
   el.innerHTML=`<div class="tnh">${seg}<span class="tndate">${esc(sub)}</span></div>${cards}<div class="tnfoot">${all}${restLine()}</div>`;}
 function render(){
   const end=addD(start,6),keys=weekKeys(),sm=start.getMonth(),em=end.getMonth();
@@ -2025,7 +2025,7 @@ function render(){
   const wetSel=ctx.day&&wetDay(ctx.day);
   if(ctx.all)list.sort((a,b)=>(savedAnyOf(b,upDays(b))-savedAnyOf(a,upDays(a)))||(totalPpl(b)-totalPpl(a))||upDays(a)[0].localeCompare(upDays(b)[0]));
   else list.sort((a,b)=>(hk(b)-hk(a))||(tuePin?((b.id==="cheapmovietue")-(a.id==="cheapmovietue")):0)||(wetSel?((a.out?1:0)-(b.out?1:0)):0)||((b.crowd||0)-(a.crowd||0))||inWin(a)[0].localeCompare(inWin(b)[0]));
-  document.getElementById("list").innerHTML=ctx.all?areaAll(list,ctx):list.length?list.map(it=>card(it,ctx)).join(""):`<div class="emptymonth">${EMPTY_CAL}${ctx.day?"Nothing confirmed for this day yet. We only list things with a real time and price, so check back after the Wednesday update or try the Any day tab.":"Nothing confirmed for these days and this filter yet."}</div>`;
+  document.getElementById("list").innerHTML=ctx.all?areaAll(list,ctx):list.length?list.map(it=>card(it,ctx)).join(""):`<div class="emptymonth">${EMPTY_CAL}${ctx.day?"Nothing confirmed for this day yet. We only list things with a real time and price, so check back after the Wednesday update or try the Places tab.":"Nothing confirmed for these days and this filter yet."}</div>`;
   if(document.getElementById("calDlg").open)renderGrid();
   renderTonight();
   document.getElementById("list").hidden=mapOn;document.getElementById("mapBox").hidden=!mapOn;if(mapOn)drawMap(list,ctx);
@@ -2118,7 +2118,7 @@ async function drawMap(list,ctx){const note=document.getElementById("mapNote");
   note.textContent=pts.length?`${pts.length} on the map. Green pins cost money, gold pins are free.${miss?` ${miss} without an exact spot are in the List.`:""}`:"None of these have an exact location yet. Switch back to List.";
   setTimeout(()=>{LMAP.invalidateSize();if(pts.length)LMAP.fitBounds(pts,{padding:[34,34],maxZoom:14});else LMAP.setView([38.95,-77.1],9);},0);}
 function setHash(){const o=openId&&TILES[openId],h=o&&o.share?"#"+o.share:"";try{history.replaceState(history.state,"",location.pathname+location.search+h);}catch(e){}}
-function openFromHash(){{const tv={restaurants:"vRest",anyday:"vAny",movies:"vMov",calendar:"vCal"}[location.hash.slice(1)];if(tv){document.getElementById(tv).click();return;}}const h=new URLSearchParams(location.hash.slice(1));let id;
+function openFromHash(){{const tv={restaurants:"vRest",places:"vAny",anyday:"vAny",movies:"vMov",calendar:"vCal"}[location.hash.slice(1)];if(tv){document.getElementById(tv).click();return;}}const h=new URLSearchParams(location.hash.slice(1));let id;
   const allAreas=()=>{if(area!=="all"){area="all";renderAreas();}};
   if((id=h.get("e"))){const it=ITEMS.find(x=>x.id===id);if(!it)return;const t=iso(TODAY);let d=h.get("d");if(!d||!it.days.includes(d))d=it.days.find(k=>k>=t)||it.days[it.days.length-1];
     if(!areaOk(it))allAreas();cat="all";freeOnly=false;document.getElementById("freeTgl").setAttribute("aria-pressed","false");document.querySelectorAll("#chips .catrow button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));
@@ -2135,7 +2135,7 @@ function areaAll(list,ctx){
   const rs=(cat==="all"||cat==="food")&&!freeOnly?RESTAURANTS.filter(r=>areaOk(r)).map(r=>r.status==="dated"&&r.date&&r.date<today?{...r,status:"new",when:"Opened "+fmtD(r.date)}:r).filter(r=>r.status!=="new"||!r.date||r.date>=cut).sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||((a.status==="new"?0:1)-(b.status==="new"?0:1))||(a.date||a.sk||"9").localeCompare(b.date||b.sk||"9")||a.name.localeCompare(b.name)):[];
   const sec=(t,n,html)=>`<h3 class="sec asec">${t} <small>${n}</small></h3>`+(n?html:`<div class="emptymonth">${EMPTY_CAL}Nothing here for this area and filter yet. Try All, or switch the area to All areas.</div>`);
   return `<div class="areaall">`+sec("Events",list.length,`<div class="list">${list.map(it=>card(it,ctx)).join("")}</div>`)
-    +sec("Any day",any.length,`<div class="list">${any.map(anyCard).join("")}</div>`)
+    +sec("Places",any.length,`<div class="list">${any.map(anyCard).join("")}</div>`)
     +(rs.length||cat==="food"?sec("New restaurants",rs.length,`<div class="list">${rs.map(restCard).join("")}</div>`):"")+`</div>`;
 }
 function bigNavSync(){const b=document.getElementById("bigs"),n=document.querySelectorAll(".bignav button");if(!b||n.length<2)return;n[0].disabled=b.scrollLeft<=2;n[1].disabled=b.scrollLeft+b.clientWidth>=b.scrollWidth-2;}
@@ -2166,7 +2166,7 @@ function renderGrid(){
   }
   document.getElementById("grid").innerHTML=g;
 }
-function anyCard(it){return tile({share:"a="+it.id,sms:1,sdate:"Any day"+(it.hrs?` (today ${it.hrs[TODAY.getDay()]})`:""),stime:it.time,sprice:it.p,snote:it.n,id:it.id,c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:it.crowd,time:it.hrs?`Today ${it.hrs[TODAY.getDay()]}`:it.time,hours:it.time,price:it.p,priceCls:/^free/i.test(it.p)?" free":"",when:"Any day",note:it.n,u:it.u,src:it.s,srcPre:"Confirmed via"});}
+function anyCard(it){return tile({share:"a="+it.id,sms:1,sdate:it.hrs?`Open today ${it.hrs[TODAY.getDay()]}`:"Open most days",stime:it.time,sprice:it.p,snote:it.n,id:it.id,c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:it.crowd,time:it.hrs?`Today ${it.hrs[TODAY.getDay()]}`:it.time,hours:it.time,price:it.p,priceCls:/^free/i.test(it.p)?" free":"",when:it.hrs?`Today: ${it.hrs[TODAY.getDay()]}`:"Open most days",note:it.n,u:it.u,src:it.s,srcPre:"Confirmed via"});}
 function restCard(r){
   const town=townOf(r),badge=`<span class="mstat${r.status==="new"?"":r.status==="closing"||r.status==="closed"?" shut":" soon"}">${r.status==="closing"?"Closing · ":r.status==="closed"?"Closed · ":r.status==="new"?"Opened · ":"Opening · "}${esc(r.cuisine||"Restaurant")}</span>`;
   return tile({share:"r="+r.id,id:r.id,c:"food",img:r.img,t:r.name,w:r.w,town,badge,time:r.when,price:r.p,priceCls:"",when:r.when+(r.hours?" · "+r.hours:""),note:r.n,u:r.u,src:r.s,srcPre:"Via",

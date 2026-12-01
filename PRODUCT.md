@@ -29,7 +29,7 @@ Every listing is checked by hand each week against the venue's own site or booki
 
 - One static `index.html` (plain HTML/CSS/JS, no build step), hosted on GitHub Pages at https://eseto9.github.io/DMVActivities/ from eseto9/DMVActivities, branch `main`.
 - A weekly scheduled refresh (Wednesdays) re-checks events and adds new ones. A daily 5 PM task builds an Instagram carousel from the site's data, and the owner posts it by hand.
-- Tabs: Calendar, Restaurants, Any day, Movies. The Calendar tab has a week strip that shows weather, a Coming up row of events you shouldn't miss, category chips, a Free toggle, an area filter, Our picks, a List/Map toggle, hearts, and direct links (`#e=`, `#a=`, `#r=`).
+- Tabs: Calendar, Restaurants, Places (any-day ideas with daily hours; renamed from "Any day" on 2026-12-01), Movies. The Calendar tab has a week strip that shows weather, a Coming up row of events you shouldn't miss, category chips, a Free toggle, an area filter, Our picks, a List/Map toggle, hearts, and direct links (`#e=`, `#a=`, `#r=`).
 - Content rules: food festivals, fairs, chef events, trivia and game nights, comedy, non-cooking classes, outdoor winter activities, holiday lights, culture, dated volunteer shifts, and Wizards and Capitals home games. Never alcohol-centric events, meditation or wellness, drag, running races, cooking classes, live-music concerts, theatre, or kid-focused events.
 
 ## Capabilities and Constraints

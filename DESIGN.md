@@ -231,7 +231,7 @@ Filter chips are full pills, and navigation arrows and the heart button are circ
 - **Focus:** green border plus a 3px soft-green ring.
 
 ### Navigation
-- **Style:** a segmented tab switcher (Calendar, Restaurants, Any day, Movies) on a Chip-colored track. The active tab is a raised Surface segment with a hairline ring. It sits in the sticky translucent top bar next to the brand mark.
+- **Style:** a segmented tab switcher (Calendar, Restaurants, Places, Movies) on a Chip-colored track. The active tab is a raised Surface segment with a hairline ring. It sits in the sticky translucent top bar next to the brand mark.
 
 ### Price tag (signature)
 - A small 6px-radius pill. Neutral Chip fill for a paid price, soft green and bold for **Free**, and soft gold with a dashed border for estimates.
