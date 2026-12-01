@@ -30,7 +30,7 @@
 :root{
   --bg:#F1F4F2; --surface:#FFFFFF; --ink:#1D2125; --muted:#5F6368; --line:#DCE3DF;
   --blossom:#2E5B53; --blossom-soft:#E4ECE8; --river:#2E5B53; --river-soft:#E4ECE8;
-  --gold:#946F31; --gold-soft:#F4EDDF; --gold-ink:#7A5B28; --badge:#2E5B53; --badge-gold:#D2AE6E; --toast-heart:#E07A6C; --chip:#E5EBE8; --heart:#B5473A; --on-accent:#FFFFFF;
+  --gold:#946F31; --gold-soft:#F4EDDF; --gold-ink:#7A5B28; --badge:#2E5B53; --badge-gold:#D2AE6E; --toast-heart:#E07A6C; --sk-b:#D3DCD7; --sk-b2:#C6D1CB; --sk-w:#DFE6E2; --sk-lit:#E2B65C; --chip:#E5EBE8; --heart:#B5473A; --on-accent:#FFFFFF;
   --rain:#3F6283; --rain-soft:#E6ECF2; --warn:#9A3F30; --warn-soft:#F5E6E2;
   --shadow:0 1px 2px rgba(20,24,28,.04),0 6px 20px -10px rgba(20,24,28,.12);
   --shadow-lg:0 2px 4px rgba(20,24,28,.04),0 18px 40px -18px rgba(20,24,28,.22);
@@ -45,7 +45,7 @@
   :root:not([data-theme="light"]){
     --bg:#111416; --surface:#181C1F; --ink:#ECE9E2; --muted:#9B9EA2; --line:#2A2F33;
     --blossom:#8DBDB1; --blossom-soft:#1E2D2A; --river:#8DBDB1; --river-soft:#1E2D2A;
-    --gold:#D2AE6E; --gold-soft:#2C261B; --gold-ink:#D2AE6E; --badge:#2E5B53; --badge-gold:#D2AE6E; --toast-heart:#B5473A; --chip:#22272A; --heart:#E07A6C; --on-accent:#0F1D1A;
+    --gold:#D2AE6E; --gold-soft:#2C261B; --gold-ink:#D2AE6E; --badge:#2E5B53; --badge-gold:#D2AE6E; --toast-heart:#B5473A; --sk-b:#1C2327; --sk-b2:#222B30; --sk-w:#263037; --sk-lit:#E2B65C; --chip:#22272A; --heart:#E07A6C; --on-accent:#0F1D1A;
     --rain:#9DBBDA; --rain-soft:#1C2732; --warn:#EBA597; --warn-soft:#352220;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px -10px rgba(0,0,0,.5);
     --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 18px 40px -18px rgba(0,0,0,.7);
@@ -55,7 +55,7 @@
 :root[data-theme="dark"]{
   --bg:#111416; --surface:#181C1F; --ink:#ECE9E2; --muted:#9B9EA2; --line:#2A2F33;
   --blossom:#8DBDB1; --blossom-soft:#1E2D2A; --river:#8DBDB1; --river-soft:#1E2D2A;
-  --gold:#D2AE6E; --gold-soft:#2C261B; --gold-ink:#D2AE6E; --badge:#2E5B53; --badge-gold:#D2AE6E; --toast-heart:#B5473A; --chip:#22272A; --heart:#E07A6C; --on-accent:#0F1D1A;
+  --gold:#D2AE6E; --gold-soft:#2C261B; --gold-ink:#D2AE6E; --badge:#2E5B53; --badge-gold:#D2AE6E; --toast-heart:#B5473A; --sk-b:#1C2327; --sk-b2:#222B30; --sk-w:#263037; --sk-lit:#E2B65C; --chip:#22272A; --heart:#E07A6C; --on-accent:#0F1D1A;
   --rain:#9DBBDA; --rain-soft:#1C2732; --warn:#EBA597; --warn-soft:#352220;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px -10px rgba(0,0,0,.5);
   --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 18px 40px -18px rgba(0,0,0,.7);
@@ -103,10 +103,17 @@ body.nomotion .ha-ring::after,body.nomotion .wxsvg *{animation-play-state:paused
 
 /* ---- hero ---- */
 .hero{position:relative;padding:44px 0 8px;isolation:isolate}
+.skyline{position:relative;left:50%;width:100vw;transform:translateX(-50%);height:76px;margin:18px 0 0;pointer-events:none}
+.skyline svg{display:block;width:100%;height:100%}
+.skyline .b{fill:var(--sk-b)}.skyline .b2{fill:var(--sk-b2)}
+.skyline .w{fill:var(--sk-w);transition:fill 1.2s ease}
+.skyline.night .w.l{fill:var(--sk-lit)}
+.skyline .ln{stroke:var(--sk-b);fill:none}
+.skyline .lamp{fill:var(--sk-w)}.skyline.night .lamp{fill:#F3E3B5}
+.skyline::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+@media (max-width:640px){.skyline{height:58px;margin-top:14px}}
 body{overflow-x:clip}
-.sky{position:absolute;z-index:-1;top:0;left:50%;width:100vw;height:var(--skyh,420px);transform:translateX(-50%);pointer-events:none;display:block;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 55%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 55%,transparent);opacity:0;transition:opacity 1.2s ease}
-.sky.on{opacity:1}
-@media print{.sky{display:none}}
+
 .hero-top{display:flex;align-items:center;justify-content:space-between;gap:16px 40px;margin:0}
 .hero-copy{flex:1 1 auto;min-width:0}
 .hero .hero-copy h1{margin-bottom:16px}
@@ -561,10 +568,10 @@ body.hasback .wrap{padding-bottom:110px}
     <a class="iglink" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener" aria-label="DMV Tonight on Instagram" title="Follow @dmvactivitiestonight on Instagram"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
   </div>
   <header class="hero">
-    <canvas class="sky" id="sky" aria-hidden="true"></canvas>
         <div class="hero-top"><div class="hero-copy"><h1>What should we do <em>tonight?</em></h1>
     <p class="lede">Hand-picked things to do around the DMV, with real times and prices.</p>
     </div><div class="heroart" id="heroArt"></div></div>
+    <div class="skyline" id="skyline" aria-hidden="true"></div>
     <div class="herofilt" id="heroFilt"></div>
     <section class="tonight" id="tonight" aria-label="Top picks" hidden></section>
     <a class="tnfollow" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>New picks every day on Instagram: <b>@dmvactivitiestonight</b></span></a>
@@ -1948,7 +1955,7 @@ const HERO={calView:["What should we do ","tonight?","Hand-picked things to do a
   movView:["What should we watch ","tonight?","What's in theaters now and what's opening soon."]};
 let curView="calView",tnRMode="new";try{const m=localStorage.getItem("dmvTnRest");if(m==="soon"||m==="closing")tnRMode=m;}catch(x){}
 function heroFor(v){const was=curView;curView=HERO[v]?v:"calView";const h=HERO[curView],h1=document.querySelector(".hero h1"),ld=document.querySelector(".hero .lede");
-  if(h1)h1.innerHTML=`${h[0]}<em>${h[1]}</em>`;if(ld)ld.textContent=h[2];if(typeof window.heroArtSet==="function")window.heroArtSet(curView==="restView"?FOOD_ART:HERO_ART);renderTonight();if(was!==curView)swapIn([h1,ld,document.getElementById("tonight")],40);if(typeof window.skyRefit==="function")window.skyRefit();}
+  if(h1)h1.innerHTML=`${h[0]}<em>${h[1]}</em>`;if(ld)ld.textContent=h[2];if(typeof window.heroArtSet==="function")window.heroArtSet(curView==="restView"?FOOD_ART:HERO_ART);renderTonight();if(was!==curView)swapIn([h1,ld,document.getElementById("tonight")],40);}
 function renderRestPicks(el){
   const t=iso(TODAY),wk=iso(addD(TODAY,14)),b2=iso(addD(TODAY,-14)),B=restBuckets(RESTAURANTS.filter(r=>areaOk(r)));
   const sets={new:B.fresh.filter(r=>!r.date||r.date>=b2),soon:B.soon.filter(r=>(r.date||r.sk||"9")<=wk),closing:B.closing};
@@ -2030,59 +2037,25 @@ const FOOD_ART=[["Pizza", "<path d=\"M20 30 Q60 12 100 30 L60 108 Z\" fill=\"#E8
 (function motionPref(){const b=document.getElementById("motionBtn");let off=false;try{off=localStorage.getItem("dmvNoMotion")==="1";}catch(x){}
   const set=v=>{document.body.classList.toggle("nomotion",v);if(b){b.setAttribute("aria-pressed",String(v));b.textContent=v?"Play animations":"Pause animations";}};set(off);
   if(b)b.addEventListener("click",()=>{off=!off;set(off);try{localStorage.setItem("dmvNoMotion",off?"1":"0");}catch(x){}});if(b&&matchMedia("(prefers-reduced-motion: reduce)").matches)b.hidden=true;})();
-/* ---- time-of-day sky (WebGL, falls back to a gradient) ---- */
-(function sky(){try{const cv=document.getElementById("sky");if(!cv||!cv.getContext)return;
-  const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
-  const PAL={light:{day:["#E4EDF1","#F1F4F2","#FFFFFF","#F5E6C6",0],gold:["#E9DCEC","#F4E5D9","#FBEFE6","#F0B48A",0],night:["#DCE0EF","#EEF0F5","#F5F6FB","#B9E2D3",.38]},
-               dark:{day:["#17222A","#111416","#1F2B31","#2C3D35",0],gold:["#2A2034","#191416","#34262F","#7C4B3A",0],night:["#0C1824","#111416","#16222D","#2F8A72",.7]}};
-  const dcHour=()=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());return +p.find(x=>x.type==="hour").value+(+p.find(x=>x.type==="minute").value)/60;};
-  function palette(){const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),set=18.75+1.9*Math.cos(2*Math.PI*(doy-172)/365),rise=24.4-set,h=dcHour();
-    const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
-    let gold=Math.max(sm(set-1.6,set-.4,h)*(1-sm(set+.3,set+1.2,h)),sm(rise-.6,rise+.2,h)*(1-sm(rise+.8,rise+1.8,h)));
-    let night=h>=set?sm(set+.3,set+1.2,h):1-sm(rise-.6,rise+.2,h);night=Math.max(0,Math.min(1,night));
-    let day=Math.max(0,1-gold-night);const sum=day+gold+night;
-    const th=document.documentElement.dataset.theme,isDark=th?th==="dark":matchMedia("(prefers-color-scheme: dark)").matches;const P2=PAL[isDark?"dark":"light"];
-    const mix=i=>[0,1,2].map(c=>(hex(P2.day[i])[c]*day+hex(P2.gold[i])[c]*gold+hex(P2.night[i])[c]*night)/sum);
-    return {a:mix(0),b:mix(1),c:mix(2),g:mix(3),aur:(P2.day[4]*day+P2.gold[4]*gold+P2.night[4]*night)/sum};}
-  const hero=cv.parentElement;let pal=palette();
-  function fit(){const top=hero.querySelector(".hero-top"),lede=hero.querySelector(".lede");const bottom=(lede||top||hero).getBoundingClientRect().bottom-hero.getBoundingClientRect().top;
-    cv.style.setProperty("--skyh",Math.round(bottom+110)+"px");}
-  const still=matchMedia("(prefers-reduced-motion: reduce)").matches||(navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2);
-  const gl=cv.getContext("webgl",{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:"low-power",premultipliedAlpha:false});
-  if(!gl){const c2=cv.getContext("2d");const draw2=()=>{fit();cv.width=Math.max(1,cv.clientWidth>>2);cv.height=Math.max(1,cv.clientHeight>>2);const g=c2.createLinearGradient(0,0,0,cv.height);const css=v=>`rgb(${v.map(x=>Math.round(x*255)).join(",")})`;g.addColorStop(0,css(pal.a));g.addColorStop(1,css(pal.b));c2.fillStyle=g;c2.fillRect(0,0,cv.width,cv.height);cv.classList.add("on");};
-    draw2();addEventListener("resize",draw2);setInterval(()=>{pal=palette();draw2();},300000);return;}
-  const vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
-  const fs=`precision mediump float;uniform vec2 uR;uniform float uT,uAur;uniform vec3 uA,uB,uC,uG;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
-void main(){vec2 uv=gl_FragCoord.xy/uR;vec2 p=vec2(uv.x*uR.x/uR.y,uv.y)*1.7;float t=uT*.02;
- vec3 col=mix(uB,uA,smoothstep(.0,1.,uv.y));
- float q=fbm(p+vec2(t*.6,-t*.15));float c=fbm(p*1.25+vec2(q*1.4+t,q*.8));c=smoothstep(.48,.86,c);
- col=mix(col,uC,c*.6);
- col+=uG*exp(-3.2*distance(uv,vec2(.84,.98)))*.34;
- float a=fbm(vec2(p.x*.7+t*1.6,p.y*2.6-t*.7));float band=exp(-pow((uv.y-.64-.11*sin(p.x*1.2+t*3.5))*5.5,2.));
- col+=uG*band*smoothstep(.35,.9,a)*uAur;
- gl_FragColor=vec4(col,1.);}`;
-  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;};
-  const v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);if(!v||!f)return;
-  const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
-  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  const U=k=>gl.getUniformLocation(pr,k),uR=U("uR"),uT=U("uT"),uA=U("uA"),uB=U("uB"),uC=U("uC"),uG=U("uG"),uAur=U("uAur");
-  const scale=.5;let t0=performance.now()-Math.random()*6e4,raf=0,last=0,visible=true;
-  function size(){fit();const w=Math.max(1,Math.round(cv.clientWidth*scale)),hh=Math.max(1,Math.round(cv.clientHeight*scale));if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh;gl.viewport(0,0,w,hh);}}
-  function draw(now){gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,(now-t0)/1000);gl.uniform3fv(uA,pal.a);gl.uniform3fv(uB,pal.b);gl.uniform3fv(uC,pal.c);gl.uniform3fv(uG,pal.g);gl.uniform1f(uAur,pal.aur);gl.drawArrays(gl.TRIANGLES,0,3);}
-  const moving=()=>!still&&visible&&!document.hidden&&!document.body.classList.contains("nomotion");
-  function loop(now){raf=0;if(now-last>=33){last=now;draw(now);}if(moving())raf=requestAnimationFrame(loop);}
-  function kick(){size();draw(performance.now());cv.classList.add("on");if(moving()&&!raf)raf=requestAnimationFrame(loop);}
-  if("IntersectionObserver" in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;kick();}).observe(cv);
-  document.addEventListener("visibilitychange",kick);addEventListener("resize",()=>{clearTimeout(kick.r);kick.r=setTimeout(kick,120);});
-  new MutationObserver(kick).observe(document.body,{attributes:true,attributeFilter:["class"]});
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{pal=palette();kick();});
-  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();cancelAnimationFrame(raf);raf=0;});
-  setInterval(()=>{pal=palette();if(!moving())kick();},300000);
-  window.skyRefit=kick;kick();}catch(e){}})();
+/* ---- skyline: generic DMV rooftops; windows light up after sunset in DC ---- */
+(function skyline(){try{const host=document.getElementById("skyline");if(!host)return;
+  let seed=20261201;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
+  const W=2400,H=90,o=[];const rect=(x,y,w,h,c)=>o.push(`<rect class="${c}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`);
+  const wins=(x,y,w,h,cols,rows)=>{const gx=w/(cols+1),gy=h/(rows+1);for(let i=1;i<=cols;i++)for(let j=1;j<=rows;j++)o.push(`<rect class="w${rnd()<.42?" l":""}" x="${(x+gx*i-1.6).toFixed(1)}" y="${(y+gy*j-2).toFixed(1)}" width="3.2" height="4"/>`);};
+  const rowhouses=(x,n)=>{for(let k=0;k<n;k++){const w=26+rnd()*8,h=30+rnd()*12,bx=x+k*(w+1);rect(bx,H-h,w,h,"b");o.push(`<path class="b" d="M${bx-1} ${H-h} L${bx+w/2} ${H-h-10-rnd()*5} L${bx+w+1} ${H-h} Z"/>`);wins(bx,H-h,w,h-6,2,2);x+=0;}return x+n*31;};
+  const tower=(x,w,h,cls)=>{rect(x,H-h,w,h,cls||"b");if(rnd()<.5)rect(x+w*.35,H-h-6,w*.3,6,cls||"b");wins(x,H-h,w,h-4,Math.max(2,Math.round(w/9)),Math.max(2,Math.round(h/11)));return x+w;};
+  const wheel=(cx)=>{const r=30,cy=H-r-12;o.push(`<circle class="ln" cx="${cx}" cy="${cy}" r="${r}" stroke-width="2.2"/><circle class="ln" cx="${cx}" cy="${cy}" r="3" stroke-width="2"/>`);
+    for(let i=0;i<12;i++){const a=i*Math.PI/6,x2=cx+r*Math.cos(a),y2=cy+r*Math.sin(a);o.push(`<path class="ln" d="M${cx} ${cy} L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width="1"/><rect class="w${i%3?"":" l"}" x="${(x2-2.5).toFixed(1)}" y="${(y2-2).toFixed(1)}" width="5" height="5" rx="1"/>`);}
+    o.push(`<path class="ln" d="M${cx} ${cy} L${cx-16} ${H} M${cx} ${cy} L${cx+16} ${H}" stroke-width="2.4"/>`);return cx+40;};
+  const lights=(x)=>{for(const dx of[0,64]){rect(x+dx,H-70,2.6,70,"b");rect(x+dx-9,H-76,20,8,"b");o.push(`<rect class="lamp" x="${x+dx-7}" y="${H-74}" width="16" height="4"/>`);}return x+80;};
+  const water=(x)=>{o.push(`<path class="ln" d="M${x+4} ${H} L${x+10} ${H-40} M${x+30} ${H} L${x+24} ${H-40}" stroke-width="2"/>`);o.push(`<path class="b" d="M${x} ${H-40} Q${x+17} ${H-50} ${x+34} ${H-40} L${x+34} ${H-56} Q${x+17} ${H-66} ${x} ${H-56} Z"/>`);return x+44;};
+  const crane=(x)=>{o.push(`<path class="ln" d="M${x} ${H} V${H-74} M${x-26} ${H-70} H${x+60} M${x} ${H-74} L${x+48} ${H-70} M${x+46} ${H-70} V${H-52}" stroke-width="2"/>`);rect(x-24,H-72,10,6,"b");return x+70;};
+  let x=0;const seq=[()=>x=rowhouses(x,6),()=>x=tower(x+6,44,58),()=>x=tower(x+2,30,40,"b2"),()=>x=lights(x+20),()=>x=tower(x+10,52,48),()=>x=rowhouses(x+4,5),()=>x=wheel(x+44),()=>x=tower(x+16,36,66,"b2"),()=>x=tower(x+2,48,44),()=>x=water(x+14),()=>x=rowhouses(x+6,7),()=>x=crane(x+20),()=>x=tower(x+4,58,54),()=>x=tower(x+2,34,36,"b2"),()=>x=rowhouses(x+6,6)];
+  while(x<W)for(const f of seq){if(x>=W)break;f();}
+  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" focusable="false">${o.join("")}</svg>`;
+  const dcHour=()=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());return +p.find(q=>q.type==="hour").value+(+p.find(q=>q.type==="minute").value)/60;};
+  const upd=()=>{const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),set=18.75+1.9*Math.cos(2*Math.PI*(doy-172)/365),rise=24.4-set,h=dcHour();host.classList.toggle("night",h>=set-.25||h<rise+.25);};
+  upd();setInterval(upd,300000);}catch(e){}})();
 (function heroArt(){const el=document.getElementById("heroArt");if(!el)return;
   const st=(x,y,c)=>`<svg class="ha-spark" style="left:${x}px;top:${y}px" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="${c}"/></svg>`;
   let set=HERO_ART;const itemsHtml=l=>l.map(([n,s],i)=>`<div class="ha-item${i?"":" on"}"><svg viewBox="0 0 120 120">${s}</svg></div>`).join("");
