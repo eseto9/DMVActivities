@@ -2663,6 +2663,7 @@ async function drawMap(list,ctx){const note=document.getElementById("mapNote");
 function setHash(){const o=openId&&TILES[openId],h=o&&o.share?"#"+o.share:(curView==="calView"&&document.getElementById("savedView").hidden?stateHash():"");try{history.replaceState(history.state,"",location.pathname+location.search+h);}catch(e){}}
 function openFromHash(){{const tv={restaurants:"vRest",places:"vAny",anyday:"vAny",movies:"vMov",calendar:"vCal"}[location.hash.slice(1)];if(tv){document.getElementById(tv).click();return;}}
   if(location.hash==="#saved"){showSaved();return;}
+  if(!booted&&/^#[ear]=/.test(location.hash)){let mine="";try{mine=localStorage.getItem("dmvOwnHash")||"";}catch(x){}if(mine===location.hash){try{history.replaceState(null,"",location.pathname+location.search);}catch(x){}return;}}
   if(!/^#[ear]=/.test(location.hash)&&applyStateHash(location.hash))return;const h=new URLSearchParams(location.hash.slice(1));let id;
   const allAreas=()=>{if(area!=="all"){area="all";renderAreas();}};
   if((id=h.get("e"))){const it=ITEMS.find(x=>x.id===id);if(!it){sharedOpen={kind:"gone"};renderShared();return;}const t=iso(TODAY);let d=h.get("d");if(!d||!it.days.includes(d))d=it.days.find(k=>k>=t)||it.days[it.days.length-1];
@@ -2933,7 +2934,7 @@ function applyHash(){const h=location.hash||"";fromPop=true;try{
 }finally{fromPop=false;}}
 let lastHref=location.href;const onNav=()=>{if(location.href===lastHref)return;lastHref=location.href;applyHash();};
 window.addEventListener("popstate",onNav);window.addEventListener("hashchange",onNav);
-{const ps=history.pushState.bind(history),rs=history.replaceState.bind(history);history.pushState=(a,b,u)=>{ps(a,b,u);lastHref=location.href;};history.replaceState=(a,b,u)=>{rs(a,b,u);lastHref=location.href;};}
+{const ps=history.pushState.bind(history),rs=history.replaceState.bind(history);const own=()=>{try{if(/^#[ear]=/.test(location.hash))localStorage.setItem("dmvOwnHash",location.hash);}catch(x){}};history.pushState=(a,b,u)=>{ps(a,b,u);lastHref=location.href;own();};history.replaceState=(a,b,u)=>{rs(a,b,u);lastHref=location.href;own();};}
 </script>
 </body>
 </html>
