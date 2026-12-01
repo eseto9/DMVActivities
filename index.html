@@ -193,7 +193,7 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 .restbar{margin:16px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 #calView[hidden],#anyView[hidden],#restView[hidden],#movView[hidden]{display:none!important}
 @media (max-width:640px){#calView{display:flex;flex-direction:column}#calView>.restbar{order:2}#calView>.bigwrap{order:2}#calView>.followend{order:3;align-self:flex-start}#calView>#mapBox{order:1}
-#anyChips,#restChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}#anyChips::-webkit-scrollbar,#restChips::-webkit-scrollbar{display:none}#anyChips>*,#restChips>*{flex:0 0 auto}}
+#anyChips,#restChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}#anyChips::-webkit-scrollbar,#restChips::-webkit-scrollbar{display:none}#anyChips>*,#restChips>*{flex:0 0 auto}#anyChips,#restChips{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 .restbar:empty{display:none}
 .tnfollow:hover b{text-decoration-thickness:2px}
 .tnfollow:focus-visible{outline:2px solid var(--blossom);outline-offset:2px;border-radius:4px}
@@ -222,7 +222,7 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 .tnpanel{margin-top:12px}
 .shared{margin:20px 0 0}
 .sharednote{margin:6px 0 0;font-size:.8rem;color:var(--muted)}
-.shared .tnpanel{margin-top:0}
+.shared .tnpanel{margin-top:0;max-width:820px}
 .tncard.active{border-color:var(--ink)}
 .tnclose{position:absolute;top:10px;left:10px;z-index:3;width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:0;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(6px);box-shadow:0 1px 3px rgba(0,0,0,.15);color:var(--ink);cursor:pointer}
 .tnclose .ico{width:16px;height:16px}
@@ -246,6 +246,7 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 .howpick p{margin:6px 0 0;max-width:34em;line-height:1.5}
 .cal-head h2 small.checked{margin-top:4px;font-size:.78rem;color:var(--muted);white-space:normal;line-height:1.35}
 .cal-head>div:first-child{min-width:0;flex:1 1 auto}
+@media (max-width:560px){.cal-head{flex-wrap:wrap;row-gap:10px}.cal-head>div:first-child{flex:1 1 100%}.cal-head .nav{margin-left:auto}}
 .cal{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;margin-top:32px;box-shadow:var(--shadow)}
 .banner{display:none}
 .thumb{width:64px;height:64px;border-radius:12px;overflow:hidden;margin-bottom:8px;position:relative;background:var(--chip)}
@@ -316,7 +317,9 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 @media (max-width:560px){
  .strip{display:flex;overflow-x:auto;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;gap:8px;scrollbar-width:none;margin:0 -12px;padding:12px 12px 4px;scroll-padding-left:12px}
  .strip::-webkit-scrollbar{display:none}
- .day.sday{flex:0 0 calc((100% - 24px)/4.3);scroll-snap-align:start;min-height:122px}
+ .day.sday{flex:0 0 calc((100% - 32px)/5.25);scroll-snap-align:start;min-height:118px;padding-left:2px;padding-right:2px}
+ .sday .temps{font-size:.72rem;gap:3px}.sday .cnt{font-size:.68rem}
+ .strip{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
  .sday .dn{font-size:1.75rem}.sday .rain{font-size:.72rem}}
 @media (prefers-reduced-motion:no-preference){.cal{transition:opacity .2s}}
 .wxsvg .spin{transform-box:fill-box;transform-origin:center;animation:wxspin 14s linear infinite}
@@ -399,6 +402,12 @@ h2.sec{text-wrap:balance;font-family:var(--display);font-weight:700;font-size:1.
 @media (hover:hover) and (pointer:fine) and (min-width:561px){.bignav{display:flex}#bigs{scrollbar-width:none}#bigs::-webkit-scrollbar{display:none}}
 .rlink{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.9rem;color:var(--muted)}
 .rlink button{font:inherit;font-weight:600;color:var(--blossom);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.rfold{margin:22px 0 0;border-top:1px solid var(--line);padding-top:6px}
+.rfold summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 0;font-family:var(--display);font-weight:700;font-size:1.2rem;letter-spacing:-.02em}
+.rfold summary::-webkit-details-marker{display:none}
+.rfold summary::after{content:"Show";margin-left:auto;font-family:var(--sans);font-size:.84rem;font-weight:600;color:var(--blossom)}
+.rfold[open] summary::after{content:"Hide"}
+.rfold summary:focus-visible{outline:2px solid var(--blossom);outline-offset:2px;border-radius:6px}
 .secnote{margin:-6px 0 12px;font-size:.86rem;color:var(--muted)}
 .secn{font-family:var(--sans);font-size:.76rem;font-weight:600;color:var(--muted);background:var(--chip);border-radius:999px;padding:2px 9px;vertical-align:middle;margin-left:6px}
 .status{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:24px 0 14px;min-height:1.4em;color:var(--muted);font-size:.9rem;max-width:62em}
@@ -505,8 +514,8 @@ a.txt .ico{width:1.25em;height:1.25em}
 .pairc span{display:flex;flex-direction:column;min-width:0;line-height:1.3}
 .pairc b{font-size:.88rem;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pairc small{font-size:.76rem;color:var(--muted);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pairc em{font-style:normal;font-size:.74rem;font-weight:600;color:var(--blossom)}
-.pairc em.dist{color:var(--muted);font-weight:500}
+.pairc em{font-style:normal;font-size:.8rem;font-weight:600;color:var(--blossom)}
+.pairc em.dist{color:var(--ink);font-weight:500}
 .pairc em.last{color:var(--warn)}
 #backEvt{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;max-width:calc(100% - 32px);display:flex;align-items:center;gap:8px;
   font:inherit;font-size:.9rem;color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:12px 20px;cursor:pointer;box-shadow:var(--shadow-lg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1460,7 +1469,7 @@ const MOVIES=[
  {id:"mv-werwulf",t:"Werwulf",date:"2026-12-25",genre:"Horror",rating:"",n:"Robert Eggers’ Christmas Day werewolf film; good for a darker night out, and a fit for the AFI Silver.",u:"https://www.fandango.com",img:"https://upload.wikimedia.org/wikipedia/en/7/73/Werwulf_poster.jpg",leaves:"2027-02-05",leavesNote:"typical 6-week run; no digital date announced"},
  {id:"mv-bloodbone",t:"Children of Blood and Bone",date:"2027-01-15",genre:"Fantasy",rating:"",n:"The best-selling West African-inspired fantasy, with an IMAX release.",u:"https://www.fandango.com",img:"https://upload.wikimedia.org/wikipedia/en/8/8a/Children_of_Blood_and_Bone_%28film%29_poster.jpg",leaves:"2027-03-12",leavesNote:"typical 8-week run; no digital date announced"},
  {id:"mv-thomascrown",t:"The Thomas Crown Affair",date:"2027-03-05",genre:"Heist romance",rating:"",n:"Stylish remake built for a date night.",u:"https://www.fandango.com",img:"https://upload.wikimedia.org/wikipedia/en/1/16/The_Thomas_Crown_Affair_2027_poster.jpg",leaves:"2027-04-16",leavesNote:"typical 6-week run; no digital date announced"},
- {id:"mv-godzilla",t:"Godzilla x Kong: Supernova",date:"2027-03-26",genre:"Monster action",rating:"",n:"The next MonsterVerse spectacle.",u:"https://www.fandango.com",img:"https://upload.wikimedia.org/wikipedia/en/f/f8/Godzilla_X_Kong_Supernova_logo.png",leaves:"2027-05-21",leavesNote:"typical 8-week run; no poster released yet, logo shown"},
+ {id:"mv-godzilla",t:"Godzilla x Kong: Supernova",date:"2027-03-26",genre:"Monster action",rating:"",n:"The next MonsterVerse spectacle.",u:"https://www.fandango.com",img:"",leaves:"2027-05-21",leavesNote:"typical 8-week run; no poster released yet, logo shown"},
 ];
 
 const SCENES = {
@@ -1962,7 +1971,7 @@ function tile(o){
     <div class="topen" role="button" tabindex="0" data-open="${o.id}" aria-expanded="${openId===o.id}" aria-label="${esc(o.t)}, show details">
       ${thumb({img:o.img,c:o.c||"culture",id:o.id,ifocus:o.ifocus,fit:o.fit,hiRes:open})}
       <span class="tbody"><span class="t4">${esc(o.t)}</span>${o.town||o.w?`<span class="where">${o.town?PIN:""}<span>${esc(o.town||o.w)}</span></span>`:""}
-        <span class="tmeta">${o.badge||""}${o.crowd&&o.id!=="cheapmovietue"?`<span class="crowd" title="${o.crowdT||"Estimated people going"}">${fmtCrowd(o.crowd)} people expected</span>`:""}${o.time?`<span class="time">${esc(o.time)}</span>`:""}${o.price!==undefined?`<span class="price${o.priceCls||""}"${o.price.length>16?` title="${esc(o.price)}"`:""}><span class="pshort">${esc(shortPrice(o.price))}</span><span class="pfull">${esc(o.price)}</span></span>`:""}</span>
+        <span class="tmeta">${o.badge||""}${o.crowd&&o.id!=="cheapmovietue"?`<span class="crowd" title="${o.crowdT||"Estimated people going"}">${fmtCrowd(o.crowd)} people expected</span>`:""}${o.time?`<span class="time">${esc(o.time)}</span>`:""}${o.price!==undefined?`<span class="price${o.priceCls||""}"${/est/.test(o.priceCls||"")?` title="Estimated: the venue hasn’t posted this date’s price yet"`:o.price.length>16?` title="${esc(o.price)}"`:""}><span class="pshort">${esc(shortPrice(o.price))}</span><span class="pfull">${esc(o.price)}</span></span>`:""}</span>
       </span>
     </div>
     ${o.heart===false?"":`<button class="save" data-id="${o.id}"${o.day?` data-day="${o.day}"`:""}${o.multi?' data-multi="1"':""} aria-pressed="${on}" aria-label="${on?"Unheart":"Heart"} ${esc(o.t)}">${on?HEART_F:HEART_O}</button>`}
@@ -2283,7 +2292,10 @@ function renderRest(){
   const linkBar=rqLink&&rq?`<div class="rlink">Showing one restaurant from a shared link. <button type="button" data-rx="clear">See all ${RESTAURANTS.filter(areaOk).length} restaurants</button></div>`:"";
   const notConfirmed=sec("Opening date not confirmed yet",stale,"The last date we heard has passed. We'll move these up once a new date is announced.");
   const justOpened=sec("Opened in the last 2 weeks",fresh2)+sec("Opened earlier this season",freshOld);
-  if(rcat==="all"){el.innerHTML=linkBar+sec("Opened in the last 2 weeks",fresh2)+sec("Opening soon",soon)+sec("Closing soon: last chance",closing)+sec("Opened earlier this season",freshOld)+sec("Recently closed",closed)+notConfirmed;return;}
+  const fold=(title,arr,note)=>arr.length?`<details class="rfold"><summary><span class="rft">${title}</span> <span class="secn">${arr.length}</span></summary>${sec(title,arr,note).replace(/^<h2 class="sec">[\s\S]*?<\/h2>/,"")}</details>`:"";
+  const wk7=iso(addD(TODAY,7)),shownTop=soon.filter(r=>r.date&&r.date<=wk7).length>=2?soon.filter(r=>r.date&&r.date<=wk7).slice(0,3).map(r=>r.id):[];
+  const soonRest=soon.filter(r=>!shownTop.includes(r.id));
+  if(rcat==="all"){el.innerHTML=linkBar+sec("Opened in the last 2 weeks",fresh2)+sec("Opening soon",soonRest,shownTop.length?`Plus the ${shownTop.length} opening this week, shown at the top.`:"")+sec("Closing soon: last chance",closing)+fold("Opened earlier this season",freshOld)+fold("Recently closed",closed)+fold("Opening date not confirmed yet",stale,"The last date we heard has passed. We'll move these up once a new date is announced.");return;}
   el.innerHTML=(rcat==="soon"?sec("Opening soon",soon)+notConfirmed:"")+(rcat==="new"?justOpened:"")+(rcat==="closing"?sec("Closing soon: last chance",closing)+sec("Recently closed",closed):"");
 }
 document.getElementById("restLists").addEventListener("click",e=>{const b=e.target.closest("[data-rx],[data-rq]");if(!b)return;const qi=document.getElementById("restQ");restLim={};
@@ -2291,7 +2303,7 @@ document.getElementById("restLists").addEventListener("click",e=>{const b=e.targ
   else if(b.dataset.rx==="areas"){area="all";try{localStorage.setItem("dmvArea",area);}catch(x){}renderAreas();render();}
   else if(b.dataset.rq){rq=b.dataset.rq;qi.value=b.dataset.rl;}
   qi.dispatchEvent(new Event("rsync"));renderRest();});
-function renderAny(){const l=ANYTIME.filter(it=>areaOk(it)).filter(it=>(acat==="all"||it.c===acat)&&(!anyFree||/^free/i.test(it.p))).sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||((b.crowd||0)-(a.crowd||0)));document.getElementById("anyList").innerHTML=l.length?l.map(anyCard).join(""):`<div class="emptymonth">Nothing in this category.</div>`;}
+function renderAny(){const l=ANYTIME.filter(it=>areaOk(it)).filter(it=>(acat==="all"||it.c===acat)&&(!anyFree||/^free/i.test(it.p))).sort((a,b)=>(saved.has(b.id)-saved.has(a.id))||((b.crowd||0)-(a.crowd||0)));document.getElementById("anyList").innerHTML=l.length?l.map(anyCard).join(""):`<div class="emptymonth">${EMPTY_CAL}Nothing here for this area and filter yet.<div class="racts" style="justify-content:center;margin-top:12px"><button class="more" style="margin:0" data-anyreset="1">Show all places</button></div></div>`;}
 const fmtM=n=>n>=1e9?"$"+(n/1e9).toFixed(2)+"B":n>=1e6?"$"+(n/1e6).toFixed(n>=1e8?0:1)+"M":"$"+Math.round(n/1e3)+"K";
 const boLine=b=>[b.wk!=null?fmtM(b.wk)+" "+(b.lbl||"weekend"):"",b.tot!=null?fmtM(b.tot)+" total":""].filter(Boolean).join(" · ");
 function renderMovies(){const el=document.getElementById("movRow");if(!el)return;const today=iso(TODAY);const l=MOVIES.map((m,i)=>({...m,id:"mv"+i,i})).sort((a,b)=>(a.date>today)-(b.date>today)||(a.date>today?a.date.localeCompare(b.date):((a.bo&&a.bo.rank||99)-(b.bo&&b.bo.rank||99))||a.i-b.i));
@@ -2325,8 +2337,9 @@ document.addEventListener("click",e=>{const b=e.target.closest(".pairc");if(!b)r
 document.getElementById("list").addEventListener("click",e=>{const b=e.target.closest(".more[data-cal]");if(!b)return;calLim.n+=12;render();});
 document.getElementById("restLists").addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;const k=b.dataset.sec;restLim[k]=(restLim[k]||(rcat==="all"&&innerWidth<=640?4:RBATCH))+RBATCH;renderRest();});
 document.getElementById("restChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;restLim={};rcat=b.dataset.c;document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));renderRest();});
+document.getElementById("anyList").addEventListener("click",e=>{if(!e.target.closest("[data-anyreset]"))return;acat="all";anyFree=false;document.getElementById("anyFree")?.setAttribute("aria-pressed","false");document.querySelectorAll("#anyChips button[data-c]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));if(area!=="all"){area="all";try{localStorage.setItem("dmvArea",area);}catch(x){}renderAreas();render();}renderAny();});
 document.getElementById("anyChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="anyFree"){anyFree=!anyFree;b.setAttribute("aria-pressed",String(anyFree));renderAny();return;}acat=b.dataset.c;document.querySelectorAll("#anyChips button[data-c]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===acat));renderAny();});
-document.getElementById("anyChips").insertAdjacentHTML("beforeend",`<button class="freet" id="anyFree" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Free only</button>`);
+document.getElementById("anyChips").insertAdjacentHTML("afterbegin",`<button class="freet" id="anyFree" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Free only</button>`);
 function placeAreas(v){heroFor(v);const host={calView:"heroFilt",anyView:"anyChips",restView:"heroFilt"}[v],a=document.getElementById("areas");a.hidden=!host;if(host)document.getElementById(host).prepend(a);const f=document.getElementById("freeTgl");if(f)f.hidden=v!=="calView";}
 document.querySelector(".views").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(backTo&&!backBtn.hidden&&b.dataset.v!=="restView"&&e.isTrusted){backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");}if(e.isTrusted&&sharedOpen){sharedOpen=null;renderShared();history.replaceState(null,"",location.pathname+location.search);}document.documentElement.dataset.view=b.dataset.v;placeAreas(b.dataset.v);document.querySelectorAll(".views button").forEach(x=>{x.setAttribute("aria-pressed",x===b);document.getElementById(x.dataset.v).hidden=x!==b;});renderVisible();if(e.isTrusted&&!backTo)window.scrollTo({top:0});});
 function renderAreas(){const sel=document.getElementById("areaSel");sel.innerHTML=AREAS.map(([k,l])=>`<option value="${k}"${k===area?" selected":""}>${l}</option>`).join("");document.getElementById("areas").classList.toggle("on",area!=="all");}
