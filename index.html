@@ -219,6 +219,7 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 .tnl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tncard{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;min-width:0;transition:box-shadow .2s,transform .2s}
 .tncard:hover{box-shadow:var(--shadow-lg)}
+.secnote,.pairsub,.sharednote,.tabnote{text-wrap:pretty}
 .msub small{display:block;font-family:var(--sans);font-size:.84rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:8px}
 .msub small.checked{margin-top:4px;font-size:.78rem}
 .savedb{display:inline-block;font-size:.74rem;font-weight:600;color:var(--heart);background:color-mix(in srgb,var(--heart) 12%,transparent);border-radius:999px;padding:2px 9px}
@@ -683,7 +684,7 @@ body.hasback .wrap{padding-bottom:110px}
   <header class="hero">
     <div class="skyline" id="skyline" aria-hidden="true"></div>
         <div class="hero-top"><div class="hero-copy"><h1>What should we do <em>tonight?</em></h1>
-    <p class="lede"><b class="ledebrand">DMV Tonight.</b> Hand-picked things to do around the DMV, with real times and prices.</p>
+    <p class="lede"><b class="ledebrand">DMV Tonight.</b> Everything going on around the DMV, with real times and prices.</p>
     </div><div class="heroart" id="heroArt"></div></div>
     <section class="shared" id="shared" aria-label="Shared with you" hidden></section>
     <div class="herofilt" id="heroFilt"></div>
