@@ -64,6 +64,8 @@ The Restaurants tab lists new places in two groups: **Opening soon** (with the e
 
 It doesn't lean on The MoCo Show alone: it also checks liquor-license hearing agendas (they list new restaurants weeks early), shopping-center and chain "coming soon" pages, DC, Northern Virginia, Baltimore, Annapolis and Frederick outlets, and Reddit, and it opens blocked sites in a real browser. It includes every restaurant, chains and counter-service spots too; only breweries, wineries and bars stay out. It also tracks closings: places announcing a last day show under "Closing soon: last chance", and places that closed in the last ~45 days show under "Recently closed".
 
+**Every week: check "Opening date not confirmed yet".** The site automatically moves an "Opening soon" place into this group at the bottom of the Restaurants tab when its expected date has passed (for example "Expected November" on Dec 1, or a sort date earlier than today). Each weekly update looks up every place in that group and does one of three things: gives it a new date (it moves back up), marks it opened (it moves to Just opened), or removes it if the plan was dropped. The goal is for this group to be empty after each update.
+
 ### Eventbrite sweep
 Eventbrite's search pages get swept for food festivals, festivals, fairs, markets and food tours in DC, Baltimore, Fairfax, Arlington, Alexandria, Columbia, Rockville, Sterling and National Harbor. Each event page is then checked for exact time, price and sold-out status.
 
