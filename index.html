@@ -2491,6 +2491,14 @@ function endedToday(it){const tk=iso(TODAY);if(!it.days.includes(tk))return fals
 let calQ="";const qHay=it=>[it.t,it.n,it.w,townOf(it),(CATS.find(c=>c[0]===it.c)||[])[1],priceStr(it)].join(" ").toLowerCase();
 let wkHi=null,tnMode="tonight";try{if(localStorage.getItem("dmvTnMode")==="weekend")tnMode="weekend";}catch(x){}
 const tnScore=(it,k)=>{let s=Math.log10((it.crowd||0)+10)-(it.img?0:1)-(it.fit==="contain"?.8:0)-(it.days.length>=10?.6:0);if(it.days.length===1)s+=.9;else if(it.days[it.days.length-1]===k)s+=.7;if(it.so)s+=.4;if(it.big)s+=.6;if(it.out&&wetDay(k))s-=1.5;if(it.est)s-=.3;return s;};
+// Weekend top picks: best events across Fri-Sun, spread over the days. Each pick already taken from a day
+// costs that day's next candidate WK_SPREAD points, so one day only sweeps when its events are clearly better.
+const WK_SPREAD=0.6;
+function weekendTop(on,wk,n=3){const C=[];for(const d of wk)for(const it of on(d))C.push({it,k:d,s:tnScore(it,d)});
+  const out=[],used=new Set(),per={};
+  while(out.length<n){let best=null,bv=-1e9;for(const c of C){if(used.has(c.it.id))continue;const v=c.s-WK_SPREAD*(per[c.k]||0);if(v>bv){bv=v;best=c;}}
+    if(!best)break;out.push(best);used.add(best.it.id);per[best.k]=(per[best.k]||0)+1;}
+  return out;}
 function weekendKeys(){const dow=TODAY.getDay(),off=dow===0?0:dow===6?-1:5-dow;const fri=addD(TODAY,off);return [0,1,2].map(i=>addD(fri,i)).filter(d=>d>=TODAY).map(iso);}
 function restLine(){const t=iso(TODAY),cut=iso(addD(TODAY,-14)),soon=iso(addD(TODAY,7));
   const rs=RESTAURANTS.filter(r=>areaOk(r)&&r.date&&(r.status==="new"||r.status==="dated"));
@@ -2536,9 +2544,7 @@ const HS={sig:"",i:0,list:[],t:0,paused:0,mode:null,tx:null};const HS_MS=6000;
 const HS_STAR='<svg viewBox="0 0 24 24" fill="#D2AE6E" stroke="#946F31" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
 function hsPicks(on){const late=new Date().getHours()>=21;let tk=iso(TODAY),tl="Tonight",L=late?[]:on(tk);if(!L.length){tk=iso(addD(TODAY,1));tl="Tomorrow";L=on(tk);}
   const T=L.map(it=>({it,k:tk,s:tnScore(it,tk),g:"t",gl:tl})).sort((a,b)=>b.s-a.s).slice(0,3);
-  const seen=new Map(),wk=weekendKeys();
-  for(const d of wk)for(const it of on(d)){const s=tnScore(it,d),o=seen.get(it.id);if(!o||s>o.s)seen.set(it.id,{it,k:d,s,g:"w"});}
-  const W=[...seen.values()].sort((a,b)=>b.s-a.s).slice(0,3);return {list:T.concat(W),wk};}
+  const wk=weekendKeys(),W=weekendTop(on,wk).map(x=>({...x,g:"w"}));return {list:T.concat(W),wk};}
 function hsFit(img){const sl=img.closest(".hs-slide"),box=document.getElementById("hShow");if(!sl||!box||sl.classList.contains("whole")||!img.naturalWidth)return;const b=box.getBoundingClientRect();if(!b.width||!b.height)return;const ar=img.naturalWidth/img.naturalHeight,fr=b.width/b.height;if(Math.max(ar/fr,fr/ar)>1.5)sl.classList.add("whole","shape");}
 function hsWx(k,day){const w=WX[k];if(!w||w.hi==null)return "";return (day?DOW[P(k).getDay()]+" ":"")+w.hi+"°"+(w.pp>=40?`, ${w.pp}% rain`:"");}
 function hsOne(it,k){const r=timeRange(timeStr(it,k)),night=!r||r.s>=16;if(it.days.length===1)return night?"One night only":"One day only";if(it.days[it.days.length-1]===k)return "Last day";return "";}
@@ -2578,9 +2584,7 @@ function renderTonight(){const el=document.getElementById("tonight");if(!el)retu
   const pickDay=false;{const em=document.querySelector(".hero h1 em");if(em&&curView==="calView")em.textContent=pickDay?"on "+P(selKey).toLocaleDateString("en-US",{weekday:"long"})+"?":"tonight?";}if(pickDay){k=selKey;lab=DOW[P(k).getDay()]+" "+MS[P(k).getMonth()]+" "+P(k).getDate();why="";l=on(k);}
   else if(!l.length){k=iso(addD(TODAY,1));lab="Tomorrow";why=late?" · tonight is winding down":" · nothing confirmed tonight";l=on(k);}
   const wk=weekendKeys();let top,head,sub,all;
-  if(tnMode==="weekend"){const seen=new Map();
-    for(const d of wk)for(const it of on(d)){const s=tnScore(it,d);const o=seen.get(it.id);if(!o||s>o.s)seen.set(it.id,{it,k:d,s});}
-    top=[...seen.values()].sort((a,b)=>b.s-a.s).slice(0,3);head="This weekend";
+  if(tnMode==="weekend"){top=weekendTop(on,wk);head="This weekend";
     sub=wk.length>1?`${fmtD(wk[0])} – ${fmtD(wk[wk.length-1])}`:fmtD(wk[0]);
     all=`<button class="tnall" type="button" data-k="${wk[0]}" data-wk="1">See the weekend in the calendar</button>`;}
   else{top=l.map(it=>({it,k,s:tnScore(it,k)})).sort((a,b)=>b.s-a.s).slice(0,3);head=lab;sub=fmtD(k)+why;
