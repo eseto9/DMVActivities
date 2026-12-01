@@ -141,6 +141,64 @@ body{overflow-x:clip}
 .lede{margin:0;font-size:clamp(1rem,2vw,1.1rem);line-height:1.6;color:var(--muted);max-width:40em;text-wrap:pretty}
 .ledebrand{display:none;font-weight:600;color:var(--ink)}
 @media (max-width:640px){.hero{padding:16px 0 4px}.ledebrand{display:inline}.herofilt{margin-top:12px!important}}
+/* ---- split hero (Calendar tab only; other tabs keep the classic hero) ---- */
+.hdraw{display:none}.hshow[hidden]{display:none}
+.hero.split{padding:14px 0 6px}
+.hero.split .skyline,.hero.split .heroart{display:none}
+.hero.split .hpanel{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.hero.split .hsplit{display:flex;flex-wrap:wrap-reverse}
+.hero.split .hleft{flex:1 1 420px;min-width:0;position:relative;overflow:hidden;min-height:230px;display:flex;align-items:center;padding:26px clamp(22px,3.5vw,44px)}
+.hero.split .hdraw{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;--dl:color-mix(in srgb,var(--muted) 34%,var(--surface));--dd:color-mix(in srgb,var(--muted) 22%,var(--surface))}
+.hdraw .hg{fill:none;stroke:color-mix(in srgb,var(--line) 45%,var(--surface));stroke-width:1}
+.hdraw .hl{fill:none;stroke:var(--dl);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+.hdraw .hd{fill:none;stroke:var(--dd);stroke-width:1}
+.hdraw .ht{fill:var(--dd);font:10px var(--sans);letter-spacing:1px}
+.hero.split .hero-top{position:relative;width:100%}
+.hero.split h1{font-size:clamp(2.1rem,4.2vw,3.3rem)}
+.hero.split .hero-copy h1{margin-bottom:10px}
+.hero.split .lede{max-width:26em}
+.hero.split .tonight{margin:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--surface));padding:14px clamp(14px,2.4vw,24px) 6px}
+.hero.split .tnh{justify-content:space-between}
+.tnhead{display:flex;flex-direction:column;gap:1px}.tnhead .tndate{margin-left:0}
+.hero.split .herofilt:not(:empty){padding:0 clamp(14px,2.4vw,24px) 12px}
+.hero.split .shared:not([hidden]){padding:14px clamp(14px,2.4vw,24px);border-top:1px solid var(--line)}
+.hshow{flex:1 1 440px;min-width:0;position:relative;min-height:262px;overflow:hidden;background:#1D2125;touch-action:pan-y;outline:none}
+.hshow:focus-visible{box-shadow:inset 0 0 0 3px var(--badge-gold)}
+.hs-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.hs-slide.on{opacity:1}
+.hs-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs-slide .hs-blur{filter:blur(24px) brightness(.72);transform:scale(1.15)}
+.hs-slide .hs-fg{transition:transform 7s ease}
+.hs-slide.on .hs-fg{transform:scale(1.06)}
+.hs-slide.whole .hs-fg{object-fit:contain;padding:52px 0 100px;box-sizing:border-box}
+.hs-slide.whole.on .hs-fg{transform:scale(1.02)}
+.hs-badges{position:absolute;left:14px;top:14px;right:14px;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hs-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 9px;border-radius:999px;background:#fff;color:#1D2125;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.hs-badge svg{width:15px;height:15px;flex:none}
+.hs-badge .wx{font-weight:600;letter-spacing:0;text-transform:none;color:#3F6283}
+.hs-when{padding:6px 11px;border-radius:999px;background:rgba(20,24,28,.6);color:#fff;font-size:.76rem;font-weight:600}
+.hs-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:40px 16px 14px;display:flex;align-items:flex-end;gap:10px;background:linear-gradient(to top,rgba(14,20,22,.88),rgba(14,20,22,0))}
+.hs-link{flex:1;min-width:0;color:#fff;text-decoration:none}
+.hs-link:hover .hs-t,.hs-link:focus-visible .hs-t{text-decoration:underline;text-underline-offset:3px}
+.hs-link:focus-visible{outline:2px solid var(--badge-gold);outline-offset:3px;border-radius:6px}
+.hs-k{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#EDCB82}
+.hs-one{padding:2px 8px;border-radius:999px;background:#E07A6C;color:#1D2125;letter-spacing:0;text-transform:none;font-weight:800}
+.hs-t{display:block;margin-top:5px;font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.12;color:#fff;text-wrap:balance}
+.hs-m{display:block;margin-top:3px;font-size:.88rem;color:#E4ECE8}
+.hshow .save.hs-heart{flex:none;width:46px;height:46px;background:#fff;color:#B5473A;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.hshow .save.hs-heart .ico{width:21px;height:21px}
+.hs-ring{flex:none;position:relative;width:52px;height:52px;border:0;padding:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:700;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.hs-ring:focus-visible{outline:2px solid var(--badge-gold);outline-offset:2px}
+.hs-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.hs-ring .tr{fill:none;stroke:rgba(255,255,255,.28);stroke-width:2.5}
+.hs-ring .arc{fill:none;stroke:#EDCB82;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:113.1;stroke-dashoffset:113.1}
+.hs-ring.run .arc{animation:hsRing var(--hs-dur,6s) linear forwards}
+.hshow.paused .hs-ring .arc{animation-play-state:paused}
+.hs-ring.still .arc{stroke-dashoffset:0}
+@keyframes hsRing{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.hs-slide{transition:opacity .2s}.hs-slide .hs-fg,.hs-slide.on .hs-fg{transition:none;transform:none}}
+body.nomotion .hs-slide{transition:none}body.nomotion .hs-slide .hs-fg{transition:none;transform:none}
+@media (max-width:700px){.hero.split{padding-top:8px}.hero.split .hleft{min-height:0;padding:18px 18px 16px;flex-basis:100%}.hshow{min-height:235px;flex-basis:100%}.hs-t{font-size:1.1rem}.hs-cap{padding:36px 12px 12px}.hs-badges{left:10px;top:10px}.hero.split #tonight .tnl{margin:0 -14px;padding:0 14px 6px}}
 /* ---- motion & delight ---- */
 @keyframes swapIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .swapin{animation:swapIn 220ms var(--ease-out) both}
@@ -806,12 +864,15 @@ body.hasback .wrap{padding-bottom:110px}
   </div>
   <header class="hero">
     <div class="skyline" id="skyline" aria-hidden="true"></div>
+    <div class="hpanel"><div class="hsplit"><div class="hleft"><svg class="hdraw" viewBox="0 0 640 520" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs><pattern id="hdGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" class="hg"/></pattern></defs><rect width="640" height="520" fill="url(#hdGrid)"/><g class="hl"><path d="M0 470H640"/><path d="M300 470V392H560V470M292 392H568M300 384H560"/><path d="M314 392V470M334 392V470M354 392V470M374 392V470M394 392V470M414 392V470M434 392V470M454 392V470M474 392V470M494 392V470M514 392V470M534 392V470M548 392V470"/><path d="M392 384L430 356L468 384"/><path d="M386 356H474V318H386Z"/><path d="M392 356V318M404 356V318M416 356V318M428 356V318M440 356V318M452 356V318M464 356V318"/><path d="M380 318H480M386 318C386 258 410 226 430 226C450 226 474 258 474 318"/><path d="M396 318C396 270 414 244 430 244M464 318C464 270 446 244 430 244"/><path d="M424 226V206H436V226M430 206V190"/><path d="M600 470L606 196L612 188L618 196L624 470Z"/><path d="M24 470V360L74 326L124 360V470M124 470V372L170 340L216 372V470"/><path d="M40 380H58V404H40ZM90 380H108V404H90ZM40 418H58V442H40ZM90 418H108V442H90ZM140 388H156V410H140ZM182 388H198V410H182Z"/><path d="M64 470V430H84V470M160 470V428H180V470M56 470L60 462H88L92 470"/></g><g class="hd"><path d="M300 494H560M300 488V500M560 488V500"/><path d="M584 196V470M578 196H590M578 470H590"/><circle cx="430" cy="290" r="92" stroke-dasharray="3 5"/><path d="M430 180V400M320 290H540" stroke-dasharray="2 6"/></g><g class="ht"><text x="408" y="512">EAST FRONT</text><text x="570" y="340" transform="rotate(-90 570 340)">555 FT</text><text x="44" y="494">ROWHOUSE · ELEV.</text></g></svg>
         <div class="hero-top"><div class="hero-copy"><h1>What should we do <em>tonight?</em></h1>
     <p class="lede"><b class="ledebrand">DMV Tonight.</b> Everything going on around the DMV, with real times and prices.</p>
     </div><div class="heroart" id="heroArt"></div></div>
+    </div><section class="hshow" id="hShow" aria-roledescription="carousel" aria-label="Top picks for tonight and this weekend" tabindex="0" hidden></section></div>
     <section class="shared" id="shared" aria-label="Shared with you" hidden></section>
     <div class="herofilt" id="heroFilt"></div>
     <section class="tonight" id="tonight" aria-label="Top picks" hidden></section>
+    </div>
   </header>
   <div class="areas" id="areas"><label for="areaSel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></label><select id="areaSel" aria-label="Filter by area"></select></div>
   <section id="calView">
@@ -2443,7 +2504,7 @@ const HERO={calView:["What should we do ","tonight?","Everything going on around
   movView:["What should we watch ","tonight?","What's in theaters now and what's opening soon."],
   savedView:["Your ","saved plans","Everything you saved, soonest first. It stays on this device."]};
 let curView="calView",tnRMode="new";try{const m=localStorage.getItem("dmvTnRest");if(m==="soon"||m==="closing")tnRMode=m;}catch(x){}
-function heroFor(v){const was=curView;curView=HERO[v]?v:"calView";const h=HERO[curView],h1=document.querySelector(".hero h1"),ld=document.querySelector(".hero .lede");
+function heroFor(v){const was=curView;curView=HERO[v]?v:"calView";{const hr=document.querySelector(".hero");if(hr)hr.classList.toggle("split",curView==="calView");if(curView!=="calView"){const hs=document.getElementById("hShow");if(hs){hs.hidden=true;hs.innerHTML="";}HS.sig="";HS.list=[];clearTimeout(HS.t);}}const h=HERO[curView],h1=document.querySelector(".hero h1"),ld=document.querySelector(".hero .lede");
   if(h1)h1.innerHTML=`${h[0]}<em>${h[1]}</em>`;if(ld)ld.innerHTML=`<b class="ledebrand">DMV Tonight.</b> ${esc(h[2])}`;if(typeof window.heroArtSet==="function")window.heroArtSet(curView==="restView"?FOOD_ART:HERO_ART);renderTonight();if(was!==curView)swapIn([h1,ld,document.getElementById("tonight")],40);if(typeof window.skylineFit==="function")window.skylineFit();}
 function renderRestPicks(el){
   const b2=iso(addD(TODAY,-14)),B=restBuckets(RESTAURANTS.filter(r=>areaOk(r)));
@@ -2465,6 +2526,44 @@ function celebrateSave(id,label){document.querySelectorAll(".save[aria-pressed=\
 function tnPanel(ids){if(!tnOpen||!ids.includes(tnOpen.id)){tnOpen=null;return "";}
   if(tnOpen.kind==="e"){const it=ITEMS.find(x=>x.id===tnOpen.id);if(!it)return "";card(it,{day:tnOpen.k});}else{const r=RESTAURANTS.find(x=>x.id===tnOpen.id);if(!r)return "";restCard(r);}
   return `<div class="dpanel tnpanel${tnOpen.fresh&&!motionOff()?" enter":""}"><button class="tnclose" type="button" aria-label="Close details">${X_ICO}</button>${tile({...TILES[tnOpen.id],forceOpen:true})}</div>`;}
+// ---- split hero slideshow: tonight's top picks, then this weekend's (filled from ITEMS every day) ----
+const HS={sig:"",i:0,list:[],t:0,paused:0,mode:null,tx:null};const HS_MS=6000;
+const HS_STAR='<svg viewBox="0 0 24 24" fill="#D2AE6E" stroke="#946F31" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+function hsPicks(on){const late=new Date().getHours()>=21;let tk=iso(TODAY),tl="Tonight",L=late?[]:on(tk);if(!L.length){tk=iso(addD(TODAY,1));tl="Tomorrow";L=on(tk);}
+  const T=L.filter(it=>it.img).map(it=>({it,k:tk,s:tnScore(it,tk),g:"t",gl:tl})).sort((a,b)=>b.s-a.s).slice(0,4);
+  const ids=new Set(T.map(x=>x.it.id)),seen=new Map(),wk=weekendKeys().filter(d=>d!==tk);
+  for(const d of wk)for(const it of on(d)){if(!it.img||ids.has(it.id))continue;const s=tnScore(it,d),o=seen.get(it.id);if(!o||s>o.s)seen.set(it.id,{it,k:d,s,g:"w"});}
+  const W=[...seen.values()].sort((a,b)=>b.s-a.s).slice(0,4);return {list:T.concat(W),wk};}
+function hsWx(k,day){const w=WX[k];if(!w||w.hi==null)return "";return (day?DOW[P(k).getDay()]+" ":"")+w.hi+"°"+(w.pp>=40?`, ${w.pp}% rain`:"");}
+function hsOne(it,k){const r=timeRange(timeStr(it,k)),night=!r||r.s>=16;if(it.days.length===1)return night?"One night only":"One day only";if(it.days[it.days.length-1]===k)return "Last day";return "";}
+function hsSaved(x){return saved.has(x.it.id)||saved.has(x.it.id+"@"+x.k);}
+function hsCap(){const el=document.getElementById("hShow"),L=HS.list,x=L[HS.i];if(!el||!x)return;const it=x.it,k=x.k,inG=L.filter(y=>y.g===x.g),gi=inG.indexOf(x)+1;
+  const head=x.g==="w"?"This weekend’s top picks":x.gl==="Tonight"?"Tonight’s top picks":"Tomorrow’s top picks";
+  const wx=hsWx(k,x.g==="w"),when=x.g==="w"?(HS.wk.length>1?`${fmtD(HS.wk[0])} – ${fmtD(HS.wk[HS.wk.length-1])}`:fmtD(k)):fmtD(k);
+  const one=hsOne(it,k),on=hsSaved(x),price=shortPrice((it.est?"Est. ":"")+priceStr(it,k));
+  el.querySelector(".hs-badges").innerHTML=`<span class="hs-badge">${HS_STAR}${head}${wx?` <span class="wx">· ${esc(wx)}</span>`:""}</span><span class="hs-when">${esc(when)} · ${gi} of ${inG.length}</span>`;
+  el.querySelector(".hs-cap").innerHTML=`<a class="hs-link" href="#e=${encodeURIComponent(it.id)}&amp;d=${k}" aria-live="polite"><span class="hs-k">${esc(x.g==="w"?fmtD(k):x.gl)}${one?`<span class="hs-one">${one}</span>`:""}</span><span class="hs-t">${esc(it.t)}</span><span class="hs-m">${esc(townOf(it))} · ${esc(timeStr(it,k))} · <b>${esc(price)}</b></span></a><button class="save hs-heart" type="button" data-id="${it.id}" data-day="${k}"${it.days.length>1?' data-multi="1"':""} aria-pressed="${on}" aria-label="${on?"Remove from saved:":"Save"} ${esc(it.t)}">${on?HEART_F:HEART_O}</button><button class="hs-ring" type="button" aria-label="Next pick"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="tr" cx="22" cy="22" r="18"/><circle class="arc" cx="22" cy="22" r="18"/></svg><span>${HS.i+1}/${L.length}</span></button>`;
+  const ring=el.querySelector(".hs-ring");ring.style.setProperty("--hs-dur",HS_MS+"ms");if(motionOK()&&L.length>1)ring.classList.add("run");else ring.classList.add("still");}
+function hsGo(i){const el=document.getElementById("hShow");if(!el||!HS.list.length)return;HS.i=(i+HS.list.length)%HS.list.length;el.querySelectorAll(".hs-slide").forEach((s,n)=>{s.classList.toggle("on",n===HS.i);s.setAttribute("aria-hidden",n===HS.i?"false":"true");});hsCap();hsTimer();}
+function hsTimer(){clearTimeout(HS.t);if(!motionOK()||HS.list.length<2||HS.paused||document.hidden)return;HS.t=setTimeout(()=>hsGo(HS.i+1),HS_MS);}
+function hsPause(on){HS.paused=Math.max(0,HS.paused+(on?1:-1));const el=document.getElementById("hShow");if(el)el.classList.toggle("paused",!!HS.paused);if(HS.paused)clearTimeout(HS.t);else{const r=el&&el.querySelector(".hs-ring");if(r&&r.classList.contains("run")){r.classList.remove("run");void r.offsetWidth;r.classList.add("run");}hsTimer();}}
+function heroShow(on){const el=document.getElementById("hShow");if(!el)return;const {list,wk}=hsPicks(on);HS.wk=wk;
+  const sig=list.map(x=>x.it.id+"@"+x.k).join("|");
+  if(!list.length){el.hidden=true;el.innerHTML="";HS.sig="";HS.list=[];clearTimeout(HS.t);return;}
+  if(sig!==HS.sig){const cur=HS.list[HS.i];HS.sig=sig;HS.list=list;let ni=cur?list.findIndex(x=>x.it.id===cur.it.id&&x.k===cur.k):-1;HS.i=ni<0?0:ni;
+    el.innerHTML=list.map((x,n)=>{const it=x.it,src=imgSized(it.img,960),whole=it.fit==="contain",pos=it.ifocus==="right"?"right center":it.ifocus==="left"?"left center":it.ifocus==="top"?"center top":"center";
+      return `<div class="hs-slide${whole?" whole":""}${n===HS.i?" on":""}" aria-hidden="${n===HS.i?"false":"true"}"><img class="hs-blur" src="${esc(src)}" alt="" loading="${n<2?"eager":"lazy"}" decoding="async" referrerpolicy="no-referrer"><img class="hs-fg" src="${esc(src)}"${src!==it.img?` data-orig="${esc(it.img)}"`:""} alt="${esc(it.t)}" loading="${n<2?"eager":"lazy"}"${n===0?' fetchpriority="high"':""} decoding="async" referrerpolicy="no-referrer" style="object-position:${pos}" onerror="imgErr(this)"></div>`;}).join("")+`<div class="hs-badges"></div><div class="hs-cap"></div>`;
+    el.hidden=false;hsCap();hsTimer();}
+  else{const h=el.querySelector(".hs-heart"),x=HS.list[HS.i];if(h&&x){const o=hsSaved(x);if(h.getAttribute("aria-pressed")!==String(o)){h.setAttribute("aria-pressed",o);h.setAttribute("aria-label",(o?"Remove from saved: ":"Save ")+x.it.t);h.innerHTML=o?HEART_F:HEART_O;}}}
+  if(HS.mode!==null&&HS.mode!==tnMode){const gi=HS.list.findIndex(x=>x.g===(tnMode==="weekend"?"w":"t"));if(gi>=0&&gi!==HS.i)hsGo(gi);}HS.mode=tnMode;}
+(()=>{const el=document.getElementById("hShow");if(!el)return;
+  el.addEventListener("mouseenter",()=>hsPause(1));el.addEventListener("mouseleave",()=>hsPause(0));
+  el.addEventListener("focusin",e=>{if(!el.contains(e.relatedTarget))hsPause(1);});el.addEventListener("focusout",e=>{if(!el.contains(e.relatedTarget))hsPause(0);});
+  el.addEventListener("click",e=>{if(e.target.closest(".hs-ring"))hsGo(HS.i+1);});
+  el.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();hsGo(HS.i+1);}else if(e.key==="ArrowLeft"){e.preventDefault();hsGo(HS.i-1);}});
+  el.addEventListener("touchstart",e=>{HS.tx=e.touches[0]?e.touches[0].clientX:null;},{passive:true});
+  el.addEventListener("touchend",e=>{const t=e.changedTouches[0];if(HS.tx==null||!t)return;const dx=t.clientX-HS.tx;HS.tx=null;if(Math.abs(dx)>40)hsGo(HS.i+(dx<0?1:-1));},{passive:true});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeout(HS.t);else hsTimer();});})();
 function renderTonight(){const el=document.getElementById("tonight");if(!el)return;
   if(curView==="restView"){renderRestPicks(el);return;}
   if(curView!=="calView"){el.hidden=true;el.innerHTML="";return;}
@@ -2478,14 +2577,16 @@ function renderTonight(){const el=document.getElementById("tonight");if(!el)retu
     top=[...seen.values()].sort((a,b)=>b.s-a.s).slice(0,3);head="This weekend";
     sub=wk.length>1?`${fmtD(wk[0])} – ${fmtD(wk[wk.length-1])}`:fmtD(wk[0]);
     all=`<button class="tnall" type="button" data-k="${wk[0]}" data-wk="1">See the weekend in the calendar</button>`;}
-  else{top=l.map(it=>({it,k,s:tnScore(it,k)})).sort((a,b)=>b.s-a.s).slice(0,3);head=lab;sub=pickDay?"Top picks":fmtD(k)+why;
+  else{top=l.map(it=>({it,k,s:tnScore(it,k)})).sort((a,b)=>b.s-a.s).slice(0,3);head=lab;sub=fmtD(k)+why;
     all=top.length?`<button class="tnall" type="button" data-k="${k}">${lab==="Tonight"?"See everything today":lab==="Tomorrow"?"See everything tomorrow":"See everything on "+lab}</button>`:"";}
   TN_IDS=new Set(top.map(x=>x.it.id));el.hidden=false;el.setAttribute("aria-label",head+" picks");
   const seg=`<div class="tnseg" role="group" aria-label="Show picks for"><button type="button" data-tn="tonight" aria-pressed="${tnMode!=="weekend"}">${lab}</button><button type="button" data-tn="weekend" aria-pressed="${tnMode==="weekend"}">This weekend</button></div>`;
   const cards=top.length?`<div class="tnl">${top.map(({it,k:d})=>`<button class="tncard" type="button" data-id="${it.id}" data-k="${d}" aria-label="${esc(it.t)}, ${esc(townOf(it))}, ${esc(fmtD(d))} ${esc(timeStr(it,d))}">${thumb({...it,eager:true})}<span class="tnb"><span class="tnt">${esc(it.t)}</span><span class="tnm">${esc(townOf(it))} · ${tnMode==="weekend"?esc(DOW[P(d).getDay()])+" ":""}${esc(timeStr(it,d))}</span><span class="price${it.est?" est":isFree(it)?" free":""}">${esc(shortPrice((it.est?"Est. ":"")+priceStr(it,d)))}</span></span><span class="tnwhy">${esc(it.why?(hookLine(it.why)+(nowNote(it,d)?" "+nowNote(it,d):"")):whyLine(it,d))}</span></button>`).join("")}</div>`
     :`<p class="tnnone">${EMPTY_CAL}Nothing confirmed for ${tnMode==="weekend"?"this weekend":"tonight or tomorrow"}${area!=="all"?" in this area":""}${freeOnly?" for free":""} yet. Pick a day below or try the Places tab.</p>`;
   document.querySelectorAll("#strip .sday").forEach(t=>t.classList.toggle("inpick",tnMode==="weekend"&&wk.includes(t.dataset.k)));
-  el.innerHTML=`<div class="tnh">${seg}<span class="tndate">${esc(sub)}</span></div>${cards}${tnPanel(top.map(x=>x.it.id))}<div class="tnfoot">${all}</div>`;if(tnOpen){tnOpen.fresh=false;el.querySelector(`.tncard[data-id="${tnOpen.id}"]`)?.classList.add("active");}}
+  const ttl=tnMode==="weekend"?"This weekend’s top picks":lab==="Tonight"?"Tonight’s top picks":lab==="Tomorrow"?"Tomorrow’s top picks":"Top picks for "+lab;
+  el.innerHTML=`<div class="tnh"><div class="tnhead"><h2 class="tnlabel">${esc(ttl)}</h2><span class="tndate">${esc(sub)}</span></div>${seg}</div>${cards}${tnPanel(top.map(x=>x.it.id))}<div class="tnfoot">${all}</div>`;if(tnOpen){tnOpen.fresh=false;el.querySelector(`.tncard[data-id="${tnOpen.id}"]`)?.classList.add("active");}
+  heroShow(on);}
 const CHECKED_ON=(()=>{const f=document.querySelector('.fnote[data-for="calView"]');const m=f&&f.textContent.match(/Checked ([A-Z][a-z]+) (\d+)/);return m?m[1].slice(0,3)+" "+m[2]:"";})();
 const calLim={k:"",n:12},seasonLim={n:12},bandLim={};let seasonOpen=false,when="any",sortMode="best",areaEvery=false,booted=false,fromPop=false;const whenOk=(it,k)=>{if(when==="any")return true;const r=timeRange(timeStr(it,k));if(!r)return false;return when==="day"?r.s<17:r.s>=17;};
 function render(){
