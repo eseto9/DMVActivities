@@ -134,13 +134,25 @@ footer{display:flex;flex-direction:column;align-items:flex-start}
 .tnnone{margin:0;font-size:.92rem;color:var(--muted)}
 .checked{margin:10px 0 0;font-size:.86rem;font-weight:500;color:var(--muted)}
 .checked b{font-weight:600;color:var(--ink)}
-.tnfollow{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 0;font-size:.86rem;font-weight:500;color:var(--muted);text-decoration:none}
+.tnfollow{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:6px 0;font-size:.86rem;font-weight:500;color:var(--muted);text-decoration:none}
 .tnfollow .ico{width:18px;height:18px;color:var(--blossom)}
 .tnfollow b{font-weight:600;color:var(--blossom);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .tnfollow:hover b{text-decoration-thickness:2px}
 .tnfollow:focus-visible{outline:2px solid var(--blossom);outline-offset:2px;border-radius:4px}
 .tnall{font:inherit;font-size:.86rem;font-weight:600;color:var(--blossom);background:none;border:0;padding:12px 0;margin:-12px 0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .tnall:hover{text-decoration-thickness:2px}
+.tnseg{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--chip);margin-left:auto}
+.tnseg button{font:inherit;font-size:.84rem;font-weight:500;border:0;background:transparent;color:color-mix(in srgb,var(--muted) 78%,var(--ink));border-radius:8px;padding:7px 14px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
+.tnseg button:hover{color:var(--ink)}
+.tnseg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+.tnseg button:focus-visible{outline:2px solid var(--blossom);outline-offset:1px}
+.tnfoot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;margin-top:12px}
+.tnrest{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.86rem;font-weight:500;color:var(--ink);background:none;border:0;padding:10px 0;margin:-6px 0;cursor:pointer;text-align:left}
+.tnrest .ico{width:18px;height:18px;flex:0 0 auto;color:var(--blossom)}
+.tnrest b{font-weight:600}
+.tnrest u{color:var(--blossom);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}
+.tnrest:hover u{text-decoration-thickness:2px}
+.tnrest:focus-visible{outline:2px solid var(--blossom);outline-offset:2px;border-radius:4px}
 .tnall:focus-visible{outline:2px solid var(--blossom);outline-offset:2px;border-radius:4px}
 .tnl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tncard{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;min-width:0;transition:box-shadow .2s,transform .2s}
@@ -150,7 +162,7 @@ footer{display:flex;flex-direction:column;align-items:flex-start}
 .tnb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
 .tnt{font-weight:600;font-size:.95rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tnm{max-width:100%;font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:420px){.tnh h2 span{display:block;margin:6px 0 0;vertical-align:0}}
+@media (max-width:420px){.tnh h2 span{display:block;margin:6px 0 0;vertical-align:0}.tnseg{margin-left:0}.tnfoot{gap:2px 20px}}
 @media (max-width:760px){.tonight{margin-top:18px}.tnl{grid-template-columns:1fr;gap:8px}.tncard{padding:8px}.tncard .thumb{width:62px;height:62px}}
 
 /* ---- week calendar ---- */
@@ -485,7 +497,7 @@ body.hasback .wrap{padding-bottom:110px}
   </div>
   <header class="hero">
         <div class="hero-top"><div class="hero-copy"><h1>What should we do <em>tonight?</em></h1>
-    <p class="lede">Hand-picked things to do in DC, Maryland and Virginia, with real times, real prices and the forecast.</p>
+    <p class="lede">Hand-picked things to do around the DMV, with real times and prices.</p>
     <p class="checked" id="heroChecked"><b>DMV Tonight</b> · checked by hand every week</p></div><div class="heroart" id="heroArt"></div></div>
     <section class="tonight" id="tonight" aria-label="Top picks" hidden></section>
     <a class="tnfollow" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>New picks every day on Instagram: <b>@dmvactivitiestonight</b></span></a>
@@ -1837,16 +1849,36 @@ function card(it,ctx){
   return tile({ifocus:it.ifocus,share:`e=${it.id}&d=${k}`,pair:{town:townOf(it),areas:areasOf(it),day:k,ll:it.ll},id:it.id,day:k,multi:it.days.length>1,badge,sms:1,sdate,stime:timeStr(it,k),sprice:(it.est?"About ":"")+priceStr(it,k),snote:it.n,on:ctx.day?savedOn(it,ctx.day):savedAnyOf(it,ds),c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:ctx.all?totalPpl(it):it.crowd,crowdT:ctx.all&&ds.length>1?"Estimated people in total across all dates":"",time:timeStr(it,k),hours:it.tfull||(typeof it.time=="string"?"":timeStr(it)),price:(it.est?"Est. ":"")+priceStr(it,k),priceCls:it.est?" est":isFree(it)?" free":"",estNote:it.est,when,note:it.n,u:it.u,src:it.s,srcPre:it.est?"Date and time via":"Confirmed via"});
 }
 {const d=new Date(document.lastModified),h=document.getElementById("heroChecked");if(h&&!isNaN(d))h.innerHTML="<b>DMV Tonight</b> · checked by hand every week · updated "+esc(fmtD(iso(d)));}
+let tnMode="tonight";try{if(localStorage.getItem("dmvTnMode")==="weekend")tnMode="weekend";}catch(x){}
+const tnScore=(it,k)=>{let s=Math.log10((it.crowd||0)+10);if(it.days.length===1)s+=.9;else if(it.days[it.days.length-1]===k)s+=.7;if(it.so)s+=.4;if(it.big)s+=.6;if(it.out&&wetDay(k))s-=1.5;if(it.est)s-=.3;if(savedOn(it,k))s+=5;return s;};
+function weekendKeys(){const dow=TODAY.getDay(),off=dow===0?0:dow===6?-1:5-dow;const fri=addD(TODAY,off);return [0,1,2].map(i=>addD(fri,i)).filter(d=>d>=TODAY).map(iso);}
+function restLine(){const t=iso(TODAY),cut=iso(addD(TODAY,-14)),soon=iso(addD(TODAY,7));
+  const rs=RESTAURANTS.filter(r=>areaOk(r)&&r.date&&(r.status==="new"||r.status==="dated"));
+  const opened=rs.filter(r=>r.date<=t&&r.date>=cut).sort((a,b)=>b.date.localeCompare(a.date));
+  const coming=rs.filter(r=>r.status==="dated"&&r.date>t&&r.date<=soon);
+  const ico='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.2-3.5 3.6-3.5 7v3H17"/></svg>';
+  if(opened.length){const r=opened[0],more=opened.length-1+coming.length;
+    return `<button class="tnrest" type="button">${ico}<span>Just opened: <b>${esc(r.name)}</b>, ${esc(townOf(r))}${more?` · <u>${more} more new or opening soon</u>`:` · <u>See restaurants</u>`}</span></button>`;}
+  if(coming.length){const r=coming.sort((a,b)=>a.date.localeCompare(b.date))[0];
+    return `<button class="tnrest" type="button">${ico}<span>Opening ${esc(DOW[P(r.date).getDay()])}: <b>${esc(r.name)}</b>, ${esc(townOf(r))} · <u>${coming.length>1?coming.length-1+" more this week":"See restaurants"}</u></span></button>`;}
+  return "";}
 function renderTonight(){const el=document.getElementById("tonight");if(!el)return;
   const on=d=>ITEMS.filter(it=>areaOk(it)&&it.days.includes(d)&&it.id!=="cheapmovietue");
   const late=new Date().getHours()>=21;let k=iso(TODAY),lab="Tonight",why="",l=late?[]:on(k);
   if(!l.length){k=iso(addD(TODAY,1));lab="Tomorrow";why=late?" · tonight is winding down":" · nothing confirmed tonight";l=on(k);}
+  const wk=weekendKeys();let top,head,sub,all;
+  if(tnMode==="weekend"){const seen=new Map();
+    for(const d of wk)for(const it of on(d)){const s=tnScore(it,d);const o=seen.get(it.id);if(!o||s>o.s)seen.set(it.id,{it,k:d,s});}
+    top=[...seen.values()].sort((a,b)=>b.s-a.s).slice(0,3);head="This weekend";
+    sub=wk.length>1?`${fmtD(wk[0])} – ${fmtD(wk[wk.length-1])}`:fmtD(wk[0]);
+    all=`<button class="tnall" type="button" data-k="${wk[0]}" data-wk="1">See the weekend in the calendar</button>`;}
+  else{top=l.map(it=>({it,k,s:tnScore(it,k)})).sort((a,b)=>b.s-a.s).slice(0,3);head=lab;sub=fmtD(k)+why;
+    all=top.length?`<button class="tnall" type="button" data-k="${k}">See everything ${lab==="Tonight"?"today":"tomorrow"}</button>`:"";}
   el.hidden=false;
-  if(!l.length){el.innerHTML=`<p class="tnnone">Nothing confirmed for tonight or tomorrow${area!=="all"?" in this area":""} yet. Pick a day below or try the Any day tab.</p>`;return;}
-  const sc=it=>{let s=Math.log10((it.crowd||0)+10);if(it.days.length===1)s+=.9;else if(it.days[it.days.length-1]===k)s+=.7;if(it.so)s+=.4;if(it.big)s+=.6;if(it.out&&wetDay(k))s-=1.5;if(it.est)s-=.3;if(savedOn(it,k))s+=5;return s;};
-  const top=l.map(it=>({it,s:sc(it)})).sort((a,b)=>b.s-a.s).slice(0,3);
-  el.hidden=false;
-  el.innerHTML=`<div class="tnh"><h2>${lab}<span>${esc(fmtD(k))}${why}</span></h2><button class="tnall" type="button" data-k="${k}">See everything ${lab==="Tonight"?"today":"tomorrow"}</button></div><div class="tnl">${top.map(({it})=>`<button class="tncard" type="button" data-id="${it.id}" data-k="${k}">${thumb(it)}<span class="tnb"><span class="tnt">${esc(it.t)}</span><span class="tnm">${esc(townOf(it))} · ${esc(timeStr(it,k))}</span><span class="price${it.est?" est":isFree(it)?" free":""}">${esc((it.est?"Est. ":"")+priceStr(it,k))}</span></span></button>`).join("")}</div>`;}
+  const seg=`<div class="tnseg" role="group" aria-label="Show picks for"><button type="button" data-tn="tonight" aria-pressed="${tnMode!=="weekend"}">${lab}</button><button type="button" data-tn="weekend" aria-pressed="${tnMode==="weekend"}">This weekend</button></div>`;
+  const cards=top.length?`<div class="tnl">${top.map(({it,k:d})=>`<button class="tncard" type="button" data-id="${it.id}" data-k="${d}">${thumb(it)}<span class="tnb"><span class="tnt">${esc(it.t)}</span><span class="tnm">${esc(townOf(it))} · ${tnMode==="weekend"?esc(DOW[P(d).getDay()])+" ":""}${esc(timeStr(it,d))}</span><span class="price${it.est?" est":isFree(it)?" free":""}">${esc((it.est?"Est. ":"")+priceStr(it,d))}</span></span></button>`).join("")}</div>`
+    :`<p class="tnnone">Nothing confirmed for ${tnMode==="weekend"?"this weekend":"tonight or tomorrow"}${area!=="all"?" in this area":""} yet. Pick a day below or try the Any day tab.</p>`;
+  el.innerHTML=`<div class="tnh"><h2>${head}<span>${esc(sub)}</span></h2>${seg}</div>${cards}<div class="tnfoot">${all}${restLine()}</div>`;}
 function render(){
   const end=addD(start,6),keys=weekKeys(),sm=start.getMonth(),em=end.getMonth();
   document.getElementById("banner").innerHTML=SCENES[seasonOf((selKey&&keys.includes(selKey)?P(selKey):start).getMonth())];
@@ -2023,7 +2055,7 @@ function renderAreas(){const sel=document.getElementById("areaSel");sel.innerHTM
 renderAreas();
 document.getElementById("areaSel").addEventListener("change",e=>{area=e.target.value;restLim={};selKey=null;openId=null;try{localStorage.setItem("dmvArea",area);}catch(x){}renderAreas();render();});
 const openInList=(id,k,keepDay)=>{mapOn=false;if(!keepDay){selKey=k;start=clampStart(P(k));}openId=id;render();setHash();const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center",behavior:"smooth"});};
-document.getElementById("tonight").addEventListener("click",e=>{const c=e.target.closest(".tncard");if(c){openInList(c.dataset.id,c.dataset.k);return;}const a=e.target.closest(".tnall");if(a){selKey=a.dataset.k;start=clampStart(P(selKey));openId=null;mapOn=false;render();setHash();document.getElementById("status").scrollIntoView({behavior:"smooth",block:"start"});}});
+document.getElementById("tonight").addEventListener("click",e=>{const c=e.target.closest(".tncard");if(c){openInList(c.dataset.id,c.dataset.k);return;}const m=e.target.closest("[data-tn]");if(m){tnMode=m.dataset.tn;try{localStorage.setItem("dmvTnMode",tnMode);}catch(x){}renderTonight();return;}if(e.target.closest(".tnrest")){document.getElementById("vRest").click();window.scrollTo({top:0,behavior:"smooth"});return;}const w=e.target.closest(".tnall[data-wk]");if(w){selKey=null;start=clampStart(P(w.dataset.k));openId=null;mapOn=false;render();setHash();document.querySelector(".cal").scrollIntoView({behavior:"smooth",block:"start"});return;}const a=e.target.closest(".tnall");if(a){selKey=a.dataset.k;start=clampStart(P(selKey));openId=null;mapOn=false;render();setHash();document.getElementById("status").scrollIntoView({behavior:"smooth",block:"start"});}});
 document.addEventListener("click",e=>{const b=e.target.closest(".mgo");if(b)openInList(b.dataset.id,b.dataset.k,true);});
 document.getElementById("bigs").addEventListener("click",e=>{const b=e.target.closest(".bigcard");if(!b)return;selKey=b.dataset.k;start=clampStart(P(selKey));openId=b.dataset.id;render();setHash();const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center",behavior:"smooth"});});
 document.getElementById("chips").innerHTML=`<div class="catrow" role="group" aria-label="Type of event">${CATS.map(([k,l,i])=>`<button data-c="${k}" aria-pressed="${k===cat}"><span class="ci" aria-hidden="true">${i}</span>${l}<span class="cn"></span></button>`).join("")}</div><button class="freet" id="freeTgl" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Free only</button>`;
