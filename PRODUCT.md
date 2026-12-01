@@ -1,0 +1,61 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+- **Today:** the owner and the friends, family and dates they send links to. The owner uses the site to decide what to do on a given day.
+- **Next:** the general DMV public, reached through the Instagram account @dmvactivitiestonight. The owner plans to grow this once the site looks good enough to share widely.
+- Visitors use a phone and a laptop about equally. Phone visits often come from an Instagram post or a texted link. Laptop visits are usually for planning ahead.
+
+## Product Purpose
+
+DMV Tonight answers "What should we do tonight?" for Washington DC, Maryland and Virginia. It is a hand-checked calendar of things to do, with real times, real prices and the forecast, plus restaurant openings and closings, any-day ideas and movies.
+
+A visit succeeds when:
+- the visitor finds something worth doing for a chosen day in about a minute;
+- they come back each week or follow the Instagram;
+- they use the Restaurants tab to keep up with openings and closings.
+
+## Positioning
+
+Every listing is checked by hand each week against the venue's own site or booking flow. Each one has a confirmed date, clock time and price ("Free" counts), and nothing is listed as TBA or sold out. The list is curated to one person's taste, not scraped. Each event can suggest a nearby restaurant ("Make it a date"), within about 1.2 miles in DC or about 15 minutes' drive in the suburbs.
+
+## Operating Context
+
+- One static `index.html` (plain HTML/CSS/JS, no build step), hosted on GitHub Pages at https://eseto9.github.io/DMVActivities/ from eseto9/DMVActivities, branch `main`.
+- A weekly scheduled refresh (Wednesdays) re-checks events and adds new ones. A daily 5 PM task builds an Instagram carousel from the site's data, and the owner posts it by hand.
+- Tabs: Calendar, Restaurants, Any day, Movies. The Calendar tab has a week strip that shows weather, a Coming up row of events you shouldn't miss, category chips, a Free toggle, an area filter, Our picks, a List/Map toggle, hearts, and direct links (`#e=`, `#a=`, `#r=`).
+- Content rules: food festivals, fairs, chef events, trivia and game nights, comedy, non-cooking classes, outdoor winter activities, holiday lights, culture, dated volunteer shifts, and Wizards and Capitals home games. Never alcohol-centric events, meditation or wellness, drag, running races, cooking classes, live-music concerts, theatre, or kid-focused events.
+
+## Capabilities and Constraints
+
+- The data shape (`ITEMS`, `ANYTIME`, `RESTAURANTS`, `MOVIES`) is also read by the carousel's `extract.js`. Changes to fields, or to the `persist();render();openFromHash();loadWx();` line, must keep it working.
+- Photos are real photos of the place or event: no Eventbrite art, no logos. Pictures never crop text.
+- The map uses Leaflet 1.9.4 from cdnjs with OpenStreetMap tiles. The forecast comes from Open-Meteo.
+- Changes go public only when the owner says "Push" (the weekly task is the one exception).
+
+## Brand Commitments
+
+- The name is **DMV Tonight**, renamed from "Date nights in the DMV" on Nov 30, 2026. Wording stays audience-neutral: it's for friends, dates and family, not only couples.
+- The brand mark is a calendar page reading "DMV" under a red "TONIGHT" header, defined in `../DMV Tonight social/brand/mark.js`. It's used for the favicon, the apple-touch icon, og.png, the Instagram profile picture and the carousels.
+- Never use obelisks, monuments, domes or crescents in the brand.
+- Voice: plain, direct, local ("What should we do tonight?", "Send a text").
+
+## Evidence on Hand
+
+- Real event, restaurant, any-day and movie data in `index.html`, re-checked weekly.
+- The Instagram account @dmvactivitiestonight, with daily carousels in `../DMV Tonight social/carousel/posts/`.
+- There are no testimonials, visitor numbers or press. Don't invent any.
+
+## Product Principles
+
+1. **Trust beats volume.** A shorter list of confirmed, priced, timed things beats a long list of maybes.
+2. **Answer tonight first.** The fastest path is: open the site, pick a day, see what's worth doing.
+3. **Make the plan whole.** Events link to nearby food and to a text you can send, so a find turns into a plan.
+4. **Local and personal.** The list reflects real taste, not a scraped feed.
+5. **Ready to share before scaling.** It should look good enough that a stranger arriving from Instagram trusts it.

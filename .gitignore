@@ -1,0 +1,11 @@
+# Claude Code local settings (Impeccable design hook lives here)
+.claude/settings.local.json
+
+# impeccable-ignore-start
+**/.impeccable/config.local.json
+**/.impeccable/questions/
+**/.impeccable/mocks/
+**/.impeccable/review/
+**/.impeccable/critique/*
+!**/.impeccable/critique/ignore.md
+# impeccable-ignore-end

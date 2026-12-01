@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T23:45:00-05:00",
+  "title": "Design System: DMV Tonight",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Paper", "tonalRamp": ["#26241F", "#3E3B34", "#5C584F", "#7E796E", "#A39E92", "#C8C3B8", "#E5E1D8", "#F6F4EF"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "tonalRamp": ["#0E1012", "#1D2125", "#33383D", "#4C5157", "#6A6E73", "#8C9095", "#B4B7BA", "#E0E2E3"] },
+      "rock-creek-green": { "role": "primary", "displayName": "Rock Creek Green", "tonalRamp": ["#142824", "#1F3F39", "#2E5B53", "#467A70", "#6A9A8F", "#8DBDB1", "#BCD6CF", "#E4ECE8"] },
+      "harvest-gold": { "role": "secondary", "displayName": "Harvest Gold", "tonalRamp": ["#3A2B12", "#5A431D", "#7A5B28", "#946F31", "#B38D4E", "#D2AE6E", "#E6D2AB", "#F4EDDF"] },
+      "heart-red": { "role": "tertiary", "displayName": "Heart Red", "tonalRamp": ["#3D1611", "#5E211A", "#862F25", "#B5473A", "#CC6457", "#E07A6C", "#EDB3AB", "#F8E3E0"] },
+      "rain-blue": { "role": "tertiary", "displayName": "Rain Blue", "tonalRamp": ["#15212D", "#203345", "#2E4862", "#3F6283", "#5F82A4", "#9DBBDA", "#C6D7E8", "#E6ECF2"] },
+      "warn-red": { "role": "tertiary", "displayName": "Warn Red", "tonalRamp": ["#341510", "#521F18", "#742B21", "#9A3F30", "#BD5E4E", "#EBA597", "#F0CFC7", "#F5E6E2"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The hero question only, with one italic green word." },
+      "headline": { "displayName": "Headline", "purpose": "Month and section titles in the calendar head." },
+      "title": { "displayName": "Title", "purpose": "Panel titles such as Make it a date." },
+      "body": { "displayName": "Body", "purpose": "All reading text; ledes capped at 36em." },
+      "label": { "displayName": "Label", "purpose": "Uppercase tracked dates and small markers." }
+    },
+    "shadows": [
+      { "name": "ambient", "value": "0 1px 2px rgba(20,24,28,.04),0 6px 20px -10px rgba(20,24,28,.12)", "purpose": "Subtle resting lift." },
+      { "name": "lifted", "value": "0 2px 4px rgba(20,24,28,.04),0 18px 40px -18px rgba(20,24,28,.22)", "purpose": "Card hover, paired with a 2px rise." }
+    ],
+    "motion": [
+      { "name": "quick", "value": ".15s", "purpose": "Color and border changes on controls." },
+      { "name": "lift", "value": ".2s", "purpose": "Card hover rise and shadow." },
+      { "name": "ease-out-soft", "value": "cubic-bezier(.2,.8,.2,1)", "purpose": "Hero art item entrances." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "360px" },
+      { "name": "sm", "value": "560px" },
+      { "name": "phone", "value": "640px" },
+      { "name": "md", "value": "760px" },
+      { "name": "desktop", "value": "900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Category filters above the event list; selected inverts to ink.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">Food</button><button class=\"ds-chip ds-chip-free\" aria-pressed=\"true\">Free</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;flex-wrap:wrap}.ds-chip{font:500 .85rem Inter,system-ui,sans-serif;border:1px solid var(--line,#E5E1D8);background:var(--surface,#fff);color:var(--ink,#1D2125);border-radius:999px;padding:7px 14px;cursor:pointer;transition:border-color .15s,background .15s,color .15s}.ds-chip:hover{border-color:color-mix(in srgb,var(--ink,#1D2125) 30%,var(--line,#E5E1D8))}.ds-chip:focus-visible{outline:2px solid var(--blossom,#2E5B53);outline-offset:2px}.ds-chip[aria-pressed=\"true\"]{background:var(--ink,#1D2125);border-color:var(--ink,#1D2125);color:var(--bg,#F6F4EF)}.ds-chip-free[aria-pressed=\"true\"]{background:var(--surface,#fff);border-color:var(--blossom,#2E5B53);color:var(--blossom,#2E5B53)}"
+    },
+    {
+      "name": "Tab Switcher",
+      "kind": "nav",
+      "refersTo": "tab-switcher",
+      "description": "Segmented control for Calendar, Restaurants, Any day, Movies.",
+      "html": "<div class=\"ds-views\"><button aria-pressed=\"true\">Calendar</button><button aria-pressed=\"false\">Restaurants</button><button aria-pressed=\"false\">Any day</button><button aria-pressed=\"false\">Movies</button></div>",
+      "css": ".ds-views{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--chip,#EFECE5)}.ds-views button{font:500 .88rem Inter,system-ui,sans-serif;border:0;background:transparent;color:var(--muted,#6A6E73);border-radius:8px;padding:7px 16px;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}.ds-views button:hover{color:var(--ink,#1D2125)}.ds-views button:focus-visible{outline:2px solid var(--blossom,#2E5B53);outline-offset:1px}.ds-views button[aria-pressed=\"true\"]{background:var(--surface,#fff);color:var(--ink,#1D2125);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line,#E5E1D8)}"
+    },
+    {
+      "name": "Event Card",
+      "kind": "card",
+      "refersTo": "event-card",
+      "description": "Photo-led event tile with price tag and heart; lifts on hover.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-thumb\"></div><button class=\"ds-save\" aria-label=\"Save\">&#9829;</button><div class=\"ds-body\"><div class=\"ds-date\">Sat Dec 6 &middot; 6 PM</div><h3>Winter Lights Festival</h3><div class=\"ds-meta\"><span class=\"ds-where\">Gaithersburg</span><span class=\"ds-price ds-free\">Free</span></div></div></article>",
+      "css": ".ds-card{position:relative;width:240px;background:var(--surface,#fff);border:1px solid var(--line,#E5E1D8);border-radius:14px;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink,#1D2125);transition:box-shadow .2s,transform .2s}.ds-card:hover{box-shadow:0 2px 4px rgba(20,24,28,.04),0 18px 40px -18px rgba(20,24,28,.22);transform:translateY(-2px)}.ds-thumb{aspect-ratio:3/2;background:linear-gradient(135deg,#467A70,#2E5B53)}.ds-save{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#E5E1D8);background:rgba(255,255,255,.92);color:var(--ink,#1D2125);cursor:pointer}.ds-save:focus-visible{outline:2px solid var(--blossom,#2E5B53);outline-offset:2px}.ds-body{padding:10px 14px 14px}.ds-date{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold,#946F31)}.ds-card h3{margin:4px 0 8px;font-size:1rem;font-weight:600;line-height:1.3}.ds-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}.ds-where{font-size:.8rem;font-weight:500;color:var(--muted,#6A6E73)}.ds-price{font-size:.74rem;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--chip,#EFECE5)}.ds-free{background:var(--blossom-soft,#E4ECE8);color:var(--blossom,#2E5B53);font-weight:600}"
+    },
+    {
+      "name": "Price Tag",
+      "kind": "chip",
+      "refersTo": "price-tag",
+      "description": "Paid, Free and estimated price pills.",
+      "html": "<span class=\"ds-pt\">$25</span> <span class=\"ds-pt ds-pt-free\">Free</span> <span class=\"ds-pt ds-pt-est\">~$18</span>",
+      "css": ".ds-pt{font:500 .74rem Inter,system-ui,sans-serif;padding:2px 8px;border-radius:6px;background:var(--chip,#EFECE5);color:var(--ink,#1D2125)}.ds-pt-free{background:var(--blossom-soft,#E4ECE8);color:var(--blossom,#2E5B53);font-weight:600}.ds-pt-est{background:var(--gold-soft,#F4EDDF);color:var(--gold,#946F31);border:1px dashed color-mix(in srgb,var(--gold,#946F31) 60%,transparent)}"
+    },
+    {
+      "name": "Round Nav Button",
+      "kind": "button",
+      "refersTo": "icon-button-round",
+      "description": "Earlier/later week arrows in the calendar head.",
+      "html": "<button class=\"ds-nav\" aria-label=\"Earlier week\">&lsaquo;</button><button class=\"ds-nav\" aria-label=\"Later week\">&rsaquo;</button>",
+      "css": ".ds-nav{width:38px;height:38px;border-radius:50%;border:1px solid var(--line,#E5E1D8);background:var(--surface,#fff);color:var(--ink,#1D2125);font-size:1.05rem;cursor:pointer;transition:border-color .15s,background .15s;margin-right:6px}.ds-nav:hover{border-color:var(--ink,#1D2125)}.ds-nav:focus-visible{outline:2px solid var(--blossom,#2E5B53);outline-offset:2px}"
+    },
+    {
+      "name": "Restaurant Search",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "Restaurants tab search with icon and live count.",
+      "html": "<label class=\"ds-search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-3.5-3.5\"/></svg><input placeholder=\"Search restaurants\"><span>42 places</span></label>",
+      "css": ".ds-search{position:relative;display:flex;align-items:center;width:340px;color:var(--muted,#6A6E73)}.ds-search svg{position:absolute;left:15px;pointer-events:none}.ds-search input{font:400 .98rem Inter,system-ui,sans-serif;width:100%;padding:12px 100px 12px 42px;border-radius:12px;border:1px solid var(--line,#E5E1D8);background:var(--surface,#fff);color:var(--ink,#1D2125);outline:none;transition:border-color .15s,box-shadow .15s}.ds-search input:focus{border-color:var(--blossom,#2E5B53);box-shadow:0 0 0 3px var(--blossom-soft,#E4ECE8)}.ds-search span{position:absolute;right:16px;font-size:.8rem;font-weight:600;color:var(--blossom,#2E5B53)}"
+    },
+    {
+      "name": "Make It a Date Panel",
+      "kind": "custom",
+      "refersTo": "event-card",
+      "description": "Soft-green panel suggesting nearby restaurants for an event.",
+      "html": "<div class=\"ds-pair\"><div class=\"ds-pairh\">Make it a date</div><button class=\"ds-pairc\"><span class=\"ds-pimg\"></span><span><b>Little Sesame</b><small>Mediterranean &middot; 0.4 mi</small></span></button></div>",
+      "css": ".ds-pair{width:320px;padding:14px;border-radius:12px;background:var(--blossom-soft,#E4ECE8);font-family:Inter,system-ui,sans-serif}.ds-pairh{font-family:'Instrument Serif',Georgia,serif;font-size:1.25rem;line-height:1.1;margin-bottom:10px;color:var(--ink,#1D2125)}.ds-pairc{display:flex;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink,#1D2125);background:var(--surface,#fff);border:1px solid var(--line,#E5E1D8);border-radius:10px;padding:8px;cursor:pointer;transition:border-color .15s}.ds-pairc:hover{border-color:var(--blossom,#2E5B53)}.ds-pairc:focus-visible{outline:2px solid var(--blossom,#2E5B53);outline-offset:2px}.ds-pimg{width:52px;height:52px;border-radius:8px;background:#C8C3B8;flex:0 0 auto}.ds-pairc b{display:block;font-size:.9rem}.ds-pairc small{color:var(--muted,#6A6E73);font-size:.8rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Evening Planner",
+    "overview": "DMV Tonight looks like a calm, well-kept planner for going out. Each listing has been checked by hand, and the page should feel that way: warm paper, quiet lines, and a single deep green that marks what matters. The serif headlines lend a little evening elegance, while the Inter body keeps times, prices and places easy to scan. Photos of real places do the exciting work, so the chrome around them stays quiet.\n\nContent is dense, but the page should never feel crowded. Cards sit in a loose grid with generous gaps. Category, price and status are carried by small soft tags rather than loud color. Light and dark themes are equal citizens, and every token has a dark-mode pair.",
+    "keyCharacteristics": [
+      "Warm off-white paper with white cards in light mode; near-black blue-grey in dark mode.",
+      "One main accent, Rock Creek Green, used for selection, \"Free\" and links into actions.",
+      "Harvest Gold is kept for dates and time-sensitive labels.",
+      "Serif for headings, sans for everything you read or tap.",
+      "Soft, tactile cards with rounded corners that lift slightly on hover.",
+      "Real photos, never cropped through text."
+    ],
+    "rules": [
+      { "name": "The One Green Rule", "body": "Rock Creek Green is the only brand color for interaction. New features reuse it instead of adding a new accent.", "section": "colors" },
+      { "name": "The Meaning-Only Tint Rule", "body": "Gold, red and blue tints each carry a single meaning (time, warning/saved, weather). Don't use them as decoration.", "section": "colors" },
+      { "name": "The Paired Theme Rule", "body": "Every new color ships with a dark-mode value in the same :root block, set under both prefers-color-scheme: dark and [data-theme=\"dark\"].", "section": "colors" },
+      { "name": "The Serif Is for Headings Rule", "body": "Instrument Serif never appears in buttons, tags, metadata or body copy.", "section": "typography" },
+      { "name": "The Lift-on-Touch Rule", "body": "Surfaces rest on borders. A shadow appears only as a response to hover or focus, paired with a 2px rise.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use Rock Creek Green (#2E5B53) as the single interaction accent, with its soft tint for fills.",
+      "Do give every new color a dark-mode pair in both dark-theme blocks.",
+      "Do show real photos at 3:2 that never crop text: fill the frame when the crop is small, otherwise letterbox on a blurred copy.",
+      "Do keep cards at a 14px radius with a 1px Line border, lifting 2px on hover.",
+      "Do use Harvest Gold only for dates and time-sensitive labels."
+    ],
+    "donts": [
+      "Don't use logos or promotional art as card images.",
+      "Don't use obelisks, monuments, domes or crescents in any brand or decorative graphic.",
+      "Don't put Instrument Serif in buttons, tags or body copy.",
+      "Don't add a second interaction accent color."
+    ]
+  }
+}
