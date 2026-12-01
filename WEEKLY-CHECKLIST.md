@@ -118,6 +118,7 @@ Every new event, place and restaurant gets map coordinates from its street addre
 - Every event, place and movie needs a photo, with no Eventbrite flyer images.
 - Wizards and Capitals games use the opponent's team logo.
 - Up to 10 broken images get fixed each week.
+- No image is used for two different events unless they are at the same venue (critique, Dec 1, 2026: a sponsor poster was reused on the wrong parade). Posters, flyers, sponsor art and text-heavy images get replaced.
 - A wide banner photo with a blank side gets `ifocus:"right"` (or "left") so the card shows the photo part.
 
 ## 6. Check, publish and report
