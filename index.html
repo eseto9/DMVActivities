@@ -2511,6 +2511,7 @@ function placeAreas(v){heroFor(v);const host={calView:"heroFilt",anyView:"anyChi
 document.querySelector(".brand").addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();
   sharedOpen=null;tnOpen=null;openId=null;mapOn=false;selKey=null;start=clampStart(TODAY);calQ="";const q=document.getElementById("calQ");if(q)q.value="";
   cat="all";freeOnly=false;document.getElementById("freeTgl")?.setAttribute("aria-pressed","false");document.querySelectorAll("#chips .catrow button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));
+  if(area!=="all"){area="all";restLim={};try{localStorage.setItem("dmvArea",area);}catch(x){}renderAreas();}
   if(backTo){backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");}
   history.replaceState(null,"",location.pathname+location.search);document.getElementById("vCal").click();render();window.scrollTo({top:0,behavior:motionOff()?"auto":"smooth"});});
 document.getElementById("savedBtn").addEventListener("click",()=>{const v=document.getElementById("savedView");if(!v.hidden){document.getElementById("vCal").click();return;}showSaved();});
