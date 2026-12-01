@@ -2471,11 +2471,11 @@ function render(){
   document.getElementById("prevW").disabled=start<=RMIN;
   document.getElementById("nextW").disabled=end>=RMAX;
   const inW=ITEMS.filter(it=>catOk(it)&&it.days.some(k=>keys.includes(k)));
-  {const dk=selKey&&keys.includes(selKey)?[selKey]:keys;const qw=calQ?calQ.toLowerCase().split(/\s+/).filter(Boolean):[];const base=ITEMS.filter(it=>areaOk(it)&&(qw.length||(areaEvery&&area!=="all")||it.days.length<10)&&(!freeOnly||isFree(it))&&(qw.length?upDays(it).length&&qw.every(w=>qHay(it).includes(w)):(areaEvery&&area!=="all")?upDays(it).length>0:it.days.some(k=>dk.includes(k)&&whenOk(it,k))));document.querySelectorAll("#chips .catrow button[data-c]").forEach(b=>{const c=b.dataset.c,n=c==="all"?base.length:base.filter(it=>it.c===c).length;b.querySelector(".cn").textContent=n;b.disabled=false;b.hidden=n===0&&c!=="all"&&c!==cat;});}
+  {const dk=selKey&&keys.includes(selKey)?[selKey]:keys;const qw=calQ?calQ.toLowerCase().split(/\s+/).filter(Boolean):[];const base=ITEMS.filter(it=>areaOk(it)&&(!freeOnly||isFree(it))&&(qw.length?upDays(it).length&&qw.every(w=>qHay(it).includes(w)):(areaEvery&&area!=="all")?upDays(it).length>0:it.days.some(k=>dk.includes(k)&&whenOk(it,k))));document.querySelectorAll("#chips .catrow button[data-c]").forEach(b=>{const c=b.dataset.c,n=c==="all"?base.length:base.filter(it=>it.c===c).length;b.querySelector(".cn").textContent=n;b.disabled=false;b.hidden=n===0&&c!=="all"&&c!==cat;});}
   {const row=document.querySelector("#chips .catrow"),mb=row&&row.querySelector(".cmore");if(row&&mb){const xs=[...row.querySelectorAll("button.xtra")].filter(b=>!b.hidden).length;if(xs<3){row.classList.add("open");mb.hidden=true;}else{mb.hidden=false;}}}
   document.getElementById("total").textContent="";
   const wide=WIDE.matches,skeys=wide?winKeys():keys;
-  const cnt=skeys.map(k=>ITEMS.filter(it=>catOk(it)&&it.days.includes(k)&&it.days.length<10&&whenOk(it,k)).length);
+  const cnt=skeys.map(k=>ITEMS.filter(it=>catOk(it)&&it.days.includes(k)&&whenOk(it,k)).length);
   const stripEl=document.getElementById("strip"),keepX=stripEl.scrollLeft;stripEl.classList.toggle("all",wide);stripEl.classList.toggle("searching",!!calQ);
   stripEl.innerHTML=skeys.map((k,i)=>{const d=P(k),n=cnt[i],w=WX[k];
     const cls=["day","sday"];if(!w)cls.push("nofx");if(+d===+TODAY)cls.push("today");if(d<TODAY)cls.push("past");if(ITEMS.some(it=>it.days.includes(k)&&savedOn(it,k)))cls.push("saved");
