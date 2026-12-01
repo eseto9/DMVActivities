@@ -514,6 +514,15 @@ body.nomotion .thumb img.tfg{transition:none}
 .rsearch input:focus{border-color:var(--blossom);box-shadow:0 0 0 3px var(--blossom-soft)}
 .rsearch .rsi{position:absolute;left:15px;display:flex;color:var(--muted);pointer-events:none}
 .rsearch .rcount{position:absolute;right:16px;font-size:.8rem;font-weight:600;color:var(--blossom);pointer-events:none}
+.rsearch input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.rsearch .qx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:none;align-items:center;justify-content:center;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:999px;padding:0}
+.rsearch .qx span{width:28px;height:28px;border-radius:999px;background:var(--chip);display:flex;align-items:center;justify-content:center}
+.rsearch .qx:hover span,.rsearch .qx:focus-visible span{background:var(--line);color:var(--ink)}
+.rsearch .qx svg{width:16px;height:16px}
+.rsearch.hasq .qx{display:flex}
+.rsearch.hasq input{padding-right:52px}
+.rsearch.hasq.has input{padding-right:150px}
+.rsearch.hasq .rcount{right:52px}
 .rquick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
 .rquick button{font:inherit;font-size:.8rem;font-weight:500;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:5px 11px;cursor:pointer;transition:transform 160ms var(--ease-out)}
 .rquick:not(.all) button:nth-child(n+7):not(.rqmore){display:none}
@@ -806,7 +815,7 @@ body.hasback .wrap{padding-bottom:110px}
     <div class="cal">
       <div class="banner" id="banner" aria-hidden="true"></div>
       <div class="cal-head">
-        <div><h2 id="mTitle"></h2><div class="msub" id="mSub"></div><div class="total" id="total"></div><details class="howpick"><summary>How it works</summary><p>Every event in the DMV we can confirm, checked each week against the venue’s own site with a real date, time and price. The three picks at the top are the day’s standouts. Hearts save events on this device; press / to search.</p><ul class="legend"><li><span class="pickb">Top pick</span> one of the day’s three standouts</li><li><span class="price est">Est.</span> price not published yet; our estimate</li><li><span class="sob">Often sells out</span> book ahead</li><li><span class="price free">Free</span> no ticket needed</li><li><span class="dateb">Sat Dec 5</span> the date, in lists that cover more than one day</li><li><span class="lastb">Last day</span> its final date is within a week</li><li><span class="thrub">Through Jan 3</span> runs until that date</li><li><span class="rainb">Rain likely</span> outdoors with rain in the forecast</li></ul></details></div>
+        <div><h2 id="mTitle"></h2><div class="msub" id="mSub"></div><div class="total" id="total"></div><details class="howpick"><summary>How it works</summary><p>Every event in the DMV we can confirm, checked each week against the venue’s own site with a real date, time and price. The three picks at the top are the day’s standouts. Hearts save events on this device; press / to search.</p><ul class="legend"><li><span class="pickb">Top pick</span> one of the day’s three standouts</li><li><span class="price est">Est.</span> price not published yet; our estimate</li><li><span class="sob">Often sells out</span> book ahead</li><li><span class="price free">Free</span> no ticket needed</li><li><span class="dateb">Sat Dec 5</span> the date, in lists that cover more than one day</li><li><span class="lastb">Last day</span> its final date is within a week</li><li><span class="thrub">Thursdays through Jan 3</span> which days it runs, and its last date</li><li><span class="rainb">Rain likely</span> outdoors with rain in the forecast</li></ul></details></div>
         <div class="nav">
           <button id="prevW" aria-label="Earlier week">‹</button>
           <button id="openCal" class="txt" aria-haspopup="dialog">Month</button>
@@ -2224,6 +2233,10 @@ const areasOf=it=>{const t=townOf(it);if(t==="MD, VA & DC"||t==="Around DC"||t==
 let area="all";try{area=localStorage.getItem("dmvArea")||"all";}catch(e){}
 if(area!=="all")selKey=null;
 const areaOk=it=>area==="all"||(()=>{const a=areasOf(it);return a.includes("*")||a.includes(area);})();
+const thruLabel=(it,last)=>{const t=iso(TODAY),up=it.days.filter(k=>k>=t);const d0=P(up[0]||last),d1=P(last),span=Math.round((d1-d0)/864e5)+1,end=MS[d1.getMonth()]+" "+d1.getDate();
+  const wd=[...new Set(up.map(k=>P(k).getDay()))].sort(),FULL=["Sundays","Mondays","Tuesdays","Wednesdays","Thursdays","Fridays","Saturdays"],SH=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  let w;if(up.length>=span)w="Daily";else if(up.length>=span*.8)w="Most days";else if(wd.length===1){const gaps=up.slice(1).map((k,i)=>Math.round((P(k)-P(up[i]))/864e5)),nth=[...new Set(up.map(k=>Math.ceil(P(k).getDate()/7)))];w=gaps.every(g=>g===7)||up.length<2?FULL[wd[0]]:nth.length===1&&up.length>1?["First","Second","Third","Fourth","Fifth"][nth[0]-1]+" "+FULL[wd[0]]:"Some "+FULL[wd[0]];}else if(wd.join()==="0,6")w="Weekends";else if(wd.length<=3){const o=[...wd].sort((a,b)=>((a+6)%7)-((b+6)%7));w=o.map(x=>SH[x]).join(", ");}else w="Select days";
+  return w+" through "+end;};
 const fmtD=k=>{const d=P(k);return `${DOW[d.getDay()]} ${MS[d.getMonth()]} ${d.getDate()}`;};
 const weekKeys=()=>Array.from({length:7},(_,i)=>iso(addD(start,i)));
 const inWin=it=>{const ks=weekKeys();return it.days.filter(k=>ks.includes(k));};
@@ -2279,8 +2292,8 @@ function card(it,ctx){
   const when=ctx.day?fmtD(k):ctx.all?span:(ds.length>=6?"Every day this week":ds.map(fmtD).join(", "));
   const wet=it.out&&(ctx.day?wetDay(k):ctx.all?wetDay(k):ds.some(wetDay));
   const last=it.days[it.days.length-1],tk=iso(TODAY);
-  const lt=it.days.length===1?(ctx.day?"":(k===tk?"Today only":fmtD(k))):(!ctx.day&&!ds.includes(last))?(()=>{const n=ds.length;return n?fmtD(ds[0])+(n>1?` +${n-1} more`:""):"";})():(ctx.day?k===last:ds.includes(last))?(ctx.day?(k===tk?"Last day: today":"Last day"):(last<=iso(addD(TODAY,7))?"Last day "+fmtD(last):"Through "+fmtD(last))):"";
-  const badge=(ctx.picks&&ctx.picks.has(it.id)?`<span class="pickb" title="One of the day’s three standouts, shown at the top of the page">Top pick</span>`:"")+(ctx.saved?`<span class="savedb">${esc(ctx.saved)}</span>`:"")+(lt?`<span class="${/^(Last day|Today only)/.test(lt)?"lastb":/^Through/.test(lt)?"thrub":"dateb"}" title="${/^Through/.test(lt)?"Runs until this date":it.days.length===1?"Happens on this one date only":"Its final date"}">${lt}</span>`:"")+(wet?`<span class="rainb" title="Outdoors and rain is in the forecast">Rain likely</span>`:"")+(it.so?`<span class="sob" title="Usually sells out; book early">Often sells out</span>`:"");
+  const lt=it.days.length===1?(ctx.day?"":(k===tk?"Today only":fmtD(k))):(!ctx.day&&!ds.includes(last))?(()=>{const n=ds.length;return n?fmtD(ds[0])+(n>1?` +${n-1} more`:""):"";})():(ctx.day?k===last:ds.includes(last))?(ctx.day?(k===tk?"Last day: today":"Last day"):(last<=iso(addD(TODAY,7))?"Last day "+fmtD(last):thruLabel(it,last))):"";
+  const badge=(ctx.picks&&ctx.picks.has(it.id)?`<span class="pickb" title="One of the day’s three standouts, shown at the top of the page">Top pick</span>`:"")+(ctx.saved?`<span class="savedb">${esc(ctx.saved)}</span>`:"")+(lt?`<span class="${/^(Last day|Today only)/.test(lt)?"lastb":/ through /i.test(" "+lt)?"thrub":"dateb"}" title="${/ through /i.test(" "+lt)?"Which days it runs, and its last date":it.days.length===1?"Happens on this one date only":"Its final date"}">${lt}</span>`:"")+(wet?`<span class="rainb" title="Outdoors and rain is in the forecast">Rain likely</span>`:"")+(it.so?`<span class="sob" title="Usually sells out; book early">Often sells out</span>`:"");
   const sdate=ctx.day?fmtD(k):ctx.all?span:(it.days.length>1?(ds.length>=6?"Every day this week":ds.map(fmtD).join(", "))+(it.days.length>ds.length?` (runs ${fmtD(it.days[0])} – ${fmtD(it.days[it.days.length-1])})`:""):fmtD(k));
   return tile({ics:1,pick:(!it.why&&(it.big||TN_IDS.has(it.id)))?pickHtml(it,k):"",ifocus:it.ifocus,fit:it.fit,share:`e=${it.id}&d=${k}`,pair:(r0=>r0&&r0.s<14?null:{town:townOf(it),areas:areasOf(it),day:k,ll:it.ll})(timeRange(timeStr(it,k))),id:it.id,day:k,multi:it.days.length>1,badge,sms:1,sdate,stime:timeStr(it,k),sprice:(it.est?"About ":"")+priceStr(it,k),snote:it.n,on:ctx.day?savedOn(it,ctx.day):savedAnyOf(it,ds),c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:ctx.all?totalPpl(it):it.crowd,crowdT:ctx.all&&ds.length>1?"Estimated people in total across all dates":"",time:timeStr(it,k),hours:normT(it.tfull)||(typeof it.time=="string"?"":timeStr(it)),price:(it.est?"Est. ":"")+priceStr(it,k),priceCls:it.est?" est":isFree(it)?" free":"",priceT:it.est?"Estimated: the venue hasn't published a price yet":"",estNote:it.est,when,note:it.why?whyText(it,k):it.n,u:it.u,src:it.s,srcPre:it.est?"Date and time via":"Confirmed via"});
 }
@@ -2633,6 +2646,10 @@ function applyStateHash(h){const p=new URLSearchParams(h.slice(1));if(![...p.key
   freeOnly=p.get("free")==="1";document.getElementById("freeTgl")?.setAttribute("aria-pressed",String(freeOnly));
   const c=p.get("cat");cat=c&&CATS.some(x=>x[0]===c)?c:"all";document.querySelectorAll("#chips .catrow button[data-c]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cat));
   const wv=p.get("when");when=wv==="eve"?"eve":["day","morn","aft"].includes(wv)?"day":"any";const so=p.get("sort");sortMode=["time","free"].includes(so)?so:"best";mapOn=p.get("map")==="1";openId=null;render();return true;}
+/* ---- a big, easy clear button on each search bar ---- */
+document.querySelectorAll(".rsearch input[type=search]").forEach(inp=>{const w=inp.closest(".rsearch");const b=document.createElement("button");b.type="button";b.className="qx";b.setAttribute("aria-label","Clear search");b.innerHTML='<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>';inp.insertAdjacentElement("afterend",b);
+  const sync=()=>w.classList.toggle("hasq",!!inp.value);inp.addEventListener("input",sync);inp.addEventListener("rsync",sync);new MutationObserver(sync).observe(w,{subtree:true,childList:true});setInterval(()=>{if(w.classList.contains("hasq")!==!!inp.value)sync();},500);sync();
+  b.addEventListener("click",()=>{inp.value="";inp.dispatchEvent(new Event("input",{bubbles:true}));inp.dispatchEvent(new Event("search",{bubbles:true}));sync();inp.focus();});});
 function savedIds(){return new Set([...saved].map(x=>x.split("@")[0]));}
 function updSavedCount(){const ids=savedIds();const n=ITEMS.filter(x=>ids.has(x.id)&&x.days.some(k=>k>=iso(TODAY))).length+ANYTIME.filter(x=>ids.has(x.id)).length+RESTAURANTS.filter(x=>ids.has(x.id)).length;const c=document.getElementById("savedCount");if(c){c.hidden=!n;c.textContent=n;}const b=document.getElementById("savedBtn");if(b)b.setAttribute("aria-label",n?`Saved picks (${n})`:"Saved picks");}
 function renderSaved(){updSavedCount();const el=document.getElementById("savedList"),v=document.getElementById("savedView");if(!el||!v||v.hidden)return;const tk=iso(TODAY);
