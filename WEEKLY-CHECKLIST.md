@@ -124,6 +124,7 @@ Every new event, place and restaurant gets map coordinates from its street addre
 ## 6. Check, publish and report
 - Keep the calendar covering about 4 months ahead and drop past months.
 - Update the "Checked" date in the footer.
+- Add a line to the footer saying how many were added, like "December 3, 2026: 14 new events added." (Calendar) and "… 5 new restaurants added." (Restaurants). A script counts them, and older updates stay listed under "Earlier updates".
 - Check for garbled accents (like "cafÃ©" instead of "café") and fix them.
 - Make sure the page loads with no errors, then commit and push to GitHub. It never force-pushes, and it skips the commit if nothing changed.
 - Report back with:

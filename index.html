@@ -262,6 +262,8 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 .tnfollow:active{transform:scale(.97)}
 .followend{margin:22px 0 4px}
 .fnote{display:none}
+.fupd{font-weight:600;color:var(--ink)}
+.fupdh{display:block;margin-top:6px}.fupdh summary{cursor:pointer;display:inline;text-decoration:underline;text-underline-offset:2px}.fupdh ul{margin:6px 0 0;padding-left:18px}
 :root:not([data-view]) .fnote[data-for="calView"],:root[data-view="calView"] .fnote[data-for="calView"],:root[data-view="restView"] .fnote[data-for="restView"],:root[data-view="anyView"] .fnote[data-for="anyView"],:root[data-view="movView"] .fnote[data-for="movView"]{display:inline}
 :root[data-view="calView"] footer .igfoot,:root:not([data-view]) footer .igfoot{display:none}
 .restbar{margin:16px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
@@ -2639,6 +2641,14 @@ function renderTonight(){const el=document.getElementById("tonight");if(!el)retu
   el.innerHTML=`<div class="tnh"><div class="tnhead"><h2 class="tnlabel">${esc(ttl)}</h2><span class="tndate">${esc(sub)}</span></div>${seg}</div>${cards}${tnPanel(top.map(x=>x.it.id))}<div class="tnfoot">${all}</div>`;if(tnOpen){tnOpen.fresh=false;el.querySelector(`.tncard[data-id="${tnOpen.id}"]`)?.classList.add("active");}
   heroShow("cal",hsPicks(on),tnMode==="weekend"?"w":"t");}
 const CHECKED_ON=(()=>{const f=document.querySelector('.fnote[data-for="calView"]');const m=f&&f.textContent.match(/Checked ([A-Z][a-z]+) (\d+)/);return m?m[1].slice(0,3)+" "+m[2]:"";})();
+// Update log (log_update.py adds today's counts before each commit): shown at the top of the Calendar and Restaurants footnotes
+const UPDATES=[{"d":"2026-12-01","e":108,"r":8},{"d":"2026-11-28","e":0,"r":284},{"d":"2026-11-27","e":20,"r":61},{"d":"2026-11-26","e":266,"r":0},{"d":"2026-11-25","e":180,"r":0},{"d":"2026-11-18","e":12,"r":0},{"d":"2026-11-17","e":32,"r":0},{"d":"2026-11-04","e":3,"r":0}];
+(function(){const long=k=>{const d=P(k);return MN[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();};
+  const put=(view,key,noun)=>{const f=document.querySelector(`.fnote[data-for="${view}"]`);if(!f)return;const L=UPDATES.filter(u=>u[key]>0).sort((a,b)=>b.d.localeCompare(a.d));if(!L.length)return;
+    const line=u=>`${long(u.d)}: ${u[key]} new ${noun}${u[key]===1?"":"s"} added`;
+    f.insertAdjacentHTML("afterbegin",`<span class="fupd">${esc(line(L[0]))}.</span> `);
+    if(L.length>1)f.insertAdjacentHTML("beforeend",` <details class="fupdh"><summary>Earlier updates</summary><ul>${L.slice(1,8).map(u=>`<li>${esc(line(u))}</li>`).join("")}</ul></details>`);};
+  put("calView","e","event");put("restView","r","restaurant");})();
 const calLim={k:"",n:12},seasonLim={n:12},bandLim={};let seasonOpen=false,when="any",sortMode="best",areaEvery=false,booted=false,fromPop=false;const whenOk=(it,k)=>{if(when==="any")return true;const r=timeRange(timeStr(it,k));if(!r)return partGuess(it,k)===when;return when==="day"?r.s<17:r.s>=17;};
 // No clock time to read ("Timed entry", "Dusk-10pm", "All day"): guess daytime or evening from the wording; light shows are evening.
 const partGuess=(it,k)=>{const ts=String(timeStr(it,k)||"");if(/dusk|sunset|sundown|night|evening|after dark|lights? on/i.test(ts))return "eve";if(/all day|daytime|morning|afternoon|brunch|noon|\bam\b|a\.m\./i.test(ts))return "day";if(/light|glow|lantern|illuminat|luminar/i.test(it.t||""))return "eve";return "day";};
