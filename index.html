@@ -377,7 +377,8 @@ a.txt .ico{width:1.25em;height:1.25em}
 .dpanel{grid-column:1/-1;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg)}
 .dpanel .tile{border:0;border-radius:0;box-shadow:none}
 .pair{margin:14px 0 10px;padding:14px;border-radius:12px;background:var(--blossom-soft)}
-.pairh{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.015em;line-height:1.1;margin-bottom:10px}
+.pairh{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.015em;line-height:1.1;margin-bottom:4px}
+.pairsub{margin:0 0 10px;font-size:.84rem;line-height:1.45;color:var(--muted)}
 .pairl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 .pairc{display:flex;gap:10px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;transition:border-color .15s}
 .pairc:hover{border-color:var(--blossom)}
@@ -1839,14 +1840,14 @@ function pairFor(p){
   const near=r=>{if(!isDC&&townOf(r).endsWith(", DC"))return null;if(p.ll&&r.ll){const d=miles(p.ll,r.ll);return d<=maxMi?{d,dc:isDC}:null;}if(isDC)return null;return townOf(r)===p.town?{d:null}:null;};
   const cut=iso(addD(P(p.day),-183));
   return RESTAURANTS.map(r=>{let st=r.status,ok=false,tag="";
-      if(st==="closing"&&(!r.date||r.date>=p.day)){ok=true;tag=r.date?"Last chance: closes "+fmtD(r.date):"Closing soon";}
-      else if((st==="new"||st==="dated")&&r.date&&r.date<=p.day&&r.date>=cut){ok=true;tag="Opened "+fmtD(r.date);}
-      else if(st==="new"&&!r.date){ok=true;tag=r.when||"Just opened";}
+      if(st==="closing"&&(!r.date||r.date>=p.day)){ok=true;tag=r.date?"Last chance: closes "+(k=>MS[P(k).getMonth()]+" "+P(k).getDate())(r.date):"Closing soon";}
+      else if((st==="new"||st==="dated")&&r.date&&r.date<=p.day&&r.date>=cut){ok=true;tag="New: opened "+(k=>MS[P(k).getMonth()]+" "+P(k).getDate())(r.date);}
+      else if(st==="new"&&!r.date){ok=true;tag=r.when?"New: "+r.when.replace(/^./,c=>c.toLowerCase()):"New: just opened";}
       if(!ok||SNACK.test((r.cuisine||"")+" "+r.name))return null;const n=near(r);return n?{r,tag,d:n.d,dc:n.dc}:null;})
     .filter(Boolean).sort((a,b)=>((b.r.status==="closing")-(a.r.status==="closing"))||((a.d??9)-(b.d??9))||(b.r.date||"").localeCompare(a.r.date||"")).slice(0,3);
 }
 function pairHtml(p){const l=pairFor(p);if(!l.length)return "";
-  return `<div class="pair"><div class="pairh">Make a night of it: dinner nearby</div><div class="pairl">${l.map(({r,tag,d,dc})=>`<button class="pairc" data-rname="${esc(r.name)}">${r.img?`<img src="${esc(r.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span><b>${esc(r.name)}</b><small>${esc(r.cuisine||"Restaurant")} · ${esc(townOf(r))}</small><em class="${r.status==="closing"?"last":""}">${d!=null?(dc?(d<0.1?"Steps away":d.toFixed(1)+" mi"):"~"+driveMin(d)+" min drive")+" · ":""}${esc(tag)}</em></span></button>`).join("")}</div></div>`;}
+  return `<div class="pair"><div class="pairh">Make a night of it: dinner nearby</div><p class="pairsub">New restaurants and last chances close to this event. Tap one for hours and details.</p><div class="pairl">${l.map(({r,tag,d,dc})=>{const dist=d!=null?(dc?(d<0.1?"Steps away":d.toFixed(1)+" mi away"):"~"+driveMin(d)+" min drive"):"";return `<button class="pairc" data-rname="${esc(r.name)}" aria-label="${esc(r.name)}, ${esc(r.cuisine||"Restaurant")}, ${esc(townOf(r))}. ${dist?esc(dist)+". ":""}${esc(tag)}. Opens in Restaurants">${r.img?`<img src="${esc(r.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span><b>${esc(r.name)}</b><small>${esc(r.cuisine||"Restaurant")} · ${esc(townOf(r))}</small><em class="${r.status==="closing"?"last":""}">${dist?esc(dist)+" · ":""}${esc(tag)}</em></span></button>`;}).join("")}</div></div>`;}
 function card(it,ctx){
   const ds=ctx.all?upDays(it):inWin(it);const k=ctx.day||ds[0]||it.days[0];
   const span=ds.length>1?`${ds.length} dates, ${fmtD(ds[0])} – ${fmtD(ds[ds.length-1])}`:fmtD(k);
@@ -2051,7 +2052,7 @@ backBtn.addEventListener("click",()=>goBackToEvent(false));
 window.addEventListener("popstate",()=>{if(backTo)goBackToEvent(true);});
 document.addEventListener("click",e=>{const b=e.target.closest(".pairc");if(!b)return;e.preventDefault();e.stopPropagation();
   const qi=document.getElementById("restQ");
-  if(openId&&TILES[openId]){backTo={openId,start:new Date(start),selKey,y:scrollY,rq,rqVal:qi.value};backBtn.innerHTML=`<span aria-hidden="true">←</span> Back to <b>${esc(TILES[openId].t)}</b>`;}rq=b.dataset.rname.toLowerCase();qi.value=b.dataset.rname;rcat="all";restLim={};
+  if(openId&&TILES[openId]){backTo={openId,start:new Date(start),selKey,y:scrollY,rq,rqVal:qi.value};backBtn.innerHTML=`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to <b>${esc(TILES[openId].t)}</b>`;}rq=b.dataset.rname.toLowerCase();qi.value=b.dataset.rname;rcat="all";restLim={};
   document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));
   document.querySelector('.views button[data-v="restView"]').click();renderRest();{const t=document.querySelector("#restLists .tile");(t||document.getElementById("restView")).scrollIntoView({block:t?"center":"start"});}
   if(backTo){backBtn.hidden=false;document.body.classList.add("hasback");try{history.pushState({dmvBack:1},"");}catch(x){}}},true);
