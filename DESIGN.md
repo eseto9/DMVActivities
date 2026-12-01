@@ -242,6 +242,12 @@ Filter chips are full pills, and navigation arrows and the heart button are circ
 ### Activity badge
 - A decorative cycling illustration (Rock Creek Green disc, gold ring) to the right of the headline and intro. Motion is limited to a slow 60 s ring spin and a 6 s cross-fade. It has a pause button on its corner. It is not interactive and never uses off-palette colors.
 
+### Time-of-day sky (signature)
+- A WebGL canvas behind the hero headline: slow drifting clouds tinted by the real hour in DC (pale daylight, peach and lavender around sunset, a pale night tint with a faint mint aurora; deep blue-green in dark mode). Rendered at half resolution, about 30 fps, paused when off-screen, hidden or when Pause animations is on; a still frame under reduce-motion or data saver; a plain gradient where WebGL is missing. It fades out above the filters and never sits behind body text at full strength.
+
+### Motion
+- Tab and picks changes ease in (340 ms, cubic-bezier(.16,1,.3,1), cards staggered 45 ms). Open cards grow in from their row (360 ms). Hearting gives a ring burst and a short "Saved" note. The tapped day's weather icon pops once. Every effect is off with Pause animations or reduce-motion.
+
 ### Make it a date panel (signature)
 - A soft-green panel with a display-face title. Inside are small Surface suggestion cards with a 52px rounded photo, whose border turns green on hover.
 
