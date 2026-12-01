@@ -221,7 +221,7 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 .tncard:hover{box-shadow:var(--shadow-lg)}
 .tncard{flex-wrap:wrap}
 .tnb{flex:1 1 0}
-.tnwhy{flex:1 1 100%;font-size:.8rem;line-height:1.4;color:var(--ink);border-top:1px solid var(--line);padding-top:8px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tnwhy{flex:1 1 100%;font-size:.8rem;line-height:1.4;color:var(--ink);border-top:1px solid var(--line);padding-top:8px;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .tnwhy b{font-weight:600;color:var(--blossom)}
 .bigcard .btip{padding:0 14px;font-size:.76rem;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .bigcard .bwhy{margin-top:2px;padding:0 14px;font-size:.76rem;font-weight:600;color:var(--blossom);line-height:1.35}
@@ -229,8 +229,9 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 .whybox .whyh{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blossom);margin:0 0 4px}
 .whybox p{margin:0 0 8px;font-size:.88rem;line-height:1.45}
 .whybox p:last-child{margin-bottom:0}
-.whybox ul{margin:0;padding-left:18px;font-size:.88rem;line-height:1.45}
+.whybox ul{margin:0 0 8px;padding-left:18px;font-size:.88rem;line-height:1.45}
 .whybox li+li{margin-top:2px}
+.whybox ul:last-child{margin-bottom:0}
 .tnpanel{margin-top:12px}
 .shared{margin:20px 0 0}
 .sharednote{margin:6px 0 0;font-size:.8rem;color:var(--muted)}
@@ -2046,6 +2047,17 @@ function whyFor(it,k){const tk=iso(TODAY),last=it.days[it.days.length-1],left=it
   if(isFree(it))add("Free","It costs nothing to go.");
   else{const m=priceStr(it,k).match(/\$(\d+)/);if(m&&+m[1]<=15&&!it.est)add("Under $15","It’s easy on the wallet, under $15.");}
   const w=WX[k];if(it.out&&w&&!wetDay(k))add("Dry forecast",`The forecast is dry (${w.hi}° by day, ${w.lo}° at night).`);
+  if(!it.out&&w&&(wetDay(k)||w.lo<=40))add("Indoors",`It’s indoors, so ${wetDay(k)?"the rain":"the cold"} won’t matter.`);
+  const tb=(it.t||"")+" "+(it.n||"");const yrs=tb.match(/(\d{1,3})(?:st|nd|rd|th)\s+(?:annual|year)|(\d{1,3})(?:-plus)?[- ]year/i);
+  if(yrs){const y=+(yrs[1]||yrs[2]);if(y>=5)add(y+" years running",`It’s a local tradition, ${y} years running.`);else add("Yearly","It only comes around once a year.");}
+  else if(/\b(annual|tradition|once a year|every year)\b/i.test(tb))add("Yearly","It’s a once-a-year tradition, so there’s no next weekend for it.");
+  const ts=timeStr(it,k)||"",tm=ts.match(/^\s*(noon|\d{1,2})(?::(\d\d))?/i);
+  if(tm){let h=/noon/i.test(tm[1])?12:+tm[1];const ap=(ts.match(/\b(am|pm)\b|(a|p)\.?m\b/i)||[""])[0].toLowerCase();if(ap.startsWith("p")&&h<12)h+=12;
+    const dow=P(k).getDay(),wkday=dow>=1&&dow<=4,mm=tm[2]?":"+tm[2]:"",hh=(h%12||12)+mm+(h>=12?" PM":" AM");
+    if(wkday&&h>=17&&h<=19)add("After work",`It starts at ${hh}, easy to make after work.`);
+    else if(!wkday&&h>=10&&h<=13)add("Daytime","Daytime hours leave the evening free for dinner.");
+    else if(h>=20)add("Late start",`It starts at ${hh}, so there’s time for dinner first.`);}
+  if(savedOn(it,k))add("You saved it","You hearted it, so it goes to the top.");
   if(it.so)tips.push("Buy tickets ahead; they can be gone by the day of.");
   if(/timed/i.test(blob))tips.push("Entry is timed, so pick a slot and arrive on time.");
   if(/per car/i.test(blob))tips.push("It’s priced per car, so bring a full car.");
@@ -2055,13 +2067,16 @@ function whyFor(it,k){const tk=iso(TODAY),last=it.days[it.days.length-1],left=it
   if(pr)tips.push(`For dinner nearby, try ${pr.r.name} (${pr.tag.replace(/^New: /,"new, ").replace(/^Last chance: /,"last chance, ").toLowerCase().replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b/,m=>m[0].toUpperCase()+m.slice(1))}).`);
   if(c>=3000&&!/timed/i.test(blob))tips.push("Go early to beat the biggest crowds.");
   if(it.est)tips.push("The price is our estimate until the venue posts it.");
+  {const dw=P(k).getDay();if(it.days.length>=6&&dw>=1&&dw<=4&&(it.so||c>=3000))tips.push("Weeknights are calmer than weekends here, so tonight is a good night for it.");}
+  if(it.days.length>=6&&k!==last)tips.push(`Can’t make it? It runs through ${fmtD(last)}.`);
   if(!why.length)add("Our pick","It’s the strongest pick we have for that day.");
-  return {why,tips:tips.slice(0,3)};}
-const whyShort=(it,k,n=2)=>{const w=whyFor(it,k).why;const rest=w.filter(x=>!/night only|^Headline/.test(x.short));return (rest.length>=n?rest:w).slice(0,n).map(x=>x.short).join(" · ");};
+  return {why,tips:tips.slice(0,4)};}
+const whyShort=(it,k,n=2)=>{const w=whyFor(it,k).why.filter(x=>!/^Headline/.test(x.short));const rest=w.filter(x=>!/night only|^Headline/.test(x.short));return (rest.length>=n?rest:w).slice(0,n).map(x=>x.short).join(" · ");};
 const whyTip=(it,k)=>whyFor(it,k).tips[0]||"";
-function whyLine(it,k){const {why,tips}=whyFor(it,k);return why.slice(0,2).map(x=>x.long).join(" ")+(tips[0]?" "+tips[0]:"");}
+const firstSentence=t=>{const m=String(t||"").match(/^.+?[.!?](?=\s|$)/);return m?m[0]:"";};
+function whyLine(it,k){const {why,tips}=whyFor(it,k);const lead=firstSentence(it.n);return (lead?lead+" ":"")+why.slice(0,4).map(x=>x.long).join(" ")+(tips[0]?" "+tips[0]:"");}
 function pickHtml(it,k){const {why,tips}=whyFor(it,k);
-  return `<div class="whybox"><div class="whyh">Why it’s a pick</div><p>${esc(why.slice(0,3).map(x=>x.long).join(" "))}</p>${tips.length?`<div class="whyh">Our tips</div><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}</div>`;}
+  return `<div class="whybox"><div class="whyh">Why it’s a pick</div><ul>${why.slice(0,6).map(x=>`<li>${esc(x.long)}</li>`).join("")}</ul>${tips.length?`<div class="whyh">Our tips</div><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}</div>`;}
 let tnMode="tonight";try{if(localStorage.getItem("dmvTnMode")==="weekend")tnMode="weekend";}catch(x){}
 const tnScore=(it,k)=>{let s=Math.log10((it.crowd||0)+10)-(it.img?0:1);if(it.days.length===1)s+=.9;else if(it.days[it.days.length-1]===k)s+=.7;if(it.so)s+=.4;if(it.big)s+=.6;if(it.out&&wetDay(k))s-=1.5;if(it.est)s-=.3;if(savedOn(it,k))s+=5;return s;};
 function weekendKeys(){const dow=TODAY.getDay(),off=dow===0?0:dow===6?-1:5-dow;const fri=addD(TODAY,off);return [0,1,2].map(i=>addD(fri,i)).filter(d=>d>=TODAY).map(iso);}
@@ -2280,7 +2295,7 @@ function renderBig(){
   const today=iso(TODAY),lim=iso(RMAX);
   const l=ITEMS.filter(it=>it.big&&areaOk(it)).map(it=>({it,k:it.days.find(k=>k>=today)})).filter(x=>x.k&&x.k<=lim).sort((a,b)=>a.k.localeCompare(b.k));
   document.getElementById("bigWrap").hidden=!l.length;
-  document.getElementById("bigs").innerHTML=l.map(({it,k})=>`<button class="bigcard" data-id="${it.id}" data-k="${k}">${thumb(it)}<span class="bdate">${fmtD(k)}${it.days.length>1?` <em>+${it.days.filter(d=>d>k).length} more</em>`:""}</span><span class="btitle">${esc(it.t)}</span><span class="btown">${esc(townOf(it))}</span><span class="bwhy">${esc(whyShort(it,k))}</span>${whyTip(it,k)?`<span class="btip">${esc(whyTip(it,k))}</span>`:""}</button>`).join("");
+  document.getElementById("bigs").innerHTML=l.map(({it,k})=>`<button class="bigcard" data-id="${it.id}" data-k="${k}">${thumb(it)}<span class="bdate">${fmtD(k)}${it.days.length>1?` <em>+${it.days.filter(d=>d>k).length} more</em>`:""}</span><span class="btitle">${esc(it.t)}</span><span class="btown">${esc(townOf(it))}</span><span class="bwhy">${esc(whyShort(it,k,3))}</span>${whyTip(it,k)?`<span class="btip">${esc(whyTip(it,k))}</span>`:""}</button>`).join("");
   requestAnimationFrame(bigNavSync);
 }
 function renderGrid(){
