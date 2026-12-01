@@ -2572,7 +2572,7 @@ function renderTonight(){const el=document.getElementById("tonight");if(!el)retu
   if(curView!=="calView"){el.hidden=true;el.innerHTML="";return;}
   const on=d=>ITEMS.filter(it=>areaOk(it)&&(!freeOnly||isFree(it))&&it.days.includes(d)&&whenOk(it,d)&&it.id!=="cheapmovietue"&&!(hideOver&&d===iso(TODAY)&&endedToday(it)));
   const late=new Date().getHours()>=21;let k=iso(TODAY),lab="Tonight",why="",l=late?[]:on(k);
-  const pickDay=tnMode!=="weekend"&&selKey&&selKey>iso(TODAY)&&ITEMS.some(it=>it.days.includes(selKey));{const em=document.querySelector(".hero h1 em");if(em&&curView==="calView")em.textContent=pickDay?"on "+P(selKey).toLocaleDateString("en-US",{weekday:"long"})+"?":"tonight?";}if(pickDay){k=selKey;lab=DOW[P(k).getDay()]+" "+MS[P(k).getMonth()]+" "+P(k).getDate();why="";l=on(k);}
+  const pickDay=false;{const em=document.querySelector(".hero h1 em");if(em&&curView==="calView")em.textContent=pickDay?"on "+P(selKey).toLocaleDateString("en-US",{weekday:"long"})+"?":"tonight?";}if(pickDay){k=selKey;lab=DOW[P(k).getDay()]+" "+MS[P(k).getMonth()]+" "+P(k).getDate();why="";l=on(k);}
   else if(!l.length){k=iso(addD(TODAY,1));lab="Tomorrow";why=late?" · tonight is winding down":" · nothing confirmed tonight";l=on(k);}
   const wk=weekendKeys();let top,head,sub,all;
   if(tnMode==="weekend"){const seen=new Map();
@@ -2583,7 +2583,7 @@ function renderTonight(){const el=document.getElementById("tonight");if(!el)retu
   else{top=l.map(it=>({it,k,s:tnScore(it,k)})).sort((a,b)=>b.s-a.s).slice(0,3);head=lab;sub=fmtD(k)+why;
     all=top.length?`<button class="tnall" type="button" data-k="${k}">${lab==="Tonight"?"See everything today":lab==="Tomorrow"?"See everything tomorrow":"See everything on "+lab}</button>`:"";}
   TN_IDS=new Set(top.map(x=>x.it.id));el.hidden=false;el.setAttribute("aria-label",head+" picks");
-  const seg=`<div class="tnseg" role="group" aria-label="Show picks for"><button type="button" data-tn="tonight" aria-pressed="${tnMode!=="weekend"}">${lab}</button><button type="button" data-tn="weekend" aria-pressed="${tnMode==="weekend"}">This weekend</button></div>`;
+  const seg=`<div class="tnseg" role="group" aria-label="Show picks for"><button type="button" data-tn="tonight" aria-pressed="${tnMode!=="weekend"}">Tonight</button><button type="button" data-tn="weekend" aria-pressed="${tnMode==="weekend"}">This weekend</button></div>`;
   const cards=top.length?`<div class="tnl">${top.map(({it,k:d})=>`<button class="tncard" type="button" data-id="${it.id}" data-k="${d}" aria-label="${esc(it.t)}, ${esc(townOf(it))}, ${esc(fmtD(d))} ${esc(timeStr(it,d))}">${thumb({...it,eager:true})}<span class="tnb"><span class="tnt">${esc(it.t)}</span><span class="tnm">${esc(townOf(it))} · ${tnMode==="weekend"?esc(DOW[P(d).getDay()])+" ":""}${esc(timeStr(it,d))}</span><span class="price${it.est?" est":isFree(it)?" free":""}">${esc(shortPrice((it.est?"Est. ":"")+priceStr(it,d)))}</span></span><span class="tnwhy">${esc(it.why?(hookLine(it.why)+(nowNote(it,d)?" "+nowNote(it,d):"")):whyLine(it,d))}</span></button>`).join("")}</div>`
     :`<p class="tnnone">${EMPTY_CAL}Nothing confirmed for ${tnMode==="weekend"?"this weekend":"tonight or tomorrow"}${area!=="all"?" in this area":""}${freeOnly?" for free":""} yet. Pick a day below or try the Places tab.</p>`;
   document.querySelectorAll("#strip .sday").forEach(t=>t.classList.toggle("inpick",!!wkHi&&wkHi.includes(t.dataset.k)));
