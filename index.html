@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://eseto9.github.io/DMVActivities/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DMV Tonight">
-<meta property="og:title" content="What should we do tonight? | DMV Tonight">
+<meta property="og:title" content="Got plans tonight? | DMV Tonight">
 <meta property="og:description" content="Everything going on around Washington DC, Maryland and Virginia, from big festivals to kids’ workshops and 5Ks, each with a real time, a real price and the forecast. Events, new restaurants, any-day ideas and movies.">
 <meta property="og:url" content="https://eseto9.github.io/DMVActivities/">
 <meta property="og:image" content="https://eseto9.github.io/DMVActivities/og.png?v=4">
@@ -870,7 +870,7 @@ body.hasback .wrap{padding-bottom:110px}
   <header class="hero">
     <div class="skyline" id="skyline" aria-hidden="true"></div>
     <div class="hpanel"><div class="hsplit"><div class="hleft"><svg class="hdraw" viewBox="0 0 640 520" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs><pattern id="hdGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" class="hg"/></pattern></defs><rect width="640" height="520" fill="url(#hdGrid)"/><g class="hl"><path d="M0 470H640"/><path d="M300 470V392H560V470M292 392H568M300 384H560"/><path d="M314 392V470M334 392V470M354 392V470M374 392V470M394 392V470M414 392V470M434 392V470M454 392V470M474 392V470M494 392V470M514 392V470M534 392V470M548 392V470"/><path d="M392 384L430 356L468 384"/><path d="M386 356H474V318H386Z"/><path d="M392 356V318M404 356V318M416 356V318M428 356V318M440 356V318M452 356V318M464 356V318"/><path d="M380 318H480M386 318C386 258 410 226 430 226C450 226 474 258 474 318"/><path d="M396 318C396 270 414 244 430 244M464 318C464 270 446 244 430 244"/><path d="M424 226V206H436V226M430 206V190"/><path d="M600 470L606 196L612 188L618 196L624 470Z"/><path d="M24 470V360L74 326L124 360V470M124 470V372L170 340L216 372V470"/><path d="M40 380H58V404H40ZM90 380H108V404H90ZM40 418H58V442H40ZM90 418H108V442H90ZM140 388H156V410H140ZM182 388H198V410H182Z"/><path d="M64 470V430H84V470M160 470V428H180V470M56 470L60 462H88L92 470"/></g><g class="hd"><path d="M300 494H560M300 488V500M560 488V500"/><path d="M584 196V470M578 196H590M578 470H590"/><circle cx="430" cy="290" r="92" stroke-dasharray="3 5"/><path d="M430 180V400M320 290H540" stroke-dasharray="2 6"/></g><g class="ht"><text x="408" y="512">EAST FRONT</text><text x="570" y="340" transform="rotate(-90 570 340)">555 FT</text><text x="44" y="494">ROWHOUSE · ELEV.</text></g></svg>
-        <div class="hero-top"><div class="hero-copy"><h1>What should we do <em>tonight?</em></h1>
+        <div class="hero-top"><div class="hero-copy"><h1>Got plans <em>tonight?</em></h1>
     <p class="lede"><b class="ledebrand">DMV Tonight.</b> Everything going on around the DMV, with real times and prices.</p>
     </div><div class="heroart" id="heroArt"></div></div>
     </div><section class="hshow" id="hShow" aria-roledescription="carousel" aria-label="Top picks for tonight and this weekend" tabindex="0" hidden></section></div>
@@ -2511,10 +2511,10 @@ function restLine(){const t=iso(TODAY),cut=iso(addD(TODAY,-14)),soon=iso(addD(TO
   if(coming.length){const r=coming.sort((a,b)=>a.date.localeCompare(b.date))[0];
     return `<button class="tnrest" type="button">${ico}<span>Opening ${esc(DOW[P(r.date).getDay()])}: <b>${esc(r.name)}</b>, ${esc(townOf(r))} · <u>${coming.length>1?coming.length-1+" more this week":"See restaurants"}</u></span></button>`;}
   return "";}
-const HERO={calView:["What should we do ","tonight?","Everything going on around the DMV, with real times and prices."],
-  restView:["What should we eat ","tonight?","New restaurants around the DMV: what just opened, what's opening soon, and last chances."],
-  anyView:["Where should we ","go?","Places worth a visit whenever you're free, with today's hours and prices."],
-  movView:["What should we watch ","tonight?","What's in theaters now and what's opening soon."],
+const HERO={calView:["Got plans ","tonight?","Everything going on around the DMV, with real times and prices."],
+  restView:["Craving something ","new?","New restaurants around the DMV: what just opened, what's opening soon, and last chances."],
+  anyView:["Up for an ","adventure?","Places worth a visit whenever you're free, with today's hours and prices."],
+  movView:["Movie ","night?","What's in theaters now and what's opening soon."],
   savedView:["Your ","saved plans","Everything you saved, soonest first. It stays on this device."]};
 let curView="calView",tnRMode="new";try{const m=localStorage.getItem("dmvTnRest");if(m==="soon"||m==="closing")tnRMode=m;}catch(x){}
 function heroFor(v){const was=curView;curView=HERO[v]?v:"calView";{const hr=document.querySelector(".hero");if(hr)hr.classList.toggle("split",curView==="calView");if(curView!=="calView"){const hs=document.getElementById("hShow");if(hs){hs.hidden=true;hs.innerHTML="";}HS.sig="";HS.list=[];clearTimeout(HS.t);}}const h=HERO[curView],h1=document.querySelector(".hero h1"),ld=document.querySelector(".hero .lede");
