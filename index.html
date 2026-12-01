@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DMV Tonight: things to do in DC, Maryland &amp; Virginia</title>
 <meta name="description" content="Hand-picked things to do around Washington DC, Maryland and Virginia, checked every week with real times, real prices and the forecast. Events, new restaurants, any-day ideas and movies.">
-<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F1F4F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111416" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
 <link rel="icon" href="favicon-64.png?v=4" type="image/png" sizes="64x64">
@@ -25,17 +25,17 @@
 <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F6F4EF; --surface:#FFFFFF; --ink:#1D2125; --muted:#6A6E73; --line:#E5E1D8;
+  --bg:#F1F4F2; --surface:#FFFFFF; --ink:#1D2125; --muted:#5F6368; --line:#DCE3DF;
   --blossom:#2E5B53; --blossom-soft:#E4ECE8; --river:#2E5B53; --river-soft:#E4ECE8;
-  --gold:#946F31; --gold-soft:#F4EDDF; --gold-ink:#7A5B28; --badge:#2E5B53; --badge-gold:#D2AE6E; --chip:#EFECE5; --heart:#B5473A; --on-accent:#FFFFFF;
+  --gold:#946F31; --gold-soft:#F4EDDF; --gold-ink:#7A5B28; --badge:#2E5B53; --badge-gold:#D2AE6E; --chip:#E5EBE8; --heart:#B5473A; --on-accent:#FFFFFF;
   --rain:#3F6283; --rain-soft:#E6ECF2; --warn:#9A3F30; --warn-soft:#F5E6E2;
   --shadow:0 1px 2px rgba(20,24,28,.04),0 6px 20px -10px rgba(20,24,28,.12);
   --shadow-lg:0 2px 4px rgba(20,24,28,.04),0 18px 40px -18px rgba(20,24,28,.22);
-  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Public Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Bricolage Grotesque","Public Sans",ui-sans-serif,system-ui,sans-serif;
   color-scheme: light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -76,9 +76,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
   padding-top:max(12px,env(safe-area-inset-top,0px));
   background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line)}
 @media (min-width:900px){.topbar{margin:0 -40px;padding-left:40px;padding-right:40px}}
-.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.4rem;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:-.02em;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap}
 .bmark{width:30px;height:30px;flex:0 0 auto}
-.brand em{font-style:italic;color:var(--blossom)}
+.brand em{font-style:normal;color:var(--blossom)}
 .views{display:flex;gap:2px;padding:3px;border-radius:11px;background:var(--chip)}
 .views button{font:inherit;font-size:.88rem;font-weight:500;border:0;background:transparent;color:color-mix(in srgb,var(--muted) 78%,var(--ink));border-radius:8px;padding:7px 16px;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;white-space:nowrap}
 .views button:hover{color:var(--ink)}
@@ -121,19 +121,16 @@ footer{display:flex;flex-direction:column;align-items:flex-start}
 @keyframes haSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.ha-ring::after{animation:none}.ha-item{transition:opacity .3s}}
 @media (max-width:640px){.hero-top{gap:12px;align-items:flex-start}.hero .hero-copy h1{margin-bottom:12px}.heroart{margin-top:6px}.heroart{--st:68px}.ha-label{display:none}.ha-pause{width:26px;height:26px;left:calc(var(--st) - 20px);top:calc(var(--st) - 20px)}.ha-pause svg{width:10px;height:10px}.ha-stage{width:var(--st);height:var(--st)}.ha-ring{box-shadow:inset 0 0 0 3px var(--badge-gold)}.ha-ring::after{inset:9px}.ha-spark{width:16px;height:16px}}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,7.2vw,4.8rem);line-height:1.02;letter-spacing:-.012em;margin:0;text-wrap:balance}
-.hero h1 em{font-style:italic;color:var(--blossom)}
+.hero h1{font-family:var(--display);font-weight:800;font-variation-settings:"opsz" 96;font-size:clamp(2.5rem,6.6vw,4.4rem);line-height:.98;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--blossom)}
 .lede{margin:0;font-size:clamp(1rem,2vw,1.1rem);line-height:1.6;color:var(--muted);max-width:36em;text-wrap:pretty}
 @media (max-width:640px){.hero{padding:26px 0 4px}}
 /* ---- tonight picks ---- */
 .tonight{margin:22px 0 0}
 .tonight[hidden]{display:none}
-.tnh{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-bottom:10px}
-.tnh h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,4vw,1.9rem);line-height:1.05;color:var(--ink)}
+.tnh{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:12px}
 .tnh h2 span{display:inline-block;font-family:var(--sans);font-size:.88rem;font-weight:500;color:var(--muted);margin-left:10px;vertical-align:.25em}
 .tnnone{margin:0;font-size:.92rem;color:var(--muted)}
-.checked{margin:10px 0 0;font-size:.86rem;font-weight:500;color:var(--muted)}
-.checked b{font-weight:600;color:var(--ink)}
 .tnfollow{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:6px 0;font-size:.86rem;font-weight:500;color:var(--muted);text-decoration:none}
 .tnfollow .ico{width:18px;height:18px;color:var(--blossom)}
 .tnfollow b{font-weight:600;color:var(--blossom);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
@@ -141,7 +138,8 @@ footer{display:flex;flex-direction:column;align-items:flex-start}
 .tnfollow:focus-visible{outline:2px solid var(--blossom);outline-offset:2px;border-radius:4px}
 .tnall{font:inherit;font-size:.86rem;font-weight:600;color:var(--blossom);background:none;border:0;padding:12px 0;margin:-12px 0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .tnall:hover{text-decoration-thickness:2px}
-.tnseg{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--chip);margin-left:auto}
+.tnseg{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--chip)}
+.tndate{font-size:.88rem;font-weight:500;color:var(--muted)}
 .tnseg button{font:inherit;font-size:.84rem;font-weight:500;border:0;background:transparent;color:color-mix(in srgb,var(--muted) 78%,var(--ink));border-radius:8px;padding:7px 14px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
 .tnseg button:hover{color:var(--ink)}
 .tnseg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
@@ -162,7 +160,7 @@ footer{display:flex;flex-direction:column;align-items:flex-start}
 .tnb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
 .tnt{font-weight:600;font-size:.95rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tnm{max-width:100%;font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:420px){.tnh h2 span{display:block;margin:6px 0 0;vertical-align:0}.tnseg{margin-left:0}.tnfoot{gap:2px 20px}}
+@media (max-width:420px){.tnfoot{gap:2px 20px}}
 @media (max-width:760px){.tonight{margin-top:18px}.tnl{grid-template-columns:1fr;gap:8px}.tncard{padding:8px}.tncard .thumb{width:62px;height:62px}}
 
 /* ---- week calendar ---- */
@@ -180,7 +178,7 @@ footer{display:flex;flex-direction:column;align-items:flex-start}
 .thumb img.tbg{object-fit:cover;filter:blur(16px) brightness(.85) saturate(.9);transform:scale(1.2)}
 .thumb svg{width:100%;height:100%;display:block}
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.cal-head h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,4.4vw,2.3rem);line-height:1;letter-spacing:-.005em;white-space:nowrap}
+.cal-head h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,4vw,2.1rem);line-height:1;letter-spacing:-.025em;white-space:nowrap}
 .cal-head h2 small{display:block;font-family:var(--sans);font-size:.84rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:8px}
 .total{margin-top:6px;font-size:.82rem;font-weight:500;color:var(--muted)}
 .total:empty{display:none}
@@ -216,7 +214,7 @@ footer{display:flex;flex-direction:column;align-items:flex-start}
 .day.sday:hover{border-color:color-mix(in srgb,var(--ink) 22%,var(--line))}
 .sday .top{display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1}
 .sday .dw{font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
-.sday .dn{font-family:var(--serif);font-size:2rem;font-weight:400;line-height:.95}
+.sday .dn{font-family:var(--display);font-size:1.8rem;font-weight:600;letter-spacing:-.02em;line-height:.95;font-variant-numeric:tabular-nums}
 .sday .dws{display:none}
 .sday .wxsvg{display:block;width:100%;height:38px;margin:2px 0 0;overflow:visible}
 .sday .temps{display:flex;justify-content:center;gap:5px;font-size:.78rem;font-weight:500;line-height:1.1;color:var(--muted)}
@@ -293,11 +291,11 @@ footer{display:flex;flex-direction:column;align-items:flex-start}
 .areas.on label{color:var(--bg)}
 
 /* ---- section headings + status ---- */
-h3.sec{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.1;letter-spacing:-.005em;margin:40px 0 12px}
+h3.sec{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.1;letter-spacing:-.025em;margin:40px 0 12px}
 .bigwrap h3.sec{margin:40px 0 14px}
 .secn{font-family:var(--sans);font-size:.76rem;font-weight:600;color:var(--muted);background:var(--chip);border-radius:999px;padding:2px 9px;vertical-align:middle;margin-left:6px}
 .status{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:24px 0 14px;min-height:1.4em;color:var(--muted);font-size:.9rem;max-width:62em}
-.status h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3.6vw,2.2rem);letter-spacing:-.005em;color:var(--ink);line-height:1.1}
+.status h3{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.55rem,3.4vw,2rem);letter-spacing:-.025em;color:var(--ink);line-height:1.1}
 .status .lmeta{color:var(--muted)}
 .status .lacts{display:inline-flex;gap:6px;margin-left:auto}
 .status button{font:inherit;font-size:.82rem;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
@@ -370,7 +368,7 @@ a.txt .ico{width:1.25em;height:1.25em}
 .dpanel{grid-column:1/-1;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg)}
 .dpanel .tile{border:0;border-radius:0;box-shadow:none}
 .pair{margin:16px 0 6px;padding:14px;border-radius:12px;background:var(--blossom-soft)}
-.pairh{font-family:var(--serif);font-weight:400;font-size:1.25rem;line-height:1.1;margin-bottom:10px}
+.pairh{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.015em;line-height:1.1;margin-bottom:10px}
 .pairl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 .pairc{display:flex;gap:10px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;transition:border-color .15s}
 .pairc:hover{border-color:var(--blossom)}
@@ -392,7 +390,7 @@ body.hasback .wrap{padding-bottom:110px}
 .tile.open .thumb{grid-column:1;grid-row:1/3;width:100%;height:auto;aspect-ratio:4/5;align-self:start}
 .tile.open.movie .thumb{aspect-ratio:2/3}
 .tile.open .tbody{grid-column:2;grid-row:1;padding:18px 56px 4px 20px}
-.tile.open .t4{-webkit-line-clamp:unset;font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1.1;letter-spacing:-.005em}
+.tile.open .t4{-webkit-line-clamp:unset;font-family:var(--display);font-weight:700;font-size:1.55rem;line-height:1.12;letter-spacing:-.02em}
 .tile.open .where{white-space:normal}
 .tile.open .tdetail{grid-column:2;grid-row:2;padding:4px 20px 18px}
 @media (max-width:560px){.tile.open{grid-template-columns:1fr;grid-template-rows:auto}.tile.open .thumb,.tile.open.movie .thumb{grid-column:1;grid-row:auto;aspect-ratio:16/9}.tile.open.movie .thumb img{object-position:center 20%}.tile.open .tbody{grid-column:1;grid-row:auto;padding:14px 50px 2px 14px}.tile.open .t4{font-size:1.45rem}.tile.open .tdetail{grid-column:1;grid-row:auto;padding:2px 14px 14px;font-size:.88rem}}
@@ -445,7 +443,7 @@ body.hasback .wrap{padding-bottom:110px}
 .opcard .thumb{width:100%;height:auto;aspect-ratio:16/9;border-radius:0;margin:0}
 .opb{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px;min-width:0}
 .opw{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
-.opt{font-family:var(--serif);font-size:1.45rem;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.opt{font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .opm{font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .opp{align-self:flex-start;font-size:.74rem;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--chip);margin-top:4px}
 .opp.free{background:var(--blossom-soft);color:var(--blossom);font-weight:600}
@@ -498,7 +496,7 @@ body.hasback .wrap{padding-bottom:110px}
   <header class="hero">
         <div class="hero-top"><div class="hero-copy"><h1>What should we do <em>tonight?</em></h1>
     <p class="lede">Hand-picked things to do around the DMV, with real times and prices.</p>
-    <p class="checked" id="heroChecked"><b>DMV Tonight</b> · checked by hand every week</p></div><div class="heroart" id="heroArt"></div></div>
+    </div><div class="heroart" id="heroArt"></div></div>
     <section class="tonight" id="tonight" aria-label="Top picks" hidden></section>
     <a class="tnfollow" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>New picks every day on Instagram: <b>@dmvactivitiestonight</b></span></a>
   </header>
@@ -1848,7 +1846,6 @@ function card(it,ctx){
   const sdate=ctx.day?fmtD(k):ctx.all?span:(it.days.length>1?(ds.length>=6?"Every day this week":ds.map(fmtD).join(", "))+(it.days.length>ds.length?` (runs ${fmtD(it.days[0])} – ${fmtD(it.days[it.days.length-1])})`:""):fmtD(k));
   return tile({ifocus:it.ifocus,share:`e=${it.id}&d=${k}`,pair:{town:townOf(it),areas:areasOf(it),day:k,ll:it.ll},id:it.id,day:k,multi:it.days.length>1,badge,sms:1,sdate,stime:timeStr(it,k),sprice:(it.est?"About ":"")+priceStr(it,k),snote:it.n,on:ctx.day?savedOn(it,ctx.day):savedAnyOf(it,ds),c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:ctx.all?totalPpl(it):it.crowd,crowdT:ctx.all&&ds.length>1?"Estimated people in total across all dates":"",time:timeStr(it,k),hours:it.tfull||(typeof it.time=="string"?"":timeStr(it)),price:(it.est?"Est. ":"")+priceStr(it,k),priceCls:it.est?" est":isFree(it)?" free":"",estNote:it.est,when,note:it.n,u:it.u,src:it.s,srcPre:it.est?"Date and time via":"Confirmed via"});
 }
-{const d=new Date(document.lastModified),h=document.getElementById("heroChecked");if(h&&!isNaN(d))h.innerHTML="<b>DMV Tonight</b> · checked by hand every week · updated "+esc(fmtD(iso(d)));}
 let tnMode="tonight";try{if(localStorage.getItem("dmvTnMode")==="weekend")tnMode="weekend";}catch(x){}
 const tnScore=(it,k)=>{let s=Math.log10((it.crowd||0)+10);if(it.days.length===1)s+=.9;else if(it.days[it.days.length-1]===k)s+=.7;if(it.so)s+=.4;if(it.big)s+=.6;if(it.out&&wetDay(k))s-=1.5;if(it.est)s-=.3;if(savedOn(it,k))s+=5;return s;};
 function weekendKeys(){const dow=TODAY.getDay(),off=dow===0?0:dow===6?-1:5-dow;const fri=addD(TODAY,off);return [0,1,2].map(i=>addD(fri,i)).filter(d=>d>=TODAY).map(iso);}
@@ -1857,8 +1854,8 @@ function restLine(){const t=iso(TODAY),cut=iso(addD(TODAY,-14)),soon=iso(addD(TO
   const opened=rs.filter(r=>r.date<=t&&r.date>=cut).sort((a,b)=>b.date.localeCompare(a.date));
   const coming=rs.filter(r=>r.status==="dated"&&r.date>t&&r.date<=soon);
   const ico='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.2-3.5 3.6-3.5 7v3H17"/></svg>';
-  if(opened.length){const r=opened[0],more=opened.length-1+coming.length;
-    return `<button class="tnrest" type="button">${ico}<span>Just opened: <b>${esc(r.name)}</b>, ${esc(townOf(r))}${more?` · <u>${more} more new or opening soon</u>`:` · <u>See restaurants</u>`}</span></button>`;}
+  if(opened.length){const r=opened[0];
+    return `<button class="tnrest" type="button">${ico}<span>Opened in the last 2 weeks: <b>${esc(r.name)}</b>, ${esc(townOf(r))}${opened.length>1?` · <u>${opened.length-1} more</u>`:` · <u>See restaurants</u>`}</span></button>`;}
   if(coming.length){const r=coming.sort((a,b)=>a.date.localeCompare(b.date))[0];
     return `<button class="tnrest" type="button">${ico}<span>Opening ${esc(DOW[P(r.date).getDay()])}: <b>${esc(r.name)}</b>, ${esc(townOf(r))} · <u>${coming.length>1?coming.length-1+" more this week":"See restaurants"}</u></span></button>`;}
   return "";}
@@ -1874,11 +1871,11 @@ function renderTonight(){const el=document.getElementById("tonight");if(!el)retu
     all=`<button class="tnall" type="button" data-k="${wk[0]}" data-wk="1">See the weekend in the calendar</button>`;}
   else{top=l.map(it=>({it,k,s:tnScore(it,k)})).sort((a,b)=>b.s-a.s).slice(0,3);head=lab;sub=fmtD(k)+why;
     all=top.length?`<button class="tnall" type="button" data-k="${k}">See everything ${lab==="Tonight"?"today":"tomorrow"}</button>`:"";}
-  el.hidden=false;
+  el.hidden=false;el.setAttribute("aria-label",head+" picks");
   const seg=`<div class="tnseg" role="group" aria-label="Show picks for"><button type="button" data-tn="tonight" aria-pressed="${tnMode!=="weekend"}">${lab}</button><button type="button" data-tn="weekend" aria-pressed="${tnMode==="weekend"}">This weekend</button></div>`;
   const cards=top.length?`<div class="tnl">${top.map(({it,k:d})=>`<button class="tncard" type="button" data-id="${it.id}" data-k="${d}">${thumb(it)}<span class="tnb"><span class="tnt">${esc(it.t)}</span><span class="tnm">${esc(townOf(it))} · ${tnMode==="weekend"?esc(DOW[P(d).getDay()])+" ":""}${esc(timeStr(it,d))}</span><span class="price${it.est?" est":isFree(it)?" free":""}">${esc((it.est?"Est. ":"")+priceStr(it,d))}</span></span></button>`).join("")}</div>`
     :`<p class="tnnone">Nothing confirmed for ${tnMode==="weekend"?"this weekend":"tonight or tomorrow"}${area!=="all"?" in this area":""} yet. Pick a day below or try the Any day tab.</p>`;
-  el.innerHTML=`<div class="tnh"><h2>${head}<span>${esc(sub)}</span></h2>${seg}</div>${cards}<div class="tnfoot">${all}${restLine()}</div>`;}
+  el.innerHTML=`<div class="tnh">${seg}<span class="tndate">${esc(sub)}</span></div>${cards}<div class="tnfoot">${all}${restLine()}</div>`;}
 function render(){
   const end=addD(start,6),keys=weekKeys(),sm=start.getMonth(),em=end.getMonth();
   document.getElementById("banner").innerHTML=SCENES[seasonOf((selKey&&keys.includes(selKey)?P(selKey):start).getMonth())];

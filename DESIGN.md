@@ -2,12 +2,12 @@
 name: DMV Tonight
 description: A hand-checked calendar of things to do around DC, Maryland and Virginia.
 colors:
-  paper: "#F6F4EF"
+  stone: "#F1F4F2"
   surface: "#FFFFFF"
   ink: "#1D2125"
-  muted: "#6A6E73"
-  line: "#E5E1D8"
-  chip: "#EFECE5"
+  muted: "#5F6368"
+  line: "#DCE3DF"
+  chip: "#E5EBE8"
   rock-creek-green: "#2E5B53"
   rock-creek-green-soft: "#E4ECE8"
   harvest-gold: "#946F31"
@@ -25,29 +25,29 @@ colors:
   night-harvest-gold: "#D2AE6E"
 typography:
   display:
-    fontFamily: "Instrument Serif, Georgia, Times New Roman, serif"
-    fontSize: "clamp(2.6rem, 7.2vw, 4.8rem)"
-    fontWeight: 400
-    lineHeight: 1.02
-    letterSpacing: "-0.012em"
+    fontFamily: "Bricolage Grotesque, Public Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.5rem, 6.6vw, 4.4rem)"
+    fontWeight: 800
+    lineHeight: 0.98
+    letterSpacing: "-0.035em"
   headline:
-    fontFamily: "Instrument Serif, Georgia, Times New Roman, serif"
-    fontSize: "clamp(1.7rem, 4.4vw, 2.3rem)"
-    fontWeight: 400
+    fontFamily: "Bricolage Grotesque, Public Sans, ui-sans-serif, sans-serif"
+    fontSize: "clamp(1.6rem, 4vw, 2.1rem)"
+    fontWeight: 700
     lineHeight: 1
-    letterSpacing: "-0.005em"
+    letterSpacing: "-0.025em"
   title:
-    fontFamily: "Instrument Serif, Georgia, serif"
-    fontSize: "1.25rem"
-    fontWeight: 400
+    fontFamily: "Bricolage Grotesque, Public Sans, sans-serif"
+    fontSize: "1.15rem"
+    fontWeight: 700
     lineHeight: 1.1
   body:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Public Sans, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "15.5px"
     fontWeight: 400
     lineHeight: 1.55
   label:
-    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.7rem"
     fontWeight: 600
     letterSpacing: "0.1em"
@@ -73,7 +73,7 @@ components:
     padding: "7px 14px"
   chip-selected:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
+    textColor: "{colors.stone}"
     rounded: "{rounded.pill}"
   chip-free-selected:
     backgroundColor: "{colors.surface}"
@@ -121,24 +121,24 @@ components:
 
 **Creative North Star: "The Evening Planner"**
 
-DMV Tonight looks like a calm, well-kept planner for going out. Each listing has been checked by hand, and the page should feel that way: warm paper, quiet lines, and a single deep green that marks what matters. The serif headlines lend a little evening elegance, while the Inter body keeps times, prices and places easy to scan. Photos of real places do the exciting work, so the chrome around them stays quiet.
+DMV Tonight looks like a calm, well-kept planner for going out. Each listing has been checked by hand, and the page should feel that way: cool stone, quiet lines, and a single deep green that marks what matters. Bold Bricolage Grotesque headlines give it a confident, local voice, while Public Sans (designed by the US government in DC) keeps times, prices and places easy to scan. Photos of real places do the exciting work, so the chrome around them stays quiet.
 
 Content is dense, but the page should never feel crowded. Cards sit in a loose grid with generous gaps. Category, price and status are carried by small soft tags rather than loud color. Light and dark themes are equal citizens, and every token has a dark-mode pair.
 
 **Key Characteristics:**
-- Warm off-white paper with white cards in light mode; near-black blue-grey in dark mode.
+- Cool stone (a pale grey-green drawn from Rock Creek Green) with white cards in light mode; near-black blue-grey in dark mode.
 - One main accent, Rock Creek Green, used for selection, "Free" and links into actions.
 - Harvest Gold is kept for dates and time-sensitive labels.
-- Serif for headings, sans for everything you read or tap.
+- Heavy upright grotesque for headings, Public Sans for everything you read or tap. No italics.
 - Soft, tactile cards with rounded corners that lift slightly on hover.
 - Real photos, never cropped through text.
 
 ## Colors
 
-A warm paper neutral base, with one green accent and a small set of meaning-carrying tints.
+A cool stone neutral base, with one green accent and a small set of meaning-carrying tints.
 
 ### Primary
-- **Rock Creek Green** (#2E5B53; dark #8DBDB1): the brand accent. It's used for the italic word in the hero, the Free toggle when on, focus rings, "Make it a date" panels (on its soft tint #E4ECE8) and hover borders on suggestion cards.
+- **Rock Creek Green** (#2E5B53; dark #8DBDB1): the brand accent. It's used for the word "tonight?" in the hero, the Free toggle when on, focus rings, "Make it a date" panels (on its soft tint #E4ECE8) and hover borders on suggestion cards.
 
 ### Secondary
 - **Harvest Gold** (#946F31; dark #D2AE6E): dates and time labels on Coming up cards, and estimated prices (dashed border on its soft tint #F4EDDF).
@@ -149,12 +149,12 @@ A warm paper neutral base, with one green accent and a small set of meaning-carr
 - **Warn Red** (#9A3F30, soft #F5E6E2): last day, closing and closed states.
 
 ### Neutral
-- **Paper** (#F6F4EF): page background.
+- **Stone** (#F1F4F2): page background, a pale grey-green from the brand green.
 - **Surface** (#FFFFFF): cards, inputs, active tab.
 - **Ink** (#1D2125): text and the selected chip fill.
-- **Muted** (#6A6E73): secondary text, lede, metadata.
-- **Line** (#E5E1D8): hairline borders and dividers.
-- **Chip** (#EFECE5): resting fill for tags, price pills and the tab switcher.
+- **Muted** (#5F6368): secondary text, lede, metadata.
+- **Line** (#DCE3DF): hairline borders and dividers.
+- **Chip** (#E5EBE8): resting fill for tags, price pills and the tab switcher.
 
 ### Named Rules
 **The One Green Rule.** Rock Creek Green is the only brand color for interaction. New features reuse it instead of adding a new accent.
@@ -165,24 +165,27 @@ A warm paper neutral base, with one green accent and a small set of meaning-carr
 
 ## Typography
 
-**Display Font:** Instrument Serif (with Georgia, Times New Roman)
-**Body Font:** Inter (with ui-sans-serif, system-ui, Segoe UI)
+**Display Font:** Bricolage Grotesque (with Public Sans)
+**Body Font:** Public Sans (with ui-sans-serif, system-ui, Segoe UI)
+**Logo lettering:** Instrument Serif, only inside the calendar-page brand mark.
 
-**Character:** A soft, slightly literary serif paired with a neutral, highly legible sans. The serif sets the evening mood, and the sans does the work.
+**Character:** A heavy, slightly quirky grotesque for a confident going-out voice, paired with a sturdy civic sans that does the work.
 
 ### Hierarchy
-- **Display** (400, clamp(2.6rem–4.8rem), 1.02): the hero question only, with one italic word in Rock Creek Green.
+- **Display** (800, clamp(2.5rem–4.4rem), 0.98, -0.035em): the hero question only, with "tonight?" in Rock Creek Green, upright.
 - **Headline** (400, clamp(1.7rem–2.3rem), 1): month and section titles in the calendar head.
-- **Title** (400 serif, 1.25rem, 1.1): panel titles such as "Make it a date".
+- **Title** (700 display, 1.15rem, 1.1): panel titles such as "Make it a date".
 - **Body** (400, 15.5px, 1.55): all reading text. Ledes are capped at 36em.
 - **Label** (600, 0.7–0.8rem, 0.1–0.14em tracking, uppercase): dates on cards and small section markers.
 
 ### Named Rules
-**The Serif Is for Headings Rule.** Instrument Serif never appears in buttons, tags, metadata or body copy.
+**The Display Is for Headings Rule.** Bricolage Grotesque never appears in buttons, tags, metadata or body copy.
+
+**The Upright Rule.** No italic display type; emphasis comes from color or weight.
 
 ## Layout
 
-The layout is a single column inside a 1200px container. Side gutters are 20px on phones and 40px from 900px up. The top bar is sticky and translucent (86% paper with a 14px blur). Events flow in an auto-fill grid of cards, min 230px wide on desktop with 20px gaps. The Coming up row is a horizontal scroll strip of 196–240px cards that snap. Breakpoints in use: 360, 560, 640, 760 and 900px. At 640px and below, the brand wordmark hides and the tab switcher stretches to fill the bar. The page respects safe-area insets and `prefers-reduced-motion`.
+The layout is a single column inside a 1200px container. Side gutters are 20px on phones and 40px from 900px up. The top bar is sticky and translucent (86% stone with a 14px blur). Events flow in an auto-fill grid of cards, min 230px wide on desktop with 20px gaps. The Coming up row is a horizontal scroll strip of 196–240px cards that snap. Breakpoints in use: 360, 560, 640, 760 and 900px. At 640px and below, the brand wordmark hides and the tab switcher stretches to fill the bar. The page respects safe-area insets and `prefers-reduced-motion`.
 
 ## Elevation & Depth
 
@@ -214,8 +217,8 @@ Filter chips are full pills, and navigation arrows and the heart button are circ
 - **Hover / Focus:** the border darkens to Ink, or turns Rock Creek Green on the Instagram link with its soft tint. Disabled buttons drop to 30% opacity.
 
 ### Chips
-- **Style:** pill, Surface fill, 1px Line border, 0.85rem 500 Inter.
-- **State:** selected chips invert to an Ink fill with Paper text. The Free toggle keeps a Surface fill and switches to a green border and green text.
+- **Style:** pill, Surface fill, 1px Line border, 0.85rem 500 Public Sans.
+- **State:** selected chips invert to an Ink fill with Stone text. The Free toggle keeps a Surface fill and switches to a green border and green text.
 
 ### Cards / Containers
 - **Corner Style:** 14px.
@@ -234,13 +237,13 @@ Filter chips are full pills, and navigation arrows and the heart button are circ
 - A small 6px-radius pill. Neutral Chip fill for a paid price, soft green and bold for **Free**, and soft gold with a dashed border for estimates.
 
 ### Tonight picks row (signature)
-- The hero's answer to its own question: a serif "Tonight" heading (or "Tomorrow" after 9 PM, with the reason in the muted date line). Below it, the day's top 3 picks as horizontal cards: a 76px rounded photo, then title, town · time, and a price tag. Three across on laptop, stacked on phone. A green underlined "See everything" link selects that day. This row replaces the old "Our picks" block.
+- The hero's answer to its own question. A Tonight / This weekend switch (Tonight becomes Tomorrow after 9 PM) with the muted date beside it; no separate heading. Below it, the day's top 3 picks as horizontal cards: a 76px rounded photo, then title, town · time, and a price tag. Three across on laptop, stacked on phone. A green underlined "See everything" link selects that day. This row replaces the old "Our picks" block.
 
 ### Activity badge
 - A decorative cycling illustration (Rock Creek Green disc, gold ring) to the right of the headline and intro. Motion is limited to a slow 60 s ring spin and a 6 s cross-fade. It has a pause button on its corner. It is not interactive and never uses off-palette colors.
 
 ### Make it a date panel (signature)
-- A soft-green panel with a serif title. Inside are small Surface suggestion cards with a 52px rounded photo, whose border turns green on hover.
+- A soft-green panel with a display-face title. Inside are small Surface suggestion cards with a 52px rounded photo, whose border turns green on hover.
 
 ## Do's and Don'ts
 
@@ -254,5 +257,6 @@ Filter chips are full pills, and navigation arrows and the heart button are circ
 ### Don't:
 - **Don't** use logos or promotional art as card images.
 - **Don't** use obelisks, monuments, domes or crescents in any brand or decorative graphic.
-- **Don't** put Instrument Serif in buttons, tags or body copy.
+- **Don't** put the display face in buttons, tags or body copy, and don't set any heading in italics.
+- **Don't** go back to a cream or beige page background.
 - **Don't** add a second interaction accent color.
