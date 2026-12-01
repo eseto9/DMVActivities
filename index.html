@@ -219,6 +219,22 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 .tnl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tncard{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;min-width:0;transition:box-shadow .2s,transform .2s}
 .tncard:hover{box-shadow:var(--shadow-lg)}
+.calfilt{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 0}
+#calFilt .areas{margin:0;flex:1 1 0;min-width:0}
+#calFilt .areas select{width:100%}
+#calFilt .freet{flex:0 0 auto}
+@media (max-width:640px){#tonight .tncard .tnwhy{-webkit-line-clamp:2}}
+.calfilt + .calsearch{margin-top:12px}
+.herofilt:empty{display:none}
+.seasonfold > summary{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.seasonfold > summary::after{content:"Show";margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--bg)}
+.seasonfold[open] > summary::after{content:"Hide"}
+.sfnote{font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--blossom)}
+#list > .anymatch{grid-column:1/-1;margin-top:18px}
+.anymatch > .list{margin-top:8px}
+.brand{padding:6px;margin:-6px}
+.emptymonth .racts{display:flex;justify-content:center}
+@media (max-width:640px){.tnwhy{-webkit-line-clamp:2}.sortl span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 .stbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;width:100%;margin-top:10px}
 .stbar .lacts{margin-left:0}
 .sortl{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;color:var(--muted)}
@@ -725,7 +741,7 @@ body.hasback .wrap{padding-bottom:110px}
     <div class="cal">
       <div class="banner" id="banner" aria-hidden="true"></div>
       <div class="cal-head">
-        <div><h2 id="mTitle"></h2><div class="msub" id="mSub"></div><div class="total" id="total"></div><details class="howpick"><summary>How it works</summary><p>Every event in the DMV we can confirm goes on the calendar: festivals, classes, family days, races, games and more. Each one is checked every week against the venue’s own site, with a real date, time and price, so nothing is TBA or sold out. The three at the top are the standouts for the day: one-time things, big crowds and events that sell out come first, and outdoor plans drop when rain is likely. Things that run all season are grouped at the end of each day. Estimates are marked in gold. Hearts save events on this device; find them under the heart at the top of the page.</p></details></div>
+        <div><h2 id="mTitle"></h2><div class="msub" id="mSub"></div><div class="total" id="total"></div><details class="howpick"><summary>How it works</summary><p>Every event in the DMV we can confirm goes on the calendar: festivals, classes, family days, races, games and more. Each one is checked every week against the venue’s own site, with a real date, time and price, so nothing is TBA or sold out. The three at the top are the standouts for the day, and they carry a “Top pick” tag in the list: one-time things, big crowds and events that sell out come first, and outdoor plans drop when rain is likely. Things that run all season are grouped at the end of each day. Estimates are marked in gold. Hearts save events on this device; find them under the heart at the top of the page.</p></details></div>
         <div class="nav">
           <button id="prevW" aria-label="Earlier week">‹</button>
           <button id="openCal" class="txt" aria-haspopup="dialog">Month</button>
@@ -735,6 +751,7 @@ body.hasback .wrap{padding-bottom:110px}
       <div class="strip" id="strip" aria-label="This week"></div>
     </div>
     
+    <div class="calfilt" id="calFilt"></div>
     <div class="rsearch calsearch"><span class="rsi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" id="calQ" placeholder="Search events, towns, venues" title="Press / to search" aria-label="Search upcoming events" autocomplete="off"></div>
     <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
     <div class="status" id="status" aria-live="polite"></div>
@@ -746,7 +763,7 @@ body.hasback .wrap{padding-bottom:110px}
   </section>
   <dialog class="caldlg" id="calDlg" aria-label="Full calendar">
     <div class="cal-head">
-      <div><h2 id="dTitle"></h2><div class="total" id="dTotal"></div></div>
+      <div><h2 id="dTitle">Month</h2><div class="total" id="dTotal"></div></div>
       <div class="nav">
         <button id="prev" aria-label="Previous month">‹</button>
         <button id="next" aria-label="Next month">›</button>
@@ -1672,7 +1689,8 @@ TH.sports=TH.active;TH.family=TH.food;TH.fitness=TH.outdoors;
 TH.class=["#E8E0FA","#B9A5F0",`<rect x="16" y="14" width="32" height="36" rx="4" fill="#fff"/><path d="M22 24 h20 M22 31 h20 M22 38 h12" stroke="#7B61D1" stroke-width="2.5" stroke-linecap="round"/>`];
 TH.volunteer=["#DCEFD8","#8CC98A",`<path d="M32 50 C14 38 10 28 16 21 c5 -6 13 -4 16 2 c3 -6 11 -8 16 -2 c6 7 2 17 -16 29z" fill="#fff"/><path d="M20 44 q12 -6 24 0" stroke="#4E8F4C" stroke-width="2" fill="none"/>`];
 // Fill the frame when it trims at most ~10% off each side (small thumbnails a bit more); otherwise show the whole picture on a blurred copy so no text is cut.
-function thumbFit(img){img.classList.add("in");const t=img.parentElement;if(!t)return;if(t.dataset.fit==="contain"){t.classList.add("lb");return;}if(t.dataset.focus){img.style.objectPosition=t.dataset.focus;img.style.transformOrigin=t.dataset.focus;t.classList.add("fill");return;}const b=t.getBoundingClientRect();if(!b.width||!b.height||!img.naturalWidth)return;
+const SEEN_IMG=new Set();
+function thumbFit(img){img.classList.add("in");SEEN_IMG.add(img.getAttribute("src"));const t=img.parentElement;if(!t)return;if(t.dataset.fit==="contain"){t.classList.add("lb");return;}if(t.dataset.focus){img.style.objectPosition=t.dataset.focus;img.style.transformOrigin=t.dataset.focus;t.classList.add("fill");return;}const b=t.getBoundingClientRect();if(!b.width||!b.height||!img.naturalWidth)return;
   const ar=img.naturalWidth/img.naturalHeight,fr=b.width/b.height,k=Math.max(ar/fr,fr/ar),lim=b.width<140?1.75:1.3;
   if(k<=lim){t.classList.add("fill");t.querySelectorAll(".tbg").forEach(x=>x.remove());}
   else{t.classList.add("lb");if(false){const bg=document.createElement("img");bg.className="tbg";bg.alt="";bg.referrerPolicy="no-referrer";bg.src=img.src;t.insertBefore(bg,img);}}}
@@ -1687,7 +1705,7 @@ function imgSized(u,w){try{
 }catch(e){}return u;}
 function imgErr(img){const o=img.dataset.orig;if(o&&img.src!==o){img.removeAttribute("data-orig");img.src=o;return;}const t=img.closest(".tile.open");if(t)t.classList.add("nomedia");img.remove();}
 const PLACEHOLDER='<svg class="ph" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid slice"><rect width="64" height="64" fill="var(--chip)"/><g transform="translate(22 21)" fill="none" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"><rect x="1" y="3" width="18" height="17" rx="3.5"/><path d="M1 8.5h18M6 1v4M14 1v4"/></g></svg>';
-function thumb(it){ const [a,b,ic]=TH[it.c]||TH.culture; const g="g"+it.id.replace(/[^a-z0-9]/gi,""); const src=it.img?imgSized(it.img,it.hiRes?960:500):"";const im=it.img?`<img class="tfg" src="${esc(src)}"${src!==it.img?` data-orig="${esc(it.img)}"`:""} alt="" loading="${it.eager?"eager":"lazy"}"${it.eager?' fetchpriority="high"':""} decoding="async" referrerpolicy="no-referrer" onload="thumbFit(this)" onerror="imgErr(this)">`:""; return `<div class="thumb"${it.ifocus?` data-focus="${esc(it.ifocus)}"`:""}${it.fit?` data-fit="${esc(it.fit)}"`:""} aria-hidden="true">${PLACEHOLDER}${im}</div>`; }
+function thumb(it){ const [a,b,ic]=TH[it.c]||TH.culture; const g="g"+it.id.replace(/[^a-z0-9]/gi,""); const src=it.img?imgSized(it.img,it.hiRes?960:500):"";const im=it.img?`<img class="tfg${typeof SEEN_IMG!=="undefined"&&SEEN_IMG.has(src)?" in":""}" src="${esc(src)}"${src!==it.img?` data-orig="${esc(it.img)}"`:""} alt="" loading="${it.eager?"eager":"lazy"}"${it.eager?' fetchpriority="high"':""} decoding="async" referrerpolicy="no-referrer" onload="thumbFit(this)" onerror="imgErr(this)">`:""; return `<div class="thumb"${it.ifocus?` data-focus="${esc(it.ifocus)}"`:""}${it.fit?` data-fit="${esc(it.fit)}"`:""} aria-hidden="true">${PLACEHOLDER}${im}</div>`; }
 
 const RESTCATS=[["all","All"],["new","Opened this season"],["soon","Opening soon"],["closing","Closing soon"]];
 let rcat="all",rq="",restLim={},rqLink=false;const RBATCH=12;
@@ -2043,7 +2061,7 @@ const RESTAURANTS=[
 ];
 const ANYCATS=[["all","All"],["active","Active"],["food","Food & markets"],["culture","Culture"],["scenic","Scenic"]];let anyFree=false;
 let acat="all";
-const CATS=[["all","All","✨"],["holiday","Holiday & lights","🎄"],["food","Food & drink","🍽️"],["family","Family & kids","🧸"],["fitness","Fitness & wellness","🏃"],["culture","Culture","🎨"],["outdoors","Outdoors","🌲"],["class","Classes","✏️"],["sports","Wizards & Caps","🏒"],["volunteer","Volunteer","🤝"]];
+const CATS=[["all","All","✨"],["holiday","Holiday & lights","🎄"],["food","Food & drink","🍽️"],["family","Family & kids","🧸"],["fitness","Fitness & wellness","🏃"],["culture","Culture","🎨"],["outdoors","Outdoors","🌲"],["class","Classes","✏️"],["sports","Wizards & Capitals","🏒"],["volunteer","Volunteer","🤝"]];
 let freeOnly=false;
 const MONTHS=[{y:2026,m:10},{y:2026,m:11},{y:2027,m:0},{y:2027,m:1},{y:2027,m:2}];
 const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -2187,9 +2205,9 @@ function card(it,ctx){
   const wet=it.out&&(ctx.day?wetDay(k):ctx.all?wetDay(k):ds.some(wetDay));
   const last=it.days[it.days.length-1],tk=iso(TODAY);
   const lt=it.days.length===1?(ctx.day?"":(k===tk?"Only today":"One day only")):(ctx.day?k===last:ds.includes(last))?(ctx.day?(k===tk?"Last day: today":"Last day"):"Last day "+fmtD(last)):"";
-  const badge=(ctx.picks&&ctx.picks.has(it.id)?`<span class="pickb">Top pick</span>`:"")+(ctx.saved?`<span class="savedb">${esc(ctx.saved)}</span>`:"")+(lt?`<span class="lastb" title="${it.days.length===1?"Happens on this one date only":"Its final date"}">${lt}</span>`:"")+(wet?`<span class="rainb" title="Outdoors and rain is in the forecast">Rain likely</span>`:"")+(it.so?`<span class="sob" title="Usually sells out; book early">Often sells out</span>`:"");
+  const badge=(ctx.picks&&ctx.picks.has(it.id)?`<span class="pickb" title="One of the day’s three standouts, shown at the top of the page">Top pick</span>`:"")+(ctx.saved?`<span class="savedb">${esc(ctx.saved)}</span>`:"")+(lt?`<span class="lastb" title="${it.days.length===1?"Happens on this one date only":"Its final date"}">${lt}</span>`:"")+(wet?`<span class="rainb" title="Outdoors and rain is in the forecast">Rain likely</span>`:"")+(it.so?`<span class="sob" title="Usually sells out; book early">Often sells out</span>`:"");
   const sdate=ctx.day?fmtD(k):ctx.all?span:(it.days.length>1?(ds.length>=6?"Every day this week":ds.map(fmtD).join(", "))+(it.days.length>ds.length?` (runs ${fmtD(it.days[0])} – ${fmtD(it.days[it.days.length-1])})`:""):fmtD(k));
-  return tile({ics:1,pick:(!it.why&&(it.big||TN_IDS.has(it.id)))?pickHtml(it,k):"",ifocus:it.ifocus,fit:it.fit,share:`e=${it.id}&d=${k}`,pair:(r0=>r0&&r0.s<14?null:{town:townOf(it),areas:areasOf(it),day:k,ll:it.ll})(timeRange(timeStr(it,k))),id:it.id,day:k,multi:it.days.length>1,badge,sms:1,sdate,stime:timeStr(it,k),sprice:(it.est?"About ":"")+priceStr(it,k),snote:it.n,on:ctx.day?savedOn(it,ctx.day):savedAnyOf(it,ds),c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:ctx.all?totalPpl(it):it.crowd,crowdT:ctx.all&&ds.length>1?"Estimated people in total across all dates":"",time:timeStr(it,k),hours:it.tfull||(typeof it.time=="string"?"":timeStr(it)),price:(it.est?"Est. ":"")+priceStr(it,k),priceCls:it.est?" est":isFree(it)?" free":"",priceT:it.est?"Estimated: the venue hasn't published a price yet":"",estNote:it.est,when,note:it.why?whyText(it,k):it.n,u:it.u,src:it.s,srcPre:it.est?"Date and time via":"Confirmed via"});
+  return tile({ics:1,pick:(!it.why&&(it.big||TN_IDS.has(it.id)))?pickHtml(it,k):"",ifocus:it.ifocus,fit:it.fit,share:`e=${it.id}&d=${k}`,pair:(r0=>r0&&r0.s<14?null:{town:townOf(it),areas:areasOf(it),day:k,ll:it.ll})(timeRange(timeStr(it,k))),id:it.id,day:k,multi:it.days.length>1,badge,sms:1,sdate,stime:timeStr(it,k),sprice:(it.est?"About ":"")+priceStr(it,k),snote:it.n,on:ctx.day?savedOn(it,ctx.day):savedAnyOf(it,ds),c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:ctx.all?totalPpl(it):it.crowd,crowdT:ctx.all&&ds.length>1?"Estimated people in total across all dates":"",time:timeStr(it,k),hours:normT(it.tfull)||(typeof it.time=="string"?"":timeStr(it)),price:(it.est?"Est. ":"")+priceStr(it,k),priceCls:it.est?" est":isFree(it)?" free":"",priceT:it.est?"Estimated: the venue hasn't published a price yet":"",estNote:it.est,when,note:it.why?whyText(it,k):it.n,u:it.u,src:it.s,srcPre:it.est?"Date and time via":"Confirmed via"});
 }
 let tnOpen=null,sharedOpen=null;
 let CHECKED_ON_=null;
@@ -2385,7 +2403,7 @@ function render(){
   document.getElementById("prevW").disabled=start<=RMIN;
   document.getElementById("nextW").disabled=end>=RMAX;
   const inW=ITEMS.filter(it=>catOk(it)&&it.days.some(k=>keys.includes(k)));
-  {const dk=selKey&&keys.includes(selKey)?[selKey]:keys;const qw=calQ?calQ.toLowerCase().split(/\s+/).filter(Boolean):[];const base=ITEMS.filter(it=>areaOk(it)&&(!freeOnly||isFree(it))&&(qw.length?upDays(it).length&&qw.every(w=>qHay(it).includes(w)):it.days.some(k=>dk.includes(k))));document.querySelectorAll("#chips .catrow button[data-c]").forEach(b=>{const c=b.dataset.c,n=c==="all"?base.length:base.filter(it=>it.c===c).length;b.querySelector(".cn").textContent=n;b.hidden=false;b.disabled=n===0&&c!=="all"&&c!==cat;});}
+  {const dk=selKey&&keys.includes(selKey)?[selKey]:keys;const qw=calQ?calQ.toLowerCase().split(/\s+/).filter(Boolean):[];const base=ITEMS.filter(it=>areaOk(it)&&(!freeOnly||isFree(it))&&(qw.length?upDays(it).length&&qw.every(w=>qHay(it).includes(w)):it.days.some(k=>dk.includes(k)&&whenOk(it,k))));document.querySelectorAll("#chips .catrow button[data-c]").forEach(b=>{const c=b.dataset.c,n=c==="all"?base.length:base.filter(it=>it.c===c).length;b.querySelector(".cn").textContent=n;b.hidden=false;b.disabled=n===0&&c!=="all"&&c!==cat;});}
   document.getElementById("total").textContent="";
   const wide=WIDE.matches,skeys=wide?winKeys():keys;
   const cnt=skeys.map(k=>ITEMS.filter(it=>catOk(it)&&it.days.includes(k)&&it.days.length<10&&whenOk(it,k)).length);
@@ -2424,13 +2442,14 @@ function render(){
   if(!ctx.all&&sortMode!=="best"){const st0=it=>{const r=timeRange(timeStr(it,ctx.day||inWin(it)[0]));return r?r.s:99;};if(sortMode==="time")list.sort((a,b)=>st0(a)-st0(b));else if(sortMode==="free")list.sort((a,b)=>(isFree(b)-isFree(a)));}
   if(!ctx.all)st.insertAdjacentHTML("beforeend",`<label class="sortl"><span>Sort</span><select id="sortSel">${[["best","Best first"],["time","By start time"],["free","Free first"]].map(([v,l])=>`<option value="${v}"${sortMode===v?" selected":""}>${l}</option>`).join("")}</select></label>`);
   {const bar=document.createElement("div");bar.className="stbar";[st.querySelector(".whentog"),st.querySelector(".sortl"),st.querySelector(".vtog:not(.whentog)"),st.querySelector(".lacts")].forEach(x=>x&&bar.appendChild(x));st.appendChild(bar);}
-  if(ctx.day){ctx.picks=new Set(ITEMS.filter(it=>areaOk(it)&&(!freeOnly||isFree(it))&&it.days.includes(ctx.day)&&it.id!=="cheapmovietue").map(it=>({it,s:tnScore(it,ctx.day)})).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>x.it.id));}
+  if(ctx.day){ctx.picks=new Set(ITEMS.filter(it=>areaOk(it)&&(!freeOnly||isFree(it))&&it.days.includes(ctx.day)&&it.id!=="cheapmovietue"&&!(hideOver&&ctx.day===iso(TODAY)&&endedToday(it))).map(it=>({it,s:tnScore(it,ctx.day)})).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>x.it.id));}
   let season=[];if(!ctx.all){const sl=list.filter(it=>it.days.length>=10);if(sl.length&&sl.length<list.length){season=sl;list=list.filter(it=>it.days.length<10);const lm=st.querySelector(".lmeta");if(lm)lm.textContent=lm.textContent.replace(/^\d+ events?/,()=>`${list.length} one-time · ${season.length} running all season`);}}
   if(calKey!==calLim.k2){calLim.k2=calKey;seasonLim.n=12;}
   {const si=openId?season.findIndex(it=>it.id===openId):-1;if(si>=0){seasonOpen=true;if(si>=seasonLim.n)seasonLim.n=si+1;}}
   {const oi=openId?list.findIndex(it=>it.id===openId):-1;if(oi>=calLim.n)calLim.n=oi+1;}
   const shown=list.slice(0,calLim.n),left=list.length-shown.length;
-  document.getElementById("list").innerHTML=ctx.all&&!ctx.q?areaAll(list,ctx):list.length?shown.map(it=>card(it,ctx)).join("")+(left>0?`<button class="more" data-cal="1">${left<=12?`Show the last ${left}`:calLim.n>=24?`Show all ${left}`:`Show 12 more <span>(${left} left)</span>`}</button>`:"")+(season.length?`<details class="rfold seasonfold"${seasonOpen?" open":""}><summary><span class="rft">Running all season</span> <span class="secn">${season.length}</span></summary><p class="secnote">Light shows, rinks and exhibits that run most days. They’re here every day, so they sit below the one-time events.</p><div class="list">${season.slice(0,seasonLim.n).map(it=>card(it,ctx)).join("")}${season.length>seasonLim.n?`<button class="more" data-season="1">${season.length-seasonLim.n<=12?`Show the last ${season.length-seasonLim.n}`:`Show 12 more <span>(${season.length-seasonLim.n} left)</span>`}</button>`:""}</div></details>`:""):`<div class="emptymonth">${EMPTY_CAL}${ctx.q?"No upcoming events match that. Try a shorter word or another spelling, or look in <button class=\"linkbtn\" type=\"button\" data-gotab=\"vRest\">Restaurants</button>.":(ctx.day&&(cat!=="all"||freeOnly||area!=="all"||when!=="any"))?`No events match these filters on ${esc(fmtD(ctx.day))}. <button class="linkbtn" type="button" data-clearall="1">Clear filters</button>`:ctx.day?"Nothing confirmed for this day yet. We only list things with a real time and price, so check back after the Wednesday update or try the Places tab.":"Nothing confirmed for these days and this filter yet."}</div>`;
+  document.getElementById("list").innerHTML=ctx.all&&!ctx.q?areaAll(list,ctx):list.length?shown.map(it=>card(it,ctx)).join("")+(left>0?`<button class="more" data-cal="1">${left<=12?`Show the last ${left}`:`Show all ${left} more`}</button>`:"")+(season.length?`<details class="rfold seasonfold"${seasonOpen?" open":""}><summary><span class="rft">Running all season</span> <span class="secn">${season.length}</span>${(n=>n?`<span class="sfnote">includes ${n} top pick${n>1?"s":""}</span>`:"")(season.filter(it=>ctx.picks&&ctx.picks.has(it.id)).length)}</summary><p class="secnote">Light shows, rinks and exhibits that run most days. They’re here every day, so they sit below the one-time events.</p><div class="list">${season.slice(0,seasonLim.n).map(it=>card(it,ctx)).join("")}${season.length>seasonLim.n?`<button class="more" data-season="1">${season.length-seasonLim.n<=12?`Show the last ${season.length-seasonLim.n}`:`Show 12 more <span>(${season.length-seasonLim.n} left)</span>`}</button>`:""}</div></details>`:""):`<div class="emptymonth">${EMPTY_CAL}${ctx.q?"No upcoming events match that. Try a shorter word or another spelling, or look in <button class=\"linkbtn\" type=\"button\" data-gotab=\"vRest\">Restaurants</button>.":(ctx.day&&(cat!=="all"||freeOnly||area!=="all"||when!=="any"))?`No events match these filters on ${esc(fmtD(ctx.day))}. <button class="linkbtn" type="button" data-clearall="1">Clear filters</button>`:ctx.day?"Nothing confirmed for this day yet. We only list things with a real time and price, so check back after the Wednesday update or try the Places tab.":"Nothing confirmed for these days and this filter yet."}</div>`;
+  if(ctx.q)document.getElementById("list").insertAdjacentHTML("beforeend",anyMatchHtml(calQ));
   if(document.getElementById("calDlg").open)renderGrid();
   renderTonight();renderShared();{const rb=document.getElementById("restBar");if(rb)rb.innerHTML=restLine();}
   {const fe=document.querySelector("#calView .followend");if(fe)fe.hidden=!list.length;}
@@ -2506,6 +2525,9 @@ const FOOD_ART=[["Pizza", "<path d=\"M20 30 Q60 12 100 30 L60 108 Z\" fill=\"#E8
   window.heroArtSet=l=>{if(l===set)return;set=l;i=0;box.innerHTML=itemsHtml(l);items=el.querySelectorAll(".ha-item");lab.textContent=l[0][0];};
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   setInterval(()=>{if(document.hidden||document.body.classList.contains("nomotion"))return;items[i].classList.remove("on");i=(i+1)%items.length;items[i].classList.add("on");lab.style.opacity=0;setTimeout(()=>{lab.textContent=set[i][0];lab.style.opacity=1;},250);},6000);})();
+function anyMatchHtml(q){const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return "";
+  const m=ANYTIME.filter(it=>areaOk(it)&&w.every(x=>[it.t,it.n,it.w,townOf(it),it.p].join(" ").toLowerCase().includes(x)));if(!m.length)return "";
+  return `<section class="anymatch"><h3 class="sec asec">Places that match <small>${m.length}</small></h3><div class="list">${m.slice(0,12).map(anyCard).join("")}</div>${m.length>12?`<button class="linkbtn" type="button" data-gotab="vAny">See all in Places</button>`:""}</section>`;}
 function savedIds(){return new Set([...saved].map(x=>x.split("@")[0]));}
 function updSavedCount(){const ids=savedIds();const n=ITEMS.filter(x=>ids.has(x.id)&&x.days.some(k=>k>=iso(TODAY))).length+ANYTIME.filter(x=>ids.has(x.id)).length+RESTAURANTS.filter(x=>ids.has(x.id)).length;const c=document.getElementById("savedCount");if(c){c.hidden=!n;c.textContent=n;}const b=document.getElementById("savedBtn");if(b)b.setAttribute("aria-label",n?`Saved picks (${n})`:"Saved picks");}
 function renderSaved(){updSavedCount();const el=document.getElementById("savedList"),v=document.getElementById("savedView");if(!el||!v||v.hidden)return;const tk=iso(TODAY);
@@ -2591,7 +2613,7 @@ function anyCard(it){return tile({share:"a="+it.id,sms:1,sdate:it.hrs?`Open toda
 function restCard(r){r=restNorm(r);
   const town=townOf(r),badge=`<span class="mstat${r.status==="new"?"":r.status==="closing"||r.status==="closed"?" shut":" soon"}">${r.status==="closing"?"Closing":r.status==="closed"?"Closed":r.status==="new"?"New":"Opening"}</span><span class="cuis">${esc(r.cuisine||"Restaurant")}</span>`;
   return tile({share:"r="+r.id,id:r.id,c:"food",img:r.img,t:r.name,w:r.w,town,badge,time:r.when,price:r.p,priceCls:"",when:r.when+(r.hours?" · "+r.hours:""),note:r.n,u:r.u,src:r.s,srcPre:"Via",
-    sms:1,ask:r.status==="new"?"Want to try this new place?":r.status==="closing"?"Want to go before it closes?":"Want to try this when it opens?",sdate:r.when,stime:r.hours||"",sprice:r.p,snote:(r.cuisine?r.cuisine+". ":"")+(r.n||"")});
+    sms:r.status==="closed"?0:1,ask:r.status==="new"?"Want to try this new place?":r.status==="closing"?"Want to go before it closes?":"Want to try this when it opens?",sdate:r.when,stime:r.hours||"",sprice:r.p,snote:(r.cuisine?r.cuisine+". ":"")+(r.n||"")});
 }
 const MONTHN=["january","february","march","april","may","june","july","august","september","october","november","december"];
 function staleSoon(r){if(r.status!=="soon")return false;const t=iso(TODAY);if(r.sk&&r.sk<t)return true;
@@ -2665,14 +2687,14 @@ document.addEventListener("click",e=>{const b=e.target.closest(".pairc");if(!b)r
   document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));
   document.querySelector('.views button[data-v="restView"]').click();renderRest();{const t=document.querySelector("#restLists .tile");(t||document.getElementById("restView")).scrollIntoView({block:t?"center":"start"});}
   if(backTo){backBtn.hidden=false;document.body.classList.add("hasback");try{history.pushState({dmvBack:1},"");}catch(x){}}},true);
-document.getElementById("list").addEventListener("click",e=>{const sb=e.target.closest(".more[data-season]");if(sb){seasonLim.n+=12;render();return;}const b=e.target.closest(".more[data-cal]");if(!b)return;calLim.n+=calLim.n>=24?9999:12;render();});
+document.getElementById("list").addEventListener("click",e=>{const sb=e.target.closest(".more[data-season]");if(sb){seasonLim.n+=12;render();return;}const b=e.target.closest(".more[data-cal]");if(!b)return;calLim.n=9999;render();});
 document.getElementById("list").addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("seasonfold"))seasonOpen=e.target.open;},true);
 document.getElementById("restLists").addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;const k=b.dataset.sec;restLim[k]=(restLim[k]||(rcat==="all"&&innerWidth<=640?4:RBATCH))+RBATCH;renderRest();});
 document.getElementById("restChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;restLim={};rcat=b.dataset.c;document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));renderRest();});
 document.getElementById("anyList").addEventListener("click",e=>{if(!e.target.closest("[data-anyreset]"))return;acat="all";anyFree=false;document.getElementById("anyFree")?.setAttribute("aria-pressed","false");document.querySelectorAll("#anyChips button[data-c]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));if(area!=="all"){area="all";try{localStorage.setItem("dmvArea",area);}catch(x){}renderAreas();render();}renderAny();});
 document.getElementById("anyChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="anyFree"){anyFree=!anyFree;b.setAttribute("aria-pressed",String(anyFree));renderAny();return;}acat=b.dataset.c;document.querySelectorAll("#anyChips button[data-c]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===acat));renderAny();});
 document.getElementById("anyChips").insertAdjacentHTML("afterbegin",`<button class="freet" id="anyFree" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Free only</button>`);
-function placeAreas(v){heroFor(v);const host={calView:"heroFilt",anyView:"anyChips",restView:"heroFilt"}[v],a=document.getElementById("areas");a.hidden=!host;if(host)document.getElementById(host).prepend(a);const f=document.getElementById("freeTgl");if(f)f.hidden=v!=="calView";}
+function placeAreas(v){heroFor(v);const host={calView:"calFilt",anyView:"anyChips",restView:"heroFilt"}[v],a=document.getElementById("areas");a.hidden=!host;if(host)document.getElementById(host).prepend(a);const f=document.getElementById("freeTgl");if(f)f.hidden=v!=="calView";}
 document.querySelector(".brand").addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();
   sharedOpen=null;tnOpen=null;openId=null;mapOn=false;selKey=inRange?iso(TODAY):null;start=clampStart(TODAY);calQ="";const q=document.getElementById("calQ");if(q)q.value="";
   cat="all";freeOnly=false;document.getElementById("freeTgl")?.setAttribute("aria-pressed","false");document.querySelectorAll("#chips .catrow button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));
@@ -2692,7 +2714,7 @@ document.getElementById("tonight").addEventListener("click",e=>{if(e.target.clos
 document.addEventListener("click",e=>{const b=e.target.closest(".mgo");if(b)openInList(b.dataset.id,b.dataset.k,true);});
 document.getElementById("bigs").addEventListener("click",e=>{const b=e.target.closest(".bigcard");if(!b)return;selKey=b.dataset.k;start=clampStart(P(selKey));openId=b.dataset.id;render();setHash();const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center",behavior:"smooth"});});
 document.getElementById("chips").innerHTML=`<div class="catrow" role="group" aria-label="Type of event">${CATS.map(([k,l,i])=>`<button data-c="${k}" aria-pressed="${k===cat}"${["outdoors","class","sports","volunteer"].includes(k)?' class="xtra"':""}><span class="ci" aria-hidden="true">${i}</span>${l}<span class="cn"></span></button>`).join("")}<button class="cmore" type="button" aria-expanded="false">More</button></div><button class="freet" id="freeTgl" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Free only</button>`;
-{const f=document.getElementById("freeTgl"),h=document.getElementById("heroFilt");if(f&&h){h.appendChild(f);f.addEventListener("click",()=>{freeOnly=!freeOnly;f.setAttribute("aria-pressed",freeOnly);render();});}}
+{const f=document.getElementById("freeTgl"),h=document.getElementById("calFilt");if(f&&h){h.appendChild(f);f.addEventListener("click",()=>{freeOnly=!freeOnly;f.setAttribute("aria-pressed",freeOnly);render();});}}
 document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="freeTgl"){freeOnly=!freeOnly;b.setAttribute("aria-pressed",freeOnly);render();return;}if(b.classList.contains("cmore")){const r=b.closest(".catrow"),o=r.classList.toggle("open");b.setAttribute("aria-expanded",String(o));b.textContent=o?"Fewer":"More";return;}if(!b.dataset.c)return;cat=b.dataset.c;document.querySelectorAll("#chips .catrow button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cat));render();});
 placeAreas("calView");
 document.getElementById("calQ").addEventListener("search",e=>{calQ=e.target.value.trim();openId=null;render();});
@@ -2734,7 +2756,7 @@ document.getElementById("prev").onclick=()=>{if(mi>0){mi--;renderGrid();}};
 document.getElementById("next").onclick=()=>{if(mi<MONTHS.length-1){mi++;renderGrid();}};
 document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b||!b.dataset.k)return;selKey=b.dataset.k;start=clampStart(P(selKey));dlg.close();render();});
 document.getElementById("status").addEventListener("change",e=>{if(e.target.id==="sortSel"){sortMode=e.target.value;render();}});
-document.getElementById("status").addEventListener("click",e=>{const lv=e.target.closest("[data-lv]");if(lv){const on=lv.dataset.lv==="map";if(on!==mapOn){mapOn=on;if(mapOn)openId=null;render();setHash();}return;}if(e.target.id==="clearDay"){selKey=null;render();}const wb=e.target.closest("[data-when]");if(wb){when=wb.dataset.when;render();return;}if(e.target.id==="clearQ"){calQ="";document.getElementById("calQ").value="";render();}if(e.target.closest("#overTgl")){hideOver=!hideOver;try{localStorage.setItem("dmvHideOver",hideOver?"1":"0");}catch(x){}render();}if(e.target.id==="clearFilt"){when="any";cat="all";freeOnly=false;document.getElementById("freeTgl")?.setAttribute("aria-pressed","false");document.querySelectorAll("#chips .catrow button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));if(area!=="all"){area="all";try{localStorage.setItem("dmvArea",area);}catch(x){}renderAreas();}render();}if(e.target.id==="goToday"){start=clampStart(TODAY);selKey=iso(TODAY);render();}});
+document.getElementById("status").addEventListener("click",e=>{const lv=e.target.closest("[data-lv]");if(lv){const on=lv.dataset.lv==="map";if(on!==mapOn){mapOn=on;if(mapOn)openId=null;render();setHash();}return;}if(e.target.id==="clearDay"){selKey=null;render();}const wb=e.target.closest("[data-when]");if(wb){when=wb.dataset.when;render();return;}if(e.target.id==="clearQ"){calQ="";document.getElementById("calQ").value="";render();}if(e.target.closest("#overTgl")){hideOver=!hideOver;try{localStorage.setItem("dmvHideOver",hideOver?"1":"0");}catch(x){}render();}if(e.target.id==="clearFilt"){setTimeout(()=>document.querySelector('#chips button[data-c="all"]')?.focus(),0);when="any";cat="all";freeOnly=false;document.getElementById("freeTgl")?.setAttribute("aria-pressed","false");document.querySelectorAll("#chips .catrow button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));if(area!=="all"){area="all";try{localStorage.setItem("dmvArea",area);}catch(x){}renderAreas();}render();}if(e.target.id==="goToday"){start=clampStart(TODAY);selKey=iso(TODAY);render();}});
 document.body.addEventListener("click",e=>{
   if(e.target.closest("#toast .tundo")){(window.__undoSave||[]).forEach(x=>saved.add(x));window.__undoSave=null;persist();render();toast(`<span>Back in your saved list.</span>`);return;}
   const hm=e.target.closest("#hmenu button");
