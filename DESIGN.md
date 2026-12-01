@@ -46,6 +46,10 @@ typography:
     fontSize: "15.5px"
     fontWeight: 400
     lineHeight: 1.55
+  logo:
+    fontFamily: "Instrument Serif, Georgia, serif"
+    fontSize: "21px"
+    fontWeight: 400
   label:
     fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.7rem"
@@ -138,7 +142,7 @@ Content is dense, but the page should never feel crowded. Cards sit in a loose g
 A cool stone neutral base, with one green accent and a small set of meaning-carrying tints.
 
 ### Primary
-- **Rock Creek Green** (#2E5B53; dark #8DBDB1): the brand accent. It's used for the word "tonight?" in the hero, the Free toggle when on, focus rings, "Make it a date" panels (on its soft tint #E4ECE8) and hover borders on suggestion cards.
+- **Rock Creek Green** (#2E5B53; dark #8DBDB1): the brand accent. It's used for the word "tonight?" in the hero, the Free toggle when on, focus rings, "Make a night of it" panels (on its soft tint #E4ECE8) and hover borders on suggestion cards.
 
 ### Secondary
 - **Harvest Gold** (#946F31; dark #D2AE6E): dates and time labels on Coming up cards, and estimated prices (dashed border on its soft tint #F4EDDF).
@@ -174,7 +178,7 @@ A cool stone neutral base, with one green accent and a small set of meaning-carr
 ### Hierarchy
 - **Display** (800, clamp(2.5rem–4.4rem), 0.98, -0.035em): the hero question only, with "tonight?" in Rock Creek Green, upright.
 - **Headline** (400, clamp(1.7rem–2.3rem), 1): month and section titles in the calendar head.
-- **Title** (700 display, 1.15rem, 1.1): panel titles such as "Make it a date".
+- **Title** (700 display, 1.15rem, 1.1): panel and section-preview titles such as "Make a night of it" and "Newest openings". Card titles in lists use Public Sans 600.
 - **Body** (400, 15.5px, 1.55): all reading text. Ledes are capped at 36em.
 - **Label** (600, 0.7–0.8rem, 0.1–0.14em tracking, uppercase): dates on cards and small section markers.
 
@@ -248,7 +252,7 @@ Filter chips are full pills, and navigation arrows and the heart button are circ
 ### Motion
 - Follows the animate skill (Emil Kowalski): curve tokens --ease-out cubic-bezier(0.23,1,0.32,1), --ease-in-out cubic-bezier(0.77,0,0.175,1), --ease-drawer cubic-bezier(0.32,0.72,0,1); no one-off curves, no ease-in, no transition:all. UI motion stays under 300 ms: tab/picks swap 220 ms (cards staggered 45 ms), open card 250 ms, buttons press to scale(.97) over 160 ms, heart menu 200 ms from its corner, month calendar 250 ms with its backdrop, toast and back pill 400 ms ease from the bottom. Hover lifts only on a real mouse ((hover:hover) and (pointer:fine)). Reduce-motion keeps opacity fades only; the footer "Pause animations" stops everything.
 
-### Make it a date panel (signature)
+### Make a night of it panel (signature)
 - A soft-green panel with a display-face title. Inside are small Surface suggestion cards with a 52px rounded photo, whose border turns green on hover.
 
 ## Do's and Don'ts
@@ -256,7 +260,7 @@ Filter chips are full pills, and navigation arrows and the heart button are circ
 ### Do:
 - **Do** use Rock Creek Green (#2E5B53) as the single interaction accent, with its soft tint for fills.
 - **Do** give every new color a dark-mode pair in both dark-theme blocks.
-- **Do** show real photos at 3:2 that never crop text: fill the frame when the crop is small, otherwise letterbox on a blurred copy.
+- **Do** show real photos that never crop text: fill the frame when the crop is small; otherwise letterbox (small row thumbnails on a soft blurred copy, large images on a flat tint). Items without a photo get a quiet tinted tile with a small calendar mark, never clip-art.
 - **Do** keep cards at a 14px radius with a 1px Line border, lifting 2px on hover.
 - **Do** use Harvest Gold only for dates and time-sensitive labels.
 
