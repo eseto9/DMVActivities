@@ -233,6 +233,12 @@ Filter chips are full pills, and navigation arrows and the heart button are circ
 ### Price tag (signature)
 - A small 6px-radius pill. Neutral Chip fill for a paid price, soft green and bold for **Free**, and soft gold with a dashed border for estimates.
 
+### Tonight picks row (signature)
+- The hero's answer to its own question: a serif "Tonight" heading (or "Tomorrow" after 9 PM, with the reason in the muted date line). Below it, the day's top 3 picks as horizontal cards: a 76px rounded photo, then title, town · time, and a price tag. Three across on laptop, stacked on phone. A green underlined "See everything" link selects that day. This row replaces the old "Our picks" block.
+
+### Activity badge
+- A decorative cycling illustration (Rock Creek Green disc, gold ring) to the right of the headline and intro. Motion is limited to a slow 60 s ring spin and a 6 s cross-fade. It has a pause button on its corner. It is not interactive and never uses off-palette colors.
+
 ### Make it a date panel (signature)
 - A soft-green panel with a serif title. Inside are small Surface suggestion cards with a 52px rounded photo, whose border turns green on hover.
 
