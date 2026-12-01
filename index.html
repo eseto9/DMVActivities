@@ -103,7 +103,8 @@ body.nomotion .ha-ring::after,body.nomotion .wxsvg *{animation-play-state:paused
 
 /* ---- hero ---- */
 .hero{position:relative;padding:44px 0 8px;isolation:isolate}
-.skyline{position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);top:var(--skt,0px);height:var(--skh,220px);pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+.skyline{position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);top:var(--skt,0px);height:var(--skh,220px);pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 34%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 34%,#000 82%,transparent)}
+.skyline.night .w.l.hid{fill:var(--sk-w)}
 .skyline svg{display:block;width:100%;height:100%}
 .skyline .b{fill:var(--sk-b)}.skyline .b2{fill:var(--sk-b2)}
 .skyline .w{fill:var(--sk-w)}
@@ -127,7 +128,7 @@ body{overflow-x:clip}
 .ha-item.on{opacity:1;transform:scale(1) translateY(0)}
 .ha-item svg{width:66%;height:66%;overflow:visible}
 .ha-spark{position:absolute;width:20px;height:20px;opacity:.9}
-.ha-label{max-width:9em;font-size:.92rem;font-weight:500;line-height:1.3;color:var(--muted);min-height:1.2em;transition:opacity .3s}
+.ha-label{display:none;max-width:9em;font-size:.92rem;font-weight:500;line-height:1.3;color:var(--muted);min-height:1.2em;transition:opacity .3s}
 .ha-dots{display:flex;gap:5px}.ha-dots i{width:5px;height:5px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}.ha-dots i.on{background:var(--gold);transform:scale(1.3)}
 @keyframes haSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.ha-ring::after{animation:none}.ha-item{transition:opacity .3s}}
@@ -135,7 +136,8 @@ body{overflow-x:clip}
 .hero h1{font-family:var(--display);font-weight:800;font-variation-settings:"opsz" 96;font-size:clamp(2.5rem,6.6vw,4.4rem);line-height:.98;letter-spacing:-.035em;margin:0;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--blossom)}
 .lede{margin:0;font-size:clamp(1rem,2vw,1.1rem);line-height:1.6;color:var(--muted);max-width:36em;text-wrap:pretty}
-@media (max-width:640px){.hero{padding:26px 0 4px}}
+.ledebrand{display:none;font-weight:600;color:var(--ink)}
+@media (max-width:640px){.hero{padding:16px 0 4px}.ledebrand{display:inline}.herofilt{margin-top:12px!important}}
 /* ---- motion & delight ---- */
 @keyframes swapIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .swapin{animation:swapIn .34s cubic-bezier(.16,1,.3,1) both}
@@ -570,7 +572,7 @@ body.hasback .wrap{padding-bottom:110px}
   <header class="hero">
     <div class="skyline" id="skyline" aria-hidden="true"></div>
         <div class="hero-top"><div class="hero-copy"><h1>What should we do <em>tonight?</em></h1>
-    <p class="lede">Hand-picked things to do around the DMV, with real times and prices.</p>
+    <p class="lede"><b class="ledebrand">DMV Tonight.</b> Hand-picked things to do around the DMV, with real times and prices.</p>
     </div><div class="heroart" id="heroArt"></div></div>
     <div class="herofilt" id="heroFilt"></div>
     <section class="tonight" id="tonight" aria-label="Top picks" hidden></section>
@@ -1434,7 +1436,7 @@ function imgSized(u,w){try{
 function imgErr(img){const o=img.dataset.orig;if(o&&img.src!==o){img.removeAttribute("data-orig");img.src=o;return;}img.remove();}
 function thumb(it){ const [a,b,ic]=TH[it.c]||TH.culture; const g="g"+it.id.replace(/[^a-z0-9]/gi,""); const src=it.img?imgSized(it.img,it.hiRes?960:500):"";const im=it.img?`<img class="tfg" src="${esc(src)}"${src!==it.img?` data-orig="${esc(it.img)}"`:""} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="thumbFit(this)" onerror="imgErr(this)">`:""; return `<div class="thumb"${it.ifocus?` data-focus="${esc(it.ifocus)}"`:""} aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="64" height="64" fill="url(#${g})"/>${ic}</svg>${im}</div>`; }
 
-const RESTCATS=[["all","All"],["soon","Opening soon"],["new","Just opened"],["closing","Closing"]];
+const RESTCATS=[["all","All"],["new","Just opened"],["soon","Opening soon"],["closing","Closing soon"]];
 let rcat="all",rq="",restLim={};const RBATCH=24;
 const RQUICK=[["Pizza","pizza"],["Sushi & Japanese","sushi|japanese|ramen|izakaya"],["Korean","korean"],["Chinese","chinese|dumpling|sichuan|hunan|cantonese"],["Thai","thai"],["Vietnamese","vietnam|pho|banh"],["Indian","indian|biryani|desi|himalayan|nepal"],["Mexican & tacos","mexican|taco|taqueria|burrito|tex-mex"],["Latin","peruv|colombi|salvador|arepa|empanada|latin|cuban|brazil"],["Middle Eastern","middle eastern|lebanese|mediterranean|persian|afghan|turkish|shawarma|kabob|kebab|halal|greek|falafel"],["Italian","italian|pasta|trattoria|osteria"],["Burgers","burger"],["Chicken","chicken|wings"],["Seafood","seafood|crab|oyster|fish"],["BBQ & steak","bbq|barbecue|smokehouse|steak"],["Bagels & bakery","bagel|bakery|bake|pastr|bread|croissant"],["Coffee & tea","coffee|espresso|tea|boba|matcha"],["Dessert","dessert|ice cream|gelato|cookie|donut|doughnut|cake|creamery|sweet|chocolate"],["Vegetarian","vegan|vegetarian|plant"],["Breakfast & brunch","breakfast|brunch"]];
 const rqTerms=q=>q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -1937,10 +1939,9 @@ let tnMode="tonight";try{if(localStorage.getItem("dmvTnMode")==="weekend")tnMode
 const tnScore=(it,k)=>{let s=Math.log10((it.crowd||0)+10);if(it.days.length===1)s+=.9;else if(it.days[it.days.length-1]===k)s+=.7;if(it.so)s+=.4;if(it.big)s+=.6;if(it.out&&wetDay(k))s-=1.5;if(it.est)s-=.3;if(savedOn(it,k))s+=5;return s;};
 function weekendKeys(){const dow=TODAY.getDay(),off=dow===0?0:dow===6?-1:5-dow;const fri=addD(TODAY,off);return [0,1,2].map(i=>addD(fri,i)).filter(d=>d>=TODAY).map(iso);}
 const restRot={list:[],i:0};
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(document.hidden||document.body.classList.contains("nomotion")||restRot.list.length<2)return;const el=document.querySelector(".tnrot");if(!el)return;restRot.i=(restRot.i+1)%restRot.list.length;el.style.opacity=0;setTimeout(()=>{const [n,t]=restRot.list[restRot.i];el.innerHTML=`<b>${esc(n)}</b>, ${esc(t)}`;el.style.opacity=1;},250);},6000);
 function restLine(){const t=iso(TODAY),cut=iso(addD(TODAY,-14)),soon=iso(addD(TODAY,7));
   const rs=RESTAURANTS.filter(r=>areaOk(r)&&r.date&&(r.status==="new"||r.status==="dated"));
-  const opened=rs.filter(r=>r.date<=t&&r.date>=cut).sort((a,b)=>b.date.localeCompare(a.date));
+  const opened=restBuckets(RESTAURANTS.filter(r=>areaOk(r))).fresh.filter(r=>!r.date||r.date>=cut).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   const coming=rs.filter(r=>r.status==="dated"&&r.date>t&&r.date<=soon);
   const ico='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.2-3.5 3.6-3.5 7v3H17"/></svg>';
   restRot.list=[];restRot.i=0;
@@ -1955,7 +1956,7 @@ const HERO={calView:["What should we do ","tonight?","Hand-picked things to do a
   movView:["What should we watch ","tonight?","What's in theaters now and what's opening soon."]};
 let curView="calView",tnRMode="new";try{const m=localStorage.getItem("dmvTnRest");if(m==="soon"||m==="closing")tnRMode=m;}catch(x){}
 function heroFor(v){const was=curView;curView=HERO[v]?v:"calView";const h=HERO[curView],h1=document.querySelector(".hero h1"),ld=document.querySelector(".hero .lede");
-  if(h1)h1.innerHTML=`${h[0]}<em>${h[1]}</em>`;if(ld)ld.textContent=h[2];if(typeof window.heroArtSet==="function")window.heroArtSet(curView==="restView"?FOOD_ART:HERO_ART);renderTonight();if(was!==curView)swapIn([h1,ld,document.getElementById("tonight")],40);if(typeof window.skylineFit==="function")window.skylineFit();}
+  if(h1)h1.innerHTML=`${h[0]}<em>${h[1]}</em>`;if(ld)ld.innerHTML=`<b class="ledebrand">DMV Tonight.</b> ${esc(h[2])}`;if(typeof window.heroArtSet==="function")window.heroArtSet(curView==="restView"?FOOD_ART:HERO_ART);renderTonight();if(was!==curView)swapIn([h1,ld,document.getElementById("tonight")],40);if(typeof window.skylineFit==="function")window.skylineFit();}
 function renderRestPicks(el){
   const t=iso(TODAY),wk=iso(addD(TODAY,14)),b2=iso(addD(TODAY,-14)),B=restBuckets(RESTAURANTS.filter(r=>areaOk(r)));
   const sets={new:B.fresh.filter(r=>!r.date||r.date>=b2),soon:B.soon.filter(r=>(r.date||r.sk||"9")<=wk),closing:B.closing};
@@ -1965,8 +1966,8 @@ function renderRestPicks(el){
   const seg=`<div class="tnseg" role="group" aria-label="Show restaurants">${["new","soon","closing"].map(m=>`<button type="button" data-tr="${m}" aria-pressed="${m===tnRMode}">${lab[m]}</button>`).join("")}</div>`;
   const cards=top.length?`<div class="tnl">${top.map(r=>`<button class="tncard" type="button" data-rid="${r.id}">${thumb({img:r.img,c:"food",id:r.id,ifocus:r.ifocus})}<span class="tnb"><span class="tnt">${esc(r.name)}</span><span class="tnm">${esc(townOf(r))} · ${esc(r.when||"")}</span><span class="mstat${tnRMode==="new"?"":tnRMode==="closing"?" shut":" soon"}">${esc(r.cuisine||"Restaurant")}</span></span></button>`).join("")}</div>`
     :`<p class="tnnone">${EMPTY_PLATE}Nothing ${tnRMode==="closing"?"closing":"listed"}${area!=="all"?" in this area":""} right now. Try All areas, or another tab above.</p>`;
-  const n=tnRMode==="new"?B.fresh.length:tnRMode==="soon"?B.soon.length:B.closing.length;
-  el.innerHTML=`<div class="tnh">${seg}<span class="tndate">${sub[tnRMode]}</span></div>${cards}<div class="tnfoot"><button class="tnall" type="button" data-rall="${tnRMode}">See all ${n} ${lab[tnRMode].toLowerCase()}</button></div>`;}
+  const allTxt=tnRMode==="new"?(sets.new===B.fresh?`See all ${B.fresh.length} opened in the past 6 months`:`See all ${sets.new.length} from the last 2 weeks`):tnRMode==="soon"?`See all ${B.soon.length} opening soon`:`See all ${B.closing.length} closing soon`;
+  el.innerHTML=`<div class="tnh">${seg}<span class="tndate">${sub[tnRMode]}</span></div>${cards}<div class="tnfoot">${top.length?`<button class="tnall" type="button" data-rall="${tnRMode}">${allTxt}</button>`:""}</div>`;}
 const motionOK=()=>!document.body.classList.contains("nomotion")&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
 function swapIn(els,stagger){if(!motionOK())return;els.filter(Boolean).forEach((el,i)=>{el.classList.remove("swapin");void el.offsetWidth;el.style.animationDelay=stagger?i*stagger+"ms":"";el.classList.add("swapin");el.addEventListener("animationend",()=>{el.classList.remove("swapin");el.style.animationDelay="";},{once:true});});}
 const EMPTY_CAL='<svg class="emptyart" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M18 30h12" opacity=".55"/></svg>';
@@ -2051,39 +2052,42 @@ const FOOD_ART=[["Pizza", "<path d=\"M20 30 Q60 12 100 30 L60 108 Z\" fill=\"#E8
       if(rnd()<.25){rect(x+w-9,H-h-14,9,14,"b");path(`M${f(x+w-10)} ${f(H-h-14)} L${f(x+w-4.5)} ${f(H-h-24)} L${f(x+w+1)} ${f(H-h-14)} Z`,"b");}
       grid(x,H-h,w,h-8,2,Math.max(2,Math.round(h/16)));x+=w+1.5;}};
   // Georgetown-style rowhouses, left
-  rowhouses(0,560,34,66);
-  // Key Bridge arches over a strip of river
-  rect(560,186,190,14,"b2");for(let i=0;i<5;i++){const ax=566+i*36;path(`M${ax} 186 Q${ax+16} 160 ${ax+32} 186 Z`,"b");}rect(560,168,190,6,"b");
+  rowhouses(0,760,34,66);
   // Smithsonian Castle
   rect(770,150,170,50,"b2");rect(790,108,22,42,"b2");for(let i=0;i<4;i++)rect(790+i*6,103,3.5,5,"b2");
   rect(842,92,28,58,"b2");path("M840 92 L856 64 L872 92 Z","b2");rect(904,124,14,26,"b2");path("M902 124 L911 110 L920 124 Z","b2");grid(770,150,170,44,9,2,.25);
   // Lincoln Memorial
   rect(980,182,150,18,"b");rect(990,150,130,32,"b");cols(994,154,122,26,12);rect(986,140,138,10,"b");rect(996,132,118,8,"b");
   // Washington Monument
-  path("M1176 200 L1181 46 L1186 36 L1191 46 L1196 200 Z","b2");o.push(`<circle class="red" cx="1182.5" cy="52" r="1.6"/><circle class="red" cx="1189.5" cy="52" r="1.6"/>`);
+  path("M1176 200 L1181 66 L1186 56 L1191 66 L1196 200 Z","b2");o.push(`<circle class="red" cx="1182.5" cy="72" r="1.6"/><circle class="red" cx="1189.5" cy="72" r="1.6"/>`);
   // the Capitol
   rect(1250,164,300,36,"b");rect(1250,158,300,6,"b2");grid(1250,164,300,32,16,2,.4);
   rect(1330,140,140,24,"b");path("M1374 140 L1400 124 L1426 140 Z","b");cols(1376,142,48,20,6);
   rect(1360,104,80,36,"b2");cols(1362,108,76,28,10);rect(1354,98,92,6,"b");
   path("M1360 98 Q1360 54 1400 48 Q1440 54 1440 98 Z","b");path("M1372 98 Q1374 66 1400 60","ln");
   rect(1393,36,14,12,"b2");path("M1392 36 Q1400 28 1408 36 Z","b2");rect(1398.6,20,2.8,9,"b2");o.push(`<circle class="b2" cx="1400" cy="19" r="2.2"/>`);
+  // Key Bridge over the Potomac (a quiet gap under the badge)
+  rect(1570,188,220,12,"b2");for(let i=0;i<6;i++){const ax=1574+i*35;path(`M${ax} 188 Q${ax+16} 168 ${ax+32} 188 Z`,"b");}rect(1570,174,220,5,"b");
   // Old Post Office clock tower
-  rect(1600,138,110,62,"b2");grid(1600,138,110,56,6,3,.3);rect(1642,66,26,72,"b2");path("M1638 66 L1655 34 L1672 66 Z","b2");
-  o.push(`<circle class="w l" cx="1655" cy="80" r="5"/>`);for(const yy of[96,112,126])win(1653,yy,rnd()<.5,4,8);
+  rect(1800,138,110,62,"b2");grid(1800,138,110,56,6,3,.3);rect(1842,66,26,72,"b2");path("M1838 66 L1855 34 L1872 66 Z","b2");
+  o.push(`<circle class="w l" cx="1855" cy="80" r="5"/>`);for(const yy of[96,112,126])win(1853,yy,rnd()<.5,4,8);
   // Jefferson Memorial across the water
-  rect(1740,186,170,14,"b2");rect(1772,164,106,22,"b");cols(1776,166,98,18,9);path("M1772 164 Q1825 120 1878 164 Z","b");path("M1810 164 L1825 152 L1840 164 Z","b2");
+  rect(1940,186,170,14,"b2");rect(1972,164,106,22,"b");cols(1976,166,98,18,9);path("M1972 164 Q2025 120 2078 164 Z","b");path("M2010 164 L2025 152 L2040 164 Z","b2");
   // Nationals Park lights
-  for(const lx of[1940,2010]){rect(lx,104,3,96,"b2");rect(lx-11,96,25,10,"b2");o.push(`<rect class="lamp" x="${lx-9}" y="98" width="21" height="5"/>`);}
-  rect(1930,176,100,24,"b");
+  for(const lx of[2140,2210]){rect(lx,104,3,96,"b2");rect(lx-11,96,25,10,"b2");o.push(`<rect class="lamp" x="${lx-9}" y="98" width="21" height="5"/>`);}
+  rect(2130,176,100,24,"b");
   // National Cathedral towers in the distance
-  rect(2060,120,22,80,"b2");rect(2100,96,30,104,"b2");rect(2148,120,22,80,"b2");for(const tx of[2060,2100,2148]){const tw=tx===2100?30:22;for(let i=0;i<4;i++)rect(tx+i*(tw/4)+1,tx===2100?88:112,3,8,"b2");}
-  win(2110,120,rnd()<.5,10,18);
+  rect(2260,120,22,80,"b2");rect(2300,96,30,104,"b2");rect(2348,120,22,80,"b2");for(const tx of[2260,2300,2348]){const tw=tx===2300?30:22;for(let i=0;i<4;i++)rect(tx+i*(tw/4)+1,tx===2300?88:112,3,8,"b2");}
+  win(2310,120,rnd()<.5,10,18);
   // more rowhouses, right
-  rowhouses(2180,2400,30,60);
-  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" focusable="false">${o.join("")}</svg>`;
+  rowhouses(2380,2400,30,60);
+  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" focusable="false">${o.join("")}</svg>`;const svg=host.firstChild;
   const hero=host.parentElement;
-  const fit=()=>{const top=hero.querySelector(".hero-top");if(!top)return;const hb=hero.getBoundingClientRect(),tb=top.getBoundingClientRect();const narrow=innerWidth<=640;
-    const h=narrow?150:230,bottom=tb.bottom-hb.top+(narrow?10:18);hero.style.setProperty("--skh",h+"px");host.style.setProperty("--skh",h+"px");host.style.setProperty("--skt",Math.round(bottom-h)+"px");};
+  const fit=()=>{const h1=hero.querySelector("h1");if(!h1)return;const hb=hero.getBoundingClientRect(),narrow=innerWidth<=640;
+    const ldEl=hero.querySelector(".lede"),top=h1.getBoundingClientRect().top-hb.top-(narrow?24:40),bot=(ldEl||h1).getBoundingClientRect().bottom-hb.top+(narrow?12:22),h=Math.max(120,Math.round(bot-top));host.style.setProperty("--skh",h+"px");host.style.setProperty("--skt",Math.round(top)+"px");
+    if(narrow){svg.setAttribute("viewBox","1120 0 460 200");svg.setAttribute("preserveAspectRatio","xMinYMax slice");}else{svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("preserveAspectRatio","xMidYMax slice");}
+    const boxes=[h1,hero.querySelector(".lede")].filter(Boolean).map(e=>e.getBoundingClientRect());
+    host.querySelectorAll(".w.l").forEach(w=>{const r=w.getBoundingClientRect();w.classList.toggle("hid",boxes.some(b=>r.right>b.left-4&&r.left<b.right+4&&r.bottom>b.top-4&&r.top<b.bottom+4));});};
   const dcHour=()=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());return +p.find(q=>q.type==="hour").value+(+p.find(q=>q.type==="minute").value)/60;};
   const upd=()=>{const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),set=18.75+1.9*Math.cos(2*Math.PI*(doy-172)/365),rise=24.4-set,h=dcHour();host.classList.toggle("night",h>=set-.25||h<rise+.25);};
   fit();upd();addEventListener("resize",()=>{clearTimeout(fit.t);fit.t=setTimeout(fit,120);});setInterval(upd,300000);window.skylineFit=fit;
@@ -2193,14 +2197,15 @@ function renderRest(){
   const total=stale.length+soon.length+fresh.length+closing.length+closed.length;
   const sec=(title,arr,note)=>{if(!arr.length)return "";const lim=restLim[title]||RBATCH,left=arr.length-lim;return `<h2 class="sec">${title} <span class="secn">${arr.length}</span></h2>${note?`<p class="secnote">${note}</p>`:""}`+`<div class="list">${arr.slice(0,lim).map(restCard).join("")}</div>`+(left>0?`<button class="more" data-sec="${esc(title)}">Show ${Math.min(left,RBATCH)} more <span>(${left} left)</span></button>`:"");};
   {const rc=document.getElementById("restCount");if(rc){rc.textContent=rq?`${total} match${total===1?"":"es"}`:"";rc.parentElement.classList.toggle("has",!!rq);}}
-  const cnt={all:total,soon:soon.length+stale.length,new:fresh.length,closing:closing.length+closed.length};
+  const cnt={all:total,soon:soon.length,new:fresh.length,closing:closing.length};const b2=iso(addD(TODAY,-14)),fresh2=fresh.filter(r=>!r.date||r.date>=b2),freshOld=fresh.filter(r=>r.date&&r.date<b2);
   document.querySelectorAll("#restChips button").forEach(b=>{const c=b.querySelector(".cn");if(c)c.textContent=cnt[b.dataset.c]??"";});
   if(!total){const qv=document.getElementById("restQ").value.trim(),an=area!=="all"?AREAS.find(x=>x[0]===area)[1]:"";
     const sug=RQUICK.slice(0,3);
     el.innerHTML=`<div class="rempty">${EMPTY_PLATE}${rq?`<p><b>No restaurants match “${esc(qv)}”${an?` in ${esc(an)}`:""}.</b></p><p>Try a single word, like a food or a town.</p>`:`<p><b>Nothing listed${an?` in ${esc(an)}`:""} yet.</b></p>`}<div class="racts">${rq?`<button class="pri" data-rx="clear">Clear search</button>`:""}${an?`<button data-rx="areas">Show all areas</button>`:""}${rq?sug.map(([l,q])=>`<button data-rq="${q}" data-rl="${esc(l)}">${esc(l)}</button>`).join(""):""}</div></div>`;return;}
   const notConfirmed=sec("Opening date not confirmed yet",stale,"The last date we heard has passed. We'll move these up once a new date is announced.");
-  if(rcat==="all"){el.innerHTML=sec("Closing soon: last chance",closing)+sec("Opening soon",soon)+sec("Just opened",fresh)+sec("Recently closed",closed)+notConfirmed;return;}
-  el.innerHTML=(rcat==="soon"?sec("Opening soon",soon)+notConfirmed:"")+(rcat==="new"?sec("Just opened",fresh):"")+(rcat==="closing"?sec("Closing soon: last chance",closing)+sec("Recently closed",closed):"");
+  const justOpened=sec("Opened in the last 2 weeks",fresh2)+sec("Opened earlier (past 6 months)",freshOld);
+  if(rcat==="all"){el.innerHTML=sec("Opened in the last 2 weeks",fresh2)+sec("Opening soon",soon)+sec("Closing soon: last chance",closing)+sec("Opened earlier (past 6 months)",freshOld)+sec("Recently closed",closed)+notConfirmed;return;}
+  el.innerHTML=(rcat==="soon"?sec("Opening soon",soon)+notConfirmed:"")+(rcat==="new"?justOpened:"")+(rcat==="closing"?sec("Closing soon: last chance",closing)+sec("Recently closed",closed):"");
 }
 document.getElementById("restLists").addEventListener("click",e=>{const b=e.target.closest("[data-rx],[data-rq]");if(!b)return;const qi=document.getElementById("restQ");restLim={};
   if(b.dataset.rx==="clear"){rq="";qi.value="";}
@@ -2247,7 +2252,7 @@ function renderAreas(){const sel=document.getElementById("areaSel");sel.innerHTM
 renderAreas();
 document.getElementById("areaSel").addEventListener("change",e=>{area=e.target.value;restLim={};selKey=null;openId=null;try{localStorage.setItem("dmvArea",area);}catch(x){}renderAreas();render();});
 const openInList=(id,k,keepDay)=>{mapOn=false;if(!keepDay){selKey=k;start=clampStart(P(k));}openId=id;render();setHash();const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center",behavior:"smooth"});};
-document.getElementById("tonight").addEventListener("click",e=>{const c=e.target.closest(".tncard");if(c){openInList(c.dataset.id,c.dataset.k);return;}const rc=e.target.closest(".tncard[data-rid]");if(rc){history.replaceState(null,"","#r="+rc.dataset.rid);openFromHash();return;}const tr=e.target.closest("[data-tr]");if(tr){tnRMode=tr.dataset.tr;try{localStorage.setItem("dmvTnRest",tnRMode);}catch(x){}renderTonight();swapIn([...document.querySelectorAll("#tonight .tncard, #tonight .tnnone")],45);return;}const ra=e.target.closest("[data-rall]");if(ra){rcat=ra.dataset.rall;rq="";document.getElementById("restQ").value="";restLim={};document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));renderRest();document.getElementById("restView").scrollIntoView({behavior:"smooth",block:"start"});return;}const m=e.target.closest("[data-tn]");if(m){tnMode=m.dataset.tn;try{localStorage.setItem("dmvTnMode",tnMode);}catch(x){}renderTonight();swapIn([...document.querySelectorAll("#tonight .tncard, #tonight .tnnone")],45);return;}if(e.target.closest(".tnrest")){document.getElementById("vRest").click();window.scrollTo({top:0,behavior:"smooth"});return;}const w=e.target.closest(".tnall[data-wk]");if(w){selKey=null;start=clampStart(P(w.dataset.k));openId=null;mapOn=false;render();setHash();document.querySelector(".cal").scrollIntoView({behavior:"smooth",block:"start"});return;}const a=e.target.closest(".tnall");if(a){selKey=a.dataset.k;start=clampStart(P(selKey));openId=null;mapOn=false;render();setHash();document.getElementById("status").scrollIntoView({behavior:"smooth",block:"start"});}});
+document.getElementById("tonight").addEventListener("click",e=>{const c=e.target.closest(".tncard");if(c){openInList(c.dataset.id,c.dataset.k);return;}const rc=e.target.closest(".tncard[data-rid]");if(rc){history.replaceState(null,"","#r="+rc.dataset.rid);openFromHash();return;}const tr=e.target.closest("[data-tr]");if(tr){tnRMode=tr.dataset.tr;try{localStorage.setItem("dmvTnRest",tnRMode);}catch(x){}rcat=tnRMode;restLim={};document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));renderRest();renderTonight();swapIn([...document.querySelectorAll("#tonight .tncard, #tonight .tnnone")],45);return;}const ra=e.target.closest("[data-rall]");if(ra){rcat=ra.dataset.rall;rq="";document.getElementById("restQ").value="";restLim={};document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));renderRest();document.getElementById("restView").scrollIntoView({behavior:"smooth",block:"start"});return;}const m=e.target.closest("[data-tn]");if(m){tnMode=m.dataset.tn;try{localStorage.setItem("dmvTnMode",tnMode);}catch(x){}renderTonight();swapIn([...document.querySelectorAll("#tonight .tncard, #tonight .tnnone")],45);return;}if(e.target.closest(".tnrest")){document.getElementById("vRest").click();window.scrollTo({top:0,behavior:"smooth"});return;}const w=e.target.closest(".tnall[data-wk]");if(w){selKey=null;start=clampStart(P(w.dataset.k));openId=null;mapOn=false;render();setHash();document.querySelector(".cal").scrollIntoView({behavior:"smooth",block:"start"});return;}const a=e.target.closest(".tnall");if(a){selKey=a.dataset.k;start=clampStart(P(selKey));openId=null;mapOn=false;render();setHash();document.getElementById("status").scrollIntoView({behavior:"smooth",block:"start"});}});
 document.addEventListener("click",e=>{const b=e.target.closest(".mgo");if(b)openInList(b.dataset.id,b.dataset.k,true);});
 document.getElementById("bigs").addEventListener("click",e=>{const b=e.target.closest(".bigcard");if(!b)return;selKey=b.dataset.k;start=clampStart(P(selKey));openId=b.dataset.id;render();setHash();const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center",behavior:"smooth"});});
 document.getElementById("chips").innerHTML=`<div class="catrow" role="group" aria-label="Type of event">${CATS.map(([k,l,i])=>`<button data-c="${k}" aria-pressed="${k===cat}"><span class="ci" aria-hidden="true">${i}</span>${l}<span class="cn"></span></button>`).join("")}</div><button class="freet" id="freeTgl" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Free only</button>`;
