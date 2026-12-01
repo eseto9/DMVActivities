@@ -2565,7 +2565,7 @@ function heroShow(on){const el=document.getElementById("hShow");if(!el)return;co
 (()=>{const el=document.getElementById("hShow");if(!el)return;
   el.addEventListener("mouseenter",()=>hsPause(1));el.addEventListener("mouseleave",()=>hsPause(0));
   el.addEventListener("focusin",e=>{if(!el.contains(e.relatedTarget))hsPause(1);});el.addEventListener("focusout",e=>{if(!el.contains(e.relatedTarget))hsPause(0);});
-  el.addEventListener("click",e=>{if(e.target.closest(".hs-ring,.hs-arr.next"))hsGo(HS.i+1);else if(e.target.closest(".hs-arr.prev"))hsGo(HS.i-1);});
+  el.addEventListener("click",e=>{const ln=e.target.closest(".hs-link");if(ln&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();history.pushState(null,"",ln.getAttribute("href"));applyHash();return;}if(e.target.closest(".hs-ring,.hs-arr.next"))hsGo(HS.i+1);else if(e.target.closest(".hs-arr.prev"))hsGo(HS.i-1);});
   el.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();hsGo(HS.i+1);}else if(e.key==="ArrowLeft"){e.preventDefault();hsGo(HS.i-1);}});
   el.addEventListener("touchstart",e=>{HS.tx=e.touches[0]?e.touches[0].clientX:null;},{passive:true});
   el.addEventListener("touchend",e=>{const t=e.changedTouches[0];if(HS.tx==null||!t)return;const dx=t.clientX-HS.tx;HS.tx=null;if(Math.abs(dx)>40)hsGo(HS.i+(dx<0?1:-1));},{passive:true});
