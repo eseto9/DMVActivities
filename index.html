@@ -147,7 +147,7 @@ body{overflow-x:clip}
 .hero.split .skyline,.hero.split .heroart{display:none}
 .hero.split .hpanel{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
 .hero.split .hsplit{display:flex;flex-wrap:wrap-reverse}
-.hero.split .hleft{flex:1 1 420px;min-width:0;position:relative;overflow:hidden;min-height:230px;display:flex;align-items:center;padding:26px clamp(22px,3.5vw,44px)}
+.hero.split .hleft{flex:1 1 420px;min-width:0;position:relative;overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:26px clamp(22px,3.5vw,44px)}
 .hero.split .hdraw{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;--dl:color-mix(in srgb,var(--muted) 34%,var(--surface));--dd:color-mix(in srgb,var(--muted) 22%,var(--surface))}
 .hdraw .hg{fill:none;stroke:color-mix(in srgb,var(--line) 45%,var(--surface));stroke-width:1}
 .hdraw .hl{fill:none;stroke:var(--dl);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
@@ -160,7 +160,7 @@ body{overflow-x:clip}
 .hero.split .tonight{margin:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--surface));padding:14px clamp(14px,2.4vw,24px) 6px}
 .hero.split .tnh{justify-content:space-between}
 .tnhead{display:flex;flex-direction:column;gap:1px}.tnhead .tndate{margin-left:0}
-.hero.split .herofilt:not(:empty){padding:0 clamp(14px,2.4vw,24px) 12px}
+.hero.split .herofilt:not(:empty){position:relative;margin:20px 0 0;padding:0}.hero.split .herofilt .areas select{background:var(--surface)}
 .hero.split .shared:not([hidden]){padding:14px clamp(14px,2.4vw,24px);border-top:1px solid var(--line)}
 .hshow{flex:1 1 440px;min-width:0;position:relative;min-height:315px;overflow:hidden;background:#1D2125;touch-action:pan-y;outline:none}
 .hshow:focus-visible{box-shadow:inset 0 0 0 3px var(--badge-gold)}
@@ -884,9 +884,8 @@ body.hasback .wrap{padding-bottom:110px}
         <div class="hero-top"><div class="hero-copy"><h1>Got plans <em>tonight?</em></h1>
     <p class="lede"><b class="ledebrand">DMV Tonight.</b> Everything going on around the DMV, with real times and prices.</p>
     </div><div class="heroart" id="heroArt"></div></div>
-    </div><section class="hshow" id="hShow" aria-roledescription="carousel" aria-label="Top picks for tonight and this weekend" tabindex="0" hidden></section></div>
+    <div class="herofilt" id="heroFilt"></div></div><section class="hshow" id="hShow" aria-roledescription="carousel" aria-label="Top picks for tonight and this weekend" tabindex="0" hidden></section></div>
     <section class="shared" id="shared" aria-label="Shared with you" hidden></section>
-    <div class="herofilt" id="heroFilt"></div>
     <section class="tonight" id="tonight" aria-label="Top picks" hidden></section>
     </div>
   </header>
@@ -2528,13 +2527,14 @@ const HERO={calView:["Got plans ","tonight?","Everything going on around the DMV
   movView:["Movie ","night?","What's in theaters now and what's opening soon."],
   savedView:["Your ","saved plans","Everything you saved, soonest first. It stays on this device."]};
 let curView="calView",tnRMode="new";try{const m=localStorage.getItem("dmvTnRest");if(m==="soon"||m==="closing")tnRMode=m;}catch(x){}
-function heroFor(v){const was=curView;curView=HERO[v]?v:"calView";{const hr=document.querySelector(".hero");const sp=curView==="calView"||curView==="restView";if(hr)hr.classList.toggle("split",sp);if(!sp)hsHide();}const h=HERO[curView],h1=document.querySelector(".hero h1"),ld=document.querySelector(".hero .lede");
+function heroFor(v){const was=curView;curView=HERO[v]?v:"calView";{const hr=document.querySelector(".hero");const sp=curView==="calView"||curView==="restView";if(hr)hr.classList.toggle("split",sp);if(!sp)hsHide();if(curView!=="restView")document.querySelectorAll("#heroFilt .tnsurp").forEach(b=>b.remove());}const h=HERO[curView],h1=document.querySelector(".hero h1"),ld=document.querySelector(".hero .lede");
   if(h1)h1.innerHTML=`${h[0]}<em>${h[1]}</em>`;if(ld)ld.innerHTML=`<b class="ledebrand">DMV Tonight.</b> ${esc(h[2])}`;if(typeof window.heroArtSet==="function")window.heroArtSet(curView==="restView"?FOOD_ART:HERO_ART);renderTonight();if(was!==curView)swapIn([h1,ld,document.getElementById("tonight")],40);if(typeof window.skylineFit==="function")window.skylineFit();}
 function renderRestPicks(el){const S=restPickSets(),B=S.B,mode=rpMode&&(rpMode!=="closing"||S.closing.list.length)?rpMode:S.def,G=S[mode],top=G.top;el.hidden=false;el.setAttribute("aria-label","Restaurant openings");
   const cards=top.length?`<div class="tnl">${top.map(r=>`<button class="tncard" type="button" data-rid="${r.id}">${thumb({img:r.img,c:"food",id:r.id,ifocus:r.ifocus})}<span class="tnb"><span class="tnt">${esc(restTitle(r))}</span><span class="tnm">${esc(townOf(r))} · ${esc(r.when||"")}</span><span class="cuis">${esc(r.cuisine||"Restaurant")}</span></span></button>`).join("")}</div>`
     :`<p class="tnnone">${EMPTY_PLATE}Nothing ${mode==="soon"?"opening soon":"new"}${area!=="all"?" in this area":""} right now. Try All areas.</p>`;
   const allTxt=mode==="closing"?`See all ${B.closing.length} closing soon`:mode==="soon"?`See all ${B.soon.length} opening soon`:G.lab==="Just opened"?`See all ${G.list.length} from the last 2 weeks`:`See all ${B.fresh.length} opened this season`;
-  const seg=`<div class="tnseg" role="group" aria-label="Show restaurants"><button type="button" data-rpm="soon" aria-pressed="${mode==="soon"}">Opening soon</button><button type="button" data-rpm="new" aria-pressed="${mode==="new"}">Just opened</button>${S.closing.list.length?`<button type="button" data-rpm="closing" aria-pressed="${mode==="closing"}">Closing soon</button>`:""}</div><button class="tnsurp" type="button" data-surprise="1">${SUR_DICE}Surprise me</button>`;
+  const seg=`<div class="tnseg" role="group" aria-label="Show restaurants"><button type="button" data-rpm="soon" aria-pressed="${mode==="soon"}">Opening soon</button><button type="button" data-rpm="new" aria-pressed="${mode==="new"}">Just opened</button>${S.closing.list.length?`<button type="button" data-rpm="closing" aria-pressed="${mode==="closing"}">Closing soon</button>`:""}</div>`;
+  {const hf=document.getElementById("heroFilt");if(hf&&!hf.querySelector(".tnsurp"))hf.insertAdjacentHTML("beforeend",`<button class="tnsurp" type="button" data-surprise="1">${SUR_DICE}Surprise me</button>`);}
   el.innerHTML=`<div class="tnh"><div class="tnhead"><h2 class="tnlabel">${esc(G.lab)}</h2><span class="tndate">${esc(G.sub)}</span></div><div class="tnctl">${seg}</div></div>${cards}${tnPanel(top.map(r=>r.id))}<div class="tnfoot">${top.length?`<button class="tnall" type="button" data-rall="${mode}">${allTxt}</button>`:""}</div>`;if(tnOpen){tnOpen.fresh=false;el.querySelector(`.tncard[data-rid="${tnOpen.id}"]`)?.classList.add("active");}
   if(HS.sur)heroShow("rest-sur",HS.sur,"sur");else heroShow("rest",hsRest(S),mode);}
 const motionOK=()=>!document.body.classList.contains("nomotion")&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2591,6 +2591,7 @@ function hsSurprise(){const pool=surPool();
   if(decoys.length&&el){el.classList.add("spinning");decoys.forEach((_,n)=>setTimeout(()=>hsGo(n+1),(n+1)*170));setTimeout(()=>el.classList.remove("spinning"),(decoys.length+1)*170+50);}
   try{if(window.matchMedia("(max-width:700px)").matches)el.scrollIntoView({block:"nearest",behavior:motionOff()?"auto":"smooth"});}catch(x){}}
 function hsSurExit(){HS.sur=null;HS.view="";renderTonight();}
+document.getElementById("heroFilt")?.addEventListener("click",e=>{if(e.target.closest("[data-surprise]"))hsSurprise();});
 function hsCap(){const el=document.getElementById("hShow"),L=HS.list,x=L[HS.i];if(!el||!x)return;const on=x.isSaved();
   el.querySelector(".hs-badges").innerHTML=`<span class="hs-badge">${x.g==="sur"?SUR_DICE:HS_STAR}${esc(x.head)}${x.wx?` <span class="wx">· ${esc(x.wx)}</span>`:""}</span>${x.g==="sur"?`<button class="hs-back" type="button">Back to top picks</button>`:""}`;el.classList.toggle("surprise",x.g==="sur");
   el.querySelector(".hs-cap").innerHTML=`<a class="hs-link" href="${esc(x.href)}" aria-live="polite"><span class="hs-k">${esc(x.kick)}${x.one?`<span class="hs-one">${x.one}</span>`:""}</span><span class="hs-t">${esc(x.title)}</span><span class="hs-m">${x.meta}</span></a><button class="save hs-heart" type="button" data-id="${x.saveId}"${x.saveDay?` data-day="${x.saveDay}"`:""}${x.multi?' data-multi="1"':""} aria-pressed="${on}" aria-label="${on?"Remove from saved:":"Save"} ${esc(x.title)}">${on?HEART_F:HEART_O}</button>${x.g==="sur"?`<button class="hs-spin" type="button" aria-label="Spin again">${SUR_DICE}<span>Spin again</span></button>`:`<button class="hs-ring" type="button" aria-label="Next pick"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="tr" cx="22" cy="22" r="18"/><circle class="arc" cx="22" cy="22" r="18"/></svg><span>${HS.i+1}/${L.length}</span></button>`}`;
