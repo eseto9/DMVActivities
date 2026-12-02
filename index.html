@@ -645,6 +645,11 @@ h2.sec{text-wrap:balance;font-family:var(--display);font-weight:700;font-size:1.
 .rfold[open] summary::after{content:"Hide"}
 .rfold summary:focus-visible{outline:2px solid var(--blossom);outline-offset:2px;border-radius:6px}
 .secnote{margin:-6px 0 12px;font-size:.86rem;color:var(--muted)}
+.subsec{margin:20px 0 0;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.list.lastrow{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(230px,calc((100% - 42px)/4));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.list.lastrow>.tile{scroll-snap-align:start}
+.cdown{display:inline-block;font-size:.74rem;font-weight:700;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:2px 9px}
+@media (max-width:560px){.list.lastrow{grid-template-columns:none;grid-auto-columns:84%;gap:10px;margin:0 -20px;padding:0 20px 8px;scroll-padding-inline:20px}}
 .secn{font-family:var(--sans);font-size:.76rem;font-weight:600;color:var(--muted);background:var(--chip);border-radius:999px;padding:2px 9px;vertical-align:middle;margin-left:6px}
 .status{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:24px 0 14px;min-height:1.4em;color:var(--muted);font-size:.9rem;max-width:62em}
 section > p.status{display:block;text-wrap:pretty}
@@ -2908,9 +2913,10 @@ function renderGrid(){
 }
 function anyCard(it){return tile({share:"a="+it.id,sms:1,sdate:it.hrs?`Open today ${it.hrs[TODAY.getDay()]}`:"Open most days",stime:it.time,sprice:it.p,snote:it.n,id:it.id,c:it.c,img:it.img,t:it.t,w:it.w,town:townOf(it),crowd:it.crowd,time:it.hrs?`Today ${it.hrs[TODAY.getDay()]}`:it.time,hours:it.time,price:it.p,priceCls:/^free/i.test(it.p)?" free":"",when:it.hrs?`Today: ${it.hrs[TODAY.getDay()]}`:"Open most days",note:it.n,u:it.u,src:it.s,srcPre:"Confirmed via"});}
 const restTitle=r=>{const m=r.name.match(/^(.*?)\s*\(([^)]+)\)\s*$/);if(!m)return r.name;const hay=((r.w||"")+" "+townOf(r)+" "+(r.loc||"")).toLowerCase();return hay.includes(m[2].toLowerCase())?m[1]:r.name;};
+function closeIn(r){if(r.status!=="closing"||!r.date)return "";const n=Math.round((P(r.date)-TODAY)/864e5);if(n<0)return "";if(n===0)return "closes today";if(n===1)return "closes tomorrow";if(n<7)return "closes "+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][P(r.date).getDay()];return "closes in "+n+" days";}
 function restCard(r){r=restNorm(r);
   const town=townOf(r),badge=`<span class="mstat${r.status==="new"?"":r.status==="closing"||r.status==="closed"?" shut":" soon"}">${r.status==="closing"?"Closing":r.status==="closed"?"Closed":r.status==="new"?"New":"Opening"}</span><span class="cuis">${esc(r.cuisine||"Restaurant")}</span>`;
-  return tile({mapName:r.name.replace(/\s*\([^)]*\)/g,""),share:"r="+r.id,id:r.id,c:"food",img:r.img,t:restTitle(r),w:r.w,town,badge,time:r.when,price:r.p,priceCls:"",when:r.when+(r.hours?" · "+r.hours:""),note:r.n,u:r.u,src:r.s,srcPre:"Via",site:r.status==="closed"?"":(r.site||""),siteKind:r.ig?"instagram":"",
+  return tile({mapName:r.name.replace(/\s*\([^)]*\)/g,""),share:"r="+r.id,id:r.id,c:"food",img:r.img,t:restTitle(r),w:r.w,town,badge:closeIn(r)?badge.replace(">Closing<",">"+closeIn(r).replace(/^./,c=>c.toUpperCase())+"<"):badge,time:r.when,price:r.p,priceCls:"",when:r.when+(r.hours?" · "+r.hours:""),note:r.n,u:r.u,src:r.s,srcPre:"Via",site:r.status==="closed"?"":(r.site||""),siteKind:r.ig?"instagram":"",
     sms:r.status==="closed"?0:1,ask:r.status==="new"?"Want to try this new place?":r.status==="closing"?"Want to go before it closes?":"Want to try this when it opens?",sdate:r.when,stime:r.hours||"",sprice:r.p,snote:(r.cuisine?r.cuisine+". ":"")+(r.n||"")});
 }
 const MONTHN=["january","february","march","april","may","june","july","august","september","october","november","december"];
@@ -2946,7 +2952,7 @@ function renderRest(){
   const fold=(title,arr,note)=>rq?sec(title,arr,note):arr.length?`<details class="rfold"><summary><span class="rft">${title}</span> <span class="secn">${arr.length}</span></summary>${sec(title,arr,note).replace(/^<h2 class="sec">[\s\S]*?<\/h2>/,"")}</details>`:"";
   const wk7=iso(addD(TODAY,7)),shownTop=soon.filter(r=>r.date&&r.date<=wk7).length>=2?soon.filter(r=>r.date&&r.date<=wk7).slice(0,3).map(r=>r.id):[];
   const soonRest=soon.filter(r=>!shownTop.includes(r.id));
-  if(rcat==="all"){const goSoon=[...closing,...fresh2].sort((a,b)=>((a.date?0:1)-(b.date?0:1))||(b.date||"").localeCompare(a.date||"")||a.name.localeCompare(b.name));el.innerHTML=linkBar+sec("Closing soon & just opened",goSoon)+fold("Opened earlier this season",freshOld)+sec("Opening soon",soonRest,shownTop.length?`The ${shownTop.length} opening this week are at the top of the page.`:"",soon.length)+fold("Recently closed",closed)+fold("Opening date not confirmed yet",stale,"The last date we heard has passed. We'll move these up once a new date is announced.");return;}
+  if(rcat==="all"){const lastCh=[...closing].sort((a,b)=>((a.date?0:1)-(b.date?0:1))||(a.date||"").localeCompare(b.date||"")||a.name.localeCompare(b.name));const wk1=iso(addD(TODAY,-6)),jo=[...fresh2].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||a.name.localeCompare(b.name));const joGroups=[["This week",jo.filter(r=>r.date>=wk1)],["Last week",jo.filter(r=>r.date<wk1)]].filter(g=>g[1].length);const lastHtml=lastCh.length?`<h2 class="sec">Last chances <span class="secn">${lastCh.length}</span></h2><p class="secnote">Closing soon, soonest first. Swipe for more.</p><div class="list lastrow">${lastCh.map(restCard).join("")}</div>`:"";const joHtml=jo.length?`<h2 class="sec">Just opened <span class="secn">${jo.length}</span></h2>${joGroups.map(([t,a])=>`<h3 class="subsec">${t}</h3><div class="list">${a.map(restCard).join("")}</div>`).join("")}`:"";el.innerHTML=linkBar+lastHtml+joHtml+fold("Opened earlier this season",freshOld)+sec("Opening soon",soonRest,shownTop.length?`The ${shownTop.length} opening this week are at the top of the page.`:"",soon.length)+fold("Recently closed",closed)+fold("Opening date not confirmed yet",stale,"The last date we heard has passed. We'll move these up once a new date is announced.");return;}
   el.innerHTML=(rcat==="soon"?sec("Opening soon",soon)+notConfirmed:"")+(rcat==="new"?justOpened:"")+(rcat==="closing"?sec("Closing soon: last chance",closing)+sec("Recently closed",closed):"");
 }
 document.getElementById("restLists").addEventListener("click",e=>{const b=e.target.closest("[data-rx],[data-rq]");if(!b)return;const qi=document.getElementById("restQ");restLim={};
@@ -3031,7 +3037,7 @@ document.getElementById("calView").addEventListener("keydown",e=>{if(e.target.cl
 const dlg=document.getElementById("calDlg");
 function placePanel(){
   const src=openId&&[...document.querySelectorAll(".list > .tile")].find(t=>t.dataset.id===openId&&t.offsetParent);
-  let last=src;if(src)for(const t of src.parentElement.querySelectorAll(":scope > .tile"))if(t.offsetTop===src.offsetTop)last=t;
+  let last=src;if(src)for(const t of src.parentElement.querySelectorAll(":scope > .tile"))if(t.offsetTop===src.offsetTop)last=t;if(src&&src.parentElement.classList.contains("lastrow"))last=src.parentElement;
   const cur=document.querySelector(".dpanel.lpanel"),prevFor=cur&&cur.dataset.for;
   if(src&&TILES[openId]&&cur&&cur.dataset.for===openId&&last.nextElementSibling===cur){src.classList.add("active");return cur;}
   document.querySelectorAll(".dpanel.lpanel").forEach(e=>e.remove());
