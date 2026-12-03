@@ -267,7 +267,7 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 :root:not([data-view]) .fnote[data-for="calView"],:root[data-view="calView"] .fnote[data-for="calView"],:root[data-view="restView"] .fnote[data-for="restView"],:root[data-view="anyView"] .fnote[data-for="anyView"],:root[data-view="movView"] .fnote[data-for="movView"]{display:inline}
 :root[data-view="calView"] footer .igfoot,:root:not([data-view]) footer .igfoot{display:none}
 .restbar{margin:16px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-#calView[hidden],#anyView[hidden],#restView[hidden],#movView[hidden]{display:none!important}
+#calView[hidden],#anyView[hidden],#restView[hidden],#movView[hidden],#restView .rsearch[hidden],#restQuick[hidden],#drpWrap[hidden],#restLists[hidden]{display:none!important}
 @media (max-width:640px){#calView{display:flex;flex-direction:column}#calView>.restbar{order:2}#calView>.bigwrap{order:2}#calView>.followend{order:3;align-self:flex-start}#calView>#mapBox{order:1}
 #anyChips,#restChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}#anyChips::-webkit-scrollbar,#restChips::-webkit-scrollbar{display:none}#anyChips>*,#restChips>*{flex:0 0 auto}#anyChips,#restChips{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 .restbar:empty{display:none}
@@ -279,6 +279,7 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 .tndate{font-size:.84rem;font-weight:500;color:var(--muted);background:none;border:0;padding:0;margin-left:4px}
 .tnlabel{margin:0;font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.015em;color:var(--ink)}
 .cuis{font-size:.78rem;color:var(--muted)}
+.drpnote{margin:14px 0 4px}
 .drph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-family:var(--display,inherit);font-weight:700;font-size:1.35rem;line-height:1.15;color:var(--ink);background:color-mix(in srgb,var(--accent,#2E5B53) 10%,var(--surface))}
 .tnseg button{font:inherit;font-size:.84rem;font-weight:500;border:0;background:transparent;color:color-mix(in srgb,var(--muted) 78%,var(--ink));border-radius:8px;padding:7px 14px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s,transform 160ms var(--ease-out)}
 .tnseg button:hover{color:var(--ink)}
@@ -880,7 +881,6 @@ body.hasback .wrap{padding-bottom:110px}
       <button id="vRest" data-v="restView" aria-pressed="false">Restaurants</button>
       <button id="vAny" data-v="anyView" aria-pressed="false">Places</button>
       <button id="vMov" data-v="movView" aria-pressed="false">Movies</button>
-      <button id="vDrop" data-v="drpView" aria-pressed="false" hidden>Fast food</button>
     </div>
     <button class="iglink savedbtn" id="savedBtn" type="button" aria-pressed="false" aria-label="Saved picks" title="Your saved picks"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><span class="scount" id="savedCount" hidden></span></button>
     <a class="iglink" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener" aria-label="DMV Tonight on Instagram" title="Follow @dmvactivitiestonight on Instagram"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
@@ -945,16 +945,16 @@ body.hasback .wrap{padding-bottom:110px}
     <div class="rsearch"><span class="rsi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" id="restQ" placeholder="Search by food: sushi, pizza, Korean, bagels…" aria-label="Search restaurants by type of food" autocomplete="off"><span class="rcount" id="restCount"></span></div>
     <div class="rquick" id="restQuick" role="group" aria-label="Popular kinds of food"></div>
     <div id="restLists"></div>
+    <div id="drpWrap" hidden>
+    <p class="secnote drpnote">New and limited-time items at fast food and coffee chains. Dates and prices come from each chain's own site or announcement.</p>
+    <div class="chips" id="drpChips" role="group" aria-label="Filter fast food drops"></div>
+    <div class="rsearch"><span class="rsi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" id="drpQ" placeholder="Search a chain or item, like Starbucks or peppermint" aria-label="Search fast food drops" autocomplete="off"></div>
+    <div id="drpList"></div>
+    </div>
   </section>
   <section id="movView" hidden>
     <p class="status tabnote" id="movStatus">Top 10 in theaters by box office, then what’s opening soon.</p>
     <div class="list" id="movRow"></div>
-  </section>
-  <section id="drpView" hidden>
-    <p class="status tabnote">New menu items, holiday meals and collabs at chains with DMV locations. Dates and prices come from each chain's own site or announcement.</p>
-    <div class="chips" id="drpChips" role="group" aria-label="Filter fast food drops"></div>
-    <div class="rsearch"><span class="rsi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" id="drpQ" placeholder="Search a chain or item, like Starbucks or peppermint" aria-label="Search fast food drops" autocomplete="off"></div>
-    <div id="drpList"></div>
   </section>
   <section id="savedView" hidden><div id="savedList"></div></section>
 <footer><a class="igfoot" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>Follow <b>@dmvactivitiestonight</b> on Instagram for tomorrow's picks every evening</span></a><span class="fnote" data-for="calView">Checked November 27, 2026. Events with a confirmed date, time and price are listed as confirmed. A few big ones whose price isn’t published yet are included with an estimated price, marked in gold. Saved ideas stay on this device.</span><span class="fnote" data-for="restView">Checked November 27, 2026. Openings and closings come from the restaurant’s own site or local news, re-checked every week. Saved ideas stay on this device.</span><span class="fnote" data-for="anyView">Checked November 27, 2026. Hours and prices come from each place’s own site. Saved ideas stay on this device.</span><span class="fnote" data-for="movView">Box office from public weekend reports, updated weekly. Showtimes links open a search for theaters near you.</span><button class="motionbtn" id="motionBtn" type="button" aria-pressed="false">Pause animations</button></footer>
@@ -2097,7 +2097,7 @@ function imgErr(img){const o=img.dataset.orig;if(o&&img.src!==o){img.removeAttri
 const PLACEHOLDER='<svg class="ph" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid slice"><rect width="64" height="64" fill="var(--chip)"/><g transform="translate(22 21)" fill="none" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"><rect x="1" y="3" width="18" height="17" rx="3.5"/><path d="M1 8.5h18M6 1v4M14 1v4"/></g></svg>';
 function thumb(it){ const [a,b,ic]=TH[it.c]||TH.culture; const g="g"+it.id.replace(/[^a-z0-9]/gi,""); const src=it.img?imgSized(it.img,it.hiRes?960:500):"";const im=it.img?`<img class="tfg${typeof SEEN_IMG!=="undefined"&&SEEN_IMG.has(src)?" in":""}" src="${esc(src)}"${src!==it.img?` data-orig="${esc(it.img)}"`:""} alt="" loading="${it.eager?"eager":"lazy"}"${it.eager?' fetchpriority="high"':""} decoding="async" referrerpolicy="no-referrer" onload="thumbFit(this)" onerror="imgErr(this)">`:""; return `<div class="thumb"${it.ifocus?` data-focus="${esc(it.ifocus)}"`:""}${it.fit?` data-fit="${esc(it.fit)}"`:""} aria-hidden="true">${it.img?"":PLACEHOLDER}${im}</div>`; }
 
-const RESTCATS=[["all","All"],["new","Opened this season"],["soon","Opening soon"],["closing","Closing soon"]];
+const RESTCATS=[["all","All"],["new","Opened this season"],["soon","Opening soon"],["closing","Closing soon"],["drops","Menu drops"]];
 let rcat="all",rq="",restLim={},rqLink=false;const RBATCH=12,restOpen=new Set();
 const RQUICK=[["Pizza","pizza"],["Sushi & Japanese","sushi|japanese|ramen|izakaya"],["Korean","korean"],["Chinese","chinese|dumpling|sichuan|hunan|cantonese"],["Thai","thai"],["Vietnamese","vietnam|pho|banh"],["Indian","indian|biryani|desi|himalayan|nepal"],["Mexican & tacos","mexican|taco|taqueria|burrito|tex-mex"],["Latin","peruv|colombi|salvador|arepa|empanada|latin|cuban|brazil"],["Middle Eastern","middle eastern|lebanese|mediterranean|persian|afghan|turkish|shawarma|kabob|kebab|halal|greek|falafel"],["Italian","italian|pasta|trattoria|osteria"],["Burgers","burger"],["Chicken","chicken|wings"],["Seafood","seafood|crab|oyster|fish"],["BBQ & steak","bbq|barbecue|smokehouse|steak"],["Bagels & bakery","bagel|bakery|bake|pastr|bread|croissant"],["Coffee & tea","coffee|espresso|tea|boba|matcha"],["Dessert","dessert|ice cream|gelato|cookie|donut|doughnut|cake|creamery|sweet|chocolate"],["Vegetarian","vegan|vegetarian|plant"],["Breakfast & brunch","breakfast|brunch"]];
 const rqTerms=q=>q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -2759,7 +2759,6 @@ function restLine(){const t=iso(TODAY),cut=iso(addD(TODAY,-14)),soon=iso(addD(TO
 const HERO={calView:["Got plans ","tonight?","Everything going on around the DMV, with real times and prices."],
   restView:["Craving something ","new?","New restaurants around the DMV: what just opened, what's opening soon, and last chances."],
   anyView:["Up for an ","adventure?","Places worth a visit whenever you're free, with today's hours and prices."],
-  drpView:["What's new at the ","drive-thru?","New fast food items, holiday menus and collabs, with dates straight from the chains."],
   movView:["Movie ","night?","What's in theaters now and what's opening soon."],
   savedView:["Your ","saved plans","Everything you saved, soonest first. It stays on this device."]};
 let curView="calView",tnRMode="new";try{const m=localStorage.getItem("dmvTnRest");if(m==="soon"||m==="closing")tnRMode=m;}catch(x){}
@@ -3070,7 +3069,7 @@ function renderSaved(){updSavedCount();const el=document.getElementById("savedLi
 document.addEventListener("click",e=>{if(e.target.closest("[data-gocal]")){document.getElementById("vCal").click();window.scrollTo({top:0});}});
 function showSaved(){document.documentElement.dataset.view="savedView";document.querySelectorAll(".views button").forEach(x=>{x.setAttribute("aria-pressed","false");document.getElementById(x.dataset.v).hidden=true;});
   document.getElementById("savedView").hidden=false;document.getElementById("savedBtn").setAttribute("aria-pressed","true");if(!fromPop&&location.hash!=="#saved")try{history.pushState(null,"",location.pathname+location.search+"#saved");}catch(x){}openId=null;placeAreas("savedView");renderSaved();window.scrollTo({top:0});}
-function renderVisible(){renderSaved();if(!document.getElementById("anyView").hidden)renderAny();if(!document.getElementById("restView").hidden)renderRest();if(!document.getElementById("movView").hidden)renderMovies();if(!document.getElementById("drpView").hidden)renderDrops();}
+function renderVisible(){renderSaved();if(!document.getElementById("anyView").hidden)renderAny();if(!document.getElementById("restView").hidden)renderRest();if(!document.getElementById("movView").hidden)renderMovies();}
 let mapOn=false,LMAP=null,LLAYER=null,LTILE="";
 function loadLeaflet(){if(window.L)return Promise.resolve();if(loadLeaflet.p)return loadLeaflet.p;
   return loadLeaflet.p=new Promise((res,rej)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(c);
@@ -3092,7 +3091,7 @@ async function drawMap(list,ctx){const note=document.getElementById("mapNote");
   note.textContent=pts.length?`${pts.length} on the map. Green square pins are free; dark round pins cost money.${miss?` ${miss} without an exact spot are in the List.`:""}`:"None of these have an exact location yet. Switch back to List.";
   setTimeout(()=>{LMAP.invalidateSize();if(pts.length)LMAP.fitBounds(pts,{padding:[34,34],maxZoom:14});else LMAP.setView([38.95,-77.1],9);},0);}
 function setHash(){const o=openId&&TILES[openId],h=o&&o.share?"#"+o.share:(curView==="calView"&&document.getElementById("savedView").hidden?stateHash():"");try{history.replaceState(history.state,"",location.pathname+location.search+h);}catch(e){}}
-function openFromHash(){{const tv={restaurants:"vRest",places:"vAny",anyday:"vAny",movies:"vMov",drops:"vDrop",calendar:"vCal"}[location.hash.slice(1)];if(tv==="vDrop")document.getElementById("vDrop").hidden=false;if(tv){document.getElementById(tv).click();return;}}
+function openFromHash(){{let tv={restaurants:"vRest",places:"vAny",anyday:"vAny",movies:"vMov",drops:"vDrop",calendar:"vCal"}[location.hash.slice(1)];if(tv==="vDrop"){rcat="drops";restLim={};document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));if(curView==="restView"&&!document.getElementById("restView").hidden){renderRest();return;}tv="vRest";}if(tv){document.getElementById(tv).click();return;}}
   if(location.hash==="#saved"){showSaved();return;}
   if(!booted&&/^#[ear]=/.test(location.hash)){let mine="";try{mine=localStorage.getItem("dmvOwnHash")||"";}catch(x){}if(mine===location.hash){try{history.replaceState(null,"",location.pathname+location.search);}catch(x){}return;}}
   if(!/^#[ear]=/.test(location.hash)&&applyStateHash(location.hash))return;const h=new URLSearchParams(location.hash.slice(1));let id;
@@ -3168,12 +3167,14 @@ function restBuckets(l0){const today=iso(TODAY);
   return {stale,soon,fresh,closing,closed};}
 function renderRest(){
   const el=document.getElementById("restLists");if(!el)return;
+  {const isD=rcat==="drops";document.getElementById("drpWrap").hidden=!isD;el.hidden=isD;document.getElementById("restQuick").hidden=isD;document.getElementById("restQ").closest(".rsearch").hidden=isD;}
   const {stale,soon,fresh,closing,closed}=restBuckets(RESTAURANTS.filter(r=>areaOk(r)&&rqOk(r)));
   const total=stale.length+soon.length+fresh.length+closing.length+closed.length;
   const sec=(title,arr,note,cnt)=>{if(!arr.length)return "";const lim=restLim[title]||(rq?999:rcat==="all"&&innerWidth<=640?(title==="Closing soon & just opened"?8:4):RBATCH),left=arr.length-lim;return `<h2 class="sec">${title} <span class="secn">${cnt??arr.length}</span></h2>${note?`<p class="secnote">${note}</p>`:""}`+`<div class="list">${arr.slice(0,lim).map(restCard).join("")}</div>`+(left>0?`<button class="more" data-sec="${esc(title)}">Show ${Math.min(left,RBATCH)} more <span>(${left} left)</span></button>`:"");};
   {const rc=document.getElementById("restCount");if(rc){rc.textContent=rq?`${total} match${total===1?"":"es"}`:"";rc.parentElement.classList.toggle("has",!!rq);}}
-  const cnt={all:total,soon:soon.length,new:fresh.length,closing:closing.length};const b2=iso(addD(TODAY,-14)),fresh2=fresh.filter(r=>r.date&&r.date>=b2),freshOld=fresh.filter(r=>!r.date||r.date<b2);
+  const cnt={all:total,soon:soon.length,new:fresh.length,closing:closing.length,drops:DROPS.filter(d=>d.dmv!==false&&(!d.end||d.end>=iso(TODAY))).length};const b2=iso(addD(TODAY,-14)),fresh2=fresh.filter(r=>r.date&&r.date>=b2),freshOld=fresh.filter(r=>!r.date||r.date<b2);
   document.querySelectorAll("#restChips button").forEach(b=>{const c=b.querySelector(".cn");if(c)c.textContent=cnt[b.dataset.c]??"";b.disabled=cnt[b.dataset.c]===0&&b.dataset.c!==rcat;});
+  if(rcat==="drops"){renderDrops();return;}
   if(!total){const qv=document.getElementById("restQ").value.trim(),an=area!=="all"?AREAS.find(x=>x[0]===area)[1]:"";
     const sug=RQUICK.slice(0,3);
     el.innerHTML=`<div class="rempty">${EMPTY_PLATE}${rq?`<p><b>No restaurants match “${esc(qv)}”${an?` in ${esc(an)}`:""}.</b></p><p>Try a single word, like a food or a town.</p>`:`<p><b>Nothing listed${an?` in ${esc(an)}`:""} yet.</b></p>`}<div class="racts">${rq?`<button class="pri" data-rx="clear">Clear search</button>`:""}${an?`<button data-rx="areas">Show all areas</button>`:""}${rq?sug.map(([l,q])=>`<button data-rq="${q}" data-rl="${esc(l)}">${esc(l)}</button>`).join(""):""}</div></div>`;return;}
@@ -3262,7 +3263,7 @@ document.querySelector(".brand").addEventListener("click",e=>{if(e.metaKey||e.ct
   if(backTo){backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");}
   history.replaceState(null,"",location.pathname+location.search);document.getElementById("vCal").click();render();window.scrollTo({top:0,behavior:motionOff()?"auto":"smooth"});});
 document.getElementById("savedBtn").addEventListener("click",()=>{const v=document.getElementById("savedView");if(!v.hidden){document.getElementById("vCal").click();return;}showSaved();});
-document.querySelector(".views").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(e.isTrusted&&!fromPop){const tv={restView:"#restaurants",anyView:"#places",movView:"#movies",drpView:"#drops"}[b.dataset.v]||(selKey&&selKey!==iso(TODAY)?"#d="+selKey:"");if(location.hash!==tv)try{history.pushState(null,"",location.pathname+location.search+tv);}catch(x){}document.getElementById("toast")?.classList.remove("on");if(/^#[ear]=/.test(location.hash)){openId=null;history.replaceState(null,"",location.pathname+location.search);}}document.getElementById("savedView").hidden=true;document.getElementById("savedBtn").setAttribute("aria-pressed","false");if(backTo&&!backBtn.hidden&&b.dataset.v!=="restView"&&e.isTrusted){backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");}if(e.isTrusted&&sharedOpen){sharedOpen=null;renderShared();history.replaceState(null,"",location.pathname+location.search);}document.documentElement.dataset.view=b.dataset.v;placeAreas(b.dataset.v);document.querySelectorAll(".views button").forEach(x=>{x.setAttribute("aria-pressed",x===b);document.getElementById(x.dataset.v).hidden=x!==b;});renderVisible();if(e.isTrusted&&!backTo)window.scrollTo({top:0});});
+document.querySelector(".views").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(e.isTrusted&&!fromPop){const tv={restView:"#restaurants",anyView:"#places",movView:"#movies"}[b.dataset.v]||(selKey&&selKey!==iso(TODAY)?"#d="+selKey:"");if(location.hash!==tv)try{history.pushState(null,"",location.pathname+location.search+tv);}catch(x){}document.getElementById("toast")?.classList.remove("on");if(/^#[ear]=/.test(location.hash)){openId=null;history.replaceState(null,"",location.pathname+location.search);}}document.getElementById("savedView").hidden=true;document.getElementById("savedBtn").setAttribute("aria-pressed","false");if(backTo&&!backBtn.hidden&&b.dataset.v!=="restView"&&e.isTrusted){backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");}if(e.isTrusted&&sharedOpen){sharedOpen=null;renderShared();history.replaceState(null,"",location.pathname+location.search);}document.documentElement.dataset.view=b.dataset.v;placeAreas(b.dataset.v);document.querySelectorAll(".views button").forEach(x=>{x.setAttribute("aria-pressed",x===b);document.getElementById(x.dataset.v).hidden=x!==b;});renderVisible();if(e.isTrusted&&!backTo)window.scrollTo({top:0});});
 function renderAreas(){const sel=document.getElementById("areaSel");sel.innerHTML=AREAS.map(([k,l])=>`<option value="${k}"${k===area?" selected":""}>${l}</option>`).join("");document.getElementById("areas").classList.toggle("on",area!=="all");}
 renderAreas();
 document.getElementById("areaSel").addEventListener("change",e=>{area=e.target.value;restLim={};areaEvery=false;openId=null;renderAreas();render();});
