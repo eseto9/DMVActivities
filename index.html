@@ -3417,11 +3417,12 @@ document.getElementById("anyChips").addEventListener("click",e=>{const b=e.targe
 document.getElementById("anyChips").insertAdjacentHTML("afterbegin",`<button class="freet" id="anyFree" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Free only</button>`);
 function placeAreas(v){heroFor(v);const host={calView:"calFilt",anyView:"anyChips",restView:"heroFilt"}[v],a=document.getElementById("areas");a.hidden=!host;if(host)document.getElementById(host).prepend(a);const f=document.getElementById("freeTgl");if(f)f.hidden=v!=="calView";}
 document.querySelector(".brand").addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();
+  tnMode="tonight";wkHi=null;try{localStorage.removeItem("dmvTnMode");}catch(x){}
   sharedOpen=null;tnOpen=null;openId=null;mapOn=false;resetFilters();selKey=inRange?iso(TODAY):null;start=clampStart(TODAY);calQ="";const q=document.getElementById("calQ");if(q)q.value="";
   cat="all";freeOnly=false;document.getElementById("freeTgl")?.setAttribute("aria-pressed","false");document.querySelectorAll("#chips .catrow button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));
   if(area!=="all"){area="all";restLim={};renderAreas();}
   if(backTo){backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");}
-  history.replaceState(null,"",location.pathname+location.search);document.getElementById("vCal").click();render();window.scrollTo({top:0,behavior:motionOff()?"auto":"smooth"});});
+  history.replaceState(null,"",location.pathname+location.search);document.getElementById("vCal").click();render();if(HS.view==="cal"&&HS.list.length)hsGo(0);window.scrollTo({top:0,behavior:motionOff()?"auto":"smooth"});});
 document.getElementById("savedBtn").addEventListener("click",()=>{const v=document.getElementById("savedView");if(!v.hidden){document.getElementById("vCal").click();return;}showSaved();});
 // Restaurants dropdown: hover opens it on a mouse; on touch the first tap opens Restaurants and the menu, tapping again toggles it
 (()=>{const dd=document.querySelector(".vdd");if(!dd)return;const btn=dd.querySelector("button"),touch=()=>!matchMedia("(hover:hover) and (pointer:fine)").matches;
