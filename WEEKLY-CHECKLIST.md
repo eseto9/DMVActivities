@@ -1,6 +1,6 @@
 # Weekly update checklist
 
-What the automatic update does for the DMV Tonight calendar (formerly Date Nights in the DMV). It runs **every day around 4:30 AM**. Friday to Wednesday is a quick pass (restaurants, menu drops, obvious new events) that's done before 7 AM. **Thursday is the full run below, with no time limit**: every source on this page gets checked, and nothing is skipped to save time. It only runs if there's enough usage left to finish (weekly **88% or below**, 5-hour window **50% or below**), and it ends by committing and pushing to GitHub.
+What the automatic update does for the DMV Tonight calendar (formerly Date Nights in the DMV). It runs **every day around 3 AM** and every run is pushed **before 7 AM**. Friday to Wednesday is a quick pass (restaurants, menu drops, obvious new events). **Thursday is the full run below**: every source on this page gets checked and helpers never stop early for time; the early start leaves room, and anything not reached by 6:50 AM is listed in the report. It only runs if there's enough usage left to finish (weekly **88% or below**, 5-hour window **50% or below**), and it ends by committing and pushing to GitHub.
 
 **It never needs you.** It never stops to ask a question or wait for an approval. If something would need you (a site that asks to be allowed in the browser, a sign-in, a blocked tool), it skips just that item and lists it in its report under "Needed you (skipped)".
 
