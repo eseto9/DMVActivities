@@ -267,14 +267,15 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 .frow .motionbtn{margin:0;padding:6px 0}
 .fsep{color:var(--muted)}
 .updlist{margin:0 0 10px}.updlist[hidden]{display:none}
-.updlist>ul{margin:0;padding-left:18px}.updlist summary{cursor:pointer}
+.updlist>ul{margin:0;padding:0;list-style:none}.updlist>ul>li{border-bottom:1px solid var(--line);padding:12px 0}.updlist summary{cursor:pointer;font-weight:600;color:var(--ink)}
+#updView .ulinks{max-height:none;columns:2 18em}#updView .ulab{margin-left:0;margin-top:10px}
 .ulinks{margin:4px 0 8px;padding-left:18px;max-height:16em;overflow:auto}
 .ulinks a{color:var(--ink)}.ulab{margin:6px 0 0 18px;font-weight:600;color:var(--ink)}
 .fupdh{display:block;margin-top:6px}.fupdh summary{cursor:pointer;display:inline;text-decoration:underline;text-underline-offset:2px}.fupdh ul{margin:6px 0 0;padding-left:18px}
 :root:not([data-view]) .fnote[data-for="calView"],:root[data-view="calView"] .fnote[data-for="calView"],:root[data-view="restView"] .fnote[data-for="restView"],:root[data-view="anyView"] .fnote[data-for="anyView"],:root[data-view="movView"] .fnote[data-for="movView"]{display:inline}
 :root[data-view="calView"] footer .igfoot,:root:not([data-view]) footer .igfoot{display:none}
 .restbar{margin:16px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-#calView[hidden],#anyView[hidden],#restView[hidden],#movView[hidden],#restView .rsearch[hidden],#restQuick[hidden],#drpWrap[hidden],#restLists[hidden]{display:none!important}
+#calView[hidden],#anyView[hidden],#restView[hidden],#movView[hidden],#updView[hidden],#restView .rsearch[hidden],#restQuick[hidden],#drpWrap[hidden],#restLists[hidden]{display:none!important}
 @media (max-width:640px){#calView{display:flex;flex-direction:column}#calView>.restbar{order:2}#calView>.bigwrap{order:2}#calView>.followend{order:3;align-self:flex-start}#calView>#mapBox{order:1}
 #anyChips,#restChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}#anyChips::-webkit-scrollbar,#restChips::-webkit-scrollbar{display:none}#anyChips>*,#restChips>*{flex:0 0 auto}#anyChips,#restChips{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 .restbar:empty{display:none}
@@ -888,6 +889,7 @@ body.hasback .wrap{padding-bottom:110px}
       <button id="vRest" data-v="restView" aria-pressed="false">Restaurants</button>
       <button id="vAny" data-v="anyView" aria-pressed="false">Places</button>
       <button id="vMov" data-v="movView" aria-pressed="false">Movies</button>
+      <button id="vUpd" data-v="updView" aria-pressed="false" hidden>Updates</button>
     </div>
     <button class="iglink savedbtn" id="savedBtn" type="button" aria-pressed="false" aria-label="Saved picks" title="Your saved picks"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><span class="scount" id="savedCount" hidden></span></button>
     <a class="iglink" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener" aria-label="DMV Tonight on Instagram" title="Follow @dmvactivitiestonight on Instagram"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
@@ -963,6 +965,7 @@ body.hasback .wrap{padding-bottom:110px}
     <p class="status tabnote" id="movStatus">Top 10 in theaters by box office, then what’s opening soon.</p>
     <div class="list" id="movRow"></div>
   </section>
+  <section id="updView" hidden><div id="updList" class="updlist"></div></section>
   <section id="savedView" hidden><div id="savedList"></div></section>
 <footer><a class="igfoot" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>Follow <b>@dmvactivitiestonight</b> on Instagram for tomorrow's picks every evening</span></a><span class="fnote" data-for="calView">Checked November 27, 2026. Events with a confirmed date, time and price are listed as confirmed. A few big ones whose price isn’t published yet are included with an estimated price, marked in gold. Saved ideas stay on this device.</span><span class="fnote" data-for="restView">Checked November 27, 2026. Openings and closings come from the restaurant’s own site or local news, re-checked every week. Saved ideas stay on this device.</span><span class="fnote" data-for="anyView">Checked November 27, 2026. Hours and prices come from each place’s own site. Saved ideas stay on this device.</span><span class="fnote" data-for="movView">Box office from public weekend reports, updated weekly. Showtimes links open a search for theaters near you.</span><button class="motionbtn" id="motionBtn" type="button" aria-pressed="false">Pause animations</button></footer>
 </div>
@@ -2766,6 +2769,7 @@ function restLine(){const t=iso(TODAY),cut=iso(addD(TODAY,-14)),soon=iso(addD(TO
 const HERO={calView:["Got plans ","tonight?","Everything going on around the DMV, with real times and prices."],
   restView:["Craving something ","new?","New restaurants around the DMV: what just opened, what's opening soon, and last chances."],
   anyView:["Up for an ","adventure?","Places worth a visit whenever you're free, with today's hours and prices."],
+  updView:["What's ","new here?","Every update to DMV Tonight, newest first. Tap a day to see everything it added."],
   movView:["Movie ","night?","What's in theaters now and what's opening soon."],
   savedView:["Your ","saved plans","Everything you saved, soonest first. It stays on this device."]};
 let curView="calView",tnRMode="new";try{const m=localStorage.getItem("dmvTnRest");if(m==="soon"||m==="closing")tnRMode=m;}catch(x){}
@@ -2896,10 +2900,10 @@ const UPDATES=[{"d":"2026-12-01","e":108,"r":8,"ie":["fam-black-hill-ornaments",
     const EV=new Map(ITEMS.map(x=>[x.id,x])),RS=new Map(RESTAURANTS.map(x=>[x.id,x]));
     const links=(ids,M,h,nm,lab)=>{const l=(ids||[]).map(i=>M.get(i)).filter(Boolean).sort((a,b)=>nm(a).localeCompare(nm(b)));return l.length?`<div class="ulab">${lab}</div><ul class="ulinks">${l.map(x=>`<li><a class="uplink" href="#${h}=${encodeURIComponent(x.id)}">${esc(nm(x))}</a></li>`).join("")}</ul>`:"";};
     if(A.length&&mb){const row=document.createElement("div");row.className="frow";mb.before(row);
-      row.innerHTML=`<button class="motionbtn updbtn" type="button" aria-expanded="false" aria-controls="updList">All updates</button><span class="fsep" aria-hidden="true">·</span>`;row.append(mb);
-      const box=document.createElement("div");box.id="updList";box.className="updlist";box.hidden=true;row.after(box);
-      box.innerHTML=`<ul>${A.map(u=>{const parts=[u.e?pl(u.e,"event"):"",u.r?pl(u.r,"restaurant"):""].filter(Boolean).join(" and ");const body=(u.e?links(u.ie,EV,"e",x=>x.t,"Events"):"")+(u.r?links(u.ir,RS,"r",x=>x.name,"Restaurants"):"");return `<li>${body?`<details><summary>${esc(long(u.d)+": "+parts+" added")}</summary>${body}</details>`:esc(long(u.d)+": "+parts+" added")}</li>`;}).join("")}</ul>`;
-      row.querySelector(".updbtn").addEventListener("click",e=>{const o=box.hidden;box.hidden=!o;e.currentTarget.setAttribute("aria-expanded",String(o));});
+      row.innerHTML=`<button class="motionbtn updbtn" type="button">All updates</button><span class="fsep" aria-hidden="true">·</span>`;row.append(mb);
+      const box=document.getElementById("updList");
+      box.innerHTML=`<ul>${A.map((u,i)=>{const parts=[u.e?pl(u.e,"event"):"",u.r?pl(u.r,"restaurant"):""].filter(Boolean).join(" and ");const body=(u.e?links(u.ie,EV,"e",x=>x.t,"Events"):"")+(u.r?links(u.ir,RS,"r",x=>x.name,"Restaurants"):"");return `<li>${body?`<details${i?"":" open"}><summary>${esc(long(u.d)+": "+parts+" added")}</summary>${body}</details>`:esc(long(u.d)+": "+parts+" added")}</li>`;}).join("")}</ul>`;
+      row.querySelector(".updbtn").addEventListener("click",()=>{history.pushState(null,"",location.pathname+location.search+"#updates");applyHash();window.scrollTo({top:0});});
       box.addEventListener("click",e=>{const a=e.target.closest(".uplink");if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();history.pushState(null,"",a.getAttribute("href"));applyHash();});}}
 })();
 const calLim={k:"",n:12},seasonLim={n:12},bandLim={};let seasonOpen=false,when="any",sortMode="best",areaEvery=false,booted=false,fromPop=false;const whenOk=(it,k)=>{if(when==="any")return true;const r=timeRange(timeStr(it,k));if(!r)return partGuess(it,k)===when;return when==="day"?r.s<17:r.s>=17;};
@@ -3108,7 +3112,7 @@ async function drawMap(list,ctx){const note=document.getElementById("mapNote");
   note.textContent=pts.length?`${pts.length} on the map. Green square pins are free; dark round pins cost money.${miss?` ${miss} without an exact spot are in the List.`:""}`:"None of these have an exact location yet. Switch back to List.";
   setTimeout(()=>{LMAP.invalidateSize();if(pts.length)LMAP.fitBounds(pts,{padding:[34,34],maxZoom:14});else LMAP.setView([38.95,-77.1],9);},0);}
 function setHash(){const o=openId&&TILES[openId],h=o&&o.share?"#"+o.share:(curView==="calView"&&document.getElementById("savedView").hidden?stateHash():"");try{history.replaceState(history.state,"",location.pathname+location.search+h);}catch(e){}}
-function openFromHash(){{let tv={restaurants:"vRest",places:"vAny",anyday:"vAny",movies:"vMov",drops:"vDrop",calendar:"vCal"}[location.hash.slice(1)];if(tv==="vDrop"){rcat="drops";restLim={};document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));if(curView==="restView"&&!document.getElementById("restView").hidden){renderRest();return;}tv="vRest";}if(tv){document.getElementById(tv).click();return;}}
+function openFromHash(){{let tv={restaurants:"vRest",places:"vAny",anyday:"vAny",movies:"vMov",drops:"vDrop",updates:"vUpd",calendar:"vCal"}[location.hash.slice(1)];if(tv==="vDrop"){rcat="drops";restLim={};document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));if(curView==="restView"&&!document.getElementById("restView").hidden){renderRest();return;}tv="vRest";}if(tv){document.getElementById(tv).click();return;}}
   if(location.hash==="#saved"){showSaved();return;}
   if(!booted&&/^#[ear]=/.test(location.hash)){let mine="";try{mine=localStorage.getItem("dmvOwnHash")||"";}catch(x){}if(mine===location.hash){try{history.replaceState(null,"",location.pathname+location.search);}catch(x){}return;}}
   if(!/^#[ear]=/.test(location.hash)&&applyStateHash(location.hash))return;const h=new URLSearchParams(location.hash.slice(1));let id;
@@ -3280,7 +3284,7 @@ document.querySelector(".brand").addEventListener("click",e=>{if(e.metaKey||e.ct
   if(backTo){backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");}
   history.replaceState(null,"",location.pathname+location.search);document.getElementById("vCal").click();render();window.scrollTo({top:0,behavior:motionOff()?"auto":"smooth"});});
 document.getElementById("savedBtn").addEventListener("click",()=>{const v=document.getElementById("savedView");if(!v.hidden){document.getElementById("vCal").click();return;}showSaved();});
-document.querySelector(".views").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(e.isTrusted&&!fromPop){const tv={restView:"#restaurants",anyView:"#places",movView:"#movies"}[b.dataset.v]||(selKey&&selKey!==iso(TODAY)?"#d="+selKey:"");if(location.hash!==tv)try{history.pushState(null,"",location.pathname+location.search+tv);}catch(x){}document.getElementById("toast")?.classList.remove("on");if(/^#[ear]=/.test(location.hash)){openId=null;history.replaceState(null,"",location.pathname+location.search);}}document.getElementById("savedView").hidden=true;document.getElementById("savedBtn").setAttribute("aria-pressed","false");if(backTo&&!backBtn.hidden&&b.dataset.v!=="restView"&&e.isTrusted){backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");}if(e.isTrusted&&sharedOpen){sharedOpen=null;renderShared();history.replaceState(null,"",location.pathname+location.search);}document.documentElement.dataset.view=b.dataset.v;placeAreas(b.dataset.v);document.querySelectorAll(".views button").forEach(x=>{x.setAttribute("aria-pressed",x===b);document.getElementById(x.dataset.v).hidden=x!==b;});renderVisible();if(e.isTrusted&&!backTo)window.scrollTo({top:0});});
+document.querySelector(".views").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(e.isTrusted&&!fromPop){const tv={restView:"#restaurants",anyView:"#places",movView:"#movies",updView:"#updates"}[b.dataset.v]||(selKey&&selKey!==iso(TODAY)?"#d="+selKey:"");if(location.hash!==tv)try{history.pushState(null,"",location.pathname+location.search+tv);}catch(x){}document.getElementById("toast")?.classList.remove("on");if(/^#[ear]=/.test(location.hash)){openId=null;history.replaceState(null,"",location.pathname+location.search);}}document.getElementById("savedView").hidden=true;document.getElementById("savedBtn").setAttribute("aria-pressed","false");if(backTo&&!backBtn.hidden&&b.dataset.v!=="restView"&&e.isTrusted){backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");}if(e.isTrusted&&sharedOpen){sharedOpen=null;renderShared();history.replaceState(null,"",location.pathname+location.search);}document.documentElement.dataset.view=b.dataset.v;placeAreas(b.dataset.v);document.querySelectorAll(".views button").forEach(x=>{x.setAttribute("aria-pressed",x===b);document.getElementById(x.dataset.v).hidden=x!==b;});renderVisible();if(e.isTrusted&&!backTo)window.scrollTo({top:0});});
 function renderAreas(){const sel=document.getElementById("areaSel");sel.innerHTML=AREAS.map(([k,l])=>`<option value="${k}"${k===area?" selected":""}>${l}</option>`).join("");document.getElementById("areas").classList.toggle("on",area!=="all");}
 renderAreas();
 document.getElementById("areaSel").addEventListener("change",e=>{area=e.target.value;restLim={};areaEvery=false;openId=null;renderAreas();render();});
@@ -3404,7 +3408,7 @@ function showCopy(body){window.__copyFrom=document.activeElement;let d=document.
 setTimeout(()=>{booted=true;},0);setTimeout(()=>document.documentElement.removeAttribute("data-boot"),0);
 persist();render();openFromHash();loadWx();
 function applyHash(){const h=location.hash||"";fromPop=true;try{
-  if(/^#(restaurants|places|anyday|movies|drops|calendar|saved)$/.test(h)||/^#[ear]=/.test(h)||/^#(d|w|every|area|free|cat|when|sort|map)=/.test(h)){if(/^#e=/.test(h)){const pp=new URLSearchParams(h.slice(1)),eid=pp.get("e"),it=ITEMS.find(x=>x.id===eid);if(it){if(curView!=="calView"||!document.getElementById("savedView").hidden)document.getElementById("vCal").click();sharedOpen=null;renderShared();const k=pp.get("d")&&it.days.includes(pp.get("d"))?pp.get("d"):(it.days.find(d=>d>=iso(TODAY))||it.days[0]);openInList(eid,k);return;}}
+  if(/^#(restaurants|places|anyday|movies|drops|updates|calendar|saved)$/.test(h)||/^#[ear]=/.test(h)||/^#(d|w|every|area|free|cat|when|sort|map)=/.test(h)){if(/^#e=/.test(h)){const pp=new URLSearchParams(h.slice(1)),eid=pp.get("e"),it=ITEMS.find(x=>x.id===eid);if(it){if(curView!=="calView"||!document.getElementById("savedView").hidden)document.getElementById("vCal").click();sharedOpen=null;renderShared();const k=pp.get("d")&&it.days.includes(pp.get("d"))?pp.get("d"):(it.days.find(d=>d>=iso(TODAY))||it.days[0]);openInList(eid,k);return;}}
   if(/^#(d|w|every|area|free|cat|when|sort|map)=/.test(h)){if(curView!=="calView"||!document.getElementById("savedView").hidden){document.getElementById("vCal").click();}openId=null;tnOpen=null;}openFromHash();}
   else{if(curView!=="calView"||!document.getElementById("savedView").hidden)document.getElementById("vCal").click();openId=null;tnOpen=null;sharedOpen=null;resetFilters();selKey=inRange?iso(TODAY):null;start=clampStart(TODAY);render();}
 }finally{fromPop=false;}}
