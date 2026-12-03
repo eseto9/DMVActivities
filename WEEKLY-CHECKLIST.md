@@ -1,6 +1,8 @@
 # Weekly update checklist
 
-What the automatic update does every **Wednesday around 7:15 PM** for the DMV Tonight calendar (formerly Date Nights in the DMV). It's timed just before the weekly usage reset (8 PM) to use up leftover usage, and only runs if there's enough left to finish: weekly usage **88% or below** and the 5-hour window **50% or below**. It ends by committing and pushing to GitHub.
+What the automatic update does for the DMV Tonight calendar (formerly Date Nights in the DMV). It runs **every day around 4:30 AM**. Friday to Wednesday is a quick pass (restaurants, menu drops, obvious new events) that's done before 7 AM. **Thursday is the full run below, with no time limit**: every source on this page gets checked, and nothing is skipped to save time. It only runs if there's enough usage left to finish (weekly **88% or below**, 5-hour window **50% or below**), and it ends by committing and pushing to GitHub.
+
+**It never needs you.** It never stops to ask a question or wait for an approval. If something would need you (a site that asks to be allowed in the browser, a sign-in, a blocked tool), it skips just that item and lists it in its report under "Needed you (skipped)".
 
 ## 1. Before anything else
 - Check usage; skip the whole run if weekly is above 88% or the 5-hour window is above 50% (a run needs roughly 5–10% weekly and 30–50% of a 5-hour window).
