@@ -11,6 +11,7 @@
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
 <link rel="icon" href="favicon-64.png?v=4" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://eseto9.github.io/DMVActivities/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DMV Tonight">
@@ -113,6 +114,11 @@ body.drops #restChips,body.drops #heroFilt{display:none!important}
 .igfoot .ico{flex:0 0 auto;width:22px;height:22px;color:var(--blossom)}
 .igfoot b{font-weight:600}
 footer{display:flex;flex-direction:column;align-items:flex-start}
+.fnav{display:flex;flex-wrap:wrap;gap:0 16px;margin:12px 0 0;padding:0}
+.fnav b{flex:0 0 100%;font-weight:600;color:var(--ink)}
+.fnav a{display:inline-flex;align-items:center;min-height:44px;color:var(--blossom);font-weight:600;text-underline-offset:3px}
+.nojs{margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);line-height:1.9}
+.nojs a{color:var(--blossom);font-weight:600;margin-right:12px}
 .motionbtn{font:inherit;font-size:.8rem;color:var(--muted);background:none;border:0;padding:8px 0;margin:0 0 6px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .motionbtn:hover{color:var(--ink)}
 .motionbtn:focus-visible{outline:2px solid var(--blossom);outline-offset:2px;border-radius:4px}
@@ -352,7 +358,8 @@ body.nomotion #hmenu,body.nomotion dialog.caldlg[open],body.nomotion #backEvt,bo
 .thrub{display:inline-block;font-size:.74rem;font-weight:600;color:var(--muted);background:var(--chip);border-radius:999px;padding:2px 9px}
 #tonight .tncard{align-items:flex-start}
 #toTop{right:auto;left:16px}
-.stripacts{display:flex;gap:16px;margin-top:10px}
+.stripacts{display:flex;gap:16px;margin-top:0}
+.stripacts .linkbtn{min-height:44px;padding:10px 0}
 .stripacts:empty{display:none}
 .thumb:has(> img.tfg:not(.in))::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--surface) 55%,transparent) 50%,transparent 70%);background-size:220% 100%;animation:shim 1.3s linear infinite}
 @keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
@@ -924,6 +931,7 @@ body.hasback .wrap{padding-bottom:110px}
     </div>
   </header>
   <div class="areas" id="areas"><label for="areaSel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></label><select id="areaSel" aria-label="Filter by area"></select></div>
+  <noscript><p class="nojs">The calendar needs JavaScript. These plain lists work without it: <a href="this-weekend/">This weekend</a><a href="free/">Free this week</a><a href="dc/">DC</a><a href="arlington-alexandria/">Arlington &amp; Alexandria</a><a href="rockville-bethesda/">Rockville &amp; Bethesda</a><a href="tysons-fairfax/">Tysons &amp; Fairfax</a><a href="prince-georges/">Prince George’s</a><a href="reston-dulles/">Reston &amp; Dulles</a><a href="baltimore-howard/">Baltimore &amp; Howard</a><a href="annapolis/">Annapolis</a><a href="frederick/">Frederick</a></p></noscript>
   <section id="calView">
     <div class="cal">
       <div class="banner" id="banner" aria-hidden="true"></div>
@@ -984,7 +992,7 @@ body.hasback .wrap{padding-bottom:110px}
   </section>
   <section id="updView" hidden><div id="updList" class="updlist"></div></section>
   <section id="savedView" hidden><div id="savedList"></div></section>
-<footer><a class="igfoot" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>Follow <b>@dmvactivitiestonight</b> on Instagram for tomorrow's picks every evening</span></a><span class="fnote" data-for="calView">Checked December 4, 2026. Events with a confirmed date, time and price are listed as confirmed. A few big ones whose price isn’t published yet are included with an estimated price, marked in gold. Saved ideas stay on this device.</span><span class="fnote" data-for="restView">Checked December 4, 2026. Openings and closings come from the restaurant’s own site or local news, re-checked every week. Saved ideas stay on this device.</span><span class="fnote" data-for="anyView">Checked December 4, 2026. Hours and prices come from each place’s own site. Saved ideas stay on this device.</span><span class="fnote" data-for="movView">Box office from public weekend reports, updated weekly. Showtimes links open a search for theaters near you.</span><button class="motionbtn" id="motionBtn" type="button" aria-pressed="false">Pause animations</button></footer>
+<footer><a class="igfoot" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>Follow <b>@dmvactivitiestonight</b> on Instagram for tomorrow's picks every evening</span></a><span class="fnote" data-for="calView">Checked December 4, 2026. Events with a confirmed date, time and price are listed as confirmed. A few big ones whose price isn’t published yet are included with an estimated price, marked in gold. Saved ideas stay on this device.</span><span class="fnote" data-for="restView">Checked December 4, 2026. Openings and closings come from the restaurant’s own site or local news, re-checked every week. Saved ideas stay on this device.</span><span class="fnote" data-for="anyView">Checked December 4, 2026. Hours and prices come from each place’s own site. Saved ideas stay on this device.</span><span class="fnote" data-for="movView">Box office from public weekend reports, updated weekly. Showtimes links open a search for theaters near you.</span><nav class="fnav" aria-label="Plain lists"><b>Plain lists, by area</b><a href="this-weekend/">This weekend</a><a href="free/">Free this week</a><a href="dc/">DC</a><a href="arlington-alexandria/">Arlington &amp; Alexandria</a><a href="rockville-bethesda/">Rockville &amp; Bethesda</a><a href="tysons-fairfax/">Tysons &amp; Fairfax</a><a href="prince-georges/">Prince George’s</a><a href="reston-dulles/">Reston &amp; Dulles</a><a href="baltimore-howard/">Baltimore &amp; Howard</a><a href="annapolis/">Annapolis</a><a href="frederick/">Frederick</a></nav><nav class="fnav" aria-label="Contact"><b>Know an event we missed?</b><a href="https://ig.me/m/dmvactivitiestonight" target="_blank" rel="noopener">Send us an event or a correction</a></nav><button class="motionbtn" id="motionBtn" type="button" aria-pressed="false">Pause animations</button></footer>
 </div>
 <script>
 const P = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
@@ -3571,5 +3579,6 @@ let lastHref=location.href;const onNav=()=>{if(location.href===lastHref)return;l
 window.addEventListener("popstate",onNav);window.addEventListener("hashchange",onNav);
 {const ps=history.pushState.bind(history),rs=history.replaceState.bind(history);const own=()=>{try{if(/^#[ear]=/.test(location.hash))localStorage.setItem("dmvOwnHash",location.hash);}catch(x){}};history.pushState=(a,b,u)=>{ps(a,b,u);lastHref=location.href;own();};history.replaceState=(a,b,u)=>{rs(a,b,u);lastHref=location.href;own();};}
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});</script>
 </body>
 </html>
