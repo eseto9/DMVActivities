@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -24,11 +25,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      type: ${{ steps.mode.outputs.type }}
     steps:
       - uses: actions/checkout@v6
 
@@ -54,6 +54,14 @@ jobs:
         with:
           path: .
 
+  # Publishing is its own job: the upload has to be finished before the deploy step looks for it.
+  deploy:
+    needs: build
+    if: needs.build.outputs.type == 'workflow'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
-        if: steps.mode.outputs.type == 'workflow'
