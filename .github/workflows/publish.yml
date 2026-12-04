@@ -1,0 +1,59 @@
+# Rebuilds the plain list pages (this-weekend/, free/, dc/, ...) and publishes the site.
+# Runs after every push to main, every morning, and on demand from the Actions tab.
+#
+# It only publishes when the repository's Pages source is set to "GitHub Actions"
+# (Settings > Pages > Build and deployment > Source). While the source is still
+# "Deploy from a branch", it builds, publishes nothing and finishes green.
+# It never commits to the repository.
+name: Build list pages and publish
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "20 9 * * *"   # 4:20 AM Eastern in winter, 5:20 AM in summer
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build the list pages from index.html
+        run: node build-pages.js
+
+      - name: Check how the site is published
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || echo unknown)
+          echo "type=$type" >> "$GITHUB_OUTPUT"
+          if [ "$type" != "workflow" ]; then
+            echo "::notice::Pages source is '$type', not GitHub Actions, so nothing was published. Switch it under Settings > Pages to turn this on."
+          fi
+
+      - uses: actions/configure-pages@v5
+        if: steps.mode.outputs.type == 'workflow'
+
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.mode.outputs.type == 'workflow'
+        with:
+          path: .
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        if: steps.mode.outputs.type == 'workflow'
