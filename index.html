@@ -902,6 +902,14 @@ body.hasback .wrap{padding-bottom:110px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:640px){#restChips{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding-left:0;padding-right:0;-webkit-mask-image:none;mask-image:none}}
 @media (max-width:920px){.hero.split .hleft{min-height:0;padding:20px clamp(18px,3vw,28px) 18px}}
+/* Phones, Calendar tab: the carousel already shows tonight's and the weekend's picks, so the card row below it is hidden (unless a pick is open) and the headline shrinks to one line. The day list starts about a screen sooner. */
+@media (max-width:700px){
+ :root:not([data-view]) .hero.split .hshow,:root[data-view="calView"] .hero.split .hshow{min-height:220px}
+ :root:not([data-view]) .hero.split .hleft,:root[data-view="calView"] .hero.split .hleft{padding:12px 18px}
+ :root:not([data-view]) .hero.split h1,:root[data-view="calView"] .hero.split h1{font-size:1.55rem;line-height:1.1;margin-bottom:0}
+ :root:not([data-view]) .hero.split .lede,:root[data-view="calView"] .hero.split .lede{display:none}
+ :root:not([data-view]) .hero.split #tonight:not(:has(.tncard.active)),:root[data-view="calView"] .hero.split #tonight:not(:has(.tncard.active)){display:none}
+}
 </style>
 </head>
 <body>
