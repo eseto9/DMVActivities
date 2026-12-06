@@ -54,6 +54,8 @@ Every run searches **all nine areas**, going source by source through each area'
 - **Tysons, Fairfax and NoVA:** The Fairfax Girl site, @northernvirginiamag, Fun in Fairfax VA
 - **Baltimore and day trips:** @baltimorecity.events, @itssummerssomewhere, @wechoseadventures
 
+**Who you follow on Instagram:** every Thursday it opens the list of accounts @dmvactivitiestonight follows and picks up any that post DMV activities, restaurant news or new snacks and menu items at chains. New ones join the lists above (or the Menu drops sources) and their recent posts get checked. It only reads the list; it never follows, likes or messages anyone. If Instagram asks for a sign-in, it skips this and says so in the report.
+
 Accounts that go quiet get dropped, and good new ones get added. Their posts are only leads: each pick is confirmed on the venue's own page (date, time, price, real photo) before it goes in, and drink-focused posts are skipped.
 
 **Also checked across the whole region:** tourism sites (Visit Baltimore, Visit Annapolis, Visit Frederick, Visit Fairfax, Visit Montgomery, Visit Alexandria, Stay Arlington, Visit Prince William, Visit Loudoun, Visit Howard County), NOVA Parks, and venue pages for comedy, sports and non-music events: DC Improv, DC Comedy Loft, Hotbed, Magooby's, Rams Head comedy, Capital One Arena, CFG Bank Arena, Capital One Hall, MGM and Live! Casino.
