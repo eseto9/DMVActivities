@@ -929,8 +929,9 @@ body.look-map #calView>.cal{display:none}
 .tbr{display:contents}.tbsearch{display:none}
 html:has(body.look-map){color-scheme:light}
 body.look-map{
-  --bg:#f3f5e4; --surface:#fffdf5; --ink:#0e1a30; --muted:#4a556e; --line:#ddd2b0;
-  --blossom:#2d6a3e; --blossom-soft:#e2ecd0; --river:#2d6a3e; --river-soft:#e2ecd0;
+  --bg:#e7ecd4; --surface:#fffdf5; --ink:#0e1a30; --muted:#4a556e; --line:#d2d5b8;
+  --blossom:var(--ink); --blossom-soft:#e2ecd0; --river:var(--ink); --river-soft:#e2ecd0;
+  --phtrack:#d6dcc0; --phlift:0 1px 2px rgba(40,50,20,.07),0 8px 18px -10px rgba(40,50,20,.3);
   --gold:#8a5a00; --gold-soft:#ffecc2; --gold-ink:#7a4f00; --badge:#0e1a30; --badge-gold:#ffb648; --toast-heart:#ff9d8a;
   --sk-b:#e3e8cd; --sk-b2:#dae1c0; --sk-w:#ecf0da; --sk-lit:#f2c46a; --chip:#ece5cb; --heart:#b5402c; --on-accent:#fff8e6;
   --rain:#2c5a90; --rain-soft:#e0ebf3; --warn:#9a3422; --warn-soft:#f8e2d8;
@@ -940,6 +941,29 @@ body.look-map{
   color-scheme:light;
 }
 body.look-map .brand em,body.look-map .hero h1 em{color:var(--brick)}
+/* the Calendar map keeps the colours it was drawn with (map.js reads these variables): the theme below never reaches it */
+body.look-map #mapHero{--bg:#f3f5e4;--line:#ddd2b0;--blossom:#2d6a3e;--river:#2d6a3e}
+/* ---- theme (Dec 7, 2026, phones first, every width since): layers, photo fill, colour jobs, two control shapes ---- */
+/* layers: sage page (--bg), cream-white cards with no outline on a soft shadow (--phlift), switch tracks a step below the page (--phtrack) */
+body.look-map :not(.dpanel)>.tile,body.look-map :is(.bigcard,.tncard,.opcard,.phpick,.cal,.restbar,.updweek),body.look-map .hero.split .hpanel{border-color:transparent;box-shadow:var(--phlift)}
+body.look-map #mapStrip{border-bottom-color:var(--line)}
+/* photo fill: a photo that can't fill its frame sits on a blurred copy of itself (photoFill in phone.js adds the copy), never on blank bars */
+body.look-map .thumb.lb,body.look-map #movRow .tile .thumb{background:var(--phtrack)}
+body.look-map .thumb img.tbg{object-fit:cover!important;filter:blur(12px) saturate(1.1) brightness(.9);transform:scale(1.3);opacity:1}
+/* colour jobs: navy = switched on, selected, links (--blossom and --river are navy here); brick = the brand word and the tab you are on; green = Free and Top pick only */
+body.look-map .pickb{background:var(--free)}
+/* two control shapes: every segmented switch is a full-pill track with a navy selected pill; every single button is one chip (full pill, --surface, 1px --line) */
+body.look-map :is(.tnseg,.status .vtog){gap:4px;padding:4px;border-radius:999px;background:var(--phtrack)}
+body.look-map :is(.tnseg,.status .vtog) button{border-radius:999px;border:0;box-shadow:none;font-weight:600;color:var(--ink)}
+body.look-map :is(.tnseg,.status .vtog) button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+body.look-map :is(.freet,.filtbtn,.tnsurp,.rquick button,.chips button,.catrow button,button.more){border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:none}
+body.look-map .freet[aria-pressed="true"]{background:var(--surface);border-color:var(--line);color:var(--ink)}
+body.look-map :is(.chips,.catrow,.rquick) button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+body.look-map .areas select{border-radius:999px;border:1px solid var(--line)}
+body.look-map .areas:not(.on) select{background-color:var(--surface);color:var(--ink)}
+body.look-map .ms-nav button{border-radius:999px;border-color:var(--line)}
+body.look-map .ms-day{border-radius:14px}
+body.look-map .ms-day:not([aria-pressed=true]):not(.mapday){border-color:var(--line)}
 /* top bar: full-bleed cream, brand at the left gutter, tabs centred, search + Saved + Instagram at the right */
 body.look-map .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;width:var(--mapw,100vw);margin:0 0 0 calc(50% - var(--mapw,100vw)/2);padding-left:20px;padding-right:20px;background:var(--cream);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;box-shadow:0 1px 0 var(--tbline)}
 @media (min-width:900px){body.look-map .topbar{padding-left:40px;padding-right:40px}}
@@ -1027,7 +1051,7 @@ body.look-map .hs-arr:hover{background:var(--cream)}
 body.look-map .ha-ring{box-shadow:inset 0 0 0 5px var(--badge-gold),0 14px 32px -16px rgba(60,45,10,.5)}
 body.look-map .ha-ring::after{border-color:rgba(255,182,72,.6)}
 body.look-map .drph{background:var(--chip)}
-body.look-map :is(.tile:not(.open),.bigcard,.tncard,.opcard):hover{border-color:#b9a878}
+body.look-map :is(.tile:not(.open),.bigcard,.tncard,.opcard):hover{border-color:transparent;box-shadow:var(--shadow-lg)}
 body.look-map .caldlg{box-shadow:0 0 0 1px var(--tbline),0 30px 80px rgba(60,45,10,.35)}
 body.look-map .caldlg::backdrop{background:rgba(14,26,48,.4)}
 body.look-map #hmenu,body.look-map #copySheet,body.look-map #toTop{border-color:var(--tbline)}

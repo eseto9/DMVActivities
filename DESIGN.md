@@ -270,3 +270,14 @@ Filter chips are full pills, and navigation arrows and the heart button are circ
 - **Don't** put the display face in buttons, tags or body copy, and don't set any heading in italics.
 - **Don't** go back to a cream or beige page background.
 - **Don't** add a second interaction accent color.
+
+## Map look (the default since Dec 6, 2026)
+
+Everything above describes the classic look (`?look=classic`), which stays exactly as it is. The map look (`body.look-map`) has its own daytime theme. Its values live once, in the `body.look-map{...}` variable block in index.html; phone.js keeps only phone sizes. Four rules apply at every width:
+
+- **Layers.** Page `--bg` #E7ECD4 (sage), lines `--line` #D2D5B8, cards cream-white `--surface` #FFFDF5 with **no outline**, resting on the shadow `--phlift` (`0 1px 2px rgba(40,50,20,.07), 0 8px 18px -10px rgba(40,50,20,.3)`); on a mouse, hover gives the larger lift shadow. Switch tracks are `--phtrack` #D6DCC0.
+- **Photo fill.** A photo that can't fill its frame sits on a blurred copy of itself (`photoFill` in phone.js), never on blank bars. Open items show the photo whole.
+- **Colour jobs.** Navy (`--ink` #0E1A30) = switched on, selected, links (`--blossom` and `--river` are set to navy). Brick #A33C26 = the brand word and the tab you are on. Green #2D6A3E = Free and Top pick only.
+- **Two control shapes.** Every segmented switch is a full-pill `--phtrack` track with a navy selected pill. Every single-button control is one chip: full pill, `--surface` fill, 1px `--line` border (44px tall on phones).
+
+The Calendar map (`#mapHero`, map.js) keeps the colours it was drawn with: `#mapHero` pins `--bg` #F3F5E4, `--line` #DDD2B0 and `--blossom`/`--river` #2D6A3E, so the theme never reaches it.

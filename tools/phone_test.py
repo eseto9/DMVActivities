@@ -19,6 +19,7 @@ if "--root" in sys.argv:  # test another checkout (e.g. an old commit) with this
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 PHONES = [(375, 667), (390, 655), (390, 844), (430, 932)]
 DESKTOPS = [(1024, 768), (1200, 800), (1366, 768), (1600, 900)]
+TABLETS = [(768, 1024)]
 results = []
 
 
@@ -48,6 +49,8 @@ def open_page(b, base, w, h, path="?look=map", phone=True):
     pg.wait_for_load_state("load")
     if phone:
         pg.wait_for_function("!!document.querySelector('#phTabs') && (!!document.querySelector('.ms-day') || location.hash.length > 1)", timeout=15000)
+    elif w < 860 or "#" in path:  # tablets and other tabs have no map
+        pg.wait_for_function("!!window.DMVPhone && !!document.querySelector('.tile')", timeout=15000)
     else:
         pg.wait_for_function("!!document.querySelector('#mapHero text')", timeout=15000)
     time.sleep(1.5)
@@ -153,6 +156,30 @@ LONGEST_OPEN = """(() => { const c = [...document.querySelectorAll('#phDHero .ph
 OPEN_TITLE = """(full) => { const t = [...document.querySelectorAll('.dpanel.lpanel .t4, #drpList .tile.open .t4, #shared .t4')].find(e => e.offsetHeight);
   if (!t) return 'no open title'; if (!t.textContent.includes(full)) return 'open title differs: ' + t.textContent.slice(0, 40);
   return t.scrollHeight > t.clientHeight + 2 ? 'open title is cut off' : ''; }"""
+
+
+# The phone theme at every width of the map look (the user, Dec 7): cards with no outline on a soft shadow,
+# letterboxed photos on a blurred copy (no beige bars), green only for Free and Top pick, navy switches
+THEME = r"""(async () => { for (let i = 0; i < 4; i++) { scrollBy(0, innerHeight); await new Promise(r => setTimeout(r, 350)); } await new Promise(r => setTimeout(r, 1500)); scrollTo(0, 0);
+  const cs = e => getComputedStyle(e), bad = [], vis = e => e.offsetWidth > 0 && e.offsetHeight > 0;
+  const tiles = [...document.querySelectorAll('.list>.tile, .bigcard')].filter(vis).slice(0, 30);
+  if (!tiles.length) return 'no cards';
+  tiles.forEach(t => { const c = cs(t); if (c.borderTopColor !== 'rgba(0, 0, 0, 0)' && parseFloat(c.borderTopWidth) > 0) bad.push((t.dataset.id || t.className) + ' has an outline ' + c.borderTopColor); if (c.boxShadow === 'none') bad.push((t.dataset.id || '') + ' has no shadow'); });
+  document.querySelectorAll('.thumb.lb').forEach(th => { const f = th.querySelector('img.tfg.in'); if (f && vis(th) && !th.closest('.dpanel,#shared') && !th.querySelector('img.tbg')) bad.push('bars beside ' + f.src.slice(-40)); });
+  const green = /rgb\(45, 106, 62\)/;
+  document.querySelectorAll('.freet .sw, #status .vtog button[aria-pressed=true], .tnseg button[aria-pressed=true]').forEach(e => { if (vis(e) && green.test(cs(e).backgroundColor + cs(e).borderTopColor)) bad.push('green control ' + (e.closest('[id]') || {}).id); });
+  const pb = document.querySelector('.pickb'); if (pb && !green.test(cs(pb).backgroundColor)) bad.push('Top pick is not green: ' + cs(pb).backgroundColor);
+  return [...new Set(bad)].slice(0, 6).join('; '); })()"""
+
+# The Calendar map never takes the theme: the colours map.js reads stay the ones it was drawn with
+MAPVARS = """(() => { const H = document.getElementById('mapHero'); if (!H) return 'no map'; const c = getComputedStyle(H), bad = [];
+  const want = {'--bg': '#f3f5e4', '--line': '#ddd2b0', '--blossom': '#2d6a3e', '--river': '#2d6a3e', '--surface': '#fffdf5', '--ink': '#0e1a30', '--muted': '#4a556e', '--chip': '#ece5cb'};
+  for (const k in want) { const v = c.getPropertyValue(k).trim(); if (v !== want[k]) bad.push(k + ' is ' + v); }
+  return bad.join('; '); })()"""
+
+# the classic look keeps its outlined cards
+CLASSIC = """(() => { const t = [...document.querySelectorAll('.list>.tile')].find(e => e.offsetHeight); if (!t) return 'no cards';
+  const c = getComputedStyle(t); return parseFloat(c.borderTopWidth) > 0 && c.borderTopColor !== 'rgba(0, 0, 0, 0)' ? '' : 'classic card lost its outline'; })()"""
 
 
 def phone_checks(b, base, shots):
@@ -279,9 +306,22 @@ def desktop_checks(b, base, shots):
         check(tag + " map: town lights are soft", not gl, gl)
         ov = pg.evaluate(OVERFLOW)
         check(tag + " map look: no sideways scroll", not ov, ov)
+        d = pg.evaluate(MAPVARS)
+        check(tag + " map: keeps its own colours", not d, d)
+        d = pg.evaluate(THEME)
+        check(tag + " map look: cards, photos and colours follow the theme", not d, d)
         if shots:
             pg.query_selector("#mapHero").screenshot(path=os.path.join(OUT, "map_%s.png" % tag))
         check(tag + " map look: no script errors", not errs, " | ".join(errs[:3]))
+        c.close()
+    for w, h in TABLETS:
+        tag = "%dx%d" % (w, h)
+        c, pg, errs = open_page(b, base, w, h, phone=False)
+        ov = pg.evaluate(OVERFLOW)
+        check(tag + " tablet: no sideways scroll", not ov, ov)
+        d = pg.evaluate(THEME)
+        check(tag + " tablet: cards, photos and colours follow the theme", not d, d)
+        check(tag + " tablet: no script errors", not errs, " | ".join(errs[:3]))
         c.close()
     # the classic look still loads cleanly
     c = b.new_context(viewport={"width": 1366, "height": 768})
@@ -292,6 +332,8 @@ def desktop_checks(b, base, shots):
     pg.wait_for_load_state("load")
     time.sleep(2)
     check("classic look: no script errors", not errs, " | ".join(errs[:3]))
+    d = pg.evaluate(CLASSIC)
+    check("classic look: cards keep their outline", not d, d)
     c.close()
 
 

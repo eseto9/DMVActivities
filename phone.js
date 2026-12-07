@@ -206,19 +206,13 @@ ${P} #hShow .hs-arr{width:44px!important;height:44px!important}
 ${P} footer a{padding-left:6px;padding-right:6px}
 ${P} footer button{min-height:44px!important}
 /* ---- theme pass (Dec 7, 2026): layers that read apart, photo fill behind letterboxed photos, one job per colour ---- */
-/* 1. layers: a deeper sage page; cards are cream-white on a soft shadow with no outline; switch tracks sit a step below the page */
-${P}{--bg:#e7ecd4;--line:#d2d5b8;--phtrack:#d6dcc0;--phlift:0 1px 2px rgba(40,50,20,.07),0 8px 18px -10px rgba(40,50,20,.3)}
-${P} .list>.tile,${P} .phpick,${P} .cal{border-color:transparent;box-shadow:var(--phlift)}
+/* the theme's values (page, lines, track, card lift, colour jobs, photo fill, chip shape) live in index.html's body.look-map block since Dec 7; phones keep only sizes here */
+/* 1. layers */
 ${P} .phseg,${P} #status .vtog{background:var(--phtrack)}
 ${P} .phdots i{background:color-mix(in srgb,var(--ink) 22%,var(--bg))}${P} .phdots i.on{background:var(--ink)}
-${P} #mapStrip,${P} #phDay{border-bottom-color:var(--line)}
-/* 2. photo fill: a photo that can't fill its frame sits on a blurred copy of itself (added by photoFill below), never on blank bars */
-${P} .thumb.lb,${P} #movRow .tile .thumb{background:var(--phtrack)}
-${P} .thumb img.tbg{object-fit:cover!important;filter:blur(12px) saturate(1.1) brightness(.9);transform:scale(1.3);opacity:1}
+${P} #phDay{border-bottom-color:var(--line)}
+/* 2. photo fill (copy added by photoFill below, at every width of the map look) */
 ${P} .phpick .thumb img.tbg{filter:blur(22px) saturate(1.1) brightness(.88)}
-/* 3. one job per colour: navy = switched on or selected, brick = the brand word and the tab you are on, green = Free and Top pick only */
-${P}{--blossom:var(--ink);--river:var(--ink)}
-${P} .pickb{background:var(--free)}
 /* ---- theme pass 2 (Dec 7, 2026): two control shapes, calmer row text, heart off the photo, one headline on every tab, swipe titles capped ---- */
 /* 1. two control shapes. Every segmented switch looks like .phseg (pill track in --phtrack, navy selected pill);
       every single button (toggles, Filters, area picker, Surprise me, chips, Show more) is one chip: full pill, --surface, 1px --line, 44px */
@@ -227,18 +221,13 @@ ${P} #status .vtog{display:flex;flex:1 1 auto;min-width:0;gap:4px;padding:4px;ma
 ${P} #status .vtog button{flex:1 1 0;min-width:0;min-height:44px;padding:0 4px;white-space:nowrap;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:none;border:0;border-radius:999px;box-shadow:none}
 ${P} #status .vtog button[aria-pressed="true"]{background:var(--ink);color:var(--cream,#fff)}
 ${P} #status .stbar #filtBtn{flex:0 0 auto}
-${P} :is(.freet,.filtbtn,.tnsurp,.rquick button,.chips button,.catrow button,button.more,.phsur button){min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;line-height:1.2;box-shadow:none}
+${P} :is(.freet,.filtbtn,.tnsurp,.rquick button,.chips button,.catrow button,button.more,.phsur button){min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;font-size:14px;font-weight:600;line-height:1.2}
+${P} .phsur button{border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:none}
 ${P} .freet{padding-left:8px}
 ${P} #status .freet{margin-left:0}
-${P} .freet[aria-pressed="true"]{background:var(--surface);border-color:var(--line);color:var(--ink)}
-${P} :is(.chips,.catrow,.rquick) button[aria-pressed="true"],${P} .phsur button.go{background:var(--ink);border-color:var(--ink);color:var(--cream,#fff)}
-${P} .areas select{min-height:44px;height:44px;box-sizing:border-box;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600}
-${P} .areas:not(.on) select{background-color:var(--surface);color:var(--ink)}
+${P} .phsur button.go{background:var(--ink);border-color:var(--ink);color:var(--cream,#fff)}
+${P} .areas select{min-height:44px;height:44px;box-sizing:border-box;font-size:14px;font-weight:600}
 ${P} #phFilt .areas select,${P} #phFilt select#phSort{min-height:44px;height:44px;border-radius:999px}
-${P} .ms-nav button{border-radius:999px;border-color:var(--line)}
-/* day bubbles keep their two lines; same outline as the chips, corners like the cards */
-${P} .ms-day{border-radius:14px}
-${P} .ms-day:not([aria-pressed=true]):not(.mapday){border-color:var(--line)}
 /* 2. list rows read in order: title, then the time (ink), the price, the town (muted); the crowd line stays smallest */
 ${P} .list>.tile .where{font-size:14px;line-height:1.3;color:var(--muted)}
 ${P} .list>.tile .tmeta .time{font-size:14px;line-height:1.3;font-weight:600;color:var(--ink)}
@@ -270,7 +259,7 @@ html:is(.phv-any,.phv-mov) ${P} header.hero h1 em{font-style:normal;color:var(--
   function photoFill(img) {
     try {
       const t = img && img.parentElement; if (!t || !img.classList.contains("tfg")) return;
-      const want = ph() && (t.classList.contains("lb") || !!t.closest("#movRow")), src = img.currentSrc || img.getAttribute("src");
+      const want = document.body.classList.contains("look-map") && (t.classList.contains("lb") || !!t.closest("#movRow")), src = img.currentSrc || img.getAttribute("src");
       let bg = t.querySelector("img.tbg");
       if (!want || !src) { if (bg) bg.remove(); return; }
       if (!bg) { bg = document.createElement("img"); bg.className = "tbg"; bg.alt = ""; bg.referrerPolicy = "no-referrer"; bg.decoding = "async"; bg.onerror = () => bg.remove(); t.insertBefore(bg, img); }
@@ -280,6 +269,8 @@ html:is(.phv-any,.phv-mov) ${P} header.hero h1 em{font-style:normal;color:var(--
   if (typeof thumbFit === "function") { const o = thumbFit; window.thumbFit = thumbFit = function (img) { const r = o.apply(this, arguments); photoFill(img); return r; }; }
   const fillAll = () => $$(".thumb img.tfg.in").forEach(photoFill);
   fillAll(); MQ.addEventListener("change", fillAll);
+  /* switching to the classic look takes the copies away again (the classic look shows letterboxed photos on a flat tint) */
+  new MutationObserver(fillAll).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
   /* ---------- bottom tab bar ---------- */
   const IC = {
