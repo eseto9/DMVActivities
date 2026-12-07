@@ -45,10 +45,11 @@ body.look-map #mapHero{background:var(--land)}body.look-map #mapHero.sel{backgro
 #mapHero.sel #mhShade{opacity:1}
 #mhLead{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
 #mhLead line{stroke:var(--lead);stroke-width:2.6;stroke-linecap:round}#mhLead circle{fill:var(--mamber);stroke:var(--mink);stroke-width:2}
-#mhLead g{opacity:0;transition:opacity .2s}#mhLead g.in{opacity:1}
+#mhLead g{opacity:0;transition:opacity .35s}#mhLead g.in{opacity:1}
 #mapHero.sel #mhLead,#mapHero.sel #mhCards{opacity:.25}
 .m-town{position:absolute;left:0;top:0;width:0;height:0;transition:opacity .25s}
 .m-town:not(.ev){opacity:.62}
+#mapHero.srch .m-town:not(.ev){opacity:.3}
 #mapHero.sel .m-town:not(.cur){opacity:.4}
 .m-town.cur{z-index:2}
 .m-glow{position:absolute;left:-75px;top:-62px;width:150px;height:110px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,96,.85),rgba(255,170,70,.3) 55%,rgba(255,170,70,0));opacity:0;transition:opacity .6s;pointer-events:none}
@@ -72,9 +73,9 @@ body.look-map #mapHero{background:var(--land)}body.look-map #mapHero.sel{backgro
 .m-tl b{margin-left:6px;min-width:18px;text-align:center;background:var(--mcream);color:var(--mink);border-radius:99px;padding:0 5px;font-weight:800;font-size:11px;line-height:15px}
 .m-town.lit .m-tl b{background:var(--mink);color:var(--mcream)}
 .m-dot{position:absolute;left:-6px;top:-14px;width:12px;height:12px;border-radius:50%;background:var(--mamber);box-shadow:0 0 0 2px var(--mink)}
-#mapHero .m-pv{position:absolute;left:0;top:0;width:var(--cw);padding:0 0 7px;border:0;background:#fff8e6;color:var(--mink);border-radius:8px;box-shadow:0 0 0 2px var(--mink),0 6px 16px rgba(4,8,24,.35);text-align:left;opacity:0;pointer-events:none;transform:translate(var(--x,0px),var(--y,0px)) scale(.82);transition:transform .26s cubic-bezier(.2,.8,.25,1),opacity .2s ease-out;-webkit-user-select:none;user-select:none}
-#mapHero .m-pv.in{opacity:1;pointer-events:auto;transform:translate(var(--x,0px),var(--y,0px))}
-body.nomotion #mapHero .m-pv,body.nomotion #mhLead g{transition:none}
+#mapHero .m-pv{position:absolute;left:0;top:0;width:var(--cw);padding:0 0 7px;border:0;background:#fff8e6;color:var(--mink);border-radius:8px;box-shadow:0 0 0 2px var(--mink),0 6px 16px rgba(4,8,24,.35);text-align:left;opacity:0;pointer-events:none;transform:translate(var(--x,0px),var(--y,0px)) scale(.82);transition:transform .4s cubic-bezier(.3,0,.3,1),opacity .34s ease-out;-webkit-user-select:none;user-select:none}
+#mapHero .m-pv.in{opacity:1;pointer-events:auto;transform:translate(var(--x,0px),var(--y,0px));transition:transform .5s cubic-bezier(.22,1.18,.36,1),opacity .3s ease-out}
+body.nomotion #mapHero .m-pv,body.nomotion #mapHero .m-pv.in,body.nomotion #mhLead g{transition:none}
 .m-pv .m-tp{position:absolute;right:5px;top:5px;background:var(--mamber);color:var(--mink);font-style:normal;font-weight:800;font-size:10px;letter-spacing:.02em;line-height:18px;padding:0 6px;border-radius:4px;box-shadow:0 0 0 1.5px #fff8e6;white-space:nowrap}
 .m-pv.top .m-tn{max-width:calc(100% - 70px)}
 #mapHero.tight .m-pv .m-tp{right:auto;left:3px;top:auto;bottom:4px;font-size:9px;line-height:15px;padding:0 4px;box-shadow:none}
@@ -93,6 +94,8 @@ body.nomotion #mapHero .m-pv,body.nomotion #mhLead g{transition:none}
 .m-bar{position:absolute;z-index:6;left:12px;right:12px;bottom:12px;min-height:92px;background:var(--mink);color:var(--mcream);border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,243,217,.16),0 4px 18px rgba(4,8,24,.35);display:grid;grid-template-columns:minmax(210px,auto) minmax(0,1fr) minmax(210px,300px);gap:6px 26px;align-items:center;padding:12px 20px;-webkit-user-select:none;user-select:none}
 .m-head{display:flex;flex-direction:column;gap:4px;min-width:0}
 #mapHero .m-head h2{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.25rem,2.1vw,1.7rem);line-height:1.05;letter-spacing:-.02em;color:var(--mcream);white-space:nowrap}
+body.cap #mapHero .m-head h2{font-family:"Caprasimo",var(--display);font-weight:400;font-synthesis:none;letter-spacing:0;font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.1}
+body.cap #mapHero.ph .m-head h2{font-size:1.18rem}
 #mhClk{font-weight:700;font-size:1.3rem;line-height:1;color:var(--mamber);letter-spacing:-.01em}
 #mhClk small{font-size:.76rem;font-weight:600;color:#cdd6ea;margin-left:8px;letter-spacing:0}
 .m-clock{display:flex;align-items:center;gap:14px;min-width:0}
@@ -149,9 +152,9 @@ body.nomotion #mapHero .m-pv,body.nomotion #mhLead g{transition:none}
 #mapHero.ph #mhCnt{font-size:.86rem}
 #mapHero.ph .m-panel{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;max-height:62%;border-radius:16px 16px 0 0;border-width:1px 0 0}
 #mapHero.mid .m-bar{grid-template-columns:minmax(190px,auto) minmax(0,1fr) minmax(190px,250px);gap:6px 18px;padding:10px 16px}
-@media (prefers-reduced-motion:reduce){#mhHl,.m-tl b.pl{animation:none}.m-glow,.mw,.mne,#mhBase .ring,#mapHero .m-pv,#mhLead g,#mhWorld.ease{transition:none}}
+@media (prefers-reduced-motion:reduce){#mhHl,.m-tl b.pl{animation:none}.m-glow,.mw,.mne,#mhBase .ring,#mapHero .m-pv,#mapHero .m-pv.in,#mhLead g,#mhWorld.ease{transition:none}}
 /* day strip */
-#mapStrip{position:sticky;top:var(--tbh,67px);z-index:20;width:var(--mapw,100vw);margin-left:calc(50% - var(--mapw,100vw)/2);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line);font-family:var(--sans)}
+#mapStrip{position:sticky;top:var(--tbh,67px);z-index:20;width:var(--mapw,100vw);margin-left:calc(50% - var(--mapw,100vw)/2);background:var(--bg);border-bottom:1px solid var(--line);font-family:var(--sans)}
 .ms-in{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;gap:10px;align-items:stretch}
 @media (min-width:900px){.ms-in{padding:8px 40px}}
 .ms-days{display:flex;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px}
@@ -230,8 +233,7 @@ function draw(){seed=11;let pk='',dots='';const rd=sm(BELT,1)+ROADS.map(a=>sm(a)
  <path d="M${DCB.map(([la,ln])=>X(ln).toFixed(0)+' '+Y(la).toFixed(0)).join('L')}Z" fill="none" stroke="var(--ltx)" stroke-width="1.6" stroke-dasharray="3 7" opacity=".7"/>
  <path class="rc" d="${rd}"/><path class="rf" d="${rd}"/><path id="mhHl" d="${rd}"/>
  <g opacity=".62">${TXT.map(([s,la,ln,rot,sml])=>{const x=X(ln).toFixed(0),y=Y(la).toFixed(0);return `<text ${sml?'class="sm" ':''}x="${x}" y="${y}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${s}</text>`}).join('')}</g>
- <g fill="var(--ltx)"><path d="M30 ${Y1-36}l8 -26l8 26l-8 -6z"/><text class="sm" x="52" y="${Y1-44}">North is up.</text><text class="sm" x="52" y="${Y1-30}">Real places, not to scale:</text><text class="sm" x="52" y="${Y1-16}">the middle is stretched.</text></g>
- <rect x="26" y="${Y1-92}" width="124" height="21" rx="10.5" fill="#0e1a30"/><text class="lg" x="38" y="${Y1-77.5}">Metro</text>${Object.values(MC).map((c,i)=>`<circle cx="${86+i*10}" cy="${Y1-81.5}" r="3.4" fill="${c}"/>`).join('')}${metro()}`;HL=$('mhHl');rails()}
+ <rect x="18" y="${Y1-33}" width="124" height="21" rx="10.5" fill="#0e1a30" stroke="#fff3d9" stroke-opacity=".4" stroke-width="1.2"/><text class="lg" x="30" y="${Y1-18.5}">Metro</text>${Object.values(MC).map((c,i)=>`<circle cx="${78+i*10}" cy="${Y1-22.5}" r="3.4" fill="${c}"/>`).join('')}${metro()}`;HL=$('mhHl');rails()}
 // ---- Metro: six lines drawn like the official diagram (straight runs, rounded 45-degree bends, parallel stripes on shared track).
 // A station that belongs to a drawn town sits on that town; the others are placed from the towns so the runs come out straight.
 const MC={O:'#ED8B00',S:'#919D9D',B:'#009CDE',Y:'#FFD100',G:'#00B140',R:'#BF0D3E'};
@@ -368,7 +370,9 @@ function townKey(it){if(TOWN_OF.has(it.id))return TOWN_OF.get(it.id);let best=nu
   if(it.ll){let bd=5;for(const k in T){const d=miles(it.ll,[T[k].la,T[k].ln]);if(d<bd){bd=d;best=k;}}}
   if(!best){const nm=String(townOf(it)||"").split(",")[0].trim().toLowerCase();for(const k in T)if(T[k].nm.toLowerCase()===nm){best=k;break;}}
   TOWN_OF.set(it.id,best);return best;}
-const dayList=k=>{const tk=iso(TODAY);return ITEMS.filter(it=>catOk(it)&&it.days.includes(k)&&whenOk(it,k)&&!(hideOver&&k===tk&&endedToday(it)));};
+const qNow=()=>typeof calQ==="string"?calQ.trim():"";
+const dayList=k=>{const tk=iso(TODAY),qw=qNow().toLowerCase().split(/\s+/).filter(Boolean); // with a search typed, only the events that match it
+  return ITEMS.filter(it=>catOk(it)&&it.days.includes(k)&&whenOk(it,k)&&!(hideOver&&k===tk&&endedToday(it))&&(!qw.length||(h=>qw.every(w=>h.includes(w)))(qHay(it))));};
 // on at hour h? Times the page cannot parse count as on all day; a start with no end counts for two hours.
 const isOn=(e,h)=>{const w=e.w;if(!w)return true;if(w.e==null)return h>=w.s&&h<w.s+2;return h>=w.s&&(h<w.e||(w.e>=24&&h>=24));};
 function collect(){const tk=iso(TODAY),wk=weekKeys();
@@ -464,7 +468,7 @@ const ovl=(a,b,m)=>a[0]<b[2]+m&&a[2]>b[0]-m&&a[1]<b[3]+m&&a[3]>b[1]-m;
 // keep names apart: a busy town's label may move to another side; a quiet town's label (and landmark) steps aside when it would touch a busy one
 function fitLabels(){const o=over.getBoundingClientRect(),rc=el=>{const r=el.getBoundingClientRect();return [r.left-o.left,r.top-o.top,r.right-o.left,r.bottom-o.top];};
   const busy=Object.values(T).filter(t=>t.ev.length).sort((a,b)=>b.ev.length-a.ev.length),quiet=Object.values(T).filter(t=>!t.ev.length),placed=[];
-  placed.push(Object.assign([22,Y1-96,154,Y1-68],{mk:1}),Object.assign([26,Y1-64,226,Y1+2],{mk:1})); // Metro legend and the "not to scale" note
+  placed.push(Object.assign([14,Y1-37,146,Y1-8],{mk:1})); // Metro legend
   busy.forEach(t=>{const r=rc(t.mk);r.k=t.k;r.mk=1;t.mr=r;placed.push(r);});
   const tight=host.classList.contains("tight");SL.forEach(r=>{if(!r.tx||!tight)placed.push(r);}); // Metro station dots and their names
   const NUDGE=[[0,0],[0,13],[0,-13],[18,0],[-18,0],[0,26],[0,-26],[36,0],[-36,0]],hit=(a,b,m)=>Math.max(0,Math.min(a[2],b[2]+m)-Math.max(a[0],b[0]-m))*Math.max(0,Math.min(a[3],b[3]+m)-Math.max(a[1],b[1]-m));
@@ -477,7 +481,7 @@ function fitLabels(){const o=over.getBoundingClientRect(),rc=el=>{const r=el.get
    const hitM=placed.some(p=>!p.mk&&!p.st&&ovl(m,p,1)),hitL=placed.some(p=>(!p.st||p.k!==t.k)&&ovl(r,p,p.mk?0:2));
    if(hitM){t.el.hidden=true;t.lr=t.mr=null;return;}if(hitL){t.lb.hidden=true;t.lr=null;}else{r.k=t.k;placed.push(r);}});
   OB=[];for(const k in T){const t=T[k];t.oi=-1;if(!t.mr)continue;const a=t.lr||t.mr,b=t.mr;t.oi=OB.length;OB.push(Object.assign([Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])],{q:!t.ev.length}));}
-  OB.push([22,Y1-96,224,Y1+9]);if(!tight)SL.forEach(r=>{if(r.tx)OB.push(Object.assign(r.slice(),{q:1}));});} // the legend is off limits to previews; station names they would rather not cover
+  OB.push([12,Y1-40,148,Y1+9]);if(!tight)SL.forEach(r=>{if(r.tx)OB.push(Object.assign(r.slice(),{q:1}));});} // the legend is off limits to previews; station names they would rather not cover
 
 // ---------------------------------------------------------------- previews: events that are on at the clock's time stand up at their towns and fold away when they end
 // Chosen by the page's pick score, one a town, a few at once (9 on a wide screen, 6 mid, 3 on a phone). A preview that is up stays until its event
@@ -508,7 +512,7 @@ function raise(e,q,inst){if(e.tm){clearTimeout(e.tm);e.tm=0;GONE=GONE.filter(g=>
   const b=e.b;if(inst)b.style.transition="none";void b.offsetWidth;b.classList.add("in");e.lg.classList.add("in");if(inst){void b.offsetWidth;b.style.transition="";}}
 function fold(e,inst){e.up=false;UP=UP.filter(x=>x!==e);e.b.classList.remove("in");if(e.lg)e.lg.classList.remove("in");
   const end=()=>{e.tm=0;GONE=GONE.filter(g=>g.e!==e);e.b.remove();if(e.lg){e.lg.remove();e.lg=null;}if(e.dot){e.dot.remove();e.dot=null;}EPOCH++;};
-  if(inst){end();return;}const g={e,q:e.q,tm:setTimeout(()=>{end();popSync();},260)};e.tm=g.tm;GONE.push(g);}
+  if(inst){end();return;}const g={e,q:e.q,tm:setTimeout(()=>{end();popSync();},420)};e.tm=g.tm;GONE.push(g);}
 // a quiet town under a preview steps aside whole, never half cut, and comes back when the preview folds
 function quietSync(){for(const k in T){const t=T[k];if(t.ev.length||t.oi<0||!t.el||t.gone)continue;t.el.hidden=UP.some(e=>ovl(e.q,OB[t.oi],1));}}
 function popSync(again){const box=$("mhCards");if(!ready&&!box)return;const N=CAP(),inst=firstPop||!mOK(),a=popArea(),inA=q=>q[0]>=a[0]-1&&q[2]<=a[1]+1&&q[1]>=a[2]-1&&q[3]<=a[3]+1;let folded=0;
@@ -560,9 +564,9 @@ function scene(){if(!ready)return;const h=hour,ss=sun.ss,HR=[ss-.85,ss-.25,ss+.0
   for(const k in T){const t=T[k];if(!t.el)continue;const lit=t.ev.some(e=>e.on);if(lit!==t.lit){t.lit=lit;t.el.classList.toggle("lit",lit);if(t.gl)t.gl.classList.toggle("lit",lit);}}
   popSync();
   if(mOK())began.forEach(e=>{const b=!e.up&&T[e.k].tl&&T[e.k].tl.querySelector("b");if(b){b.classList.remove("pl");void b.offsetWidth;b.classList.add("pl");}}); // another one started in a town whose preview is something else: its count pulses once
-  const tk=iso(TODAY),d=P(day),txt=lab(h)+"|"+n+"|"+EV.length+"|"+day+"|"+OUT;
+  const tk=iso(TODAY),d=P(day),q=qNow(),txt=lab(h)+"|"+n+"|"+EV.length+"|"+day+"|"+OUT+"|"+q;
   if(txt!==lastTxt){lastTxt=txt;$("mhClk").innerHTML=`${lab(h)}<small>${esc(dayLabel(day))}</small>`;
-   $("mhCnt").innerHTML=`<b>${n}</b> on at ${lab(h)} · ${EV.length} on ${day===tk?"today":esc(d.toLocaleDateString("en-US",{weekday:"long"}))}`;
+   $("mhCnt").innerHTML=`<b>${n}</b> on at ${lab(h)} · ${EV.length} ${q?`match${EV.length===1?"":"es"} for “${esc(q)}”`:"on"} ${day===tk?"today":esc(d.toLocaleDateString("en-US",{weekday:"long"}))}`;
    range.setAttribute("aria-valuetext",`${lab(h)}, ${n} on`);}
   if(document.activeElement!==range||playing)range.value=String(h);
   rainDirty=true;if(!raf&&!inFrame)rainDraw(0);}
@@ -594,6 +598,7 @@ function refocus(fn){const a=document.activeElement,inMap=a&&host.contains(a)&&a
   if(!key)return;let el=null;if(key[0]==="save")el=panel.querySelector(`.save[data-id="${CSS.escape(key[1])}"]`);else if(key[0]==="e")el=(key[2]?panel:host).querySelector(`[data-e="${CSS.escape(key[1])}"]`);else if(key[0]==="t")el=T[key[1]]&&T[key[1]].tl;else el=panel.querySelector(".m-x");
   if(el)el.focus({preventScroll:true});}
 function paint(){if(!document.body.classList.contains("look-map"))return;
+  if(window.tbSync)tbSync();host.classList.toggle("srch",!!qNow());
   collect();buildStrip();
   const key=host.clientWidth+"x"+host.clientHeight+"x"+bar.offsetHeight;if(key!==sizeKey||!ready){if(!measure())return;sizeKey=host.clientWidth+"x"+host.clientHeight+"x"+bar.offsetHeight;}
   ready=true;

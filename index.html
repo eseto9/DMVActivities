@@ -920,6 +920,132 @@ body.look-map #calView>.cal{display:none}
 :root:is([data-view="calView"],:not([data-view]):not([data-boot])) body.look-map .hero :is(.hsplit,#tonight,.skyline){display:none}
 :root:is([data-view="calView"],:not([data-view]):not([data-boot])) body.look-map .hero .hpanel{background:none;border:0;box-shadow:none;border-radius:0}
 :root:is([data-view="calView"],:not([data-view]):not([data-boot])) body.look-map .hero .shared:not([hidden]){margin:14px 0}
+/* ---- map look, part 2: the night-navy theme for the whole page. Always navy, whatever the device's light/dark setting.
+   Every rule below is under body.look-map, so the classic look never matches. Colours are the map's own night set (map.js):
+   navy #0e1a30, cream #fff3d9, amber #ffb648, blue-greys #a9b8d6 / #cdd6ea, lighter navies for surfaces. ---- */
+.tbr{display:contents}.tbsearch{display:none}
+html:has(body.look-map){color-scheme:dark}
+body.look-map{
+  --bg:#0e1a30; --surface:#16284a; --ink:#fff3d9; --muted:#a9b8d6; --line:#2e4474;
+  --blossom:#ffb648; --blossom-soft:#22386a; --river:#ffb648; --river-soft:#22386a;
+  --gold:#ffcf80; --gold-soft:rgba(255,182,72,.16); --gold-ink:#ffcf80; --badge:#263f72; --badge-gold:#ffb648; --toast-heart:#C8322B;
+  --sk-b:#13254a; --sk-b2:#1a3058; --sk-w:#223b6a; --sk-lit:#c99a4a; --chip:#213763; --heart:#ff8f7d; --on-accent:#0e1a30;
+  --rain:#a9c1f2; --rain-soft:rgba(127,159,224,.22); --warn:#ffa590; --warn-soft:rgba(255,143,125,.16);
+  --shadow:0 1px 2px rgba(3,8,22,.3),0 6px 20px -10px rgba(3,8,22,.55);
+  --shadow-lg:0 2px 4px rgba(3,8,22,.3),0 18px 40px -18px rgba(3,8,22,.75);
+  --free:#9be3bf; --free-soft:rgba(120,220,170,.15); --tbfill:#1b2f57; --tbline:#3a5088;
+  color-scheme:dark;
+}
+/* top bar: full-bleed navy, brand at the left gutter, tabs centred, search + Saved + Instagram at the right */
+body.look-map .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;width:var(--mapw,100vw);margin:0 0 0 calc(50% - var(--mapw,100vw)/2);padding-left:20px;padding-right:20px;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
+@media (min-width:900px){body.look-map .topbar{padding-left:40px;padding-right:40px}}
+body.look-map:has(#calView[hidden]) .topbar,body.look-map:has(#savedView:not([hidden])) .topbar{box-shadow:0 1px 0 var(--line)}
+body.look-map .brand{justify-self:start;color:var(--ink)}
+body.look-map .topbar .views{justify-self:center;margin:0;padding:4px;border-radius:999px;background:var(--tbfill)}
+body.look-map .views button{border-radius:999px;font-weight:600;color:#e6ecf8}
+body.look-map .views button:hover{color:var(--ink);background:rgba(255,243,217,.12)}
+body.look-map .views button[aria-pressed="true"],body.look-map .views button[aria-pressed="true"]:hover{background:var(--ink);color:var(--bg);box-shadow:none}
+body.look-map .topbar :is(button,a):focus-visible{outline:3px solid var(--blossom);outline-offset:2px}
+body.look-map .vmenu{border-color:var(--tbline);box-shadow:0 14px 34px rgba(3,8,22,.6)}
+body.look-map .vmenu a:is(:hover,:focus-visible){background:var(--chip);outline:none}
+body.look-map .tbr{display:flex;align-items:center;justify-content:flex-end;justify-self:end;gap:10px;width:100%;min-width:0}
+body.look-map .tbsearch{display:flex;justify-content:flex-end;flex:0 1 270px;min-width:0}
+body.look-map .tbsb{display:none;border:0;padding:0;cursor:pointer;font:inherit}
+body.look-map .tbsf{position:relative;display:flex;align-items:center;width:100%;min-width:0}
+body.look-map .tbsi{position:absolute;left:14px;width:17px;height:17px;color:var(--muted);pointer-events:none}
+body.look-map #tbQ{font:inherit;font-size:.92rem;width:100%;min-width:0;height:40px;padding:0 40px;border-radius:999px;border:1px solid var(--tbline);background:var(--tbfill);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
+body.look-map #tbQ::placeholder{color:var(--muted);opacity:1}
+body.look-map #tbQ::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+body.look-map #tbQ:hover{border-color:#6a7aa0}
+body.look-map #tbQ:focus{border-color:var(--blossom);box-shadow:0 0 0 3px rgba(255,182,72,.3)}
+body.look-map .tbsx{position:absolute;right:4px;width:32px;height:32px;display:none;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:#cdd6ea;cursor:pointer}
+body.look-map .tbsx .ico{width:15px;height:15px}
+body.look-map .tbsx:hover{background:rgba(255,243,217,.14);color:var(--ink)}
+body.look-map .topbar.hasq .tbsx{display:grid}
+body.look-map .iglink{border-radius:50%;background:var(--tbfill);color:var(--ink)}
+body.look-map .iglink:hover{background:#27406e;color:var(--blossom)}
+body.look-map .topbar.hasq .tbsb{background:var(--blossom);color:var(--bg)}
+/* narrower than 1100: the search is an icon button that opens a field over the bar */
+@media (max-width:1100px){
+ body.look-map .tbsearch{flex:0 0 auto}
+ body.look-map .tbsb{display:flex}
+ body.look-map .tbsf{display:none}
+ body.look-map .topbar.searching .tbsf{display:flex;position:absolute;z-index:5;top:0;bottom:0;left:0;right:0;width:auto;padding:0 20px;background:var(--bg)}
+ body.look-map .topbar.searching .tbsi{left:34px}
+ body.look-map .topbar.searching .tbsx{display:grid;right:24px}
+}
+@media (min-width:900px) and (max-width:1100px){body.look-map .topbar.searching .tbsf{padding:0 40px}body.look-map .topbar.searching .tbsi{left:54px}body.look-map .topbar.searching .tbsx{right:44px}}
+@media (max-width:820px){body.look-map .brand>span{display:none}}
+@media (max-width:760px){body.look-map .topbar{display:flex;gap:10px}body.look-map .topbar .views{margin:0 auto}body.look-map .views button{padding:7px 12px}body.look-map .tbr{flex:0 0 auto;width:auto}}
+@media (max-width:640px){
+ body.look-map .topbar{gap:6px;padding-left:12px;padding-right:12px}
+ body.look-map .topbar .views{flex:1 1 auto;min-width:0;margin:0;padding:3px;gap:0;overflow-x:auto;scrollbar-width:none}
+ body.look-map .views::-webkit-scrollbar{display:none}
+ body.look-map .views button{flex:1 0 auto;min-height:38px;padding:6px 3px;font-size:.78rem;font-weight:500}
+ body.look-map .views button[aria-pressed="true"]{font-weight:600}
+ body.look-map .views :is(button,a):focus-visible{outline-offset:-3px}
+ body.look-map .vdd{flex:1 0 auto}
+ body.look-map .vcaret{width:10px;height:10px}
+ body.look-map .vmenu{position:fixed;left:12px;top:calc(var(--tbh,60px) + 2px)}
+ body.look-map .vmenu::before{top:-16px;height:16px}
+ body.look-map .tbr{gap:6px}
+ body.look-map .iglink{width:36px;height:36px}
+ body.look-map .iglink .ico{width:19px;height:19px}
+ body.look-map .topbar.searching .tbsf{padding:0 12px}
+ body.look-map .topbar.searching .tbsi{left:26px}
+ body.look-map .topbar.searching .tbsx{right:16px}
+ body.look-map #tbQ{font-size:1rem}
+}
+@media (max-width:380px){body.look-map .views button{font-size:.74rem;padding:6px 2px}body.look-map .topbar{gap:5px}body.look-map .tbr{gap:5px}}
+@media (max-width:350px){body.look-map .brand{display:none}}
+/* the calendar's own search field gives way to the bar's field (one control); it stays in the page for the classic look */
+body.look-map #calFilt .calsearch{display:none}
+/* hand fixes: things the classic look colours by hand */
+body.look-map #mapHero .m-panel{box-shadow:0 0 0 1px var(--tbline),0 18px 40px -12px rgba(3,8,22,.8)}
+body.look-map .tnseg button[aria-pressed="true"],body.look-map .status .vtog button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none;font-weight:600}
+body.look-map .tnseg button,body.look-map .status .vtog button{color:#dfe6f4}
+body.look-map .price.free,body.look-map .opp.free{background:var(--free-soft);color:var(--free)}
+body.look-map .mpin.free i{background:var(--free)}
+body.look-map .save{color:var(--ink)}
+body.look-map .save:hover{color:var(--heart)}
+body.look-map .save[aria-pressed="true"],body.look-map .tile .save[aria-pressed="true"]{color:var(--on-accent)}
+body.look-map .areas select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23cdd6ea' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+body.look-map .areas.on select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230e1a30' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+body.look-map .freet .sw::after{background:var(--ink)}
+body.look-map .freet[aria-pressed="true"] .sw::after{background:var(--bg)}
+body.look-map .rsearch input:focus{box-shadow:0 0 0 3px rgba(255,182,72,.3)}
+body.look-map .rsearch input::placeholder{color:var(--muted);opacity:1}
+body.look-map .hshow{background:#0b1e42}
+body.look-map .hshow:focus-visible{box-shadow:inset 0 0 0 3px var(--blossom)}
+body.look-map .hs-badge .ico{color:#0e1a30}
+body.look-map .hs-badge{background:var(--ink);color:#0e1a30}
+body.look-map .hs-badge .wx{color:#2b4a86}
+body.look-map .hs-k{color:#ffcf80}
+body.look-map .hs-spin{background:var(--blossom);color:#0e1a30}
+body.look-map .hs-ring .arc{stroke:var(--blossom)}
+body.look-map .hshow .save.hs-heart{background:var(--ink);color:#b23a2c}
+body.look-map .hs-arr{background:rgba(255,243,217,.94);color:#0e1a30}
+body.look-map .hs-arr:hover{background:var(--ink)}
+body.look-map .ha-ring{box-shadow:inset 0 0 0 5px var(--badge-gold),0 14px 32px -16px rgba(3,8,22,.7)}
+body.look-map .ha-ring::after{border-color:rgba(255,182,72,.5)}
+body.look-map .skyline.night .red{fill:#ff8f7d}
+body.look-map .drph{background:var(--chip)}
+body.look-map :is(.tile:not(.open),.bigcard,.tncard,.opcard):hover{border-color:#4a5c86}
+body.look-map .caldlg{box-shadow:0 0 0 1px var(--tbline),0 30px 80px rgba(3,8,22,.7)}
+body.look-map .caldlg::backdrop{background:rgba(4,9,22,.62)}
+body.look-map #hmenu,body.look-map #copySheet,body.look-map #toTop{border-color:var(--tbline)}
+body.look-map #mapEl .leaflet-tile-pane,body.look-map #mapEl.dk .leaflet-tile-pane{filter:invert(1) hue-rotate(190deg) saturate(.7) brightness(.85) contrast(.9)}
+body.look-map .bigs{scrollbar-color:var(--tbline) transparent}
+body.look-map ::selection{background:var(--blossom);color:var(--bg)}
+/* headlines in Caprasimo (one weight). body.cap is set once the font has loaded, so nothing shows in a thin fallback. */
+body.look-map.cap :is(.hero h1,h2.sec,.status h3,.tnlabel,.cal-head h2){font-family:"Caprasimo",var(--display);font-weight:400;font-synthesis:none;font-variation-settings:normal;letter-spacing:0}
+body.look-map.cap .hero h1{font-size:clamp(2.1rem,5.4vw,3.7rem);line-height:1.04}
+body.look-map.cap .hero.split h1{font-size:clamp(2.1rem,4.3vw,3.4rem)}
+body.look-map.cap h2.sec{font-size:1.5rem;line-height:1.15}
+body.look-map.cap .status h3{font-size:clamp(1.3rem,2.9vw,1.75rem);line-height:1.15}
+body.look-map.cap .tnlabel{font-size:1.2rem;line-height:1.15}
+body.look-map.cap .cal-head h2{font-size:clamp(1.4rem,3.4vw,1.8rem);line-height:1.1}
+body.look-map.cap .cal-head h2 small,body.look-map.cap h2.sec small{font-family:var(--sans)}
 </style>
 </head>
 <body>
@@ -935,8 +1061,9 @@ body.look-map #calView>.cal{display:none}
       <button id="vMov" data-v="movView" aria-pressed="false">Movies</button>
       <button id="vUpd" data-v="updView" aria-pressed="false" hidden>Updates</button>
     </div>
+    <div class="tbr"><div class="tbsearch" role="search"><button class="iglink tbsb" id="tbSB" type="button" aria-label="Search events" aria-expanded="false" aria-controls="tbSF"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><div class="tbsf" id="tbSF"><svg class="ico tbsi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="tbQ" placeholder="Search events" aria-label="Search events" aria-keyshortcuts="/" autocomplete="off" enterkeyhint="search"><button class="tbsx" id="tbSX" type="button" aria-label="Clear search"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
     <button class="iglink savedbtn" id="savedBtn" type="button" aria-pressed="false" aria-label="Saved picks" title="Your saved picks"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><span class="scount" id="savedCount" hidden></span></button>
-    <a class="iglink" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener" aria-label="DMV Tonight on Instagram" title="Follow @dmvactivitiestonight on Instagram"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+    <a class="iglink" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener" aria-label="DMV Tonight on Instagram" title="Follow @dmvactivitiestonight on Instagram"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a></div>
   </div>
   <header class="hero">
     <div class="skyline" id="skyline" aria-hidden="true"></div>
@@ -3570,7 +3697,30 @@ setTimeout(()=>{booted=true;},0);setTimeout(()=>document.documentElement.removeA
 persist();render();openFromHash();loadWx();
 // Two looks: "map" (default; map.js is loaded only then) and "classic". Saved in localStorage.dmvLook; ?look=map or ?look=classic also sets it.
 function setLook(l,save){window.DMV_LOOK=l;if(save)try{localStorage.setItem("dmvLook",l);}catch(x){}document.body.classList.toggle("look-map",l==="map");const b=document.getElementById("lookBtn");if(b)b.textContent=l==="map"?"Switch back to the classic look":"Try the new map look";
-  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=2";document.head.appendChild(s);}}else if(save)render();}
+  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=3";document.head.appendChild(s);}}else if(save)render();
+  // map look only: the headline font (Caprasimo), the browser's bar colour, and the top bar's search state
+  let tc=document.getElementById("lookTheme");if(l==="map"){if(!tc){tc=document.createElement("meta");tc.id="lookTheme";tc.name="theme-color";tc.content="#0e1a30";document.head.prepend(tc);}
+    if(!document.getElementById("capFont")){const k=document.createElement("link");k.id="capFont";k.rel="stylesheet";k.href="https://fonts.googleapis.com/css2?family=Caprasimo&display=swap";
+      k.onload=()=>{if(document.fonts&&document.fonts.load)document.fonts.load('400 1em "Caprasimo"').then(r=>{if(r&&r.length){document.body.classList.add("cap");if(window.DMVMap)DMVMap.render();}}).catch(()=>{});};document.head.appendChild(k);}}
+  else if(tc)tc.remove();
+  if(window.tbSync)tbSync();}
+// Map look: the search field in the top bar is the one search control. It writes to the calendar's own field (#calQ, hidden in the map look) and
+// fires its input event, so the page's existing search does the work; typing from another tab switches to Calendar first. tbSync() copies the page's
+// search text back into the bar (after "Clear search", Reset and so on); map.js calls it on every render.
+{const tb=document.querySelector(".topbar"),tq=document.getElementById("tbQ"),cq=document.getElementById("calQ"),sb=document.getElementById("tbSB"),sx=document.getElementById("tbSX");
+ const isMap=()=>document.body.classList.contains("look-map"),mark=()=>{const on=!!tq.value.trim();tb.classList.toggle("hasq",on);sb.setAttribute("aria-label",on?"Search events: “"+tq.value.trim()+"”":"Search events");sx.setAttribute("aria-label",tq.value?"Clear search":"Close search");};
+ const open=o=>{tb.classList.toggle("searching",o);sb.setAttribute("aria-expanded",String(o));};
+ const toCal=()=>{if(curView!=="calView"||!document.getElementById("savedView").hidden)document.getElementById("vCal").click();};
+ const push=type=>{toCal();cq.value=tq.value;cq.dispatchEvent(new Event(type||"input",{bubbles:true}));mark();};
+ tq.addEventListener("input",()=>push());
+ tq.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();push("search");if(tq.value.trim())document.getElementById("status").scrollIntoView({block:"start",behavior:motionOff()?"auto":"smooth"});}
+   else if(e.key==="Escape"){if(tq.value){tq.value="";push();}else{open(false);tq.blur();}}});
+ tq.addEventListener("focus",()=>open(true));
+ tq.addEventListener("blur",()=>setTimeout(()=>{if(!tq.value&&!tb.querySelector(".tbsearch").contains(document.activeElement))open(false);},0));
+ sb.addEventListener("click",()=>{open(true);tq.focus();});
+ sx.addEventListener("click",()=>{if(tq.value){tq.value="";push();tq.focus();}else{open(false);sb.focus();}});
+ window.addEventListener("keydown",e=>{if(e.key!=="/"||e.metaKey||e.ctrlKey||e.altKey||!isMap())return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();e.stopImmediatePropagation();open(true);tq.focus();},true);
+ window.tbSync=()=>{if(document.activeElement!==tq&&tq.value.trim()!==calQ)tq.value=calQ;mark();if(!tq.value&&document.activeElement!==tq)open(false);};}
 document.getElementById("lookBtn")?.addEventListener("click",()=>{setLook(window.DMV_LOOK==="map"?"classic":"map",true);window.scrollTo({top:0});});setLook(window.DMV_LOOK);
 function applyHash(){const h=location.hash||"";fromPop=true;try{
   if(/^#(restaurants|places|anyday|movies|drops|updates|calendar|saved)$/.test(h)||/^#[ear]=/.test(h)||/^#(d|w|every|area|free|cat|when|sort|map)=/.test(h)){if(/^#e=/.test(h)){const pp=new URLSearchParams(h.slice(1)),eid=pp.get("e"),it=ITEMS.find(x=>x.id===eid);if(it){if(curView!=="calView"||!document.getElementById("savedView").hidden)document.getElementById("vCal").click();sharedOpen=null;renderShared();const k=pp.get("d")&&it.days.includes(pp.get("d"))?pp.get("d"):(it.days.find(d=>d>=iso(TODAY))||it.days[0]);openInList(eid,k);return;}}
