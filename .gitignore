@@ -12,3 +12,8 @@
 
 # test screenshots and push screenshots
 tools/out/
+
+# event, town and guide pages: built by build-pages.js in the publish workflow on every push and every morning; never committed
+/e/
+/t/
+/g/

@@ -59,6 +59,7 @@ ${P} .phpick .phb{display:block;padding:12px 14px 14px}
 ${P} .phpick .pht{display:block;font-size:19px;font-weight:700;line-height:1.2;color:var(--ink);padding-right:2px}
 ${P} .phpick .phm{display:block;margin-top:5px;font-size:14px;line-height:1.35;color:var(--muted)}
 ${P} .phpick .phm b{color:var(--ink)}
+${P} .phupd{margin:8px 20px 0;font-size:12.5px;color:var(--muted)}
 ${P} .phpick .pho{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--brick)}
 ${P} .phpick .save{position:absolute;right:10px;top:10px;margin:0;width:44px;height:44px;min-width:44px;border-radius:50%;background:var(--cream,#fff);box-shadow:0 2px 8px rgba(0,0,0,.18)}
 ${P} .phnone{margin:0;padding:16px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:15px}
@@ -381,6 +382,10 @@ html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;col
       return `<article class="phpick" data-id="${E(x.saveId)}"><a href="${E(x.href)}" aria-label="${E(x.title)}, ${E(x.kick)}">${th}<span class="phk">${E(x.kick)}${x.wx ? " · " + x.wx.replace(/<[^>]+>/g, "") : ""}</span><span class="phb"><span class="pht">${E(x.title)}</span><span class="phm">${x.meta || ""}</span>${x.one ? `<span class="pho">${String(x.one).replace(/<[^>]+>/g, "")}</span>` : ""}</span></a>`
         + `<button class="save" type="button" data-id="${E(x.saveId)}" data-day="${E(x.saveDay)}"${x.multi ? ' data-multi="1"' : ""} aria-pressed="${s}" aria-label="${s ? "Remove from saved:" : "Save"} ${E(x.title)}">${s ? HEART_F : HEART_O}</button></article>`;
     }).join("");
+    const upd = [typeof updatedText === "function" ? updatedText() : "", typeof newCountText === "function" ? newCountText() : ""].filter(Boolean).join(" · ");
+    // the "Updated · N new" line sits under the day strip so it never pushes the strip below the tab bar
+    { const st = document.getElementById("mapStrip"); let u = document.getElementById("phUpd");
+      if (st && upd) { if (!u) { u = document.createElement("p"); u.id = "phUpd"; u.className = "phupd"; } if (u.previousElementSibling !== st) st.after(u); u.textContent = upd; } else if (u) u.remove(); }
     hero.innerHTML = `<h1>Got plans ${word.startsWith("on ") ? "on " : ""}<em>${E(word.replace(/^on /, ""))}</em></h1>`
       + `<div class="phseg" role="group" aria-label="Show top picks for"><button type="button" data-tn="tonight" aria-pressed="${pickMode !== "w" && pickMode !== "k"}">${E(dayLab)}</button><button type="button" data-tn="week" aria-pressed="${pickMode === "k"}">This week</button><button type="button" data-tn="weekend" aria-pressed="${pickMode === "w"}">This weekend</button></div>`
       + (L.length ? `<div class="phpicks" aria-label="${E(L[0].head || "Top picks")}">${cards}</div>${L.length > 1 ? `<div class="phdots" aria-hidden="true">${L.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>` : ""}`

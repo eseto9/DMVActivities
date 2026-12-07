@@ -724,7 +724,7 @@ function marks(){let s="";for(let h=8;h<=24;h++){const txt=h===8?"8 am":h===12?"
     if(wet&&a<0)a=h;if(!wet&&a>=0){s+=`<i class="m-hatch" style="left:${tpos(a)};width:calc((100% - 18px)*${((h-a)/16).toFixed(4)})"></i>`;if(first){s+=`<span class="m-hl" style="left:${tpos((a+h)/2)}">rain</span>`;first=false;}a=-1;}}}
   if(sun.ss>8&&sun.ss<24)s+=`<i class="m-sun" style="left:${tpos(sun.ss)}"><u>sunset ${labShort(sun.ss).replace(" pm","")}</u></i>`;
   setH($("mhMarks"),s);
-  $("mhRainNote").textContent=rainState==="wait"?"":hasRainDay()?"Rain: hourly forecast by area, Open-Meteo":"No rain forecast for this day";}
+  $("mhRainNote").textContent=[rainState==="wait"?"":hasRainDay()?"Rain: hourly forecast by area, Open-Meteo":"No rain forecast for this day",typeof updatedText==="function"?updatedText():""].filter(Boolean).join(" · ");}
 function setAll(on){ALL=!!on;const b=$("mhAll");if(b){b.setAttribute("aria-pressed",String(ALL));b.textContent=ALL?(panMode?"Back to clock":"Back to the clock"):"See all day";}host.classList.toggle("all",ALL);if(ALL)setPlay(false);onSig=null;lastTxt="";scene();}
 function setPlay(on){playing=!!on;const b=$("mhPlay");if(!b)return;b.setAttribute("aria-pressed",String(playing));b.setAttribute("aria-label",playing?"Pause the clock":"Play the day, 8 am to midnight");b.innerHTML=playing?PAUSE:PLAY;if(playing)kick();}
 let lastTxt="";
