@@ -129,7 +129,7 @@ ${P} .dpanel.lpanel .tile,${P} #shared.phsheet .tnpanel{position:relative}
 ${P} .phbar{position:sticky;bottom:0;margin-top:auto!important;z-index:5;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface,#fff);border-top:1px solid var(--line);box-shadow:0 -6px 16px rgba(20,30,40,.06)}
 ${P} .phbar>a,${P} .phbar>button{flex:1 1 0;min-width:0;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:16px;font-weight:700;white-space:nowrap;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer;margin:0!important;padding:0 10px}
 ${P} .phbar>a.txt{background:var(--ink);color:var(--cream,#fff);border-color:var(--ink)}
-${P} .phbar>a.txt .lbl-desk{display:none}${P} .phbar>a.txt .lbl-touch{display:inline}
+${P} .phbar>a.txt .lbl-touch{display:inline}
 ${P} .phbar .ico{width:20px;height:20px}
 ${P} .phcalm{position:absolute;left:16px;right:16px;bottom:calc(100% + 8px);display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 30px rgba(20,30,40,.2)}
 ${P} .phcalm[hidden]{display:none}
