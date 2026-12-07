@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- visit counts: open the site with #toggle-goatcounter to stop (or restart) counting this browser's own visits. GoatCounter's count.js reads the same skipgc flag -->
+<script>if(location.hash==="#toggle-goatcounter"){try{var gcOff=localStorage.getItem("skipgc")==="t";if(gcOff)localStorage.removeItem("skipgc");else localStorage.setItem("skipgc","t");setTimeout(function(){alert(gcOff?"Visits from this browser will be counted again.":"Done: visits from this browser are no longer counted. Open this link again to undo.");},300);}catch(e){}history.replaceState(null,"",location.pathname+location.search);}</script>
 <script data-boot="tab">(function(){var v={"#restaurants":"restView","#places":"anyView","#anyday":"anyView","#movies":"movView"}[location.hash];if(v)document.documentElement.setAttribute("data-boot",v);})();</script>
 <title>DMV Tonight: things to do in DC, Maryland &amp; Virginia</title>
 <meta name="description" content="Everything going on around Washington DC, Maryland and Virginia, from big festivals to kids’ workshops and 5Ks, each with a real time, a real price and the forecast. Events, new restaurants, any-day ideas and movies.">
@@ -3741,8 +3743,9 @@ document.body.addEventListener("keydown",e=>{const o=e.target.closest&&e.target.
   const sc=document.createElement("script");sc.type="application/ld+json";sc.textContent=JSON.stringify({"@context":"https://schema.org","@graph":g});document.head.appendChild(sc);}catch(e){}})();
 /* ---- privacy-friendly visit counts (GoatCounter: no cookies, no personal data) ---- */
 const GC_CODE="dmvactivities";
-if(GC_CODE&&!/^(localhost|127\.)/.test(location.hostname)){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;document.head.appendChild(sc);}
-const gcCount=p=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:p,event:true});}catch(x){}};
+const gcSkip=(()=>{try{return localStorage.getItem("skipgc")==="t";}catch(e){return false;}})();
+if(GC_CODE&&!gcSkip&&!/^(localhost|127\.)/.test(location.hostname)){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;document.head.appendChild(sc);}
+const gcCount=p=>{try{if(!gcSkip&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:p,event:true});}catch(x){}};
 document.addEventListener("click",e=>{if(!GC_CODE)return;const t=e.target;let p=null,x;
   if((x=t.closest(".views button")))p="tab/"+x.dataset.v;else if(t.closest("#savedBtn"))p="tab/saved";else if((x=t.closest(".tncard")))p="pick/"+(x.dataset.rid||x.dataset.id);
   else if((x=t.closest(".bigcard")))p="comingup/"+x.dataset.id;else if((x=t.closest(".topen")))p="open/"+x.dataset.open;else if((x=t.closest(".save")))p="heart/"+x.dataset.id;
