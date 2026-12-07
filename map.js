@@ -153,6 +153,11 @@ body.cap #mapHero.ph .m-head h2{font-size:1.18rem}
 .m-rb b{font-weight:700;font-size:.9rem;line-height:1.25}
 .m-rm{display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center;font-size:.8rem;color:var(--muted)}
 .m-rm .m-tm{font-weight:600;color:var(--ink)}
+.m-rw{font-size:.78rem;line-height:1.3;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-rw i{font-style:normal;margin-right:3px}
+.m-rn{font-size:.8rem;line-height:1.38;color:var(--ink);opacity:.82;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.m-panel.d1 .m-rn{-webkit-line-clamp:2}.m-panel.d2 .m-rn,.m-panel.d3 .m-rn{display:none}.m-panel.d3 .m-rw{display:none}
+#mapHero.ph .m-rn{display:none}
 .m-panel .save{flex:none;position:static;box-shadow:none;border:1px solid var(--line)}
 /* phones and narrow windows */
 #mapHero.ph .m-bar{left:0;right:0;bottom:0;border-radius:0;grid-template-columns:1fr;gap:2px;padding:9px 14px 9px}
@@ -691,11 +696,21 @@ function popSync(again){const box=$("mhCards");if(!ready&&!box)return;const N=CA
 // ---------------------------------------------------------------- town panel
 const X_ICO='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const dayLabel=k=>{const d=P(k);return DOW[d.getDay()]+" "+MS[d.getMonth()]+" "+d.getDate();};
+const venueOf=it=>{const w=String(it.w||"").trim();if(!w)return "";const a=w.split(",").map(x=>x.trim()).filter(Boolean);return /^\d/.test(a[0])&&a.length>1?a.slice(0,2).join(", "):a.length>2?a[0]+", "+a[a.length-1]:a.join(", ");};
+const catOf=it=>{const c=(typeof CATS!=="undefined"?CATS:[]).find(x=>x[0]===it.c);return c?c:null;};
+function rowMore(it){const v=venueOf(it),c=catOf(it),n=String(it.n||"").trim();
+  const w=v||c?`<span class="m-rw">${c?`<i aria-hidden="true">${c[2]}</i>${esc(c[1])}`:""}${c&&v?" · ":""}${esc(v)}</span>`:"";
+  return w+(n?`<span class="m-rn">${esc(n)}</span>`:"");}
+// show as much detail as fits: full notes, then 2-line notes, then no notes, then no venue line
+function fitPanel(){const ol=panel.querySelector("ol");if(!ol)return;panel.classList.remove("d1","d2","d3");
+  for(const d of ["d1","d2","d3"]){if(ol.scrollHeight<=ol.clientHeight+1)return;if(d==="d3"&&ol.clientHeight>=360)return;panel.classList.add(d);}}
+let fitRO=null;
 function renderPanel(){if(!sel){panel.hidden=true;return;}const t=T[sel],n=t.ev.length,ol=panel.querySelector("ol"),top=ol?ol.scrollTop:0;
   panel.setAttribute("aria-label",`Events in ${t.nm} on ${dayLabel(day)}`);
   setH(panel,`<header><h3 id="mhPT" tabindex="-1">${esc(t.nm)} · ${esc(dayLabel(day))} · ${n} event${n===1?"":"s"}<small>In the order they start. Pick one to open it in the list below.</small></h3><button type="button" class="m-x" aria-label="Close ${esc(t.nm)}">${X_ICO}</button></header><ol>${t.ev.map(e=>{const it=e.it,tg=tagOf(it),on=savedOn(it,day),pr=priceOf(it);
-   return `<li><button type="button" class="m-row" data-e="${esc(it.id)}">${thumb(it)}<span class="m-rb"><b>${esc(it.t)}</b><span class="m-rm"><span class="m-tm">${esc(e.time)}</span><span class="price${it.est?" est":isFree(it)?" free":""}" title="${esc(pr)}">${esc(shortPrice(pr))}</span>${tg?`<span class="lastb">${tg}</span>`:""}</span></span></button><button class="save" type="button" data-id="${esc(it.id)}" data-day="${day}"${it.days.length>1?' data-multi="1"':""} aria-pressed="${on}" aria-label="${on?"Remove from saved:":"Save"} ${esc(it.t)}">${on?HEART_F:HEART_O}</button></li>`;}).join("")}</ol>`);
-  panel.hidden=false;panel.querySelector("ol").scrollTop=top;}
+   return `<li><button type="button" class="m-row" data-e="${esc(it.id)}">${thumb(it)}<span class="m-rb"><b>${esc(it.t)}</b><span class="m-rm"><span class="m-tm">${esc(e.time)}</span><span class="price${it.est?" est":isFree(it)?" free":""}" title="${esc(pr)}">${esc(shortPrice(pr))}</span>${tg?`<span class="lastb">${tg}</span>`:""}</span>${rowMore(it)}</span></button><button class="save" type="button" data-id="${esc(it.id)}" data-day="${day}"${it.days.length>1?' data-multi="1"':""} aria-pressed="${on}" aria-label="${on?"Remove from saved:":"Save"} ${esc(it.t)}">${on?HEART_F:HEART_O}</button></li>`;}).join("")}</ol>`);
+  panel.hidden=false;fitPanel();panel.querySelector("ol").scrollTop=top;
+  if(!fitRO){fitRO=1;addEventListener("resize",()=>{if(!panel.hidden)fitPanel();});}}
 function openTown(k,focus){if(!T[k]||!T[k].ev.length)return;sel=k;host.classList.add("sel");for(const q in T){const t=T[q];if(!t.el)continue;t.el.classList.toggle("cur",q===k);if(t.tl)t.tl.setAttribute("aria-expanded",q===k);}
   renderPanel();showTown(k,true);EPOCH++;popSync();if(focus){const x=panel.querySelector(".m-x");if(x)x.focus({preventScroll:true});}}
 function closeTown(refocus){const k=sel;if(!k)return;sel=null;host.classList.remove("sel");panel.hidden=true;if(panY||!panMode){panY=0;setPan(panMode?pan:0,true);}EPOCH++;popSync();const t=T[k];if(t.el)t.el.classList.remove("cur");if(t.tl){t.tl.setAttribute("aria-expanded","false");if(refocus)t.tl.focus({preventScroll:true});}}

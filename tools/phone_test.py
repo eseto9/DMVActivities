@@ -418,6 +418,24 @@ def desktop_checks(b, base, shots):
             pg.query_selector("#mapHero").screenshot(path=os.path.join(OUT, "map_%s.png" % tag))
         check(tag + " map look: no script errors", not errs, " | ".join(errs[:3]))
         c.close()
+    # town panel shows venue + description when the window is tall enough, drops them when short (user, 2026-12-07)
+    PANEL = r"""(()=>{const p=document.getElementById('mhPanel');if(!p||p.hidden)return {err:'panel not open'};
+      const vis=s=>[...p.querySelectorAll(s)].filter(x=>x.offsetHeight>0).length,r=p.querySelectorAll('.m-row').length;
+      const wide=[...p.querySelectorAll('.m-row')].some(x=>x.scrollWidth>x.clientWidth+2);
+      return {rows:r,rw:vis('.m-rw'),rn:vis('.m-rn'),wide};})()"""
+    for w, h, want in [(1600, 1200, True), (1280, 640, False)]:
+        tag = "%dx%d" % (w, h)
+        c, pg, errs = open_page(b, base, w, h, path="?look=map&maptown=Baltimore&maphour=21", phone=False)
+        time.sleep(1)
+        d = pg.evaluate(PANEL)
+        if d.get("err"):
+            check(tag + " town panel opens", False, d["err"])
+        elif want:
+            check(tag + " town panel: rows show venue and description when there's room", d["rows"] and d["rw"] == d["rows"] and d["rn"] > 0 and not d["wide"], str(d))
+        else:
+            check(tag + " town panel: short window keeps rows compact", d["rows"] and d["rn"] == 0 and not d["wide"], str(d))
+        check(tag + " town panel: no script errors", not errs, " | ".join(errs[:3]))
+        c.close()
     for w, h in TABLETS + [(1366, 768)]:
         head_check(b, base, w, h)
     for w, h in TABLETS:
