@@ -425,6 +425,21 @@ def desktop_checks(b, base, shots):
       return [...bad].slice(0, 8); })()""")
     check("Wikimedia photos are only asked for at widths Wikimedia serves", not bad, "; ".join(bad))
     c.close()
+    # the wide-screen side rail ("Got plans tonight?") stays put and never scrolls on its own (the user, 2026-12-07)
+    for w, h in [(1920, 1080), (1920, 760)]:
+        tag = "%dx%d" % (w, h)
+        c, pg, errs = open_page(b, base, w, h, phone=False)
+        time.sleep(1.5)
+        pg.mouse.wheel(0, 1500)
+        time.sleep(0.8)
+        d = pg.evaluate(r"""()=>{const i=document.querySelector('#mapRail .mr-in');if(!i)return 'no rail';
+          const cs=getComputedStyle(i),r=i.getBoundingClientRect(),bad=[];
+          if(/auto|scroll/.test(cs.overflowY))bad.push('rail scrolls ('+cs.overflowY+')');
+          if(i.scrollHeight>i.clientHeight+1)bad.push('content cut '+i.scrollHeight+'>'+i.clientHeight);
+          if(r.top<0||r.bottom>innerHeight)bad.push('not pinned in view '+Math.round(r.top)+'..'+Math.round(r.bottom));
+          return bad.join('; ')}""")
+        check(tag + " side rail: pinned, fits the window, no scrollbar of its own", not d, d)
+        c.close()
     for w, h in DESKTOPS:
         tag = "%dx%d" % (w, h)
         c, pg, errs = open_page(b, base, w, h, phone=False)

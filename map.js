@@ -204,7 +204,8 @@ body:not(.look-map) #mapStripSub{display:none}
 @media (min-width:1820px){
 body.look-map #calView{position:relative}
 body.look-map #mapRail{display:block;position:absolute;right:calc(100% + 40px);top:var(--rtop0,900px);bottom:0;width:min(320px,calc((100vw - 1200px)/2 - 28px));font-family:var(--sans);color:var(--ink)}}
-.mr-in{position:sticky;top:var(--rtop,150px);display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - var(--rtop,150px) - 16px);overflow-y:auto;scrollbar-width:thin;padding:2px 4px 8px 2px}
+/* the rail stays put while the page scrolls and never scrolls on its own (the user, 2026-12-07): rows that don't fit the window are dropped by railFit */
+.mr-in{position:sticky;top:var(--rtop,150px);display:flex;flex-direction:column;gap:14px;overflow:hidden;padding:2px 4px 8px 2px}
 #mapRail h2{margin:0;font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
 body.cap #mapRail h2{font-family:"Caprasimo",var(--display);font-weight:400;letter-spacing:0;font-size:1.85rem;line-height:1.1}
 #mapRail h2 em{font-style:normal;color:var(--mbrick,#a33c26)}
@@ -793,7 +794,13 @@ function railRender(){const cv=$("calView");if(!cv||!ready)return;
    ${more.length?`<section class="mr-sec"><h3>${moreT}</h3>${more.map(railRow).join("")}</section>`:""}
    ${ups.length?`<section class="mr-sec"><h3>Coming up</h3>${ups.map(railUp).join("")}</section>`:""}</div>`);
   const sub=$("mapStripSub")||stripEl,cr=cv.getBoundingClientRect(),sr=sub.getBoundingClientRect();
-  rail.style.setProperty("--rtop0",Math.round(sr.bottom-cr.top+24)+"px");rail.style.setProperty("--rtop",Math.round((parseFloat(getComputedStyle(document.body).getPropertyValue("--tbh"))||67)+stripEl.offsetHeight+20)+"px");}
+  rail.style.setProperty("--rtop0",Math.round(sr.bottom-cr.top+24)+"px");rail.style.setProperty("--rtop",Math.round((parseFloat(getComputedStyle(document.body).getPropertyValue("--tbh"))||67)+stripEl.offsetHeight+20)+"px");railFit();}
+// no scrollbar in the rail: drop rows from the bottom (Coming up first) until it fits under the sticky top
+function railFit(){const inn=rail&&rail.querySelector(".mr-in");if(!inn)return;
+  const room=innerHeight-(parseFloat(getComputedStyle(rail).getPropertyValue("--rtop"))||150)-16;
+  for(let i=0;i<40&&inn.scrollHeight>room;i++){const secs=inn.querySelectorAll(".mr-sec");const last=secs[secs.length-1];if(!last)break;
+   const rows=last.querySelectorAll(".mr-row");if(rows.length>1)rows[rows.length-1].remove();else last.remove();}}
+addEventListener("resize",()=>{if(rail&&document.body.classList.contains("look-map"))railRender();});
 setInterval(()=>{if(rail&&!document.hidden&&document.body.classList.contains("look-map"))railRender();},60000); // "on right now" keeps up with the time
 
 // ---------------------------------------------------------------- render (called by the page after each of its own renders)
