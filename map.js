@@ -130,7 +130,10 @@ body.cap #mapHero.ph .m-head h2{font-size:1.18rem}
 .m-now{min-width:0;font-size:.8rem;line-height:1.35;color:var(--mgrey)}
 .m-now p{margin:0}
 #mhCnt{font-weight:700;font-size:.95rem;color:var(--mink)}#mhCnt b{color:var(--mbrick);font-weight:800}
-#mapHero .m-outb{background:none;border:0;padding:3px 0;color:var(--mbrick);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:left}
+#mapHero .m-all{border:1.5px solid var(--mink);border-radius:999px;background:#fffdf6;color:var(--mink);font:700 .76rem/1 var(--sans);padding:5px 11px;margin:3px 0;cursor:pointer}
+#mapHero .m-all[aria-pressed=true]{background:var(--mink);color:var(--mcream)}
+#mapHero.all .m-track{opacity:.45}
+.m-outb{background:none;border:0;padding:3px 0;color:var(--mbrick);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:left}
 #mhRainNote{font-size:.72rem;color:var(--mgrey)}
 /* town panel (page colours, so it follows the light and dark schemes) */
 .m-panel{position:absolute;z-index:8;right:12px;top:12px;bottom:calc(var(--barh,104px) + 20px);width:360px;max-width:calc(100% - 24px);display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);overflow:hidden;-webkit-user-select:text;user-select:text}
@@ -155,8 +158,9 @@ body.cap #mapHero.ph .m-head h2{font-size:1.18rem}
 #mapHero.ph .m-head{flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px}
 #mapHero.ph .m-head h2{font-size:1.3rem}#mapHero.ph #mhClk{font-size:1.1rem}#mapHero.ph #mhClk small{display:none}
 #mapHero.ph .m-clock{gap:10px}#mapHero.ph #mhPlay{width:40px;height:40px}
-#mapHero.ph .m-track{height:50px}
-#mapHero.ph .m-sun u{display:none}
+#mapHero.ph .m-track{height:42px}
+#mapHero.ph .m-sun u{display:none}#mapHero.ph #mhRainNote{display:none}
+#mapHero.ph .m-md{display:none}
 #mapHero.ph .m-now{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline}
 #mapHero.ph #mhCnt{font-size:.86rem}
 #mapHero.ph .m-panel{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;max-height:62%;border-radius:16px 16px 0 0;border-width:1px 0 0}
@@ -209,6 +213,9 @@ body.cap #mapRail h2{font-family:"Caprasimo",var(--display);font-weight:400;lett
 #mapRail .mr-row{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:none;border:0;border-radius:10px;padding:6px;color:inherit;font:inherit;cursor:pointer}
 #mapRail .mr-row:hover{background:var(--chip)}
 #mapRail .mr-row:focus-visible,#mapRail .mr-map:focus-visible{outline:2px solid var(--blossom);outline-offset:2px}
+.mr-up{align-items:flex-start!important}.mr-up i{font-style:normal;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mbrick,#a33c26)}
+.mr-up p{margin:3px 0 0;font-size:.82rem;line-height:1.45;color:var(--ink);opacity:.85}
+.mr-up .thumb{margin-top:3px!important}
 .mr-row .thumb{flex:none;width:52px;height:52px;border-radius:9px;margin:0}
 .mr-row span{min-width:0;display:flex;flex-direction:column;gap:2px}
 .mr-row b{font-weight:700;font-size:.88rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -220,7 +227,7 @@ body.cap #mapRail h2{font-family:"Caprasimo",var(--display);font-weight:400;lett
 // ---------------------------------------------------------------- towns, projection, geography (from the prototype)
 // towns: name, state, real lat, real lng, label side (b below, u above, l left, r right)
 const T0={fr:['Frederick','MD',39.414,-77.411,'b'],ga:['Gaithersburg','MD',39.143,-77.201,'u'],np:['North Potomac','MD',39.083,-77.265,'b'],ro:['Rockville','MD',39.084,-77.153,'b',1],ol:['Olney','MD',39.153,-77.067,'b'],be:['Bethesda','MD',38.985,-77.095,'l'],cc:['Chevy Chase','MD',38.971,-77.077,'r'],ss:['Silver Spring','MD',38.991,-77.026,'b',1],gb:['Greenbelt','MD',39.005,-76.876,'u'],gd:['Glenn Dale','MD',38.988,-76.820,'b'],bl:['Bladensburg','MD',38.939,-76.934,'b'],co:['Columbia','MD',39.204,-76.861,'l'],ec:['Ellicott City','MD',39.267,-76.798,'u'],ba:['Baltimore','MD',39.290,-76.612,'b',1],an:['Annapolis','MD',38.978,-76.492,'b'],nh:['National Harbor','MD',38.783,-77.017,'r',1],
-wp:['Woodley Park','DC',38.925,-77.052,'l'],du:['Dupont','DC',38.910,-77.043,'l'],br:['Brookland','DC',38.933,-76.995,'l'],nm:['National Mall','DC',38.889,-77.023,'r'],wh:['The Wharf','DC',38.879,-77.024,'b'],dt:['Downtown','DC',38.900,-77.030,'l'],
+gt:['Georgetown','DC',38.906,-77.066,'l'],wp:['Woodley Park','DC',38.925,-77.052,'l'],du:['Dupont','DC',38.910,-77.043,'l'],br:['Brookland','DC',38.933,-76.995,'l'],nm:['National Mall','DC',38.889,-77.023,'r'],wh:['The Wharf','DC',38.879,-77.024,'b'],dt:['Downtown','DC',38.900,-77.030,'l'],
 ar:['Arlington','VA',38.881,-77.105,'b',1],al:['Alexandria','VA',38.805,-77.047,'l'],mc:['McLean','VA',38.934,-77.177,'b'],ty:['Tysons','VA',38.918,-77.231,'u',0,'Layered pastry cafe just opened'],vi:['Vienna','VA',38.901,-77.265,'l'],fc:['Falls Church','VA',38.882,-77.171,'b',0,'Bagel Beast opens Sat Dec 5'],gf:['Great Falls','VA',38.998,-77.288,'r',0,'Colvin Run Mill lantern tour, Dec 18'],re:['Reston','VA',38.959,-77.357,'r',1],he:['Herndon','VA',38.970,-77.386,'b',0,'Narenj Iranian Restaurant just opened'],st:['Sterling','VA',39.006,-77.429,'r'],le:['Leesburg','VA',39.116,-77.564,'b'],fx:['Fairfax','VA',38.846,-77.306,'b'],ce:['Centreville','VA',38.840,-77.429,'b'],sp:['Springfield','VA',38.789,-77.187,'b'],oc:['Occoquan','VA',38.684,-77.260,'b']};
 // The map is light at every hour: no dark night. Each colour has four looks, picked by u = hours past sunset (or before sunrise):
 // day; golden hour (warm land, apricot water); dusk (rose water, lilac stone); blue hour, which holds all evening (cool mint land,
@@ -260,7 +267,7 @@ host.innerHTML=`<p class="m-hint" id="mhHint" hidden>Drag the map sideways</p>
  <div class="m-head"><h2 id="mhH">Got plans tonight?</h2><output id="mhClk" for="mhRange"></output></div>
  <div class="m-clock"><button type="button" id="mhPlay" aria-pressed="false" aria-label="Play the day, 8 am to midnight"></button>
   <div class="m-track" id="mhTrack"><span id="mhMarks"></span><input type="range" id="mhRange" min="8" max="24" step="0.25" value="18" aria-label="Time of day, 8 am to midnight"></div></div>
- <div class="m-now"><p id="mhCnt"></p><p id="mhOut" hidden><button type="button" class="m-outb" id="mhOutB"></button></p><p id="mhRainNote"></p></div>
+ <div class="m-now"><p id="mhCnt"></p><p class="m-allp"><button type="button" class="m-all" id="mhAll" aria-pressed="false">See all day</button></p><p id="mhOut" hidden><button type="button" class="m-outb" id="mhOutB"></button></p><p id="mhRainNote"></p></div>
 </div>`;
 world.innerHTML=`<svg id="mhBase" aria-hidden="true"></svg><canvas id="mhCloud" aria-hidden="true" hidden></canvas><canvas id="mhRain" aria-hidden="true"></canvas><div id="mhShade"></div><div id="mhOver"><div id="mhGlows" aria-hidden="true"></div><svg id="mhLead" aria-hidden="true"></svg><div id="mhTowns"></div><div id="mhCards"></div></div>`;
 host.prepend(world);
@@ -276,7 +283,7 @@ function draw(){seed=11;let pk='',dots='';const rd=sm(BELT,1)+ROADS.map(a=>sm(a)
  <defs><linearGradient id="mhDg" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" style="stop-color:var(--dk1)"/><stop offset="1" style="stop-color:var(--dk2)"/></linearGradient>
  <radialGradient id="mhVg" cx=".5" cy=".46" r=".72"><stop offset=".5" stop-color="#8d8cf2" stop-opacity="0"/><stop offset="1" stop-color="#8d8cf2" stop-opacity=".55"/></radialGradient>
  <radialGradient id="mhLg"><stop offset="0" stop-color="#ffd36e" stop-opacity=".95"/><stop offset=".45" stop-color="#ffbe55" stop-opacity=".45"/><stop offset="1" stop-color="#ffb040" stop-opacity="0"/></radialGradient></defs>
- <g opacity=".62">${TXT.map(([s,la,ln,rot,sml])=>{const x=X(ln).toFixed(0),y=Y(la).toFixed(0);return `<text ${sml?'class="sm" ':''}x="${x}" y="${y}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${s}</text>`}).join('')}</g>
+ <g opacity=".62">${TXT.map(([s,la,ln,rot,sml])=>{const x=X(ln).toFixed(0),y=Y(la).toFixed(0);return `<text ${s=='D.C.'?'id="mhDC" ':''}${sml?'class="sm" ':''}x="${x}" y="${y}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${s}</text>`}).join('')}</g>
  <rect class="dsk" x="-80" y="-80" width="${WW+160}" height="${VH+160}" fill="url(#mhDg)"/><rect class="vig" x="0" y="0" width="${WW}" height="${VH}" fill="url(#mhVg)"/><g id="mhLamps"></g>
  <rect x="18" y="${Y1-33}" width="124" height="21" rx="10.5" fill="#0e1a30" stroke="#fff3d9" stroke-opacity=".4" stroke-width="1.2"/><text class="lg" x="30" y="${Y1-18.5}">Metro</text>${Object.values(MC).map((c,i)=>`<circle cx="${78+i*10}" cy="${Y1-22.5}" r="3.4" fill="${c}"/>`).join('')}${metro()}`;HL=$('mhHl');rails();lamps()}
 // Street lamps along the roads (lit from sunset), and the points where wet roads and water catch the light in the rain
@@ -315,19 +322,19 @@ LN.forEach(([c,ks],li)=>{ks.forEach((k,i)=>{if(stop(k))(ON[k]=ON[k]||[]).push(c)
 // below it on the water, Dupont and Woodley Park up the Red Line to the north-west, and Pentagon, National Airport and Alexandria stacked
 // on the Yellow and Blue to the south-west. Offsets in pixels at 1440 wide, from where Metro Center really projects; the real
 // lat/lng still decide which town an event belongs to.
-const CORE={du:[-56,-52],wp:[-114,-108],nm:[84,76],wh:[84,150],br:[178,-104],al:[-44,214],nh:[96,244]};let KD=1;
-function core(){KD=clamp(WW/1440,.86,1.1);const a=[T.dt.x,T.dt.y];for(const k in CORE){T[k].x=a[0]+CORE[k][0]*KD;T[k].y=a[1]+CORE[k][1]*KD;}}
+let KDY=1;const CORE={gt:[-128,-56],du:[-56,-52],wp:[-114,-108],nm:[84,76],wh:[84,150],br:[178,-104],al:[-44,214],nh:[96,244]};let KD=1;
+function core(){KD=panMode?1.3:clamp(WW/1440,.86,1.1);KDY=panMode?Math.min(KD,clamp((Y1-Y0)/713,.55,1.1)):KD;const a=[T.dt.x,T.dt.y];for(const k in CORE){T[k].x=a[0]+CORE[k][0]*KD;T[k].y=a[1]+CORE[k][1]*KDY;}} // a short map (a phone in its browser) squeezes downtown upright, not sideways
 // where every station and bend sits, in map pixels
-function geo(k){const p={};for(const q in T)p[q]=[T[q].x,T[q].y];const {dt,nm,al,ar,br,ss,gb,he,ro,be,wh}=p,u=Math.hypot(be[0]-ro[0],be[1]-ro[1])||1,d=KD;
+function geo(k){const p={};for(const q in T)p[q]=[T[q].x,T[q].y];const {dt,nm,al,ar,br,ss,gb,he,ro,be,wh}=p,u=Math.hypot(be[0]-ro[0],be[1]-ro[1])||1,d=KD,dy=KDY;
  p.sg=[ro[0]-(be[0]-ro[0])/u*36*k,ro[1]-(be[1]-ro[1])/u*36*k];                   // Red: Shady Grove carries the Rockville–Bethesda run on up
- p.gp=[nm[0],dt[1]];p.us=[br[0],dt[1]];p.ft=[br[0],br[1]-34*d];p.gm=[ss[0],ss[1]-66*k]; // flat run Metro Center–Gallery Place–Union Station, then north; Glenmont due north of Silver Spring
- p.mv=[nm[0],dt[1]-62*d];p.ch=[nm[0],p.ft[1]];p.cp=[gb[0]-46*k,gb[1]];           // Green and Yellow go north from L'Enfant; Green turns east at Columbia Heights
+ p.gp=[nm[0],dt[1]];p.us=[br[0],dt[1]];p.ft=[br[0],br[1]-34*dy];p.gm=[ss[0],ss[1]-66*k]; // flat run Metro Center–Gallery Place–Union Station, then north; Glenmont due north of Silver Spring
+ p.mv=[nm[0],dt[1]-62*dy];p.ch=[nm[0],p.ft[1]];p.cp=[gb[0]-46*k,gb[1]];           // Green and Yellow go north from L'Enfant; Green turns east at Columbia Heights
  p.ny=[wh[0]+86*d,wh[1]];p.an=[wh[0]+124*d,wh[1]];p.bv=[p.an[0]+64*k,p.an[1]+64*k];
- p.hu=[al[0],al[1]+42*k];p.na=[al[0],al[1]-40*d];p.pe=[al[0],p.na[1]-40*d];    // Alexandria, National Airport, Pentagon: one straight run up the Yellow and Blue
+ p.hu=[al[0],al[1]+42*k];p.na=[al[0],al[1]-40*dy];p.pe=[al[0],p.na[1]-40*dy];    // Alexandria, National Airport, Pentagon: one straight run up the Yellow and Blue
  p.ry=[Math.min(ar[0]+Math.abs(ar[1]-dt[1])+18*k,dt[0]-128*d),dt[1]];
  p.sa=[nm[0]+112*d,nm[1]];p.lg=[p.sa[0]+124*k,nm[1]];p.nc=[p.sa[0]+94*k,nm[1]-94*k];
  p.ia=[he[0]-64*k,he[1]];p.as=[p.ia[0]-50*k,p.ia[1]-50*k];return p}
-function metro(){const k=clamp(WW/1440,.66,1.1),p=geo(k),LW=5*k,GAP=LW+1.3,RAD=12*k,big={},f1=v=>v.toFixed(1);SL=[];LR=[];let cas='',col='',rg='',tx='',tr='';TS=clamp(k*1.2,.85,1.25);
+function metro(){const k=clamp((panMode?1240:WW)/1440,.66,1.1),p=geo(k),LW=5*k,GAP=LW+1.3,RAD=12*k,big={},f1=v=>v.toFixed(1);SL=[];LR=[];let cas='',col='',rg='',tx='',tr='';TS=clamp(k*1.2,.85,1.25);
  const elbow=(a,b,m)=>{const dx=b[0]-a[0],dy=b[1]-a[1],mn=Math.min(Math.abs(dx),Math.abs(dy)),mx=Math.max(Math.abs(dx),Math.abs(dy));
   if(!m)m=mn<mx*.21||mn>mx*.65?'s':'d';if(m=='s'||mn<3||mx-mn<3)return null;const sx=Math.sign(dx)*mn,sy=Math.sign(dy)*mn;return m=='d'?[a[0]+sx,a[1]+sy]:[b[0]-sx,b[1]-sy]};
  M=LN.map(([c,ks],li)=>{const P=[],sg=[],si=[];
@@ -349,13 +356,20 @@ function metro(){const k=clamp(WW/1440,.66,1.1),p=geo(k),LW=5*k,GAP=LW+1.3,RAD=1
   rg+=`<circle class="ring" id="rg${q}" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r)}"/>`+(hub?`<circle class="ring2" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r-3*k)}"/>`:'');
   SL.push(Object.assign([c[0]-r-1,c[1]-r-1,c[0]+r+1,c[1]+r+1],{st:1,k:q}));} // town labels keep clear of these dots and their names (see fitLabels)
  // a named station's label: its usual side if that is clear of the lines and other names, else the nearest clear side or nudge
- for(const q in ON){const s=ST[q];if(!s||!s[0])continue;const c=p[q],r=RR[q],ls=s[0].split('|'),w=Math.max(...ls.map(v=>v.length))*5.6,nl=ls.length-1;let best=null,bs=1e12;
-  [s[1],...['r','l','u','b'].filter(v=>v!==s[1])].forEach((sd,si)=>{for(const o of [0,6,-6,12,-12,18,-18])for(const f of [0,7]){
-   const hz=sd=='r'||sd=='l',x=Math.round(c[0]+(sd=='r'?r+5+f:sd=='l'?-r-5-f:o)),y=Math.round(c[1]+(sd=='u'?-r-5-f-nl*10:sd=='b'?r+12+f:3.4-nl*5)+(hz?o:0)),x0=sd=='r'?x:sd=='l'?x-w:x-w/2,bx=[x0,y-9,x0+w,y+3+nl*10];
-   let a=si*5+Math.abs(o)+f;if(a>=bs)continue;for(const b of LR)a+=hitA(bx,b,-.5)*40;for(const b of SL)a+=hitA(bx,b,1)*40;if(a<bs){bs=a;best=[sd,x,y,bx];}}});
-  const [sd,x,y,bx]=best;tx+=`<text class="sl" data-k="${q}" y="${y}" text-anchor="${sd=='r'?'start':sd=='l'?'end':'middle'}">${ls.map((v,i)=>`<tspan x="${x}"${i?' dy="10"':''}>${v}</tspan>`).join('')}</text>`;SL.push(Object.assign(bx,{st:1,tx:1}))}
+ STN={};for(const q in ON){const s=ST[q];if(!s||!s[0])continue;const ls=s[0].split('|'),bx=Object.assign([0,0,0,0],{st:1,tx:1,k:q});
+  STN[q]={c:p[q],r:RR[q],ls,w:Math.max(...ls.map(textW)),nl:ls.length-1,pref:s[1],bx};SL.push(bx);snPick(q,[]);tx+=`<text class="sl" id="sn${q}" data-k="${q}" text-anchor="${STN[q].sd=='r'?'start':STN[q].sd=='l'?'end':'middle'}">${snTxt(q)}</text>`;}
  TR.forEach((t,j)=>{tr+=`<g id="tr${j}">`+`<g><rect class="car" x="-4.8" y="-3.3" width="9.6" height="6.6" rx="2.3"/><rect x="-4.3" y="-1" width="8.6" height="2" fill="${LN[t.l][0]}"/></g>`.repeat(3)+'<g class="mhd"><circle r="7" fill="url(#mhLg)"/><circle class="hc" r="2.1"/></g></g>'});
  return `<g fill="none" stroke-linejoin="round" stroke-linecap="round"><g stroke="#0e1a30" stroke-width="${f1(LW+2.2)}" opacity=".9">${cas}</g><g stroke-width="${f1(LW)}">${col}</g></g>${rg}${tx}<g>${tr}</g>`}
+// station names: the text's real width (from the page font), the best spot, and its tspans
+let STN={},MCV=null;
+function textW(v){if(!MCV){MCV=document.createElement('canvas').getContext('2d');}MCV.font='700 9.5px '+(getComputedStyle(host).getPropertyValue('--sans')||'sans-serif');return MCV.measureText(v).width+1;}
+function snPick(q,extra){const o=STN[q],{c,r,w,nl}=o;let best=null,bs=1e12;
+ [o.pref,...['r','l','u','b'].filter(v=>v!==o.pref)].forEach((sd,si)=>{for(const n of [0,6,-6,12,-12,18,-18,26,-26])for(const f of [0,7,14]){
+  const hz=sd=='r'||sd=='l',x=Math.round(c[0]+(sd=='r'?r+5+f:sd=='l'?-r-5-f:n)),y=Math.round(c[1]+(sd=='u'?-r-5-f-nl*10:sd=='b'?r+12+f:3.4-nl*5)+(hz?n:0)),x0=sd=='r'?x:sd=='l'?x-w:x-w/2,bx=[x0,y-9,x0+w,y+3+nl*10];
+  let a=si*5+Math.abs(n)+f*1.5;if(a>=bs)continue;for(const b of LR)a+=hitA(bx,b,-.5)*40;for(const b of SL)if(b!==o.bx)a+=hitA(bx,b,1)*40;for(const b of extra)a+=hitA(bx,b,1)*40;if(a<bs){bs=a;best=[sd,x,y,bx];}}});
+ const [sd,x,y,bx]=best;o.sd=sd;o.x=x;o.y=y;bx.forEach((v,i)=>{o.bx[i]=v;});}
+const snTxt=q=>{const o=STN[q];return o.ls.map((v,i)=>`<tspan x="${o.x}"${i?' dy="10"':` y="${o.y}"`}>${v}</tspan>`).join('');};
+const snSet=q=>{const el=$('sn'+q);if(!el)return;el.setAttribute('text-anchor',STN[q].sd=='r'?'start':STN[q].sd=='l'?'end':'middle');el.innerHTML=snTxt(q);};
 // a station's ring is lit in the colour of a train stopped there, and stays lit until the last stopped train has left
 const lit=(r,c,on)=>{const a=r._c||(r._c=[]);if(on)a.push(c);else{const i=a.indexOf(c);if(i>=0)a.splice(i,1)}r.style.cssText=a.length?`fill:${a[a.length-1]};stroke:#fff;stroke-width:2.6px;transition:none`:''};
 function rails(){M.forEach((m,li)=>{const el=$('ml'+li),len=m.len=el.getTotalLength(),n=Math.ceil(len/4)+2,tab=m.tab=new Float32Array(n*2); // sample each SVG path once; frames then read the table, no layout
@@ -395,6 +409,7 @@ gd:[44,32,Rc(8,13,28,19,'r')+A('M6 13L12 6H32L38 13Z','e')+Rc(9,2,3,6,'r')+Rc(32
 bl:[30,40,Rc(12,3,6,31)+Rc(5,10,20,6)+O(15,13,2.2,'r')+Rc(8,34,14,3,1)+Rc(5,37,20,3,1)], // Peace Cross
 np:[46,30,Rc(4,10,36,20,'r')+Rc(3,8,38,2.4,'e')+Rc(31,1,7,8,'r')+Rc(8,17,12,13)+Rc(24,17,12,13)+Wn(9.5,19,2,1,5)+Wn(25.5,19,2,1,5)+S('M7 8V1','x',.9)+A('M7 1h5v3h-5z','r')], // fire engine house
 nh:[60,44,S('M16 19L8 44M16 19L24 44','x',1.6)+Oo(16,19,15,1.5)+S('M1 19H31M16 4V34M5.4 8.4L26.6 29.6M26.6 8.4L5.4 29.6','x',.7)+[[31,19],[26.6,29.6],[16,34],[5.4,29.6],[1,19],[5.4,8.4],[16,4],[26.6,8.4]].map(p=>O(p[0],p[1],1.8,0,'mne')).join('')+Rc(32,20,26,24,1)+Rc(31,18.5,28,1.8,'r')+A('M36 44V28Q45 14 54 28V44Z')+Wn(38.5,28,4,3,3.6,5)], // Capital Wheel, Gaylord atrium
+gt:[38,30,Rc(2,14,22,16,'r')+A('M1 14L13 9L25 14Z','e')+Rc(9.5,4,7,11,'r')+A('M9 5L13 0L17 5Z','e')+Wn(3.5,17,5,2,4,5.5)+Rc(11.5,25,3,5,1)+Rc(27,17,5,13,1)+Rc(32,19,5,11,'r')+A('M26.6 17H32.4L29.5 14.5Z','e')], // Healy Hall's tower, Georgetown rowhouses
 wp:[40,28,Rc(2,9,6,19,1)+Rc(32,9,6,19,1)+Rc(1,7,8,2.4,'r')+Rc(31,7,8,2.4,'r')+A('M4 8Q20 -3 36 8V11.5Q20 1.5 4 11.5Z','r')+O(16.6,14.6,2,K)+O(23.4,14.6,2,K)+O(20,23.5,5.6,Wh)+A('M14 22q-1 5 2 6h2zM26 22q1 5 -2 6h-2z',K)+O(20,17.6,4.3,Wh)+O(18.4,17.2,1.2,K)+O(21.6,17.2,1.2,K)+O(20,19.4,.7,K)], // Zoo gate and a panda
 du:[48,32,Rc(2,28.5,20,3.5,1)+Rc(10.6,14,2.8,15)+A('M4 12H20Q18 17 12 17T4 12Z')+S('M5.5 13q-3 7 -1 15M18.5 13q3 7 1 15','a',1.3)+Rc(27,11,12,21,'r')+Rc(38,7,8,25,'r')+A('M37 7L42 0L47 7Z','e')+Rc(26,9.6,13,1.6,'e')+Wn(29,14,2,3,4.6,6)+Wn(40.8,10,1,3,4,6.5)+Rc(31.5,26.5,3,5.5),-8], // Dupont Circle fountain, a rowhouse
 br:[54,36,Rc(4,21,26,15)+A('M9 21Q17 6 25 21Z','a')+Rc(16.2,6.5,1.6,4)+Rc(33,8,5,28)+A('M32.4 8L35.5 0L38.6 8Z','r')+Wn(34.3,11,1,3,4,7)+Wn(7,25,5,1,4.6)+Rc(15,29,4,7,1)+S('M47 24V36','x',1.1)+Rc(41,15,12,9,'r')+'<text x="47" y="21.6" text-anchor="middle" font-size="4.6">ARTS</text>',10], // the Basilica, Arts Walk sign
@@ -545,7 +560,7 @@ function measure(){const de=document.documentElement,tb=document.querySelector("
   document.body.style.setProperty("--mapw",de.clientWidth+"px");if(tb)document.body.style.setProperty("--tbh",tb.offsetHeight+"px");mapTop();
   const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return false;VW=w;VH=h; // a hidden map (another tab, the classic look) keeps its last real size
   panMode=VW<860;host.classList.toggle("pan",panMode);host.classList.toggle("ph",panMode);host.classList.toggle("mid",!panMode&&VW<1180);host.classList.toggle("tight",!panMode&&VW<1180);
-  WW=panMode?1240:VW;world.style.width=WW+"px";Y0=8;Y1=bar.offsetTop-8;host.style.setProperty("--barh",bar.offsetHeight+"px");
+  WW=panMode?1440:VW;world.style.width=WW+"px";Y0=8;Y1=bar.offsetTop-8;host.style.setProperty("--barh",bar.offsetHeight+"px");
   CS=panMode?.86:clamp(Math.min(VW/1340,(Y1-Y0)/540),.62,1);host.style.setProperty("--cs",CS.toFixed(3));CW=panMode?150:VW<1180?198:176;host.style.setProperty("--cw",CW+"px");
   B=[panMode?74:60,Y0+40*CS+12,WW-(panMode?74:66),Y1-24];C=[X(-77.045),Y(38.915)];CX=X(-77.085);
   for(const k in T){const t=T[k];t.x=X(t.ln);t.y=Y(t.la);}
@@ -585,12 +600,16 @@ function fitLabels0(){const o=over.getBoundingClientRect(),rc=el=>{const r=el.ge
   const busy=Object.values(T).filter(t=>t.ev.length).sort((a,b)=>b.ev.length-a.ev.length).concat(Object.values(T).filter(t=>!t.ev.length&&ON[t.k])),quiet=Object.values(T).filter(t=>!t.ev.length&&!ON[t.k]),placed=[];
   placed.push(Object.assign([14,Y1-37,146,Y1-8],{mk:1})); // Metro legend
   busy.forEach(t=>{const r=rc(t.mk);r.k=t.k;r.mk=1;t.mr=r;placed.push(r);});
+  {const dc=$("mhDC");if(dc){dc.removeAttribute("transform");const b=dc.getBBox(),bx=[b.x,b.y,b.x+b.width,b.y+b.height];let best=[0,0],bs=1e12; // the D.C. name steps off the Metro lines downtown
+   for(const dx of [0,20,-20,40,-40,60,-60,80])for(const dy of [0,16,-16,32,-32,48]){const r=[bx[0]+dx,bx[1]+dy,bx[2]+dx,bx[3]+dy];let a=Math.abs(dx)+Math.abs(dy);if(a>=bs)continue;for(const q of LR)a+=hitA(r,q,1)*40;for(const q of SL)a+=hitA(r,q,2)*40;if(a<bs){bs=a;best=[dx,dy];}}
+   if(best[0]||best[1])dc.setAttribute("transform",`translate(${best[0]} ${best[1]})`);}}
+  {const mk=busy.map(t=>t.mr);for(const q in STN)if(mk.some(m=>hitA(STN[q].bx,m,1))){snPick(q,mk);snSet(q);}} // a station name that a landmark landed on moves
   const tight=host.classList.contains("tight");SL.forEach(r=>{if(!r.tx||!tight)placed.push(r);}); // Metro station dots and their names
   // Candidate spots: each side of the town, nudged along it and (for a station) pushed out from its ring; a name never covers another name,
   // a station ring, a landmark or a Metro line if any spot can avoid it, and the nearest clear spot wins. The label's size is measured
   // once a side and the nudges are worked out from that, so the search costs four layouts a town.
   const NUDGE0=[],NUDGE1=[];for(const x of [0,12,-12,24,-24,36,-36,50,-50])for(const y of [0,10,-10,20,-20,30,-30,42,-42])NUDGE0.push([x,y]);
-  for(const out of [0,8,16,26,38,52])for(const side of [0,7,-7,14,-14,22,-22,32,-32,44,-44])NUDGE1.push([out,side]); // [away from the ring, along the side]
+  for(const out of [0,8,16,26,38,52])for(const side of [0,4,-4,7,-7,10,-10,14,-14,18,-18,22,-22,32,-32,44,-44,58,-58,72,-72])NUDGE1.push([out,side]); // [away from the ring, along the side]
   const hit=hitA;
   busy.forEach(t=>{t.el.hidden=false;t.lb.hidden=false;t.ld.hidden=true;const st=!!ON[t.k],sides=[t.sd,...["b","u","r","l"].filter(s=>s!==t.sd)];let best=null,bs=1e12;
    const lr=LR.filter(p=>Math.abs(p[0]-t.x)<300&&Math.abs(p[1]-t.y)<160); // only the stretches of line near this town
@@ -606,8 +625,11 @@ function fitLabels0(){const o=over.getBoundingClientRect(),rc=el=>{const r=el.ge
    if(st){const el=t.lb.firstElementChild,b=el?rc(el):ok,x0=b[0]-t.x,y0=b[1]-t.y,x1=b[2]-t.x,y1=b[3]-t.y,px=clamp(0,x0,x1),py=clamp(0,y0,y1),D=Math.hypot(px,py),rr=RR[t.k]||0; // pushed away from its ring: a short leader joins them
     if(D>rr+8){const ux=px/D,uy=py/D;t.ld.hidden=false;t.ld.style.cssText=`width:${(D-rr-2).toFixed(1)}px;transform:translate(${(ux*(rr+1)).toFixed(1)}px,${(uy*(rr+1)).toFixed(1)}px) rotate(${(Math.atan2(uy,ux)*57.2958).toFixed(1)}deg)`;}}});
   quiet.forEach(t=>{t.el.hidden=false;t.lb.hidden=false;t.mk.style.visibility="";const m=rc(t.mk),r=rc(t.lb);t.mr=m;t.lr=r;
-   const hitM=placed.some(p=>!p.mk&&!p.st&&ovl(m,p,1)),hitL=placed.some(p=>(!p.st||p.k!==t.k)&&ovl(r,p,p.mk?0:2));
-   if(hitM){t.el.hidden=true;t.lr=t.mr=null;return;}if(hitL){t.lb.hidden=true;t.lr=null;}else{r.k=t.k;placed.push(r);}});
+   const hitM=placed.some(p=>!p.mk&&!p.st&&ovl(m,p,1));if(hitM){t.el.hidden=true;t.lr=t.mr=null;return;}
+   const near=LR.filter(q=>Math.abs(q[0]-t.x)<240&&Math.abs(q[1]-t.y)<140),bad=r=>ovl(r,m,-1)||placed.some(p=>(!p.st||p.k!==t.k)&&ovl(r,p,p.mk?0:2))||near.some(q=>ovl(r,q,-.5));
+   let ok=bad(r)?null:r;if(!ok){for(const s of ["b","u","r","l"]){if(s===t.sd)continue;t.lb.className="m-lb "+s;const q=rc(t.lb);if(!bad(q)){ok=q;break;}}if(!ok)t.lb.className="m-lb "+t.sd;} // a quiet name tries the other sides before it gives way
+   if(!ok){t.lb.hidden=true;t.lr=null;}else{ok.k=t.k;t.lr=ok;placed.push(ok);}});
+  {const mk=Object.values(T).filter(t=>t.mr).map(t=>t.mr);for(const q in STN)if(mk.some(m=>hitA(STN[q].bx,m,1))){snPick(q,mk);snSet(q);}} // and one a quiet town's landmark sits on
   OB=[];for(const k in T){const t=T[k];t.oi=-1;if(!t.mr)continue;const a=t.lr||t.mr,b=t.mr;t.oi=OB.length;OB.push(Object.assign([Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])],{q:!t.ev.length}));}
   for(const k in ON)if(RR[k]&&T[k]&&!ST[k]){const t=T[k],r=RR[k]+2;OB.push(Object.assign([t.x-r,t.y-r,t.x+r,t.y+r],{q:1}));}
   OB.push([12,Y1-40,148,Y1+9]);if(!tight)SL.forEach(r=>{if(r.tx)OB.push(Object.assign(r.slice(),{q:1}));});} // the legend is off limits to previews; station names they would rather not cover
@@ -618,7 +640,8 @@ function fitLabels0(){const o=over.getBoundingClientRect(),rc=el=>{const r=el.ge
 const tagOf=it=>it.days.length===1?"One day only":it.days[it.days.length-1]===day?"Last day":"";
 const priceOf=it=>(it.est?"Est. ":"")+priceStr(it,day);
 const BARE=QS.get("mapbare")==="1",HYS=.5,NS="http://www.w3.org/2000/svg"; // ?mapbare=1 hides the previews (to check the map under them)
-const CAP=()=>BARE?0:VW>=1280?9:VW>=860?6:3,townId=e=>e.k||e.id;
+const CAP=()=>BARE||ALL?0:VW>=1280?9:VW>=860?6:3,townId=e=>e.k||e.id;
+let ALL=false; // "See all day": every event of the day counts as on, the previews fold away and each town just shows its number
 let UP=[],GONE=[],EPOCH=0,firstPop=true,lastH=NaN;const MEM=new Map();
 function card(e){const it=e.it,town=e.k?T[e.k].nm:String(townOf(it)).split(",")[0],b=document.createElement("button"),src=it.img?imgSized(it.img,400):"";b.type="button";b.className="m-pv"+(e.top?" top":"");b.dataset.e=it.id;
   b.setAttribute("aria-label",`${e.top?"Top pick: ":""}${it.t}, ${town}, ${e.time}, ${priceOf(it)}`);
@@ -682,6 +705,7 @@ function marks(){let s="";for(let h=8;h<=24;h++){const txt=h===8?"8 am":h===12?"
   if(sun.ss>8&&sun.ss<24)s+=`<i class="m-sun" style="left:${tpos(sun.ss)}"><u>sunset ${labShort(sun.ss).replace(" pm","")}</u></i>`;
   setH($("mhMarks"),s);
   $("mhRainNote").textContent=rainState==="wait"?"":hasRainDay()?"Rain: hourly forecast by area, Open-Meteo":"No rain forecast for this day";}
+function setAll(on){ALL=!!on;const b=$("mhAll");if(b){b.setAttribute("aria-pressed",String(ALL));b.textContent=ALL?(panMode?"Back to clock":"Back to the clock"):"See all day";}host.classList.toggle("all",ALL);if(ALL)setPlay(false);onSig=null;lastTxt="";scene();}
 function setPlay(on){playing=!!on;const b=$("mhPlay");if(!b)return;b.setAttribute("aria-pressed",String(playing));b.setAttribute("aria-label",playing?"Pause the clock":"Play the day, 8 am to midnight");b.innerHTML=playing?PAUSE:PLAY;if(playing)kick();}
 let lastTxt="";
 // everything that follows the clock: sky colours, which towns glow, the previews, the count line and the rain
@@ -689,13 +713,14 @@ function scene(){if(!ready)return;const h=hour,ss=sun.ss,sr=sun.sr,u=Math.max(h-
   if(tn!==toneKey){toneKey=tn;for(const k in PAL)host.style.setProperty(k,ramp(k,f));NT=clamp((u+.15)/.75);host.style.setProperty("--nt",NT.toFixed(3));host.style.setProperty("--dk",(Math.min(1,f)*.55).toFixed(3));
    if(HL)HL.style.opacity=(clamp((u+.25)/.9)*.55).toFixed(2);}
   const nt=u>=.02;if(nt!==night){night=nt;host.classList.toggle("night",nt);}
-  let n=0;const fwd=h>lastH,began=[];lastH=h;EV.forEach(e=>{const was=e.on;e.on=isOn(e,h);if(e.on){n++;if(!was&&fwd&&e.w&&e.k)began.push(e);}});
+  let n=0;const fwd=h>lastH,began=[];lastH=h;EV.forEach(e=>{const was=e.on;e.on=ALL||isOn(e,h);if(e.on){n++;if(!was&&fwd&&e.w&&e.k)began.push(e);}});
   for(const k in T){const t=T[k];if(!t.el)continue;const lit=t.ev.some(e=>e.on);if(lit!==t.lit){t.lit=lit;t.el.classList.toggle("lit",lit);if(t.gl)t.gl.classList.toggle("lit",lit);}}
   {const s=EV.filter(e=>e.on).map(e=>e.id).join("|");if(firstPop||s!==onSig){onSig=s;popSync();}} // the placement pass runs only when the set of events that are on has changed
   if(mOK())began.forEach(e=>{const b=!e.up&&T[e.k].tl&&T[e.k].tl.querySelector("b");if(b){b.classList.remove("pl");void b.offsetWidth;b.classList.add("pl");}}); // another one started in a town whose preview is something else: its count pulses once
-  const tk=iso(TODAY),d=P(day),q=qNow(),txt=lab(h)+"|"+n+"|"+EV.length+"|"+day+"|"+OUT+"|"+q;
-  if(txt!==lastTxt){lastTxt=txt;$("mhClk").innerHTML=`${lab(h)}<small>${esc(dayLabel(day))}</small>`;
-   $("mhCnt").innerHTML=`<b>${n}</b> on at ${lab(h)} · ${EV.length} ${q?`match${EV.length===1?"":"es"} for “${esc(q)}”`:"on"} ${day===tk?"today":esc(d.toLocaleDateString("en-US",{weekday:"long"}))}`;
+  const tk=iso(TODAY),d=P(day),q=qNow(),txt=lab(h)+"|"+n+"|"+EV.length+"|"+day+"|"+OUT+"|"+q+"|"+ALL;
+  if(txt!==lastTxt){lastTxt=txt;$("mhClk").innerHTML=`${ALL?"All day":lab(h)}<small>${esc(dayLabel(day))}</small>`;
+   if(panMode&&!q){const dw=day===tk?"today":esc(d.toLocaleDateString("en-US",{weekday:"short"}));$("mhCnt").innerHTML=ALL?`<b>${EV.length}</b> on ${dw}`:`<b>${n}</b> at ${labShort(h)} · ${EV.length} ${dw}`;} // a phone keeps the line short
+   else $("mhCnt").innerHTML=ALL?`<b>${EV.length}</b> ${q?`match${EV.length===1?"":"es"} for “${esc(q)}”`:"on"} ${day===tk?"today":esc(d.toLocaleDateString("en-US",{weekday:"long"}))}, town by town`:`<b>${n}</b> on at ${lab(h)} · ${EV.length} ${q?`match${EV.length===1?"":"es"} for “${esc(q)}”`:"on"} ${day===tk?"today":esc(d.toLocaleDateString("en-US",{weekday:"long"}))}`;
    range.setAttribute("aria-valuetext",`${lab(h)}, ${n} on`);}
   if(document.activeElement!==range||playing)range.value=String(h);
   {const rk=day+"|"+h+"|"+rainState+"|"+(RAIN?RAIN.t:0);if(rk!==rainKey){rainKey=rk;rainDirty=true;}}if(!raf&&!inFrame)rainDraw(0);}
@@ -726,9 +751,11 @@ stripEl.addEventListener("click",onStripClick);
 let rail=null;
 const MAP_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
 function railRow(e){const it=e.it,town=e.k?T[e.k].nm:String(townOf(it)).split(",")[0];return `<button type="button" class="mr-row" data-e="${esc(it.id)}">${thumb(it)}<span><b>${esc(it.t)}</b><small>${esc(e.time)} · ${esc(shortPrice(priceOf(it)))} · ${esc(town)}</small></span></button>`;}
+// Coming up: the page's big upcoming events (the same ones as its Coming up row), each with its whole paragraph, since the margin has the room
+function railUp(x){const {it,k}=x,town=String(townOf(it)).split(",")[0];return `<button type="button" class="mr-row mr-up" data-e="${esc(it.id)}" data-k="${k}">${thumb(it)}<span><i>${esc(fmtD(k))}${it.days.length>1&&it.days.filter(q=>q>k).length?` · +${it.days.filter(q=>q>k).length} more days`:""}</i><b>${esc(it.t)}</b><small>${esc(town)} · ${esc(shortPrice(priceStr(it,k)))}</small><p>${esc(whyText(it,k))}</p></span></button>`;}
 function railRender(){const cv=$("calView");if(!cv||!ready)return;
   if(!rail){rail=document.createElement("aside");rail.id="mapRail";rail.setAttribute("aria-label","The day at a glance");cv.appendChild(rail);
-   rail.addEventListener("click",ev=>{const r=ev.target.closest("[data-e]");if(r){openInList(r.dataset.e,day);return;}
+   rail.addEventListener("click",ev=>{const r=ev.target.closest("[data-e]");if(r){openInList(r.dataset.e,r.dataset.k||day);return;}
     if(ev.target.closest(".mr-map"))host.scrollIntoView({behavior:mOK()?"smooth":"auto",block:"start"});});}
   if(!matchMedia("(min-width:1820px)").matches)return;
   const tk=iso(TODAY),today=day===tk,d=P(day),w=WX[day],n=new Date(),nowH=n.getHours()+n.getMinutes()/60;
@@ -736,13 +763,15 @@ function railRender(){const cv=$("calView");if(!cv||!ready)return;
   let more=[],moreT="";
   if(today){more=EV.filter(e=>e.w&&!pk.has(e)&&e.w.s>=nowH-.01&&e.w.s<=nowH+4).sort((a,b)=>a.w.s-b.w.s).slice(0,3);moreT="Starting soon";}
   else{more=EV.filter(e=>e.w&&!pk.has(e)&&e.w.s>=17).sort((a,b)=>b.sc-a.sc).slice(0,3);moreT="This evening";}
+  const lim=typeof RMAX!=="undefined"?iso(RMAX):"9999",ups=ITEMS.filter(it=>it.big&&areaOk(it)&&!it.days.includes(day)).map(it=>({it,k:it.days.find(q=>q>=tk)})).filter(x=>x.k&&x.k<=lim).sort((a,b)=>a.k.localeCompare(b.k)).slice(0,6);
   const dn=d.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
   setH(rail,`<div class="mr-in"><h2>Got plans <em>${today?"tonight":esc(d.toLocaleDateString("en-US",{weekday:"long"}))}?</em></h2>
    <p class="mr-day">${w?wxSvg(w.c,day):"<span></span>"}<b>${today?"Today, ":""}${esc(dn)}</b><span>${w?`${w.hi}° / ${w.lo}°${w.pp>=30?` · ${w.pp}% rain`:""}`:"&nbsp;"}</span></p>
    <p class="mr-cnt">${today?`<b>${started}</b> on right now · `:""}${EV.length} event${EV.length===1?"":"s"} ${today?"today":"that day"}</p>
    <button type="button" class="mr-map">${MAP_ICO}Back to the map</button>
    ${picks.length?`<section class="mr-sec"><h3>Top picks</h3>${picks.map(railRow).join("")}</section>`:""}
-   ${more.length?`<section class="mr-sec"><h3>${moreT}</h3>${more.map(railRow).join("")}</section>`:""}</div>`);
+   ${more.length?`<section class="mr-sec"><h3>${moreT}</h3>${more.map(railRow).join("")}</section>`:""}
+   ${ups.length?`<section class="mr-sec"><h3>Coming up</h3>${ups.map(railUp).join("")}</section>`:""}</div>`);
   const sub=$("mapStripSub")||stripEl,cr=cv.getBoundingClientRect(),sr=sub.getBoundingClientRect();
   rail.style.setProperty("--rtop0",Math.round(sr.bottom-cr.top+24)+"px");rail.style.setProperty("--rtop",Math.round((parseFloat(getComputedStyle(document.body).getPropertyValue("--tbh"))||67)+stripEl.offsetHeight+20)+"px");}
 setInterval(()=>{if(rail&&!document.hidden&&document.body.classList.contains("look-map"))railRender();},60000); // "on right now" keeps up with the time
@@ -763,9 +792,9 @@ function paint(){if(!document.body.classList.contains("look-map"))return;
   if(sizeNow()!==sizeKey||!ready){if(!measure())return;sizeKey=sizeNow();sized=true;}
   ready=true;
   setH($("mhH"),"Got plans <em>"+(day===iso(TODAY)?"tonight":P(day).toLocaleDateString("en-US",{weekday:"long"}))+"?</em>");
-  {const ob=$("mhOut"),tx=`${OUT} more outside these towns, in the list below`,b=$("mhOutB");if(ob.hidden!==!OUT)ob.hidden=!OUT;if(OUT&&b.textContent!==tx)b.textContent=tx;}
+  {const ob=$("mhOut"),tx=panMode?`+${OUT} below`:`${OUT} more outside these towns, in the list below`,b=$("mhOutB");if(ob.hidden!==!OUT)ob.hidden=!OUT;if(OUT&&b.textContent!==tx)b.textContent=tx;}
   if(sized||changed||force){force=false;
-   refocus(()=>{if(sel&&!T[sel].ev.length){sel=null;host.classList.remove("sel");panel.hidden=true;}buildTowns();fitLabels();popReset();EV.forEach(e=>{e.on=isOn(e,hour);});popSync();renderPanel();});
+   refocus(()=>{if(sel&&!T[sel].ev.length){sel=null;host.classList.remove("sel");panel.hidden=true;}buildTowns();fitLabels();popReset();EV.forEach(e=>{e.on=ALL||isOn(e,hour);});popSync();renderPanel();});
    probeW=T.ba.lb?T.ba.lb.offsetWidth:0;lastTxt="";}
   else if(sel)renderPanel(); // saved hearts in the open panel
   marks();scene();railRender();
@@ -786,13 +815,14 @@ function kick(){const go=shouldRun();host.classList.toggle("still",!go);if(go&&!
 host.addEventListener("click",ev=>{if(moved){moved=0;return;}const x=ev.target;if(x.closest(".save"))return;
   const row=x.closest("[data-e]");if(row){const id=row.dataset.e,k=day;if(sel)closeTown(false);openInList(id,k);return;}
   if(x.closest(".m-x")){closeTown(true);return;}
-  if(x.closest("#mhPlay")){if(!playing&&hour>=24)hour=8;setPlay(!playing);if(!playing)kick();return;}
+  if(x.closest("#mhAll")){setAll(!ALL);return;}
+  if(x.closest("#mhPlay")){if(ALL)setAll(false);if(!playing&&hour>=24)hour=8;setPlay(!playing);if(!playing)kick();return;}
   if(x.closest("#mhOutB")){const s=$("status");if(s)s.scrollIntoView({behavior:mOK()?"smooth":"auto",block:"start"});return;}
   if(x.closest("#mhPanel")||x.closest("#mhBar"))return;
   const t=x.closest(".m-town.ev");if(t){const k=t.dataset.t;if(sel===k)closeTown(false);else openTown(k,ev.detail===0);return;}
   if(sel)closeTown(false);});
 // the slider: at most one scene pass a frame, however many input events arrive
-range.addEventListener("input",()=>{setPlay(false);hour=clamp(+range.value||8,8,24);if(!sraf)sraf=requestAnimationFrame(()=>{sraf=0;scene();});});
+range.addEventListener("input",()=>{setPlay(false);if(ALL)setAll(false);hour=clamp(+range.value||8,8,24);if(!sraf)sraf=requestAnimationFrame(()=>{sraf=0;scene();});});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&sel&&document.body.classList.contains("look-map")&&!document.querySelector("dialog[open]")){closeTown(true);}});
 host.addEventListener("pointerdown",ev=>{moved=0;if(panMode&&!ev.target.closest(".m-bar,.m-panel"))dx0=[ev.clientX,pan];});
 addEventListener("pointermove",ev=>{if(!dx0)return;const d=ev.clientX-dx0[0];if(Math.abs(d)>8){moved=1;if(!hintGone){hintGone=true;$("mhHint").hidden=true;}}if(moved)setPan(dx0[1]+d,false);});
@@ -808,7 +838,7 @@ if(window.IntersectionObserver)new IntersectionObserver(es=>{visible=es[es.lengt
 document.addEventListener("visibilitychange",kick);
 new MutationObserver(kick).observe(document.body,{attributes:true,attributeFilter:["class"]});
 try{matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change",kick);}catch(e){}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(ready&&T.ba.lb&&T.ba.lb.offsetWidth!==probeW){force=true;paint();}}); // the labels changed width when the text font arrived: fit them once more
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(ready&&T.ba.lb&&T.ba.lb.offsetWidth!==probeW){force=true;sizeKey="";paint();}}); // the labels changed width when the text font arrived: fit them once more
 
 window.DMVMap={render:paint,audit:()=>({lines:LN.map(([c,ks])=>({name:Object.keys(MC).find(k=>MC[k]===c),stations:ks.filter(stop)})),towns:Object.fromEntries(Object.keys(ON).filter(k=>T[k]).map(k=>[k,T[k].nm])),named:Object.fromEntries(Object.keys(ST).filter(k=>ST[k][0]).map(k=>[k,ST[k][0]])),noStation:Object.fromEntries(Object.keys(T).filter(k=>!ON[k]).map(k=>[k,T[k].nm]))}),stats:()=>({day,size:[VW,VH,RW,RH],rainOn,playing,night,total:EV.length,onMap:EV.length-OUT,outside:OUT,outsideTowns:EV.filter(e=>!e.k).map(e=>townOf(e.it)),picks:PICKS.map(e=>[e.it.t,e.k?T[e.k].nm:null]),hour,cap:CAP(),up:UP.map(e=>[e.it.t,e.k?T[e.k].nm:null,+e.sc.toFixed(2)]),rain:rainState,sun,towns:Object.values(T).filter(t=>t.ev.length).map(t=>t.nm+" "+t.ev.length),hidden:Object.values(T).filter(t=>t.el&&(t.el.hidden||t.lb.hidden)).map(t=>t.nm)})};
 paint();
