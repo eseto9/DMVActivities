@@ -137,6 +137,24 @@ ONE_HERO = """(() => { const vis = e => e && e.offsetWidth > 0 && e.offsetHeight
   return bad.join('; '); })()"""
 
 
+# Swipe card titles stop at three lines; the full title stays in the link's label (the user, Dec 7: Crumbl's lineup ran seven lines)
+CLAMP = """(() => { const bad = [];
+  document.querySelectorAll('.phpick').forEach(e => { if (!e.offsetHeight) return; const t = e.querySelector('.pht'), a = e.querySelector('a');
+    const n = Math.round(t.offsetHeight / parseFloat(getComputedStyle(t).lineHeight));
+    if (n > 3) bad.push(n + ' lines: ' + t.textContent.slice(0, 30));
+    if (!(a.getAttribute('aria-label') || '').includes(t.textContent.trim())) bad.push('label lacks the full title: ' + t.textContent.slice(0, 30)); });
+  const L = [...document.querySelectorAll('.phpicks')].filter(r => r.offsetHeight).map(r => new Set([...r.children].map(c => c.offsetHeight)).size);
+  if (L.some(n => n > 1)) bad.push('cards in a row differ in height');
+  return bad.slice(0, 5).join('; '); })()"""
+
+# the longest swipe card title opens in full
+LONGEST_OPEN = """(() => { const c = [...document.querySelectorAll('#phDHero .phpick')].sort((a, b) => b.querySelector('.pht').textContent.length - a.querySelector('.pht').textContent.length)[0];
+  if (!c) return ''; c.querySelector('a').click(); return c.querySelector('.pht').textContent.trim(); })()"""
+OPEN_TITLE = """(full) => { const t = [...document.querySelectorAll('.dpanel.lpanel .t4, #drpList .tile.open .t4, #shared .t4')].find(e => e.offsetHeight);
+  if (!t) return 'no open title'; if (!t.textContent.includes(full)) return 'open title differs: ' + t.textContent.slice(0, 40);
+  return t.scrollHeight > t.clientHeight + 2 ? 'open title is cut off' : ''; }"""
+
+
 def phone_checks(b, base, shots):
     for w, h in PHONES:
         tag = "%dx%d" % (w, h)
@@ -218,6 +236,15 @@ def phone_checks(b, base, shots):
             check("%s %s: no sideways scroll" % (tag, view), not ov, ov)
             n = pg.evaluate("document.querySelectorAll('%s .phpick').length" % hero)
             check("%s %s: slideshow has cards" % (tag, view), n > 0, "%d cards" % n)
+            d = pg.evaluate(CLAMP)
+            check("%s %s: swipe card titles are at most three lines, same height" % (tag, view), not d, d)
+            if view == "drops" and n:
+                full = pg.evaluate(LONGEST_OPEN)
+                time.sleep(1.2)
+                d = pg.evaluate(OPEN_TITLE, full)
+                check(tag + " drops: the longest card title shows in full when opened", not d, d)
+                pg.go_back()
+                time.sleep(0.8)
             if view == "drops" and n:
                 pg.click("%s .phpick a" % hero)
                 time.sleep(1.2)

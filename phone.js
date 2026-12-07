@@ -258,6 +258,8 @@ html:is(.phv-any,.phv-mov) ${P} header.hero :is(.hpanel,.hsplit,.hleft,.hero-top
 html:is(.phv-any,.phv-mov) ${P} header.hero h1{font:400 2.05rem/1.05 "Caprasimo",Georgia,serif;margin:10px 0 14px;padding:0;color:var(--ink);letter-spacing:-.005em;max-width:none;text-wrap:wrap}
 ${P} #anyView{padding-top:0}
 ${P} #anyView>#anyChips,${P} #movView>#movStatus{margin-top:0}
+/* 5. swipe card titles stop at three lines (the full title is in the link's label and in the open sheet) */
+${P} .phpick .pht{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 html:is(.phv-any,.phv-mov) ${P} header.hero h1 em{font-style:normal;color:var(--brick)}
 }`;
   const st = document.createElement("style"); st.id = "phoneCss"; st.textContent = css; document.head.appendChild(st);
