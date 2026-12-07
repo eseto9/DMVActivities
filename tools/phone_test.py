@@ -67,6 +67,8 @@ def fake_meteo(route):
 def new_ctx(b, **kw):
     c = b.new_context(**kw)
     c.route("https://api.open-meteo.com/**", fake_meteo)
+    # the saved weather file (weather.yml) is skipped so every run uses the fake forecast above
+    c.route("https://raw.githubusercontent.com/**/wx.json", lambda r: r.fulfill(status=404, body=""))
     return c
 
 

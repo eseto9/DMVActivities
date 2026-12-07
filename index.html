@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="DMV Tonight: What should we do tonight?">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DMV Tonight","url":"https://eseto9.github.io/DMVActivities/","description":"Everything going on around Washington DC, Maryland and Virginia, from big festivals to kids’ workshops and 5Ks, each with a real time, a real price and the forecast. Events, new restaurants, any-day ideas and movies."}</script>
-<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 <link rel="preconnect" href="https://wsrv.nl">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2833,9 +2833,12 @@ function wxSvg(c,k=""){
   WXR=null;return `<svg class="wxsvg" viewBox="0 0 64 64" aria-hidden="true">${g}</svg>`;
 }
 const wxText=w=>`high ${w.hi}°, low ${w.lo}°${w.pp>=30?`, ${w.pp}% chance of rain`:""}`;
+// weather saved every 3 hours by .github/workflows/weather.yml, so visitors don't each call Open-Meteo (its daily limit hit on Dec 7, 2026)
+const WXF_URL="https://raw.githubusercontent.com/eseto9/DMVActivities/wx/wx.json";let wxFileP=null;
+const wxFile=()=>wxFileP||(wxFileP=fetch(WXF_URL,{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>j&&j.v===1&&Date.now()-j.t<6*3600e3?j:null).catch(()=>null));
 async function loadWx(){try{let c=null;try{c=JSON.parse(localStorage.getItem("dmvWx")||"null");}catch(e){}
   const stale=()=>{if(c&&c.v===2&&c.d&&Date.now()-c.t<3*864e5&&!Object.keys(WX).length){WX=c.d;render();}};
-  if(c&&c.v===2&&Date.now()-c.t<3600e3)WX=c.d;else{let r;try{r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=38.9&longitude=-77.04&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&hourly=weather_code,precipitation_probability&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=16");}catch(e){stale();return;}const j=r.ok?await r.json().catch(()=>null):null;if(!j||!j.daily||!j.daily.time){stale();return;}WX={};
+  if(c&&c.v===2&&Date.now()-c.t<3600e3)WX=c.d;else{const f=await wxFile();let j=f&&f.day;if(!j){let r;try{r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=38.9&longitude=-77.04&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&hourly=weather_code,precipitation_probability&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=16");}catch(e){stale();return;}j=r.ok?await r.json().catch(()=>null):null;}if(!j||!j.daily||!j.daily.time){stale();return;}WX={};
     // Icon and rain chance describe 8 AM to midnight (date-night hours), not overnight rain that is over by morning
     const H={};(j.hourly&&j.hourly.time||[]).forEach((t,i)=>{const h=+t.slice(11,13);if(h<8)return;const k=t.slice(0,10);(H[k]=H[k]||[]).push({c:j.hourly.weather_code[i],pp:j.hourly.precipitation_probability[i]});});
     const dayWx=(k,i)=>{const hs=H[k];if(!hs||hs.length<8)return {c:j.daily.weather_code[i],pp:j.daily.precipitation_probability_max[i]||0};

@@ -508,8 +508,9 @@ function loadRain(){let c=null;try{c=JSON.parse(localStorage.getItem("dmvMapRain
   const done=()=>{sun=sunFor(day);marks();rainDirty=true;scene();kick();};
   if(c&&c.v===1&&Date.now()-c.t<3600e3&&c.pp&&c.pp.length===20){RAIN=c;rainState="ok";done();return;}
   const la=[],lo=[];GLAT.forEach(a=>GLNG.forEach(b=>{la.push(a);lo.push(b);}));
-  fetch("https://api.open-meteo.com/v1/forecast?latitude="+la.join(",")+"&longitude="+lo.join(",")+"&hourly=precipitation_probability,precipitation&daily=sunrise,sunset&timezone=America%2FNew_York&forecast_days=7")
-   .then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{if(!Array.isArray(j))j=[j];if(j.length!==20||!j[0].hourly||!j[0].hourly.time.length)throw 0;
+  (typeof wxFile==="function"?wxFile():Promise.resolve(null)).then(f=>f&&Array.isArray(f.rain)&&f.rain.length===20?f.rain: // saved file first (weather.yml)
+   fetch("https://api.open-meteo.com/v1/forecast?latitude="+la.join(",")+"&longitude="+lo.join(",")+"&hourly=precipitation_probability,precipitation&daily=sunrise,sunset&timezone=America%2FNew_York&forecast_days=7")
+   .then(r=>{if(!r.ok)throw 0;return r.json();})).then(j=>{if(!Array.isArray(j))j=[j];if(j.length!==20||!j[0].hourly||!j[0].hourly.time.length)throw 0;
     const hr=s=>+s.slice(11,13)+(+s.slice(14,16))/60,mid=j[7],sunT={};mid.daily.time.forEach((k,i)=>{sunT[k]=[hr(mid.daily.sunrise[i]),hr(mid.daily.sunset[i])];});
     RAIN={v:1,t:Date.now(),d0:j[0].hourly.time[0].slice(0,10),n:j[0].hourly.time.length,pp:j.map(x=>x.hourly.precipitation_probability),pr:j.map(x=>x.hourly.precipitation.map(v=>v==null?0:Math.round(v*10)/10)),sun:sunT};
     rainState="ok";try{localStorage.setItem("dmvMapRain",JSON.stringify(RAIN));}catch(e){}done();})

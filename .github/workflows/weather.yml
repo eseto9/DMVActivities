@@ -1,0 +1,39 @@
+# Saves the site's weather to wx.json on the "wx" branch every 3 hours.
+# The site reads https://raw.githubusercontent.com/eseto9/DMVActivities/wx/wx.json instead of calling
+# Open-Meteo from every visitor's device (which ran into Open-Meteo's daily limit on Dec 7, 2026).
+# The wx branch holds one commit that is replaced each run, so main's history stays clean.
+name: Weather file
+
+on:
+  schedule:
+    - cron: "7 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/weather.yml", "tools/weather_fetch.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weather
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: tools/weather_fetch.py
+          sparse-checkout-cone-mode: false
+      - name: Fetch the forecast
+        run: python3 tools/weather_fetch.py "$RUNNER_TEMP/wx.json"
+      - name: Replace the wx branch with the new file
+        run: |
+          mkdir "$RUNNER_TEMP/wx" && cd "$RUNNER_TEMP/wx"
+          cp "$RUNNER_TEMP/wx.json" wx.json
+          git init -q -b wx
+          git -c user.name="weather bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add wx.json
+          git -c user.name="weather bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Weather $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wx:wx
