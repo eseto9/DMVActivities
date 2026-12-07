@@ -920,57 +920,60 @@ body.look-map #calView>.cal{display:none}
 :root:is([data-view="calView"],:not([data-view]):not([data-boot])) body.look-map .hero :is(.hsplit,#tonight,.skyline){display:none}
 :root:is([data-view="calView"],:not([data-view]):not([data-boot])) body.look-map .hero .hpanel{background:none;border:0;box-shadow:none;border-radius:0}
 :root:is([data-view="calView"],:not([data-view]):not([data-boot])) body.look-map .hero .shared:not([hidden]){margin:14px 0}
-/* ---- map look, part 2: the night-navy theme for the whole page. Always navy, whatever the device's light/dark setting.
-   Every rule below is under body.look-map, so the classic look never matches. Colours are the map's own night set (map.js):
-   navy #0e1a30, cream #fff3d9, amber #ffb648, blue-greys #a9b8d6 / #cdd6ea, lighter navies for surfaces. ---- */
+/* ---- map look, part 2: the daytime theme for the whole page, in the map's own 9 am colours (map.js). Always light, whatever the
+   device's light/dark setting (setLook also sets data-theme="light", so the classic dark rules never match here).
+   Every rule below is under body.look-map, so the classic look never matches. Page: very pale map green #f3f5e4; cards and bars: cream
+   #fffdf5 / #fff8e6 with a thin warm outline; text: the map's label navy #0e1a30; links and "on" states: deep map green #2d6a3e;
+   headline accent: brick red #a33c26 (the landmark roofs, darkened for text); badges: amber #ffb648 with navy text. ---- */
 .tbr{display:contents}.tbsearch{display:none}
-html:has(body.look-map){color-scheme:dark}
+html:has(body.look-map){color-scheme:light}
 body.look-map{
-  --bg:#0e1a30; --surface:#16284a; --ink:#fff3d9; --muted:#a9b8d6; --line:#2e4474;
-  --blossom:#ffb648; --blossom-soft:#22386a; --river:#ffb648; --river-soft:#22386a;
-  --gold:#ffcf80; --gold-soft:rgba(255,182,72,.16); --gold-ink:#ffcf80; --badge:#263f72; --badge-gold:#ffb648; --toast-heart:#C8322B;
-  --sk-b:#13254a; --sk-b2:#1a3058; --sk-w:#223b6a; --sk-lit:#c99a4a; --chip:#213763; --heart:#ff8f7d; --on-accent:#0e1a30;
-  --rain:#a9c1f2; --rain-soft:rgba(127,159,224,.22); --warn:#ffa590; --warn-soft:rgba(255,143,125,.16);
-  --shadow:0 1px 2px rgba(3,8,22,.3),0 6px 20px -10px rgba(3,8,22,.55);
-  --shadow-lg:0 2px 4px rgba(3,8,22,.3),0 18px 40px -18px rgba(3,8,22,.75);
-  --free:#9be3bf; --free-soft:rgba(120,220,170,.15); --tbfill:#1b2f57; --tbline:#3a5088;
-  color-scheme:dark;
+  --bg:#f3f5e4; --surface:#fffdf5; --ink:#0e1a30; --muted:#4a556e; --line:#ddd2b0;
+  --blossom:#2d6a3e; --blossom-soft:#e2ecd0; --river:#2d6a3e; --river-soft:#e2ecd0;
+  --gold:#8a5a00; --gold-soft:#ffecc2; --gold-ink:#7a4f00; --badge:#0e1a30; --badge-gold:#ffb648; --toast-heart:#ff9d8a;
+  --sk-b:#e3e8cd; --sk-b2:#dae1c0; --sk-w:#ecf0da; --sk-lit:#f2c46a; --chip:#ece5cb; --heart:#b5402c; --on-accent:#fff8e6;
+  --rain:#2c5a90; --rain-soft:#e0ebf3; --warn:#9a3422; --warn-soft:#f8e2d8;
+  --shadow:0 1px 2px rgba(60,45,10,.05),0 6px 20px -10px rgba(60,45,10,.16);
+  --shadow-lg:0 2px 4px rgba(60,45,10,.06),0 18px 40px -18px rgba(60,45,10,.3);
+  --free:#2d6a3e; --free-soft:#e2ecd0; --tbfill:#f1e8cf; --tbline:#d6c79c; --brick:#a33c26; --cream:#fff8e6;
+  color-scheme:light;
 }
-/* top bar: full-bleed navy, brand at the left gutter, tabs centred, search + Saved + Instagram at the right */
-body.look-map .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;width:var(--mapw,100vw);margin:0 0 0 calc(50% - var(--mapw,100vw)/2);padding-left:20px;padding-right:20px;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
+body.look-map .brand em,body.look-map .hero h1 em{color:var(--brick)}
+/* top bar: full-bleed cream, brand at the left gutter, tabs centred, search + Saved + Instagram at the right */
+body.look-map .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;width:var(--mapw,100vw);margin:0 0 0 calc(50% - var(--mapw,100vw)/2);padding-left:20px;padding-right:20px;background:var(--cream);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;box-shadow:0 1px 0 var(--tbline)}
 @media (min-width:900px){body.look-map .topbar{padding-left:40px;padding-right:40px}}
-body.look-map:has(#calView[hidden]) .topbar,body.look-map:has(#savedView:not([hidden])) .topbar{box-shadow:0 1px 0 var(--line)}
+body.look-map .scount{box-shadow:0 0 0 2px var(--cream)}
 body.look-map .brand{justify-self:start;color:var(--ink)}
 body.look-map .topbar .views{justify-self:center;margin:0;padding:4px;border-radius:999px;background:var(--tbfill)}
-body.look-map .views button{border-radius:999px;font-weight:600;color:#e6ecf8}
-body.look-map .views button:hover{color:var(--ink);background:rgba(255,243,217,.12)}
-body.look-map .views button[aria-pressed="true"],body.look-map .views button[aria-pressed="true"]:hover{background:var(--ink);color:var(--bg);box-shadow:none}
-body.look-map .topbar :is(button,a):focus-visible{outline:3px solid var(--blossom);outline-offset:2px}
-body.look-map .vmenu{border-color:var(--tbline);box-shadow:0 14px 34px rgba(3,8,22,.6)}
+body.look-map .views button{border-radius:999px;font-weight:600;color:var(--ink)}
+body.look-map .views button:hover{color:var(--ink);background:rgba(14,26,48,.08)}
+body.look-map .views button[aria-pressed="true"],body.look-map .views button[aria-pressed="true"]:hover{background:var(--ink);color:var(--cream);box-shadow:none}
+body.look-map .topbar :is(button,a):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+body.look-map .vmenu{border-color:var(--tbline);box-shadow:0 14px 34px rgba(60,45,10,.25)}
 body.look-map .vmenu a:is(:hover,:focus-visible){background:var(--chip);outline:none}
 body.look-map .tbr{display:flex;align-items:center;justify-content:flex-end;justify-self:end;gap:10px;width:100%;min-width:0}
 body.look-map .tbsearch{display:flex;justify-content:flex-end;flex:0 1 270px;min-width:0}
 body.look-map .tbsb{display:none;border:0;padding:0;cursor:pointer;font:inherit}
 body.look-map .tbsf{position:relative;display:flex;align-items:center;width:100%;min-width:0}
 body.look-map .tbsi{position:absolute;left:14px;width:17px;height:17px;color:var(--muted);pointer-events:none}
-body.look-map #tbQ{font:inherit;font-size:.92rem;width:100%;min-width:0;height:40px;padding:0 40px;border-radius:999px;border:1px solid var(--tbline);background:var(--tbfill);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
+body.look-map #tbQ{font:inherit;font-size:.92rem;width:100%;min-width:0;height:40px;padding:0 40px;border-radius:999px;border:1px solid rgba(14,26,48,.62);background:var(--surface);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
 body.look-map #tbQ::placeholder{color:var(--muted);opacity:1}
 body.look-map #tbQ::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
-body.look-map #tbQ:hover{border-color:#6a7aa0}
-body.look-map #tbQ:focus{border-color:var(--blossom);box-shadow:0 0 0 3px rgba(255,182,72,.3)}
-body.look-map .tbsx{position:absolute;right:4px;width:32px;height:32px;display:none;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:#cdd6ea;cursor:pointer}
+body.look-map #tbQ:hover{border-color:var(--ink)}
+body.look-map #tbQ:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,182,72,.65)}
+body.look-map .tbsx{position:absolute;right:4px;width:32px;height:32px;display:none;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
 body.look-map .tbsx .ico{width:15px;height:15px}
-body.look-map .tbsx:hover{background:rgba(255,243,217,.14);color:var(--ink)}
+body.look-map .tbsx:hover{background:rgba(14,26,48,.08);color:var(--ink)}
 body.look-map .topbar.hasq .tbsx{display:grid}
 body.look-map .iglink{border-radius:50%;background:var(--tbfill);color:var(--ink)}
-body.look-map .iglink:hover{background:#27406e;color:var(--blossom)}
-body.look-map .topbar.hasq .tbsb{background:var(--blossom);color:var(--bg)}
+body.look-map .iglink:hover{background:#e8dcb9;color:var(--brick)}
+body.look-map .topbar.hasq .tbsb{background:var(--ink);color:var(--cream)}
 /* narrower than 1100: the search is an icon button that opens a field over the bar */
 @media (max-width:1100px){
  body.look-map .tbsearch{flex:0 0 auto}
  body.look-map .tbsb{display:flex}
  body.look-map .tbsf{display:none}
- body.look-map .topbar.searching .tbsf{display:flex;position:absolute;z-index:5;top:0;bottom:0;left:0;right:0;width:auto;padding:0 20px;background:var(--bg)}
+ body.look-map .topbar.searching .tbsf{display:flex;position:absolute;z-index:5;top:0;bottom:0;left:0;right:0;width:auto;padding:0 20px;background:var(--cream)}
  body.look-map .topbar.searching .tbsi{left:34px}
  body.look-map .topbar.searching .tbsx{display:grid;right:24px}
 }
@@ -1001,42 +1004,43 @@ body.look-map .topbar.hasq .tbsb{background:var(--blossom);color:var(--bg)}
 /* the calendar's own search field gives way to the bar's field (one control); it stays in the page for the classic look */
 body.look-map #calFilt .calsearch{display:none}
 /* hand fixes: things the classic look colours by hand */
-body.look-map #mapHero .m-panel{box-shadow:0 0 0 1px var(--tbline),0 18px 40px -12px rgba(3,8,22,.8)}
-body.look-map .tnseg button[aria-pressed="true"],body.look-map .status .vtog button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none;font-weight:600}
-body.look-map .tnseg button,body.look-map .status .vtog button{color:#dfe6f4}
+body.look-map #mapHero .m-panel{box-shadow:0 0 0 1px var(--tbline),0 18px 40px -12px rgba(60,45,10,.4)}
+body.look-map .tnseg button[aria-pressed="true"],body.look-map .status .vtog button[aria-pressed="true"]{background:var(--ink);color:var(--cream);box-shadow:none;font-weight:600}
+body.look-map .chips button[aria-pressed="true"],body.look-map .areas.on select{color:var(--cream)}
+body.look-map .areas.on label{color:var(--cream)}
 body.look-map .price.free,body.look-map .opp.free{background:var(--free-soft);color:var(--free)}
 body.look-map .mpin.free i{background:var(--free)}
-body.look-map .save{color:var(--ink)}
-body.look-map .save:hover{color:var(--heart)}
-body.look-map .save[aria-pressed="true"],body.look-map .tile .save[aria-pressed="true"]{color:var(--on-accent)}
-body.look-map .areas select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23cdd6ea' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
-body.look-map .areas.on select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230e1a30' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
-body.look-map .freet .sw::after{background:var(--ink)}
-body.look-map .freet[aria-pressed="true"] .sw::after{background:var(--bg)}
-body.look-map .rsearch input:focus{box-shadow:0 0 0 3px rgba(255,182,72,.3)}
+body.look-map .areas select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230e1a30' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+body.look-map .areas.on select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff8e6' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+body.look-map .rsearch input:focus{box-shadow:0 0 0 3px rgba(45,106,62,.22)}
 body.look-map .rsearch input::placeholder{color:var(--muted);opacity:1}
-body.look-map .hshow{background:#0b1e42}
-body.look-map .hshow:focus-visible{box-shadow:inset 0 0 0 3px var(--blossom)}
-body.look-map .hs-badge .ico{color:#0e1a30}
-body.look-map .hs-badge{background:var(--ink);color:#0e1a30}
-body.look-map .hs-badge .wx{color:#2b4a86}
+body.look-map .hshow{background:#0e1a30}
+body.look-map .hs-badge{background:var(--cream);color:#0e1a30}
+body.look-map .hs-badge .ico{color:var(--blossom)}
 body.look-map .hs-k{color:#ffcf80}
-body.look-map .hs-spin{background:var(--blossom);color:#0e1a30}
-body.look-map .hs-ring .arc{stroke:var(--blossom)}
-body.look-map .hshow .save.hs-heart{background:var(--ink);color:#b23a2c}
-body.look-map .hs-arr{background:rgba(255,243,217,.94);color:#0e1a30}
-body.look-map .hs-arr:hover{background:var(--ink)}
-body.look-map .ha-ring{box-shadow:inset 0 0 0 5px var(--badge-gold),0 14px 32px -16px rgba(3,8,22,.7)}
-body.look-map .ha-ring::after{border-color:rgba(255,182,72,.5)}
-body.look-map .skyline.night .red{fill:#ff8f7d}
+body.look-map .hs-spin{background:#ffb648;color:#0e1a30}
+body.look-map .hs-ring .arc{stroke:#ffb648}
+body.look-map .hshow .save.hs-heart{background:var(--cream)}
+body.look-map .hs-arr{background:rgba(255,248,230,.94);color:#0e1a30}
+body.look-map .hs-arr:hover{background:var(--cream)}
+body.look-map .ha-ring{box-shadow:inset 0 0 0 5px var(--badge-gold),0 14px 32px -16px rgba(60,45,10,.5)}
+body.look-map .ha-ring::after{border-color:rgba(255,182,72,.6)}
 body.look-map .drph{background:var(--chip)}
-body.look-map :is(.tile:not(.open),.bigcard,.tncard,.opcard):hover{border-color:#4a5c86}
-body.look-map .caldlg{box-shadow:0 0 0 1px var(--tbline),0 30px 80px rgba(3,8,22,.7)}
-body.look-map .caldlg::backdrop{background:rgba(4,9,22,.62)}
+body.look-map :is(.tile:not(.open),.bigcard,.tncard,.opcard):hover{border-color:#b9a878}
+body.look-map .caldlg{box-shadow:0 0 0 1px var(--tbline),0 30px 80px rgba(60,45,10,.35)}
+body.look-map .caldlg::backdrop{background:rgba(14,26,48,.4)}
 body.look-map #hmenu,body.look-map #copySheet,body.look-map #toTop{border-color:var(--tbline)}
-body.look-map #mapEl .leaflet-tile-pane,body.look-map #mapEl.dk .leaflet-tile-pane{filter:invert(1) hue-rotate(190deg) saturate(.7) brightness(.85) contrast(.9)}
+body.look-map #mapEl .leaflet-tile-pane,body.look-map #mapEl.dk .leaflet-tile-pane{filter:none}
 body.look-map .bigs{scrollbar-color:var(--tbline) transparent}
-body.look-map ::selection{background:var(--blossom);color:var(--bg)}
+body.look-map ::selection{background:#ffb648;color:#0e1a30}
+/* footer (map look): the area links on one line that scrolls sideways when it does not fit; the look switch sits on the "All updates · Pause animations" line (setLook moves it) */
+body.look-map footer{max-width:none}
+body.look-map footer>:not(nav):not(.frow){max-width:62em}
+body.look-map .fnav[aria-label="Plain lists"]{display:block;align-self:stretch;min-width:0;white-space:nowrap;overflow-x:auto;scrollbar-width:none;font-size:12.8px}
+body.look-map .fnav[aria-label="Plain lists"]::-webkit-scrollbar{display:none}
+body.look-map .fnav[aria-label="Plain lists"] b{display:block}
+body.look-map .fnav[aria-label="Plain lists"] a{margin-right:10px}
+body.look-map .fnav[aria-label="Plain lists"] a:last-child{margin-right:0}
 /* headlines in Caprasimo (one weight). body.cap is set once the font has loaded, so nothing shows in a thin fallback. */
 body.look-map.cap :is(.hero h1,h2.sec,.status h3,.tnlabel,.cal-head h2){font-family:"Caprasimo",var(--display);font-weight:400;font-synthesis:none;font-variation-settings:normal;letter-spacing:0}
 body.look-map.cap .hero h1{font-size:clamp(2.1rem,5.4vw,3.7rem);line-height:1.04}
@@ -1049,7 +1053,7 @@ body.look-map.cap .cal-head h2 small,body.look-map.cap h2.sec small{font-family:
 </style>
 </head>
 <body>
-<script>(function(){var l=null;try{var q=new URLSearchParams(location.search).get("look");if(q==="map"||q==="classic"){l=q;localStorage.setItem("dmvLook",q);}else l=localStorage.getItem("dmvLook");}catch(e){}window.DMV_LOOK=l==="classic"?"classic":"map";document.body.classList.toggle("look-map",window.DMV_LOOK==="map");})();</script>
+<script>(function(){var l=null;try{var q=new URLSearchParams(location.search).get("look");if(q==="map"||q==="classic"){l=q;localStorage.setItem("dmvLook",q);}else l=localStorage.getItem("dmvLook");}catch(e){}window.DMV_LOOK=l==="classic"?"classic":"map";document.body.classList.toggle("look-map",window.DMV_LOOK==="map");if(window.DMV_LOOK==="map")document.documentElement.setAttribute("data-theme","light");})();</script>
 <a class="skip" href="#calFilt">Skip to filters and the day list</a>
 <div class="wrap">
   <div class="topbar">
@@ -3697,9 +3701,12 @@ setTimeout(()=>{booted=true;},0);setTimeout(()=>document.documentElement.removeA
 persist();render();openFromHash();loadWx();
 // Two looks: "map" (default; map.js is loaded only then) and "classic". Saved in localStorage.dmvLook; ?look=map or ?look=classic also sets it.
 function setLook(l,save){window.DMV_LOOK=l;if(save)try{localStorage.setItem("dmvLook",l);}catch(x){}document.body.classList.toggle("look-map",l==="map");const b=document.getElementById("lookBtn");if(b)b.textContent=l==="map"?"Switch back to the classic look":"Try the new map look";
-  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=3";document.head.appendChild(s);}}else if(save)render();
+  // map look only: always the light theme (the classic dark rules are keyed off data-theme), and the look switch joins the "All updates · Pause animations" line
+  {const de=document.documentElement;if(l==="map")de.setAttribute("data-theme","light");else if(de.getAttribute("data-theme")==="light")de.removeAttribute("data-theme");
+   const fr=document.querySelector("footer .frow");let sp=document.getElementById("lookSep");if(b&&fr){if(l==="map"){if(!sp){sp=document.createElement("span");sp.id="lookSep";sp.className="fsep";sp.setAttribute("aria-hidden","true");sp.textContent="·";}fr.append(sp,b);}else{if(sp)sp.remove();if(b.parentNode===fr)fr.after(b);}}}
+  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=4";document.head.appendChild(s);}}else if(save)render();
   // map look only: the headline font (Caprasimo), the browser's bar colour, and the top bar's search state
-  let tc=document.getElementById("lookTheme");if(l==="map"){if(!tc){tc=document.createElement("meta");tc.id="lookTheme";tc.name="theme-color";tc.content="#0e1a30";document.head.prepend(tc);}
+  let tc=document.getElementById("lookTheme");if(l==="map"){if(!tc){tc=document.createElement("meta");tc.id="lookTheme";tc.name="theme-color";tc.content="#fff8e6";document.head.prepend(tc);}
     if(!document.getElementById("capFont")){const k=document.createElement("link");k.id="capFont";k.rel="stylesheet";k.href="https://fonts.googleapis.com/css2?family=Caprasimo&display=swap";
       k.onload=()=>{if(document.fonts&&document.fonts.load)document.fonts.load('400 1em "Caprasimo"').then(r=>{if(r&&r.length){document.body.classList.add("cap");if(window.DMVMap)DMVMap.render();}}).catch(()=>{});};document.head.appendChild(k);}}
   else if(tc)tc.remove();
