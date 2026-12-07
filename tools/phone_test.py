@@ -170,6 +170,11 @@ def desktop_checks(b, base, shots):
         time.sleep(1.5)
         o = pg.evaluate(LABELS)
         check(tag + " map: no labels on top of each other", not o, "; ".join(o))
+        # town lights stay soft (user, 2026-12-07: big amber glows were too bright and distracting)
+        gl = pg.evaluate(r"""()=>{const g=document.querySelector('.m-glow');if(!g)return 'none';const cs=getComputedStyle(g);
+          const a=Math.max(...[...cs.backgroundImage.matchAll(/rgba\([^)]*,\s*([\d.]+)\)/g)].map(m=>+m[1]));
+          return (parseFloat(cs.width)<=110&&a<=0.55)?'':'glow '+cs.width+' alpha '+a}""")
+        check(tag + " map: town lights are soft", not gl, gl)
         ov = pg.evaluate(OVERFLOW)
         check(tag + " map look: no sideways scroll", not ov, ov)
         if shots:

@@ -57,9 +57,9 @@ body.look-map #mapHero{background:var(--land)}body.look-map #mapHero.sel{backgro
 #mapHero.srch .m-town:not(.ev){opacity:.3}
 #mapHero.sel .m-town:not(.cur){opacity:.4}
 .m-town.cur{z-index:2}
-.m-glow{position:absolute;left:-75px;top:-62px;width:150px;height:110px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,96,.85),rgba(255,170,70,.3) 55%,rgba(255,170,70,0));opacity:0;transition:opacity .6s;pointer-events:none}
-.m-glow.lit{opacity:.8}#mapHero.night .m-glow.lit{opacity:1}
-#mapHero.night .m-glow{left:-86px;top:-74px;width:172px;height:128px;background:radial-gradient(closest-side,rgba(255,218,128,.95),rgba(255,184,82,.5) 45%,rgba(255,170,70,.12) 75%,rgba(255,170,70,0))}
+.m-glow{position:absolute;left:-44px;top:-34px;width:88px;height:68px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,96,.38),rgba(255,170,70,.12) 55%,rgba(255,170,70,0));opacity:0;transition:opacity .6s;pointer-events:none}
+.m-glow.lit{opacity:.7}#mapHero.night .m-glow.lit{opacity:.85}
+#mapHero.night .m-glow{left:-52px;top:-40px;width:104px;height:80px;background:radial-gradient(closest-side,rgba(255,218,128,.5),rgba(255,184,82,.2) 45%,rgba(255,170,70,.05) 75%,rgba(255,170,70,0))}
 #mapHero.night .m-town.lit .m-clu{filter:drop-shadow(0 0 2px rgba(255,196,84,.9)) drop-shadow(0 0 5px rgba(255,170,60,.45))}#mapHero.sel #mhGlows{opacity:.45}
 .m-clu{position:absolute;bottom:0;display:block;overflow:visible;transform-origin:50% 100%;transform:scale(var(--cs))}
 .m-town.ev .m-clu{cursor:pointer}
@@ -283,7 +283,7 @@ function draw(){seed=11;let pk='',dots='';const rd=sm(BELT,1)+ROADS.map(a=>sm(a)
  <path class="rc" d="${rd}"/><path class="rf" d="${rd}"/><path id="mhHl" d="${rd}"/>
  <defs><linearGradient id="mhDg" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" style="stop-color:var(--dk1)"/><stop offset="1" style="stop-color:var(--dk2)"/></linearGradient>
  <radialGradient id="mhVg" cx=".5" cy=".46" r=".72"><stop offset=".5" stop-color="#8d8cf2" stop-opacity="0"/><stop offset="1" stop-color="#8d8cf2" stop-opacity=".55"/></radialGradient>
- <radialGradient id="mhLg"><stop offset="0" stop-color="#ffd36e" stop-opacity=".95"/><stop offset=".45" stop-color="#ffbe55" stop-opacity=".45"/><stop offset="1" stop-color="#ffb040" stop-opacity="0"/></radialGradient></defs>
+ <radialGradient id="mhLg"><stop offset="0" stop-color="#ffd36e" stop-opacity=".5"/><stop offset=".45" stop-color="#ffbe55" stop-opacity=".18"/><stop offset="1" stop-color="#ffb040" stop-opacity="0"/></radialGradient></defs>
  <g opacity=".62">${TXT.map(([s,la,ln,rot,sml])=>{const x=X(ln).toFixed(0),y=Y(la).toFixed(0);return `<text ${s=='D.C.'?'id="mhDC" ':''}${sml?'class="sm" ':''}x="${x}" y="${y}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${s}</text>`}).join('')}</g>
  <rect class="dsk" x="-80" y="-80" width="${WW+160}" height="${VH+160}" fill="url(#mhDg)"/><rect class="vig" x="0" y="0" width="${WW}" height="${VH}" fill="url(#mhVg)"/><g id="mhLamps"></g>
  <rect x="18" y="${Y1-33}" width="124" height="21" rx="10.5" fill="#0e1a30" stroke="#fff3d9" stroke-opacity=".4" stroke-width="1.2"/><text class="lg" x="30" y="${Y1-18.5}">Metro</text>${Object.values(MC).map((c,i)=>`<circle cx="${78+i*10}" cy="${Y1-22.5}" r="3.4" fill="${c}"/>`).join('')}${metro()}`;HL=$('mhHl');rails();lamps()}
