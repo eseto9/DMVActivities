@@ -16,7 +16,7 @@
   /* ---------- styles ---------- */
   const P = "body.look-map";
   const css = `
-#phTabs,#phHero,#phRHero,#phRseg,#phFilt,#phScrim{display:none}
+#phTabs,#phHero,#phRHero,#phDHero,#phRseg,#phFilt,#phScrim{display:none}
 @media (max-width:640px){
 ${P}{--phtab:64px;padding-bottom:calc(var(--phtab) + env(safe-area-inset-bottom,0px))}
 /* top bar: logo + search only, and it scrolls away (the day strip is the one pinned bar) */
@@ -38,11 +38,11 @@ ${P} #toTop{display:none!important}
 ${P} footer{padding-bottom:24px}
 /* calendar first screen */
 ${P} #calView #phHero{display:block;order:-3;margin:4px 0 6px}
-${P} :is(#phHero,#phRHero) h1{font:400 2.05rem/1.05 "Caprasimo",Georgia,serif;margin:6px 0 14px;color:var(--ink);letter-spacing:-.005em}
-${P} :is(#phHero,#phRHero) h1 em{font-style:normal;color:var(--brick)}
+${P} :is(#phHero,#phRHero,#phDHero) h1{font:400 2.05rem/1.05 "Caprasimo",Georgia,serif;margin:6px 0 14px;color:var(--ink);letter-spacing:-.005em}
+${P} :is(#phHero,#phRHero,#phDHero) h1 em{font-style:normal;color:var(--brick)}
 ${P} .phseg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--chip,#efe7d6);margin:0 0 14px}
 ${P} .phseg button{flex:1 1 0;min-width:0;min-height:44px;padding:0 4px;white-space:nowrap;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:none;border:0;border-radius:999px;cursor:pointer}
-${P} :is(#phHero,#phRHero) .phseg button{font-size:14px}
+${P} :is(#phHero,#phRHero,#phDHero) .phseg button{font-size:14px}
 ${P} .phseg button[aria-pressed="true"]{background:var(--ink);color:var(--cream,#fff)}
 ${P} .phpicks{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;scroll-padding-inline:20px;scrollbar-width:none;overscroll-behavior-x:contain}
 ${P} .phpicks::-webkit-scrollbar{display:none}
@@ -177,6 +177,12 @@ html.phv-rest body.look-map:not(.drops) .hero{padding:0}
 html.phv-rest body.look-map:not(.drops) .hero .hpanel{background:none;border:0;box-shadow:none;border-radius:0}
 ${P} #phRHero .herofilt{display:flex;flex-wrap:nowrap;gap:8px;margin:12px 0 0;padding:0}
 ${P} #phRHero .herofilt>*{flex:1 1 0;min-width:0}
+/* area picker wide, Surprise me compact (the user, Dec 8) */
+${P} #phRHero .herofilt>:first-child{flex:1 1 auto}
+${P} #phRHero .herofilt>[data-surprise]{flex:0 0 auto;padding-inline:14px}
+/* Menu drops first screen: same headline + switch + swipe cards (the user, Dec 8) */
+html.phv-rest body.look-map.drops #phDHero{display:block;margin:8px 0 14px}
+html.phv-rest body.look-map.drops header.hero{display:none!important}
 ${P} #phRHero .phsur{display:flex;gap:8px;margin:10px 0 0}
 ${P} #phRHero .phsur button{flex:1 1 0;min-height:44px;font:inherit;font-size:15px;font-weight:600;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 ${P} #phRHero .phsur button.go{background:var(--ink);color:var(--cream,#fff);border-color:var(--ink)}
@@ -364,6 +370,56 @@ ${P} footer button{min-height:44px!important}
   new MutationObserver(hfPlace).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(hfPlace).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   MQ.addEventListener?.("change", hfPlace);
+
+  /* ---------- Menu drops first screen: headline + switch + swipe cards like the Calendar's (the user, Dec 8) ---------- */
+  const dHero = document.createElement("section"); dHero.id = "phDHero"; dHero.setAttribute("aria-label", "Menu drop picks");
+  rHero.after(dHero);
+  const DLAB = { fresh: "Just dropped", ending: "Ending soon", soon: "Coming soon" };
+  const DHEAD = { fresh: ["What's new on the", "menu?"], ending: ["Last chance to", "try it?"], soon: ["What's coming", "next?"] };
+  const DKIND = { new: "New", limited: "Limited time", collab: "Collab", returning: "Back again", "holiday meal": "Holiday meal", "holiday drink": "Holiday drink", "holiday dessert": "Holiday dessert", merch: "Merch", soda: "New soda" };
+  let dMode = null; try { dMode = localStorage.getItem("dmvDpMode"); } catch (x) { }
+  function dSets() {
+    const today = iso(TODAY), wk = iso(addD(TODAY, -7)), two = iso(addD(TODAY, 14));
+    const md = k => { const [, m, dd] = k.split("-"); return MS[m - 1] + " " + (+dd); };   /* P is the selector string here */
+    const L = DROPS.map((d, i) => ({ ...d, id: "dr" + i })).filter(d => d.dmv !== false && d.img && (!d.end || d.end >= today));
+    const pick = a => a.slice(0, 6);
+    return {
+      fresh: pick(L.filter(d => d.start && d.start <= today && d.start >= wk).sort((a, b) => b.start.localeCompare(a.start))).map(d => ({ d, kick: "New " + md(d.start) })),
+      ending: pick(L.filter(d => (!d.start || d.start < wk) && d.end && d.end <= two).sort((a, b) => a.end.localeCompare(b.end))).map(d => ({ d, kick: "Ends " + md(d.end) })),
+      soon: pick(L.filter(d => d.start && d.start > today).sort((a, b) => a.start.localeCompare(b.start))).map(d => ({ d, kick: "Arrives " + md(d.start) }))
+    };
+  }
+  function phDPicks() {
+    if (typeof DROPS === "undefined") return;
+    const S = dSets(), modes = ["fresh", "ending", "soon"].filter(m => S[m].length);
+    if (!modes.length) { dHero.innerHTML = ""; return; }
+    const mode = modes.includes(dMode) ? dMode : modes[0], L = S[mode], h = DHEAD[mode];
+    const cards = L.map(({ d, kick }, i) => {
+      const th = thumb({ img: d.img, c: "food", id: "phd" + d.id + i, fit: "contain", hiRes: true, eager: i === 0 });
+      return `<article class="phpick" data-id="${E(d.id)}"><a href="#drops" data-drop="${E(d.id)}" aria-label="${E(d.item)}, ${E(d.chain)}, ${E(kick)}">${th}<span class="phk">${E(kick)}</span><span class="phb"><span class="pht">${E(d.item)}</span><span class="phm">${E(d.chain)} · ${E(DKIND[d.kind] || "New")}${d.price ? ` · <b>${E(d.price)}</b>` : ""}</span></span></a></article>`;
+    }).join("");
+    dHero.innerHTML = `<h1>${E(h[0])} <em>${E(h[1])}</em></h1>`
+      + (modes.length > 1 ? `<div class="phseg" role="group" aria-label="Show menu drops">${modes.map(m => `<button type="button" data-phdm="${m}" aria-pressed="${m === mode}">${DLAB[m]}</button>`).join("")}</div>` : "")
+      + `<div class="phpicks">${cards}</div>` + (L.length > 1 ? `<div class="phdots" aria-hidden="true">${L.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>` : "");
+    const row = dHero.querySelector(".phpicks");
+    if (row) row.addEventListener("scroll", () => { const w = row.firstElementChild.offsetWidth + 12, i = Math.round(row.scrollLeft / w); dHero.querySelectorAll(".phdots i").forEach((d, j) => d.classList.toggle("on", j === i)); }, { passive: true });
+  }
+  dHero.addEventListener("click", e => {
+    const m = e.target.closest("[data-phdm]");
+    if (m) { dMode = m.dataset.phdm; try { localStorage.setItem("dmvDpMode", dMode); } catch (x) { } phDPicks(); return; }
+    const a = e.target.closest("[data-drop]"); if (!a) return;
+    e.preventDefault();
+    /* open that drop's card from the list below (same sheet as tapping it there) */
+    const id = a.dataset.drop, find = () => document.querySelector(`#drpList .tile[data-id="${id}"] .topen`);
+    let t = find();
+    if (!t) { drpLim = { "Ending soon": 999, "Just dropped": 999, "Out now": 999, "Coming soon": 999 }; renderDrops(); t = find(); }
+    if (!t) { drpType = "all"; drpQ = ""; const q = $("#drpQ"); if (q) q.value = ""; renderDrops(); t = find(); }
+    if (t) t.click();
+  });
+  if (typeof renderDrops === "function") {
+    const o = renderDrops; window.renderDrops = renderDrops = function () { const r = o.apply(this, arguments); try { phDPicks(); } catch (x) { } return r; };
+  }
+  phDPicks();
 
   /* ---------- day strip: hide while scrolling down, back on the way up ---------- */
   let lastY = scrollY;

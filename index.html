@@ -1037,6 +1037,7 @@ body.look-map ::selection{background:#ffb648;color:#0e1a30}
 /* footer (map look): the area links on one line that scrolls sideways when it does not fit; the look switch sits on the "All updates · Pause animations" line (setLook moves it) */
 body.look-map footer{max-width:none}
 body.look-map footer>:not(nav):not(.frow){max-width:62em}
+body.look-map footer .frow{flex-wrap:nowrap;white-space:nowrap}
 body.look-map .fnav[aria-label="Plain lists"]{display:block;align-self:stretch;min-width:0;white-space:nowrap;overflow-x:auto;scrollbar-width:none;font-size:12.8px}
 body.look-map .fnav[aria-label="Plain lists"]::-webkit-scrollbar{display:none}
 body.look-map .fnav[aria-label="Plain lists"] b{display:block}
@@ -3717,11 +3718,11 @@ function showCopy(body){window.__copyFrom=document.activeElement;let d=document.
 setTimeout(()=>{booted=true;},0);setTimeout(()=>document.documentElement.removeAttribute("data-boot"),0);
 persist();render();openFromHash();loadWx();
 // Two looks: "map" (default; map.js is loaded only then) and "classic". Saved in localStorage.dmvLook; ?look=map or ?look=classic also sets it.
-function setLook(l,save){window.DMV_LOOK=l;if(save)try{localStorage.setItem("dmvLook",l);}catch(x){}document.body.classList.toggle("look-map",l==="map");const b=document.getElementById("lookBtn");if(b)b.textContent=l==="map"?"Switch back to the classic look":"Try the new map look";
+function setLook(l,save){window.DMV_LOOK=l;if(save)try{localStorage.setItem("dmvLook",l);}catch(x){}document.body.classList.toggle("look-map",l==="map");const b=document.getElementById("lookBtn");if(b){b.textContent=l==="map"?"Classic look":"Try the new map look";if(l==="map")b.setAttribute("aria-label","Switch back to the classic look");else b.removeAttribute("aria-label");}
   // map look only: always the light theme (the classic dark rules are keyed off data-theme), and the look switch joins the "All updates · Pause animations" line
   {const de=document.documentElement;if(l==="map")de.setAttribute("data-theme","light");else if(de.getAttribute("data-theme")==="light")de.removeAttribute("data-theme");
    const fr=document.querySelector("footer .frow");let sp=document.getElementById("lookSep");if(b&&fr){if(l==="map"){if(!sp){sp=document.createElement("span");sp.id="lookSep";sp.className="fsep";sp.setAttribute("aria-hidden","true");sp.textContent="·";}fr.append(sp,b);}else{if(sp)sp.remove();if(b.parentNode===fr)fr.after(b);}}}
-  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=9";document.head.appendChild(s);}if(!document.getElementById("phoneJs")){const q=document.createElement("script");q.id="phoneJs";q.src="phone.js?v=9";document.head.appendChild(q);}}else if(save)render();
+  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=9";document.head.appendChild(s);}if(!document.getElementById("phoneJs")){const q=document.createElement("script");q.id="phoneJs";q.src="phone.js?v=10";document.head.appendChild(q);}}else if(save)render();
   // map look only: the headline font (Caprasimo), the browser's bar colour, and the top bar's search state
   let tc=document.getElementById("lookTheme");if(l==="map"){if(!tc){tc=document.createElement("meta");tc.id="lookTheme";tc.name="theme-color";tc.content="#fff8e6";document.head.prepend(tc);}
     if(!document.getElementById("capFont")){const k=document.createElement("link");k.id="capFont";k.rel="stylesheet";k.href="https://fonts.googleapis.com/css2?family=Caprasimo&display=swap";
