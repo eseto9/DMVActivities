@@ -189,6 +189,30 @@ body.cap #mapHero.ph .m-head h2{font-size:1.18rem}
 #mapStripSub .linkbtn{min-height:0;padding:4px 0;font-size:.8rem}
 #mapStripSub .ms-nav{display:none}
 body:not(.look-map) #mapStripSub{display:none}
+/* left rail: on wide screens the margin beside the day list holds the day at a glance; it stays put while the list scrolls */
+#mapRail{display:none}
+@media (min-width:1820px){
+body.look-map #calView{position:relative}
+body.look-map #mapRail{display:block;position:absolute;right:calc(100% + 40px);top:var(--rtop0,900px);bottom:0;width:min(320px,calc((100vw - 1200px)/2 - 28px));font-family:var(--sans);color:var(--ink)}}
+.mr-in{position:sticky;top:var(--rtop,150px);display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - var(--rtop,150px) - 16px);overflow-y:auto;scrollbar-width:thin;padding:2px 4px 8px 2px}
+#mapRail h2{margin:0;font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
+body.cap #mapRail h2{font-family:"Caprasimo",var(--display);font-weight:400;letter-spacing:0;font-size:1.85rem;line-height:1.1}
+#mapRail h2 em{font-style:normal;color:var(--mbrick,#a33c26)}
+.mr-day{display:grid;grid-template-columns:30px 1fr;gap:0 10px;align-items:center;margin:0;font-size:.9rem;line-height:1.3;color:var(--muted)}
+.mr-day .wxsvg{width:30px;height:30px;grid-row:1/3}.mr-day b{color:var(--ink);font-weight:700}
+.mr-cnt{margin:0;font-size:.95rem;font-weight:600;color:var(--ink)}.mr-cnt b{color:var(--mbrick,#a33c26);font-weight:800}
+#mapRail .mr-map{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-weight:600;font-size:.86rem;cursor:pointer}
+#mapRail .mr-map:hover{background:var(--ink);color:var(--surface)}
+#mapRail .mr-map svg{width:15px;height:15px}
+.mr-sec{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 8px 8px}
+#mapRail h3{margin:0 6px 4px;font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#mapRail .mr-row{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:none;border:0;border-radius:10px;padding:6px;color:inherit;font:inherit;cursor:pointer}
+#mapRail .mr-row:hover{background:var(--chip)}
+#mapRail .mr-row:focus-visible,#mapRail .mr-map:focus-visible{outline:2px solid var(--blossom);outline-offset:2px}
+.mr-row .thumb{flex:none;width:52px;height:52px;border-radius:9px;margin:0}
+.mr-row span{min-width:0;display:flex;flex-direction:column;gap:2px}
+.mr-row b{font-weight:700;font-size:.88rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mr-row small{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:640px){.ms-in{padding:6px 12px}.ms-in .ms-nav{display:none}#mapStripSub .ms-nav{display:flex}#mapStripSub .ms-nav button{height:36px}}
 `;
 {const st=document.createElement("style");st.id="mapCss";st.textContent=css;document.head.appendChild(st);}
@@ -698,6 +722,31 @@ function onStripClick(ev){const d=ev.target.closest(".ms-day");
   const a=ev.target.closest("[data-act]");if(a){const b=document.querySelector(`#stripActs [data-stripact="${a.dataset.act}"]`);if(b)b.click();else if(a.dataset.act==="all"){selKey=null;render();}}}
 stripEl.addEventListener("click",onStripClick);
 
+// ---------------------------------------------------------------- left rail (wide screens): the day at a glance beside the list
+let rail=null;
+const MAP_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+function railRow(e){const it=e.it,town=e.k?T[e.k].nm:String(townOf(it)).split(",")[0];return `<button type="button" class="mr-row" data-e="${esc(it.id)}">${thumb(it)}<span><b>${esc(it.t)}</b><small>${esc(e.time)} · ${esc(shortPrice(priceOf(it)))} · ${esc(town)}</small></span></button>`;}
+function railRender(){const cv=$("calView");if(!cv||!ready)return;
+  if(!rail){rail=document.createElement("aside");rail.id="mapRail";rail.setAttribute("aria-label","The day at a glance");cv.appendChild(rail);
+   rail.addEventListener("click",ev=>{const r=ev.target.closest("[data-e]");if(r){openInList(r.dataset.e,day);return;}
+    if(ev.target.closest(".mr-map"))host.scrollIntoView({behavior:mOK()?"smooth":"auto",block:"start"});});}
+  if(!matchMedia("(min-width:1820px)").matches)return;
+  const tk=iso(TODAY),today=day===tk,d=P(day),w=WX[day],n=new Date(),nowH=n.getHours()+n.getMinutes()/60;
+  const picks=PICKS.slice(0,3),pk=new Set(picks),started=today?EV.filter(e=>e.w&&isOn(e,nowH)).length:0;
+  let more=[],moreT="";
+  if(today){more=EV.filter(e=>e.w&&!pk.has(e)&&e.w.s>=nowH-.01&&e.w.s<=nowH+4).sort((a,b)=>a.w.s-b.w.s).slice(0,3);moreT="Starting soon";}
+  else{more=EV.filter(e=>e.w&&!pk.has(e)&&e.w.s>=17).sort((a,b)=>b.sc-a.sc).slice(0,3);moreT="This evening";}
+  const dn=d.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
+  setH(rail,`<div class="mr-in"><h2>Got plans <em>${today?"tonight":esc(d.toLocaleDateString("en-US",{weekday:"long"}))}?</em></h2>
+   <p class="mr-day">${w?wxSvg(w.c,day):"<span></span>"}<b>${today?"Today, ":""}${esc(dn)}</b><span>${w?`${w.hi}° / ${w.lo}°${w.pp>=30?` · ${w.pp}% rain`:""}`:"&nbsp;"}</span></p>
+   <p class="mr-cnt">${today?`<b>${started}</b> on right now · `:""}${EV.length} event${EV.length===1?"":"s"} ${today?"today":"that day"}</p>
+   <button type="button" class="mr-map">${MAP_ICO}Back to the map</button>
+   ${picks.length?`<section class="mr-sec"><h3>Top picks</h3>${picks.map(railRow).join("")}</section>`:""}
+   ${more.length?`<section class="mr-sec"><h3>${moreT}</h3>${more.map(railRow).join("")}</section>`:""}</div>`);
+  const sub=$("mapStripSub")||stripEl,cr=cv.getBoundingClientRect(),sr=sub.getBoundingClientRect();
+  rail.style.setProperty("--rtop0",Math.round(sr.bottom-cr.top+24)+"px");rail.style.setProperty("--rtop",Math.round((parseFloat(getComputedStyle(document.body).getPropertyValue("--tbh"))||67)+stripEl.offsetHeight+20)+"px");}
+setInterval(()=>{if(rail&&!document.hidden&&document.body.classList.contains("look-map"))railRender();},60000); // "on right now" keeps up with the time
+
 // ---------------------------------------------------------------- render (called by the page after each of its own renders)
 function refocus(fn){const a=document.activeElement,inMap=a&&host.contains(a)&&a!==range&&!bar.contains(a),key=inMap?(a.classList.contains("save")?["save",a.dataset.id]:a.dataset.e?["e",a.dataset.e,!!a.closest(".m-panel")]:a.classList.contains("m-tl")?["t",a.closest(".m-town").dataset.t]:a.classList.contains("m-x")?["x"]:null):null;fn();
   if(!key)return;let el=null;if(key[0]==="save")el=panel.querySelector(`.save[data-id="${CSS.escape(key[1])}"]`);else if(key[0]==="e")el=(key[2]?panel:host).querySelector(`[data-e="${CSS.escape(key[1])}"]`);else if(key[0]==="t")el=T[key[1]]&&T[key[1]].tl;else el=panel.querySelector(".m-x");
@@ -719,7 +768,7 @@ function paint(){if(!document.body.classList.contains("look-map"))return;
    refocus(()=>{if(sel&&!T[sel].ev.length){sel=null;host.classList.remove("sel");panel.hidden=true;}buildTowns();fitLabels();popReset();EV.forEach(e=>{e.on=isOn(e,hour);});popSync();renderPanel();});
    probeW=T.ba.lb?T.ba.lb.offsetWidth:0;lastTxt="";}
   else if(sel)renderPanel(); // saved hearts in the open panel
-  marks();scene();
+  marks();scene();railRender();
   if(!hookDone){hookDone=true;const mh=parseFloat(QS.get("maphour")),mt=QS.get("maptown"); // checking hooks: ?maphour=18 sets the clock, ?maptown=Rockville opens a town
    if(mh>=8&&mh<=24){hour=mh;firstPop=true;scene();}if(mt){const k=Object.keys(T).find(q=>T[q].nm.toLowerCase()===mt.toLowerCase());if(k){firstPop=true;openTown(k,false);}}
    setTimeout(loadRain,300);}
