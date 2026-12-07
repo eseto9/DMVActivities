@@ -237,6 +237,37 @@ CLASSIC = """(() => { const t = [...document.querySelectorAll('.list>.tile')].fi
   const c = getComputedStyle(t); return parseFloat(c.borderTopWidth) > 0 && c.borderTopColor !== 'rgba(0, 0, 0, 0)' ? '' : 'classic card lost its outline'; })()"""
 
 
+# Restaurants and Menu drops: the headline first, the New restaurants / Menu drops switch right under it (the user, Dec 7)
+RSEG = """(() => { const s = document.getElementById('phRseg'); if (!s || !s.offsetHeight) return 'switch not shown';
+  const p = s.previousElementSibling; if (!p || p.tagName !== 'H1' || !p.offsetHeight) return 'switch is not right under the headline';
+  const h = p.getBoundingClientRect(), r = s.getBoundingClientRect(); if (r.top < h.bottom - 1 || r.top - h.bottom > 24) return 'gap of ' + Math.round(r.top - h.bottom) + 'px under the headline';
+  return [...s.querySelectorAll('button')].some(b => b.offsetHeight < 44) ? 'switch buttons under 44px' : ''; })()"""
+
+# Places: one row (area picker + Filters chip); Free only and the kinds live in the sheet with Clear all / Show places; the chip shows the count
+PLACES = """(async () => { const w = ms => new Promise(z => setTimeout(z, ms)), bad = [], vis = e => e && e.offsetWidth > 0 && e.offsetHeight > 0;
+  const a = document.querySelector('#areas select'), f = document.getElementById('phAnyF');
+  if (!vis(a) || !vis(f)) return 'area picker or Filters chip missing';
+  const ra = a.getBoundingClientRect(), rf = f.getBoundingClientRect();
+  if (Math.abs(ra.top - rf.top) > 4) bad.push('area picker and Filters chip not on one row');
+  if (ra.height < 44 || rf.height < 44) bad.push('row controls under 44px');
+  if (vis(document.getElementById('anyFree')) || [...document.querySelectorAll('#anyChips button[data-c]')].some(vis)) bad.push('Free only / kinds still on the page');
+  f.click(); await w(500);
+  const fs = document.getElementById('phFilt'); if (!fs.classList.contains('on')) return bad.concat('Filters chip does not open the sheet').join('; ');
+  if (!vis(fs.querySelector('#anyFree')) || fs.querySelectorAll('#anyChips button[data-c]').length < 3) bad.push('sheet lacks Free only or the kinds');
+  if (vis(fs.querySelector('[data-s=area]')) || vis(fs.querySelector('[data-s=sort]'))) bad.push('sheet shows the event-only sections');
+  if (!/places/i.test(fs.querySelector('.go').textContent)) bad.push('button says ' + fs.querySelector('.go').textContent);
+  const n0 = document.querySelectorAll('#anyList .tile').length;
+  fs.querySelector('#anyFree').click(); await w(250);
+  if (!/1/.test(f.textContent) || !f.classList.contains('on')) bad.push('chip does not show the active filter: ' + f.textContent);
+  if (document.querySelectorAll('#anyList .tile').length >= n0) bad.push('Free only did not filter');
+  fs.querySelector('.clr').click(); await w(250);
+  if (f.textContent.trim() !== 'Filters' || f.classList.contains('on')) bad.push('Clear all left ' + f.textContent);
+  fs.querySelector('.go').click(); await w(500);
+  if (fs.classList.contains('on')) bad.push('Show places did not close the sheet');
+  if (document.getElementById('anyChips').parentNode.id !== 'anyView' || !document.getElementById('anyFree').closest('#anyChips')) bad.push('chips not put back');
+  return bad.join('; '); })()"""
+
+
 def phone_checks(b, base, shots):
     for w, h in PHONES:
         tag = "%dx%d" % (w, h)
@@ -308,6 +339,9 @@ def phone_checks(b, base, shots):
             time.sleep(1)
             d = pg.evaluate(ONE_HERO)
             check("%s %s: only the compact headline" % (tag, view), not d, d)
+            if view == "places":
+                d = pg.evaluate(PLACES)
+                check(tag + " places: one row (area + Filters), the rest in the sheet", not d, d)
             if view != "saved":
                 d = pg.evaluate(BADGE)
                 check("%s %s: one filled badge per card" % (tag, view), not d, d)
@@ -325,6 +359,8 @@ def phone_checks(b, base, shots):
             check("%s %s: no sideways scroll" % (tag, view), not ov, ov)
             n = pg.evaluate("document.querySelectorAll('%s .phpick').length" % hero)
             check("%s %s: slideshow has cards" % (tag, view), n > 0, "%d cards" % n)
+            d = pg.evaluate(RSEG)
+            check("%s %s: headline first, the switch right under it" % (tag, view), not d, d)
             d = pg.evaluate(CLAMP)
             check("%s %s: swipe card titles are at most three lines, same height" % (tag, view), not d, d)
             d = pg.evaluate(BADGE)

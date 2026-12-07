@@ -16,7 +16,7 @@
   /* ---------- styles ---------- */
   const P = "body.look-map";
   const css = `
-#phTabs,#phHero,#phRHero,#phDHero,#phRseg,#phFilt,#phScrim{display:none}
+#phTabs,#phHero,#phRHero,#phDHero,#phRseg,#phFilt,#phScrim,#phArow{display:none}
 @media (max-width:640px){
 ${P}{--phtab:64px;padding-bottom:calc(var(--phtab) + env(safe-area-inset-bottom,0px))}
 /* top bar: logo + search only, and it scrolls away (the day strip is the one pinned bar) */
@@ -172,6 +172,18 @@ ${P} #hmenu .hmt{font-size:15px;font-weight:700;padding:0 4px 4px}
 ${P} #hmenu button{min-height:50px;font-size:16px!important;width:100%;text-align:left;padding:0 14px!important}
 /* Restaurants: New restaurants / Menu drops switch at the top of the tab */
 html.phv-rest body.look-map #phRseg{display:flex;margin:14px 0 6px}
+/* the switch sits right under the tab's headline (segPlace moves it there), like every other tab (the user, Dec 7) */
+${P} :is(#phRHero,#phDHero)>h1+#phRseg{margin:0 0 10px}
+/* Places: one row, the area picker + a Filters chip; Free only and the kinds of place live in the Filters sheet (the user, Dec 7) */
+html.phv-any ${P} #phArow{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+html.phv-any ${P} #phArow>.areas{flex:1 1 auto;min-width:0;margin:0!important}
+html.phv-any ${P} #phArow>.areas select{width:100%}
+html.phv-any ${P} #phArow>#phAnyF{flex:0 0 auto;white-space:nowrap}
+${P} #phAnyF.on{background:var(--ink);color:var(--cream,#fff);border-color:var(--ink)}
+html.phv-any ${P} #anyView>#anyChips{display:none!important}
+${P} #phFilt[data-mode=any] :is([data-s=area],[data-s=sort]){display:none}
+${P} #phFilt #anyChips{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:0!important;padding:0!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important}
+${P} #phFilt #anyFree{display:inline-flex!important;min-height:44px}
 /* Restaurants first screen: the same headline + switch + swipe cards as the Calendar (the user, Dec 8) */
 html.phv-rest body.look-map:not(.drops) #phRHero{display:block;margin:8px 0 10px}
 html.phv-rest body.look-map:not(.drops) .hero :is(.hsplit,#tonight,.skyline){display:none!important}
@@ -295,6 +307,7 @@ html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;col
     document.documentElement.classList.toggle("phv-mov", t === "mov");
     document.documentElement.classList.toggle("phv-sav", t === "saved");
     const rs = $("#phRseg"); if (rs) { const d = document.body.classList.contains("drops"); rs.children[0].setAttribute("aria-pressed", String(!d)); rs.children[1].setAttribute("aria-pressed", String(d)); }
+    try { segPlace(); anyPlace(); } catch (x) { }
   }
   nav.addEventListener("click", e => {
     const b = e.target.closest("button[data-ph]"); if (!b) return; const k = b.dataset.ph;
@@ -398,6 +411,14 @@ html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;col
     else if (HF.parentNode !== hfHome[0]) { if (hfHome[1] && hfHome[1].parentNode === hfHome[0]) hfHome[0].insertBefore(HF, hfHome[1]); else hfHome[0].appendChild(HF); }
   }
   const RLAB = { new: "Just opened", closing: "Closing soon", soon: "Opening soon" };
+  /* New restaurants / Menu drops switch: right under the visible headline; parked before the hero while a headline is rebuilt */
+  function segOut() { const rs = $("#phRseg"), hd = $("header.hero"); if (rs && rs.closest("#phRHero,#phDHero") && hd) hd.before(rs); }
+  function segPlace() {
+    const rs = $("#phRseg"); if (!rs) return;
+    const host = document.body.classList.contains("drops") ? $("#phDHero") : rHero, h = host && host.querySelector(":scope>h1");
+    if (h) { if (h.nextElementSibling !== rs) h.after(rs); }
+    else if (rs.closest("#phRHero,#phDHero")) segOut();
+  }
   function phRPicks(view, list, mode) {
     const sur = view === "rest-sur";
     let L, modes = [];
@@ -419,10 +440,11 @@ html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;col
       : `<div class="phseg" role="group" aria-label="Show restaurants">${modes.map(m => `<button type="button" data-phrpm="${m}" aria-pressed="${m === mode}">${RLAB[m]}</button>`).join("")}</div>`;
     const none = `<p class="phnone">Nothing ${mode === "soon" ? "opening soon" : mode === "closing" ? "closing soon" : "new"} in this area right now. Try All areas.</p>`;
     HF && HF.parentNode === rHero && HF.remove();
+    segOut();
     rHero.innerHTML = hd + (sur ? "" : seg) + (L.length ? `<div class="phpicks">${cards}</div>${L.length > 1 ? `<div class="phdots" aria-hidden="true">${L.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>` : ""}` : none) + (sur ? seg : "");
     const row = rHero.querySelector(".phpicks");
     if (row) row.addEventListener("scroll", () => { const w = row.firstElementChild.offsetWidth + 12, i = Math.round(row.scrollLeft / w); rHero.querySelectorAll(".phdots i").forEach((d, j) => d.classList.toggle("on", j === i)); }, { passive: true });
-    hfPlace();
+    hfPlace(); segPlace();
   }
   rHero.addEventListener("click", e => {
     const m = e.target.closest("[data-phrpm]");
@@ -462,7 +484,8 @@ html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;col
   function phDPicks() {
     if (typeof DROPS === "undefined") return;
     const S = dSets(), modes = ["fresh", "ending", "soon"].filter(m => S[m].length);
-    if (!modes.length) { dHero.innerHTML = ""; return; }
+    segOut();
+    if (!modes.length) { dHero.innerHTML = ""; segPlace(); return; }
     const mode = modes.includes(dMode) ? dMode : modes[0], L = S[mode], h = DHEAD[mode];
     const cards = L.map(({ d, kick }, i) => {
       const th = thumb({ img: d.img, c: "food", id: "phd" + d.id + i, fit: "contain", hiRes: true, eager: i === 0 });
@@ -471,6 +494,7 @@ html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;col
     dHero.innerHTML = `<h1>${E(h[0])} <em>${E(h[1])}</em></h1>`
       + (modes.length > 1 ? `<div class="phseg" role="group" aria-label="Show menu drops">${modes.map(m => `<button type="button" data-phdm="${m}" aria-pressed="${m === mode}">${DLAB[m]}</button>`).join("")}</div>` : "")
       + `<div class="phpicks">${cards}</div>` + (L.length > 1 ? `<div class="phdots" aria-hidden="true">${L.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>` : "");
+    segPlace();
     const row = dHero.querySelector(".phpicks");
     if (row) row.addEventListener("scroll", () => { const w = row.firstElementChild.offsetWidth + 12, i = Math.round(row.scrollLeft / w); dHero.querySelectorAll(".phdots i").forEach((d, j) => d.classList.toggle("on", j === i)); }, { passive: true });
   }
@@ -607,6 +631,26 @@ html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;col
     if (pushedS && e.target.closest("#shared [data-shclose]")) { e.preventDefault(); e.stopPropagation(); history.back(); return; }
   }, true);
 
+  /* ---------- Places: one row (area picker + Filters chip) ---------- */
+  const aRow = document.createElement("div"); aRow.id = "phArow";
+  const AF = document.createElement("button"); AF.type = "button"; AF.id = "phAnyF"; AF.className = "filtbtn"; AF.setAttribute("aria-expanded", "false"); AF.setAttribute("aria-haspopup", "dialog"); AF.textContent = "Filters";
+  aRow.appendChild(AF);
+  $("#anyChips")?.before(aRow);
+  function anyCount() { try { return (anyFree ? 1 : 0) + (acat !== "all" ? 1 : 0); } catch (x) { return 0; } }
+  function anyChip() { const n = anyCount(); AF.textContent = n ? `Filters · ${n}` : "Filters"; AF.classList.toggle("on", !!n); }
+  function anyPlace() {
+    /* the area picker sits in the row on the phone's Places tab, back at the front of the chips everywhere else */
+    const a = $("#areas"), ch = $("#anyChips"); if (!a || !ch) return;
+    const here = ph() && typeof curView !== "undefined" && curView === "anyView" && !document.documentElement.classList.contains("phv-sav");
+    if (here) { if (a.parentNode === ch) aRow.prepend(a); }
+    else if (a.parentNode === aRow) ch.prepend(a);
+    anyChip();
+  }
+  if (typeof placeAreas === "function") { const o = placeAreas; window.placeAreas = placeAreas = function () { const r = o.apply(this, arguments); try { anyPlace(); } catch (x) { } return r; }; }
+  if (typeof renderAny === "function") { const o = renderAny; window.renderAny = renderAny = function () { const r = o.apply(this, arguments); try { anyChip(); } catch (x) { } return r; }; }
+  /* Free only works on its own while it sits in the sheet, outside the chips that normally handle it */
+  $("#anyFree")?.addEventListener("click", e => { if (e.currentTarget.closest("#anyChips")) return; try { anyFree = !anyFree; e.currentTarget.setAttribute("aria-pressed", String(anyFree)); renderAny(); } catch (x) { } });
+
   /* ---------- Filters sheet ---------- */
   const scrim = document.createElement("div"); scrim.id = "phScrim"; document.body.appendChild(scrim);
   const fs = document.createElement("div"); fs.id = "phFilt"; fs.setAttribute("role", "dialog"); fs.setAttribute("aria-modal", "true"); fs.setAttribute("aria-label", "Filters"); fs.tabIndex = -1;
@@ -614,14 +658,19 @@ html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;col
 <div class="phfb"><div class="phfs" data-s="area"><h3>Area</h3></div><div class="phfs" data-s="free"><h3>Price</h3></div><div class="phfs" data-s="cat"><h3>Type of event</h3></div><div class="phfs" data-s="sort"><h3>Sort</h3><select id="phSort" aria-label="Sort events"><option value="best">Top picks first</option><option value="time">By start time</option><option value="free">Free first</option></select></div></div>
 <div class="phff"><button type="button" class="clr">Clear all</button><button type="button" class="go">Show events</button></div>`;
   document.body.appendChild(fs);
-  let fOpen = false, fPushed = 0, home = [];
-  function openFilt() {
-    if (fOpen) return; fOpen = true; home = [];
+  let fOpen = false, fPushed = 0, home = [], fMode = "cal";
+  const fBtn = () => fMode === "any" ? AF : $("#filtBtn");
+  function openFilt(mode) {
+    if (fOpen) return; fOpen = true; home = []; fMode = mode === "any" ? "any" : "cal";
     const mv = (el, sec) => { if (!el) return; home.push([el, el.parentNode, el.nextSibling]); fs.querySelector(`[data-s="${sec}"]`).appendChild(el); };
-    mv($("#areas"), "area"); mv($("#freeTgl"), "free"); mv($("#chips"), "cat");
+    fs.dataset.mode = fMode;
+    fs.querySelector('[data-s="cat"]>h3').textContent = fMode === "any" ? "Type of place" : "Type of event";
+    fs.querySelector(".go").textContent = fMode === "any" ? "Show places" : "Show events";
+    if (fMode === "any") { mv($("#anyFree"), "free"); mv($("#anyChips"), "cat"); }
+    else { mv($("#areas"), "area"); mv($("#freeTgl"), "free"); mv($("#chips"), "cat"); }
     $("#phSort").value = typeof sortMode !== "undefined" ? sortMode : "best";
     scrim.classList.add("on"); fs.classList.add("on"); document.documentElement.classList.add("phlock");
-    $("#filtBtn")?.setAttribute("aria-expanded", "true");
+    fBtn()?.setAttribute("aria-expanded", "true");
     fPushed = 1; try { history.pushState(history.state, "", location.href); } catch (x) { }
     setTimeout(() => fs.focus(), 30);
   }
@@ -630,15 +679,17 @@ html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;col
     home.reverse().forEach(([el, par, nx]) => { if (nx && nx.parentNode === par) par.insertBefore(el, nx); else par.appendChild(el); }); home = [];
     scrim.classList.remove("on"); fs.classList.remove("on");
     if (!document.querySelector(".dpanel.lpanel") && !sharedSheet()) document.documentElement.classList.remove("phlock");
-    $("#filtBtn")?.setAttribute("aria-expanded", "false");
+    fBtn()?.setAttribute("aria-expanded", "false");
     if (fPushed && !viaPop) { fPushed = 0; skip++; history.back(); } else fPushed = 0;
-    $("#filtBtn")?.focus({ preventScroll: true });
+    fBtn()?.focus({ preventScroll: true });
   }
   document.addEventListener("click", e => { if (ph() && e.target.closest("#filtBtn")) { e.preventDefault(); e.stopImmediatePropagation(); openFilt(); } }, true);
+  AF.addEventListener("click", () => { if (ph()) openFilt("any"); });
   scrim.addEventListener("click", () => closeFilt(false));
   fs.querySelector(".phfx").addEventListener("click", () => closeFilt(false));
   fs.querySelector(".go").addEventListener("click", () => closeFilt(false));
   fs.querySelector(".clr").addEventListener("click", () => {
+    if (fMode === "any") { try { acat = "all"; anyFree = false; $("#anyFree")?.setAttribute("aria-pressed", "false"); $$("#anyChips button[data-c]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.c === "all"))); renderAny(); } catch (x) { } return; }
     try { cat = "all"; freeOnly = false; document.getElementById("freeTgl")?.setAttribute("aria-pressed", "false"); document.querySelectorAll("#chips .catrow button").forEach(x => x.setAttribute("aria-pressed", x.dataset.c === "all")); if (area !== "all") { area = "all"; renderAreas(); } sortMode = "best"; $("#phSort").value = "best"; render(); } catch (x) { }
   });
   $("#phSort").addEventListener("change", e => { try { sortMode = e.target.value; render(); } catch (x) { } });
@@ -679,7 +730,7 @@ html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;col
   if (typeof render === "function") { const o = render; window.render = render = function () { const hm = document.getElementById("calFilt"); if (FB && hm && FB.parentNode !== hm) hm.appendChild(FB); const r = o.apply(this, arguments); try { filtBtn(); syncTabs(); } catch (x) { } return r; }; }
 
   /* leaving phone width with something open: put things back */
-  MQ.addEventListener && MQ.addEventListener("change", () => { if (!MQ.matches) { closeFilt(true); document.documentElement.classList.remove("phlock"); $("#shared")?.classList.remove("phsheet"); } else { sheetSync(); sharedSync(); } });
+  MQ.addEventListener && MQ.addEventListener("change", () => { if (!MQ.matches) { closeFilt(true); document.documentElement.classList.remove("phlock"); $("#shared")?.classList.remove("phsheet"); } else { sheetSync(); sharedSync(); } try { anyPlace(); } catch (x) { } });
 
   window.DMVPhone = { sync: () => { syncTabs(); sheetSync(); sharedSync(); zeroChips(); filtBtn(); } };
   try { if (typeof renderTonight === "function") renderTonight(); } catch (x) { }
