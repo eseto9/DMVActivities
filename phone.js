@@ -41,7 +41,8 @@ ${P} #calView #phHero{display:block;order:-3;margin:4px 0 6px}
 ${P} #phHero h1{font:400 2.05rem/1.05 "Caprasimo",Georgia,serif;margin:6px 0 14px;color:var(--ink);letter-spacing:-.005em}
 ${P} #phHero h1 em{font-style:normal;color:var(--brick)}
 ${P} .phseg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--chip,#efe7d6);margin:0 0 14px}
-${P} .phseg button{flex:1 1 0;min-height:44px;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:none;border:0;border-radius:999px;cursor:pointer}
+${P} .phseg button{flex:1 1 0;min-width:0;min-height:44px;padding:0 4px;white-space:nowrap;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:none;border:0;border-radius:999px;cursor:pointer}
+${P} #phHero .phseg button{font-size:14px}
 ${P} .phseg button[aria-pressed="true"]{background:var(--ink);color:var(--cream,#fff)}
 ${P} .phpicks{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;scroll-padding-inline:20px;scrollbar-width:none;overscroll-behavior-x:contain}
 ${P} .phpicks::-webkit-scrollbar{display:none}
@@ -232,13 +233,28 @@ ${P} footer button{min-height:44px!important}
   const dayPick = (it, k) => ({ g: "d", img: it.img, fit: it.fit, ifocus: it.ifocus, wx: hsWx(k, false), kick: fmtD(k), one: hsOne(it, k), title: it.t,
     meta: `${esc(townOf(it))} · ${esc(timeStr(it, k))} · <b>${esc(shortPrice((it.est ? "Est. " : "") + priceStr(it, k)))}</b>`, href: `#e=${encodeURIComponent(it.id)}&d=${k}`,
     saveId: it.id, saveDay: k, multi: it.days.length > 1, isSaved: () => saved.has(it.id) || saved.has(it.id + "@" + k) });
+  /* This week (the user, Dec 7): the 3 best events of the next 7 days (today included), by the same tnScore,
+     one per day where possible so the week is spread out, each event once */
+  function weekPicks() {
+    if (!onFn) return [];
+    const best = new Map();
+    for (let i = 0; i < 7; i++) {
+      const k = iso(addD(TODAY, i));
+      onFn(k).forEach(it => { const sc = tnScore(it, k), b = best.get(it.id); if (!b || sc > b.s) best.set(it.id, { it, k, s: sc }); });
+    }
+    const all = [...best.values()].sort((a, b) => b.s - a.s), out = [], days = new Set();
+    for (const x of all) { if (out.length < 3 && !days.has(x.k)) { out.push(x); days.add(x.k); } }
+    for (const x of all) { if (out.length < 3 && !out.includes(x)) out.push(x); }
+    return out.sort((a, b) => a.k < b.k ? -1 : a.k > b.k ? 1 : b.s - a.s).map(x => dayPick(x.it, x.k));
+  }
   function phPicks(list, mode) {
     if (list) lastList = list;
     const today = iso(TODAY), k = (typeof selKey !== "undefined" && selKey) || today;
     if (k !== lastSel) { if (lastSel !== undefined || k !== today) pickMode = "d"; lastSel = k; }
-    else if (mode && pickMode !== "d" && pickMode !== "w") pickMode = "d";
+    else if (mode && pickMode !== "d" && pickMode !== "w" && pickMode !== "k") pickMode = "d";
     let L, word, dayLab = "Tonight";
-    if (pickMode === "w") { L = lastList.filter(x => x.g === "w"); word = "this weekend?"; if (k !== today) dayLab = fmtD(k); }
+    if (pickMode === "k") { L = weekPicks(); word = "this week?"; if (k !== today) dayLab = fmtD(k); }
+    else if (pickMode === "w") { L = lastList.filter(x => x.g === "w"); word = "this weekend?"; if (k !== today) dayLab = fmtD(k); }
     else if (k === today || !onFn) { L = lastList.filter(x => x.g === "t"); word = L[0] && L[0].kick === "Tomorrow" ? "tomorrow?" : "tonight?"; }
     else {
       L = onFn(k).map(it => ({ it, s: tnScore(it, k) })).sort((a, b) => b.s - a.s).slice(0, 3).map(x => dayPick(x.it, k));
@@ -253,15 +269,15 @@ ${P} footer button{min-height:44px!important}
         + `<button class="save" type="button" data-id="${E(x.saveId)}" data-day="${E(x.saveDay)}"${x.multi ? ' data-multi="1"' : ""} aria-pressed="${s}" aria-label="${s ? "Remove from saved:" : "Save"} ${E(x.title)}">${s ? HEART_F : HEART_O}</button></article>`;
     }).join("");
     hero.innerHTML = `<h1>Got plans ${word.startsWith("on ") ? "on " : ""}<em>${E(word.replace(/^on /, ""))}</em></h1>`
-      + `<div class="phseg" role="group" aria-label="Show top picks for"><button type="button" data-tn="tonight" aria-pressed="${pickMode !== "w"}">${E(dayLab)}</button><button type="button" data-tn="weekend" aria-pressed="${pickMode === "w"}">This weekend</button></div>`
+      + `<div class="phseg" role="group" aria-label="Show top picks for"><button type="button" data-tn="tonight" aria-pressed="${pickMode !== "w" && pickMode !== "k"}">${E(dayLab)}</button><button type="button" data-tn="week" aria-pressed="${pickMode === "k"}">This week</button><button type="button" data-tn="weekend" aria-pressed="${pickMode === "w"}">This weekend</button></div>`
       + (L.length ? `<div class="phpicks" aria-label="${E(L[0].head || "Top picks")}">${cards}</div>${L.length > 1 ? `<div class="phdots" aria-hidden="true">${L.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>` : ""}`
-        : `<p class="phnone">Nothing confirmed for ${pickMode === "w" ? "this weekend" : dayLab === "Tonight" ? "tonight" : dayLab} yet. Pick another day below.</p>`);
+        : `<p class="phnone">Nothing confirmed for ${pickMode === "w" ? "this weekend" : pickMode === "k" ? "this week" : dayLab === "Tonight" ? "tonight" : dayLab} yet. Pick another day below.</p>`);
     const row = hero.querySelector(".phpicks");
     if (row) row.addEventListener("scroll", () => { const w = row.firstElementChild.offsetWidth + 12, i = Math.round(row.scrollLeft / w); hero.querySelectorAll(".phdots i").forEach((d, j) => d.classList.toggle("on", j === i)); }, { passive: true });
   }
   hero.addEventListener("click", e => {
     const sb = e.target.closest("[data-tn]");
-    if (sb) { pickMode = sb.dataset.tn === "weekend" ? "w" : "d"; phPicks(); return; }
+    if (sb) { pickMode = sb.dataset.tn === "weekend" ? "w" : sb.dataset.tn === "week" ? "k" : "d"; phPicks(); return; }
     const a = e.target.closest(".phpick a"); if (!a) return;
     e.preventDefault();
     try { history.replaceState(null, "", a.getAttribute("href")); } catch (x) { }

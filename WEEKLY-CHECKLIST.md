@@ -99,7 +99,7 @@ The site is now the complete DMV guide, so the goal is coverage: every event tha
 
 ### What every new event needs
 - A confirmed **date, clock time and price** (or "Free") from the official or ticketing page. Big events without a published price can go in with a gold "Est." price.
-- A **real photo**: never Eventbrite's flyer image. The venue's or organizer's own photo comes first, then a Wikimedia Commons photo of the venue, park or neighborhood. Last resort, never a blank tile: the venue's or organizer's own official image (a rendering or a branded social image, like Founders Row's), with `fit:"contain"` so its lettering shows whole. Still never Eventbrite's image (the user, Dec 1, 2026).
+- A **real photo**: never Eventbrite's flyer image. The venue's or organizer's own photo comes first, then a Wikimedia Commons photo of that exact venue or event (never just the neighborhood). Last resort, never a blank tile: the venue's or organizer's own official image (a rendering or a branded social image, like Founders Row's), with `fit:"contain"` so its lettering shows whole. Still never Eventbrite's image (the user, Dec 1, 2026).
 - A **crowd estimate**, which sets the sort order.
 - A town the page recognizes, so the area filter works.
 - An **outdoors** flag if it's mainly outside, so rainy days can warn about it and move indoor events up.
@@ -124,6 +124,8 @@ Every new event, place and restaurant gets map coordinates from its street addre
 - Up to 10 broken images get fixed each week.
 - No image is used for two different events unless they are at the same venue (critique, Dec 1, 2026: a sponsor poster was reused on the wrong parade). Posters, flyers, sponsor art and text-heavy images get replaced.
 - A wide banner photo with a blank side gets `ifocus:"right"` (or "left") so the card shows the photo part.
+- **Every photo shows the real thing** (the user, Dec 7, 2026, after the Dupont Circle holiday market showed a generic fountain photo): the event itself or its exact venue, the place itself, the restaurant or its food, the menu item. Never the neighborhood, a nearby landmark, a skyline, stock art or another event. No real photo found = the venue's official image (letterboxed) or no photo, never a stand-in.
+- **Photo check before every push:** `photo_check.py sheets` makes labelled contact sheets of every new or changed photo; each one is looked at, wrong ones are marked `bad` and replaced, then `okrest` records the rest. `photo_check.py status` has to show nothing bad or unreviewed.
 
 ## 6. Check, publish and report
 - Keep the calendar covering about 4 months ahead and drop past months.
