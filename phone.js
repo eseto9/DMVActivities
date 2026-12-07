@@ -603,6 +603,11 @@ ${P} footer button{min-height:44px!important}
   /* ---------- menu drops: hide chips with nothing in them ---------- */
   function zeroChips() { $$("#drpChips button").forEach(b => { const n = b.querySelector(".cn"); b.classList.toggle("ph0", !!n && n.textContent.trim() === "0" && b.getAttribute("aria-pressed") !== "true"); }); }
   if (typeof renderDrops === "function") { const o = renderDrops; window.renderDrops = renderDrops = function () { const r = o.apply(this, arguments); zeroChips(); return r; }; }
+  /* the date strip always keeps today on a phone when the picked day is in the coming week: opening a
+     This week card (or Coming up) for Saturday used to start the strip on Saturday with no way back (the user, Dec 8) */
+  if (typeof render === "function") { const o = render; window.render = render = function () {
+    try { if (ph() && selKey && typeof clampStart === "function") { const t0 = clampStart(TODAY); if (+start > +t0 && selKey >= iso(TODAY) && selKey <= iso(addD(TODAY, 6))) start = t0; } } catch (x) { }
+    return o.apply(this, arguments); }; }
   if (typeof render === "function") { const o = render; window.render = render = function () { const hm = document.getElementById("calFilt"); if (FB && hm && FB.parentNode !== hm) hm.appendChild(FB); const r = o.apply(this, arguments); try { filtBtn(); syncTabs(); } catch (x) { } return r; }; }
 
   /* leaving phone width with something open: put things back */
