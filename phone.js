@@ -219,6 +219,26 @@ ${P} .phpick .thumb img.tbg{filter:blur(22px) saturate(1.1) brightness(.88)}
 /* 3. one job per colour: navy = switched on or selected, brick = the brand word and the tab you are on, green = Free and Top pick only */
 ${P}{--blossom:var(--ink);--river:var(--ink)}
 ${P} .pickb{background:var(--free)}
+/* ---- theme pass 2 (Dec 7, 2026): two control shapes, calmer row text, heart off the photo, one headline on every tab, swipe titles capped ---- */
+/* 1. two control shapes. Every segmented switch looks like .phseg (pill track in --phtrack, navy selected pill);
+      every single button (toggles, Filters, area picker, Surprise me, chips, Show more) is one chip: full pill, --surface, 1px --line, 44px */
+${P} .phseg button{font-size:14px}
+${P} #status .vtog{display:flex;flex:1 1 auto;min-width:0;gap:4px;padding:4px;margin:0;border-radius:999px;background:var(--phtrack)}
+${P} #status .vtog button{flex:1 1 0;min-width:0;min-height:44px;padding:0 4px;white-space:nowrap;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:none;border:0;border-radius:999px;box-shadow:none}
+${P} #status .vtog button[aria-pressed="true"]{background:var(--ink);color:var(--cream,#fff)}
+${P} #status .stbar #filtBtn{flex:0 0 auto}
+${P} :is(.freet,.filtbtn,.tnsurp,.rquick button,.chips button,.catrow button,button.more,.phsur button){min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;line-height:1.2;box-shadow:none}
+${P} .freet{padding-left:8px}
+${P} #status .freet{margin-left:0}
+${P} .freet[aria-pressed="true"]{background:var(--surface);border-color:var(--line);color:var(--ink)}
+${P} :is(.chips,.catrow,.rquick) button[aria-pressed="true"],${P} .phsur button.go{background:var(--ink);border-color:var(--ink);color:var(--cream,#fff)}
+${P} .areas select{min-height:44px;height:44px;box-sizing:border-box;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600}
+${P} .areas:not(.on) select{background-color:var(--surface);color:var(--ink)}
+${P} #phFilt .areas select,${P} #phFilt select#phSort{min-height:44px;height:44px;border-radius:999px}
+${P} .ms-nav button{border-radius:999px;border-color:var(--line)}
+/* day bubbles keep their two lines; same outline as the chips, corners like the cards */
+${P} .ms-day{border-radius:14px}
+${P} .ms-day:not([aria-pressed=true]):not(.mapday){border-color:var(--line)}
 }`;
   const st = document.createElement("style"); st.id = "phoneCss"; st.textContent = css; document.head.appendChild(st);
 

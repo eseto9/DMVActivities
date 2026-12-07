@@ -80,6 +80,22 @@ LABELS = """(() => { const H = document.getElementById('mapHero'); if (!H) retur
   return o; })()"""
 
 
+# Two control shapes (the user, Dec 7): every segmented switch looks like .phseg, every single button is one chip
+SHAPES = """(() => { const cs = e => getComputedStyle(e), bad = [];
+  const ref = document.querySelector('#phHero .phseg'); if (!ref) return 'no .phseg';
+  const rb = ref.querySelector('button'), R = cs(ref), RB = cs(rb);
+  document.querySelectorAll('#status .vtog').forEach(v => { if (!v.offsetHeight) return; const V = cs(v), b = v.querySelector('button'), B = cs(b);
+    if (V.backgroundColor !== R.backgroundColor || V.borderRadius !== R.borderRadius || V.paddingTop !== R.paddingTop) bad.push('switch track ' + V.backgroundColor + ' ' + V.borderRadius);
+    if (b.offsetHeight !== rb.offsetHeight || B.fontSize !== RB.fontSize || B.borderRadius !== RB.borderRadius) bad.push('switch button ' + b.offsetHeight + 'px ' + B.fontSize + ' ' + B.borderRadius); });
+  const chips = [...document.querySelectorAll('#overTgl, #filtBtn, #chips .catrow button')].filter(e => e.offsetHeight);
+  const pill = e => parseFloat(cs(e).borderTopLeftRadius) >= e.offsetHeight / 2 - 0.5;
+  chips.forEach(e => { const C = cs(e); if (e.offsetHeight < 44 || !pill(e) || C.borderTopWidth !== '1px') bad.push((e.id || e.textContent.trim().slice(0, 12)) + ': ' + e.offsetHeight + 'px ' + C.borderTopLeftRadius + ' ' + C.borderTopWidth); });
+  const unp = chips.filter(e => e.getAttribute('aria-pressed') !== 'true' || e.classList.contains('freet'));
+  if (new Set(unp.map(e => cs(e).borderTopColor + cs(e).backgroundColor)).size > 1) bad.push('chips differ: ' + [...new Set(unp.map(e => e.id + ' ' + cs(e).borderTopColor + ' ' + cs(e).backgroundColor))].join(' / '));
+  const d = document.querySelector('.ms-day:not([aria-pressed=true])'); if (d && cs(d).borderRadius !== '14px') bad.push('day bubble radius ' + cs(d).borderRadius);
+  return bad.join('; '); })()"""
+
+
 def phone_checks(b, base, shots):
     for w, h in PHONES:
         tag = "%dx%d" % (w, h)
@@ -87,6 +103,8 @@ def phone_checks(b, base, shots):
         check(tag + " calendar: no sideways scroll", not pg.evaluate(OVERFLOW), pg.evaluate(OVERFLOW))
         d = pg.evaluate(FIRST_SCREEN)
         check(tag + " calendar: day bubbles fit on the first screen", not d, d)
+        d = pg.evaluate(SHAPES)
+        check(tag + " calendar: switches match, buttons are one chip shape", not d, d)
         if shots:
             pg.screenshot(path=os.path.join(OUT, "cal_%s.png" % tag))
 
