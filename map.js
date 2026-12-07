@@ -23,6 +23,7 @@ body.look-map #mapHero{background:var(--land)}body.look-map #mapHero.sel{backgro
 #mapHero :focus-visible{outline:3px solid var(--mink);outline-offset:2px}
 #mhWorld,#mhOver{position:absolute;left:0;top:0;height:100%}#mhOver{width:100%}
 #mhWorld.ease{transition:transform .35s var(--ease-out)}
+#mapHero.pan #mhWorld{transform-origin:0 0}
 #mhBase{position:absolute;left:0;top:0;overflow:visible}
 #mhBase text{font:800 15px var(--sans);fill:var(--ltx);letter-spacing:.3em}
 #mhBase .sm{font-size:10.5px;letter-spacing:.08em}
@@ -261,7 +262,7 @@ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 TXT[1][1]=38.725;TXT[1][2]=-77.37; // "VIRGINIA" sits clear of the Metro legend
 const world=document.createElement("div");world.id="mhWorld";
 host.setAttribute("role","region");host.setAttribute("aria-label","Map of the day’s events, town by town");
-host.innerHTML=`<p class="m-hint" id="mhHint" hidden>Drag the map sideways</p>
+host.innerHTML=`<p class="m-hint" id="mhHint" hidden>Pinch to zoom · drag to move</p>
 <aside class="m-panel" id="mhPanel" hidden></aside>
 <div class="m-bar" id="mhBar">
  <div class="m-head"><h2 id="mhH">Got plans tonight?</h2><output id="mhClk" for="mhRange"></output></div>
@@ -566,12 +567,15 @@ function measure(){const de=document.documentElement,tb=document.querySelector("
   for(const k in T){const t=T[k];t.x=X(t.ln);t.y=Y(t.la);}
   core();CX=T.dt.x-20*KD;draw();rainSetup();MEM.clear();toneKey="";rainKey=""; // a phone opens on downtown
   $("mhHint").hidden=!panMode||hintGone;
-  panY=0;if(sel&&!panel.hidden)showTown(sel,false);else setPan(panMode?VW/2-CX:0,false);
+  panY=0;Z=1;host.style.touchAction="";if(sel&&!panel.hidden)showTown(sel,false);else setPan(panMode?VW/2-CX:0,false);
   return true;}
 let hintGone=false;
-let panY=0;
-function setPan(v,ease,free){pan=free?v:clamp(v,Math.min(0,VW-WW),0);world.classList.toggle("ease",!!ease&&mOK());world.style.transform=pan||panY?`translate(${pan.toFixed(1)}px,${panY.toFixed(1)}px)`:"";}
-function showTown(k,ease){const t=T[k],ph=host.classList.contains("ph");panY=0;
+let panY=0,Z=1; // Z: how far a phone has pinched the map (1 = as laid out; down to the whole width on screen, up to 2.5x)
+const zMin=()=>Math.min(1,VW/WW);
+function setPan(v,ease,free){const w=WW*Z;pan=free?v:w<=VW?(VW-w)/2:clamp(v,VW-w,0);
+  if(panMode&&Z!==1){const h=Y1;panY=Z<1?(h-h*Z)/2:clamp(panY,h-h*Z,0);}
+  world.classList.toggle("ease",!!ease&&mOK());world.style.transform=pan||panY||Z!==1?`translate(${pan.toFixed(1)}px,${panY.toFixed(1)}px)${Z!==1?` scale(${Z.toFixed(4)})`:""}`:"";}
+function showTown(k,ease){const t=T[k],ph=host.classList.contains("ph");panY=0;if(Z!==1){Z=1;host.style.touchAction="";}
   if(ph){const vis=panel.offsetTop;if(t.y>vis-34)panY=vis-44-t.y;setPan(VW/2-t.x,ease);}
   else{const r=t.oi>=0?OB[t.oi]:null,right=Math.max(t.x+50,r?r[2]:0)+16,edge=panel.offsetLeft,base=panMode?clamp(VW/2-t.x,VW-WW,0):0;setPan(right+base>edge?edge-right:base,ease,true);}}
 
@@ -824,10 +828,22 @@ host.addEventListener("click",ev=>{if(moved){moved=0;return;}const x=ev.target;i
 // the slider: at most one scene pass a frame, however many input events arrive
 range.addEventListener("input",()=>{setPlay(false);if(ALL)setAll(false);hour=clamp(+range.value||8,8,24);if(!sraf)sraf=requestAnimationFrame(()=>{sraf=0;scene();});});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&sel&&document.body.classList.contains("look-map")&&!document.querySelector("dialog[open]")){closeTown(true);}});
-host.addEventListener("pointerdown",ev=>{moved=0;if(panMode&&!ev.target.closest(".m-bar,.m-panel"))dx0=[ev.clientX,pan];});
-addEventListener("pointermove",ev=>{if(!dx0)return;const d=ev.clientX-dx0[0];if(Math.abs(d)>8){moved=1;if(!hintGone){hintGone=true;$("mhHint").hidden=true;}}if(moved)setPan(dx0[1]+d,false);});
-["pointerup","pointercancel"].forEach(n=>addEventListener(n,()=>{dx0=null;if(moved)setTimeout(()=>{moved=0;},60);}));
-host.addEventListener("focusin",ev=>{host.scrollLeft=0;host.scrollTop=0;const t=ev.target.closest&&ev.target.closest(".m-town");if(t&&panMode){const q=T[t.dataset.t];if(q&&(q.x+pan<40||q.x+pan>VW-40))setPan(VW/2-q.x,true);}});
+// a phone drags the map with one finger (up and down too once it is zoomed in) and pinches it with two; the world point under the fingers stays under them
+const PT=new Map();let pinch=null;
+const hideHint=()=>{if(!hintGone){hintGone=true;$("mhHint").hidden=true;}};
+host.addEventListener("pointerdown",ev=>{moved=0;if(!panMode||ev.target.closest(".m-bar,.m-panel"))return;PT.set(ev.pointerId,[ev.clientX,ev.clientY]);
+  if(PT.size===2&&!sel){const [a,b]=[...PT.values()],o=host.getBoundingClientRect(),mx=(a[0]+b[0])/2-o.left,my=(a[1]+b[1])/2-o.top;
+   pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:Z,wx:(mx-pan)/Z,wy:(my-panY)/Z,o};dx0=null;}
+  else if(PT.size===1)dx0=[ev.clientX,pan,ev.clientY,panY];});
+addEventListener("pointermove",ev=>{if(PT.has(ev.pointerId))PT.set(ev.pointerId,[ev.clientX,ev.clientY]);
+  if(pinch&&PT.size>=2){const [a,b]=[...PT.values()],mx=(a[0]+b[0])/2-pinch.o.left,my=(a[1]+b[1])/2-pinch.o.top;
+   Z=clamp(pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d,zMin(),2.5);if(Math.abs(Z-1)<.03)Z=1;panY=my-pinch.wy*Z;moved=1;hideHint();setPan(mx-pinch.wx*Z,false);return;}
+  if(!dx0)return;const d=ev.clientX-dx0[0],dy=Z>1?ev.clientY-dx0[2]:0;if(Math.abs(d)>8||Math.abs(dy)>8){moved=1;hideHint();}if(moved){if(Z>1)panY=dx0[3]+dy;setPan(dx0[1]+d,false);}});
+["pointerup","pointercancel"].forEach(n=>addEventListener(n,ev=>{PT.delete(ev.pointerId);if(pinch&&PT.size<2){pinch=null;host.style.touchAction=Z>1?"none":"";} // zoomed in, one finger moves the map instead of the page
+  dx0=null;if(moved)setTimeout(()=>{moved=0;},60);}));
+host.addEventListener("touchmove",ev=>{if(panMode&&ev.touches.length>1)ev.preventDefault();},{passive:false}); // two fingers zoom the map, not the page
+["gesturestart","gesturechange"].forEach(n=>host.addEventListener(n,ev=>{if(panMode)ev.preventDefault();}));
+host.addEventListener("focusin",ev=>{host.scrollLeft=0;host.scrollTop=0;const t=ev.target.closest&&ev.target.closest(".m-town");if(t&&panMode){const q=T[t.dataset.t];if(q&&(q.x*Z+pan<40||q.x*Z+pan>VW-40))setPan(VW/2-q.x*Z,true);}});
 host.addEventListener("scroll",()=>{host.scrollLeft=0;host.scrollTop=0;});
 let rz=0;const onSize=()=>{if(!document.body.classList.contains("look-map"))return;clearTimeout(rz);
   if(pending&&host.offsetWidth&&host.offsetHeight){paint();return;} // back from another tab: draw at once
