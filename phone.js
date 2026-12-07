@@ -94,13 +94,18 @@ ${P} .phgrab{position:sticky;top:0;z-index:4;height:0}
 ${P} .phgrab i{position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(255,255,255,.85);box-shadow:0 0 4px rgba(0,0,0,.3)}
 ${P} .dpanel.lpanel .pclose,${P} #shared.phsheet .tnclose{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px))!important;right:12px!important;left:auto!important;z-index:6;width:44px!important;height:44px!important;border-radius:50%;background:var(--cream,#fff)!important;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 ${P} .dpanel.lpanel,${P} #shared.phsheet{display:flex!important;flex-direction:column}
+${P} .dpanel.lpanel>*,${P} #shared.phsheet>*,${P} #shared.phsheet .tnpanel>*{flex-shrink:0!important}
+${P} .dpanel.lpanel .tile,${P} #shared.phsheet .tile{overflow:visible!important;max-height:none!important}
+/* a photo that would be cropped is shown whole at its own shape, not boxed in bars */
+${P} .dpanel.lpanel .tile .thumb.lb,${P} #shared.phsheet .tile .thumb.lb{height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;background:var(--chip,#efe7d6)}
+${P} .dpanel.lpanel .tile .thumb.lb img.tfg,${P} #shared.phsheet .tile .thumb.lb img.tfg{position:static!important;display:block;width:100%!important;height:auto!important;max-height:70vh;object-fit:contain!important;transform:none!important}
+${P} .dpanel.lpanel .tile .thumb.lb>:not(img.tfg),${P} #shared.phsheet .tile .thumb.lb>:not(img.tfg){display:none!important}
 ${P} .dpanel.lpanel>.tile,${P} #shared.phsheet .tnpanel .tile{display:block!important;width:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important;background:none!important;max-width:none!important}
 ${P} .dpanel.lpanel .tile .topen,${P} #shared.phsheet .tile .topen{display:block!important;padding:0!important}
 ${P} .dpanel.lpanel .tile .thumb,${P} #shared.phsheet .tile .thumb{width:100%!important;height:62vw!important;max-height:340px;border-radius:0!important;margin:0!important;flex:none!important}
 ${P} .dpanel.lpanel .tile .tbody,${P} #shared.phsheet .tile .tbody{display:block;padding:16px 20px 0 20px}
-${P} .dpanel.lpanel .tile .t4,${P} #shared.phsheet .tile .t4{font-size:23px;line-height:1.2;padding-right:56px}
-${P} .dpanel.lpanel .tile>.save,${P} #shared.phsheet .tile>.save{position:absolute!important;right:16px!important;left:auto!important;top:calc(62vw - 26px)!important;z-index:3;width:52px;height:52px;border-radius:50%;background:var(--cream,#fff);box-shadow:0 2px 10px rgba(0,0,0,.22)}
-@media (min-width:549px){${P} .dpanel.lpanel .tile>.save,${P} #shared.phsheet .tile>.save{top:314px!important}}
+${P} .dpanel.lpanel .tile .t4,${P} #shared.phsheet .tile .t4{font-size:23px;line-height:1.2;padding-right:0}
+${P} .dpanel.lpanel .tile>.save,${P} #shared.phsheet .tile>.save{position:fixed!important;right:64px!important;left:auto!important;top:calc(10px + env(safe-area-inset-top,0px))!important;z-index:6;width:44px!important;height:44px!important;margin:0!important;border-radius:50%;background:var(--cream,#fff)!important;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 ${P} .dpanel.lpanel .tdetail,${P} #shared.phsheet .tdetail{padding:6px 20px 24px!important}
 ${P} .dpanel.lpanel .tile,${P} #shared.phsheet .tnpanel{position:relative}
 ${P} .phbar{position:sticky;bottom:0;margin-top:auto!important;z-index:5;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface,#fff);border-top:1px solid var(--line);box-shadow:0 -6px 16px rgba(20,30,40,.06)}
