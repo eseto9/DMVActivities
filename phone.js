@@ -340,8 +340,25 @@ ${P} footer button{min-height:44px!important}
     p.addEventListener("touchmove", e => { if (y0 == null) return; dy = e.touches[0].clientY - y0; if (dy > 0 && !still()) p.style.transform = `translateY(${dy * .6}px)`; }, { passive: true });
     p.addEventListener("touchend", () => { if (y0 == null) return; p.style.transform = ""; if (dy > 90) history.back(); y0 = null; });
   }
+  /* Coming up: opening a card jumps the calendar to that event's day, and Coming up leaves out the selected day's
+     events, so the card vanished once its sheet closed (the user, Dec 8). Closing that sheet now puts back the day
+     you were on and the row's swipe position. */
+  let cuBack = null;
+  const bigsEl = $("#bigs");
+  if (bigsEl) bigsEl.addEventListener("click", e => {
+    if (!ph() || !e.target.closest(".bigcard")) return;
+    cuBack = { sel: selKey, start, x: bigsEl.scrollLeft, y: scrollY };
+  }, true);
+  function cuRestore() {
+    const b = cuBack; cuBack = null; if (!b) return;
+    selKey = b.sel; start = b.start; render();
+    try { setHash(); } catch (x) { }
+    const g = $("#bigs"); if (g) g.scrollLeft = b.x;
+    scrollTo(0, b.y);
+  }
   function sheetSync() {
     const p = document.querySelector(".dpanel.lpanel");
+    if (cuBack && !p) { cuRestore(); return; }
     if (ph() && p) {
       decorate(p, "list"); swipe(p); document.documentElement.classList.add("phlock");
       if (!pushed) { pushed = 1; try { history.pushState(history.state, "", location.href); } catch (x) { } }
