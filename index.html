@@ -915,6 +915,7 @@ body.hasback .wrap{padding-bottom:110px}
 body.look-map #mapHero{display:block;position:relative;width:var(--mapw,100vw);margin-left:calc(50% - var(--mapw,100vw)/2);height:calc(100vh - var(--maptop,67px));height:calc(100dvh - var(--maptop,67px));min-height:520px;background:#15305a;overflow:hidden}
 body.look-map #mapStrip{display:block}
 @media (hover:none) and (pointer:coarse){body.look-map #mapHero{height:calc(100svh - var(--maptop,67px))}}
+@media (max-width:859px){body.look-map #mapHero{display:none}} /* phones get the day strip and the list without the map (the user, Dec 7) */
 body.look-map #calView>.cal{display:none}
 :root:is([data-view="calView"],:not([data-view]):not([data-boot])) body.look-map .hero{padding:0}
 :root:is([data-view="calView"],:not([data-view]):not([data-boot])) body.look-map .hero :is(.hsplit,#tonight,.skyline){display:none}
@@ -3704,7 +3705,7 @@ function setLook(l,save){window.DMV_LOOK=l;if(save)try{localStorage.setItem("dmv
   // map look only: always the light theme (the classic dark rules are keyed off data-theme), and the look switch joins the "All updates · Pause animations" line
   {const de=document.documentElement;if(l==="map")de.setAttribute("data-theme","light");else if(de.getAttribute("data-theme")==="light")de.removeAttribute("data-theme");
    const fr=document.querySelector("footer .frow");let sp=document.getElementById("lookSep");if(b&&fr){if(l==="map"){if(!sp){sp=document.createElement("span");sp.id="lookSep";sp.className="fsep";sp.setAttribute("aria-hidden","true");sp.textContent="·";}fr.append(sp,b);}else{if(sp)sp.remove();if(b.parentNode===fr)fr.after(b);}}}
-  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=8";document.head.appendChild(s);}}else if(save)render();
+  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=9";document.head.appendChild(s);}}else if(save)render();
   // map look only: the headline font (Caprasimo), the browser's bar colour, and the top bar's search state
   let tc=document.getElementById("lookTheme");if(l==="map"){if(!tc){tc=document.createElement("meta");tc.id="lookTheme";tc.name="theme-color";tc.content="#fff8e6";document.head.prepend(tc);}
     if(!document.getElementById("capFont")){const k=document.createElement("link");k.id="capFont";k.rel="stylesheet";k.href="https://fonts.googleapis.com/css2?family=Caprasimo&display=swap";

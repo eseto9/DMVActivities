@@ -790,7 +790,7 @@ const sizeNow=()=>host.clientWidth+"x"+host.clientHeight+"x"+bar.offsetHeight;
 let probeW=0;
 function paint(){if(!document.body.classList.contains("look-map"))return;
   if(window.tbSync)tbSync();
-  if(!host.offsetWidth||!host.offsetHeight){pending=true;return;} // hidden (another tab): draw when it is back, at its real size
+  if(!host.offsetWidth||!host.offsetHeight){pending=true;if(stripEl.offsetWidth){collect();buildStrip();}return;} // a phone shows no map but still uses the day strip // hidden (another tab): draw when it is back, at its real size
   pending=false;host.classList.toggle("srch",!!qNow());
   const changed=collect();buildStrip();let sized=false;
   if(sizeNow()!==sizeKey||!ready){if(!measure())return;sizeKey=sizeNow();sized=true;}
