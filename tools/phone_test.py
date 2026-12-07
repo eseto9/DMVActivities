@@ -184,21 +184,27 @@ def photo_urls():
     return sorted(set(re.findall(r'\bimg\s*:\s*"(https?://[^"]+)"', html)))
 
 
-def photos_check():
-    import concurrent.futures, urllib.request
+def photos_check(b):
+    """Every photo URL in the data still loads, checked the way visitors load it: as an <img> in Edge.
+    (A plain script fetch gets 403/404/timeouts from hosts that serve browsers fine, so it gave false alarms.)
+    Wikimedia throttles bursts, so it gets a slow lane; a photo that fails is retried once before it counts."""
     urls = photo_urls()
-
-    def get(u):
-        try:
-            r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-2047"}), timeout=20)
-            ct = r.headers.get("Content-Type", "")
-            return u, "" if r.status in (200, 206) and ct.startswith("image") else "%s %s" % (r.status, ct)
-        except Exception as e:
-            return u, str(e)[:60]
-
-    with concurrent.futures.ThreadPoolExecutor(12) as ex:
-        bad = [(u, e) for u, e in ex.map(get, urls) if e]
-    check("photos: all %d photo URLs load" % len(urls), not bad, "%d dead:\n  " % len(bad) + "\n  ".join("%s  (%s)" % (u[:110], e) for u, e in bad[:40]))
+    pg = b.new_page()
+    pg.goto("https://eseto9.github.io/DMVActivities/manifest.webmanifest")  # an https page, like the live site
+    js = """async ([U, lanes, gap]) => {
+      const one = u => new Promise(r => { const i = new Image(); const t = setTimeout(() => r(false), 25000);
+        i.onload = () => { clearTimeout(t); r(i.naturalWidth > 0); }; i.onerror = () => { clearTimeout(t); r(false); }; i.src = u; });
+      const bad = []; let k = 0;
+      await Promise.all(Array.from({length: lanes}, async () => { while (k < U.length) { const u = U[k++];
+        if (!(await one(u))) { await new Promise(r => setTimeout(r, 4000)); if (!(await one(u))) bad.push(u); }
+        if (gap) await new Promise(r => setTimeout(r, gap)); } }));
+      return bad; }"""
+    wm = [u for u in urls if "wikimedia.org" in u]
+    other = [u for u in urls if "wikimedia.org" not in u]
+    bad = pg.evaluate(js, [other, 12, 0]) + pg.evaluate(js, [wm, 2, 800])
+    pg.close()
+    check("photos: all %d photo URLs load in a browser" % len(urls), not bad,
+          "%d dead:\n  " % len(bad) + "\n  ".join(u[:120] for u in bad[:60]))
 
 
 def main():
@@ -211,9 +217,9 @@ def main():
             b = p.chromium.launch(channel="msedge")
             phone_checks(b, base, shots)
             desktop_checks(b, base, shots)
+            if "--photos" in sys.argv:
+                photos_check(b)
             b.close()
-        if "--photos" in sys.argv:
-            photos_check()
     finally:
         srv.shutdown()
     bad = [r for r in results if not r[1]]
