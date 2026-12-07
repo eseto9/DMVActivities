@@ -71,6 +71,19 @@ ${P}.phdown #mapStrip{transform:translateY(-115%)}
 ${P}.nomotion #mapStrip{transition:none}
 @media (prefers-reduced-motion:reduce){${P} #mapStrip{transition:none}}
 ${P} #calFilt{gap:8px}
+${P} #calView>#calFilt{display:none}
+${P} #status .stbar{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;width:100%}
+${P} #status .stbar .whentog{flex:0 1 auto;min-width:0}
+${P} #status .stbar .whentog button{padding-left:11px;padding-right:11px;white-space:nowrap}
+${P} #status .stbar #filtBtn{margin-left:auto;flex:0 0 auto;white-space:nowrap}
+${P} #phDay{position:fixed;left:0;right:0;top:var(--phsh,64px);z-index:29;display:flex;align-items:baseline;gap:10px;padding:10px 18px 9px;background:var(--bg);border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:0 6px 12px -10px rgba(0,0,0,.25);
+  font:inherit;color:var(--ink);text-align:left;cursor:pointer;transform:translateY(-140%);visibility:hidden;transition:transform .25s ease,top .25s ease,visibility 0s .25s}
+${P} #phDay.on{transform:none;visibility:visible;transition:transform .25s ease,top .25s ease}
+${P}.phdown #phDay{top:0}
+${P} #phDay b{font-family:var(--phdf,inherit);font-size:21px;font-weight:var(--phdw,800);white-space:nowrap}
+${P} #phDay span{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+${P}.nomotion #phDay{transition:none}
+@media (prefers-reduced-motion:reduce){${P} #phDay{transition:none}}
 ${P} #filtBtn{order:2;min-height:44px}
 ${P} #filtBtn.on{background:var(--ink);color:var(--cream,#fff);border-color:var(--ink)}
 /* compact rows: bigger photo, heart on the photo, title at full width */
@@ -293,8 +306,9 @@ ${P} footer button{min-height:44px!important}
   addEventListener("scroll", () => {
     if (!ph()) return; const y = scrollY, d = y - lastY;
     if (Math.abs(d) < 6) return;
-    document.body.classList.toggle("phdown", d > 0 && y > 260);
-    lastY = y;
+    const hb = document.getElementById("phHero"), slot = hb ? hb.getBoundingClientRect().bottom + y : 260;
+    document.body.classList.toggle("phdown", d > 0 && y > slot);
+    lastY = y; dayBar();
   }, { passive: true });
 
   /* ---------- sheets for an open item (events, restaurants, places, menu drops) and for shared links ---------- */
@@ -422,12 +436,35 @@ ${P} footer button{min-height:44px!important}
   });
   $("#phSort").addEventListener("change", e => { try { sortMode = e.target.value; render(); } catch (x) { } });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && fOpen) { e.stopImmediatePropagation(); closeFilt(false); } }, true);
-  function filtBtn() { const b = $("#filtBtn"); if (b) b.classList.toggle("on", /·/.test(b.textContent)); }
+  /* the page rewrites #status on every render, which would drop the moved button: keep hold of it and put it back */
+  const FB = $("#filtBtn");
+  const stEl = $("#status"); if (stEl) new MutationObserver(() => filtBtn()).observe(stEl, { childList: true });
+  function filtBtn() {
+    const b = FB || $("#filtBtn"); if (!b) return; b.classList.toggle("on", /·/.test(b.textContent));
+    /* phone: Filters sits right of Evening (the user, Dec 7); elsewhere it goes back to its own row */
+    const bar = $("#status .stbar"), home = $("#calFilt");
+    if (ph() && bar) { if (b.parentNode !== bar) bar.appendChild(b); }
+    else if (home && b.parentNode !== home) home.appendChild(b);
+    dayBar();
+  }
+  /* the day line ("Monday, Dec 7 · 45 events") stays on top while the list scrolls (the user, Dec 7) */
+  const dayEl = document.createElement("button"); dayEl.type = "button"; dayEl.id = "phDay"; dayEl.setAttribute("aria-label", "Back to the day's filters");
+  document.body.appendChild(dayEl);
+  dayEl.addEventListener("click", () => { const st = $("#status"); if (st) scrollTo({ top: st.getBoundingClientRect().top + scrollY - (document.getElementById("mapStrip")?.offsetHeight || 0) - 8, behavior: "smooth" }); });
+  function dayBar() {
+    const st = $("#status"), h = st && st.querySelector("h3"), cal = $("#calView");
+    const on = !!(ph() && h && cal && !cal.hidden && cal.offsetParent !== null && !document.documentElement.classList.contains("phlock"));
+    const ms = document.getElementById("mapStrip");
+    if (ms) document.body.style.setProperty("--phsh", ms.offsetHeight + "px"); if (h && on) { const cs = getComputedStyle(h); if (dayEl.style.getPropertyValue("--phdf") !== cs.fontFamily) { dayEl.style.setProperty("--phdf", cs.fontFamily); dayEl.style.setProperty("--phdw", cs.fontWeight); } }
+    const lst = $("#list"), past = on && h.getBoundingClientRect().bottom < (ms ? ms.offsetHeight : 0) + 4 && lst && lst.getBoundingClientRect().bottom > 120;
+    if (on) { const m = (st.querySelector(".lmeta")?.textContent || "").split("·")[0].trim(), t = h.textContent.trim(); const html = `<b>${E(t)}</b><span>${E(m)}</span>`; if (dayEl.innerHTML !== html) dayEl.innerHTML = html; }
+    dayEl.classList.toggle("on", !!past);
+  }
 
   /* ---------- menu drops: hide chips with nothing in them ---------- */
   function zeroChips() { $$("#drpChips button").forEach(b => { const n = b.querySelector(".cn"); b.classList.toggle("ph0", !!n && n.textContent.trim() === "0" && b.getAttribute("aria-pressed") !== "true"); }); }
   if (typeof renderDrops === "function") { const o = renderDrops; window.renderDrops = renderDrops = function () { const r = o.apply(this, arguments); zeroChips(); return r; }; }
-  if (typeof render === "function") { const o = render; window.render = render = function () { const r = o.apply(this, arguments); try { filtBtn(); syncTabs(); } catch (x) { } return r; }; }
+  if (typeof render === "function") { const o = render; window.render = render = function () { const hm = document.getElementById("calFilt"); if (FB && hm && FB.parentNode !== hm) hm.appendChild(FB); const r = o.apply(this, arguments); try { filtBtn(); syncTabs(); } catch (x) { } return r; }; }
 
   /* leaving phone width with something open: put things back */
   MQ.addEventListener && MQ.addEventListener("change", () => { if (!MQ.matches) { closeFilt(true); document.documentElement.classList.remove("phlock"); $("#shared")?.classList.remove("phsheet"); } else { sheetSync(); sharedSync(); } });
