@@ -113,6 +113,19 @@ ROWS = """(() => { const cs = e => getComputedStyle(e), bad = [], ink = cs(docum
   return bad.slice(0, 6).join('; '); })()"""
 
 
+# The row heart sits in the card's top right corner, off the photo, 44px to tap, and no title text runs under it (the user, Dec 7)
+HEART = """(() => { const bad = [];
+  const tiles = [...document.querySelectorAll('#calView .list>.tile')].filter(t => t.offsetHeight).slice(0, 20);
+  tiles.forEach(t => { const id = t.dataset.id, sv = t.querySelector(':scope>.save'), th = t.querySelector('.thumb'), t4 = t.querySelector('.t4');
+    if (!sv) return; const s = sv.getBoundingClientRect(), h = th.getBoundingClientRect(), c = t.getBoundingClientRect();
+    if (s.width < 44 || s.height < 44) bad.push(id + ' heart ' + s.width + 'x' + s.height);
+    if (s.left < h.right && s.top < h.bottom && s.bottom > h.top) bad.push(id + ' heart covers the photo');
+    if (c.right - s.right > 6 || s.top - c.top > 6) bad.push(id + ' heart not in the top right corner');
+    const dot = { l: s.left + 8, r: s.right - 8, t: s.top + 8, b: s.bottom - 8 }, rg = document.createRange(); rg.selectNodeContents(t4);
+    [...rg.getClientRects()].forEach(r => { if (r.width && r.right > dot.l && r.left < dot.r && r.bottom > dot.t + 4 && r.top < dot.b - 4) bad.push(id + ' title runs under the heart'); }); });
+  return [...new Set(bad)].slice(0, 6).join('; '); })()"""
+
+
 def phone_checks(b, base, shots):
     for w, h in PHONES:
         tag = "%dx%d" % (w, h)
@@ -124,6 +137,8 @@ def phone_checks(b, base, shots):
         check(tag + " calendar: switches match, buttons are one chip shape", not d, d)
         d = pg.evaluate(ROWS)
         check(tag + " calendar: row text sizes (time, price, town), none under 12px", not d, d)
+        d = pg.evaluate(HEART)
+        check(tag + " calendar: row heart is off the photo and clear of the title", not d, d)
         if shots:
             pg.screenshot(path=os.path.join(OUT, "cal_%s.png" % tag))
 

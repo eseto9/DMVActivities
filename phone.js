@@ -243,6 +243,14 @@ ${P} .ms-day:not([aria-pressed=true]):not(.mapday){border-color:var(--line)}
 ${P} .list>.tile .where{font-size:14px;line-height:1.3;color:var(--muted)}
 ${P} .list>.tile .tmeta .time{font-size:14px;line-height:1.3;font-weight:600;color:var(--ink)}
 ${P} .list>.tile .tmeta :is(.price,.pshort,.pfull){font-size:13px}
+/* 3. the row heart moves off the photo to the card's top right corner (44px tap area, 30px circle); the title keeps clear of it */
+${P} .list>.tile>.save{left:auto;right:0;top:0}
+${P} .list>.tile>.save::before{inset:8px;box-shadow:none;background:var(--chip,#efe7d6)}
+${P} .list>.tile>.save svg{width:16px;height:16px}
+${P} .list>.tile .tbody{padding-right:6px!important}
+/* only the title's first line steps aside for the heart (a float one line tall); a long title may take a third line instead of being cut */
+${P} .list>.tile .t4::before{content:"";float:right;width:30px;height:1em}
+${P} .list>.tile:not(.open) .t4{-webkit-line-clamp:3;line-clamp:3}
 }`;
   const st = document.createElement("style"); st.id = "phoneCss"; st.textContent = css; document.head.appendChild(st);
 
