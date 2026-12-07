@@ -912,9 +912,9 @@ body.hasback .wrap{padding-bottom:110px}
 }
 /* ---- map look: map.js draws #mapHero and #mapStrip; without body.look-map nothing here applies ---- */
 #mapHero,#mapStrip{display:none}
-body.look-map #mapHero{display:block;position:relative;width:var(--mapw,100vw);margin-left:calc(50% - var(--mapw,100vw)/2);height:min(78vh,760px);min-height:520px;background:#15305a;overflow:hidden}
+body.look-map #mapHero{display:block;position:relative;width:var(--mapw,100vw);margin-left:calc(50% - var(--mapw,100vw)/2);height:calc(100vh - var(--maptop,67px));height:calc(100dvh - var(--maptop,67px));min-height:520px;background:#15305a;overflow:hidden}
 body.look-map #mapStrip{display:block}
-@media (max-width:760px){body.look-map #mapHero{height:70vh;min-height:440px}}
+@media (hover:none) and (pointer:coarse){body.look-map #mapHero{height:calc(100svh - var(--maptop,67px))}}
 body.look-map #calView>.cal{display:none}
 :root:is([data-view="calView"],:not([data-view]):not([data-boot])) body.look-map .hero{padding:0}
 :root:is([data-view="calView"],:not([data-view]):not([data-boot])) body.look-map .hero :is(.hsplit,#tonight,.skyline){display:none}
@@ -3570,7 +3570,7 @@ setTimeout(()=>{booted=true;},0);setTimeout(()=>document.documentElement.removeA
 persist();render();openFromHash();loadWx();
 // Two looks: "map" (default; map.js is loaded only then) and "classic". Saved in localStorage.dmvLook; ?look=map or ?look=classic also sets it.
 function setLook(l,save){window.DMV_LOOK=l;if(save)try{localStorage.setItem("dmvLook",l);}catch(x){}document.body.classList.toggle("look-map",l==="map");const b=document.getElementById("lookBtn");if(b)b.textContent=l==="map"?"Switch back to the classic look":"Try the new map look";
-  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=1";document.head.appendChild(s);}}else if(save)render();}
+  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=2";document.head.appendChild(s);}}else if(save)render();}
 document.getElementById("lookBtn")?.addEventListener("click",()=>{setLook(window.DMV_LOOK==="map"?"classic":"map",true);window.scrollTo({top:0});});setLook(window.DMV_LOOK);
 function applyHash(){const h=location.hash||"";fromPop=true;try{
   if(/^#(restaurants|places|anyday|movies|drops|updates|calendar|saved)$/.test(h)||/^#[ear]=/.test(h)||/^#(d|w|every|area|free|cat|when|sort|map)=/.test(h)){if(/^#e=/.test(h)){const pp=new URLSearchParams(h.slice(1)),eid=pp.get("e"),it=ITEMS.find(x=>x.id===eid);if(it){if(curView!=="calView"||!document.getElementById("savedView").hidden)document.getElementById("vCal").click();sharedOpen=null;renderShared();const k=pp.get("d")&&it.days.includes(pp.get("d"))?pp.get("d"):(it.days.find(d=>d>=iso(TODAY))||it.days[0]);openInList(eid,k);return;}}
