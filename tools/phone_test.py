@@ -96,6 +96,23 @@ SHAPES = """(() => { const cs = e => getComputedStyle(e), bad = [];
   return bad.join('; '); })()"""
 
 
+# List row text (the user, Dec 7): time 14px ink 600, price 13px+, town 14px muted, nothing under 12px,
+# and a row with a two-line title and a one-line time is no taller than before (144px at 375 wide)
+ROWS = """(() => { const cs = e => getComputedStyle(e), bad = [], ink = cs(document.body).getPropertyValue('--ink').trim();
+  const tiles = [...document.querySelectorAll('#calView .list>.tile')].filter(t => t.offsetHeight).slice(0, 20);
+  if (!tiles.length) return 'no rows';
+  tiles.forEach(t => { const id = t.dataset.id, q = s => t.querySelector(s);
+    const tm = q('.tmeta .time'), pr = q('.tmeta .pshort'), wh = q('.where'), t4 = q('.t4');
+    if (tm && tm.offsetHeight && (cs(tm).fontSize !== '14px' || cs(tm).fontWeight !== '600' || cs(tm).color !== cs(t4).color)) bad.push(id + ' time ' + cs(tm).fontSize + ' ' + cs(tm).fontWeight);
+    if (pr && pr.offsetHeight && parseFloat(cs(pr).fontSize) < 13) bad.push(id + ' price ' + cs(pr).fontSize);
+    if (wh && (cs(wh).fontSize !== '14px' || cs(wh).color === cs(t4).color)) bad.push(id + ' town ' + cs(wh).fontSize);
+    [...t.querySelectorAll('.tbody *')].filter(e => e.offsetHeight && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+      .forEach(e => { if (parseFloat(cs(e).fontSize) < 12) bad.push(id + ' ' + e.className + ' ' + cs(e).fontSize); });
+    const lines = Math.round(t4.offsetHeight / parseFloat(cs(t4).lineHeight)), tl = tm ? Math.round(tm.offsetHeight / parseFloat(cs(tm).lineHeight)) : 1;
+    if (innerWidth === 375 && lines === 2 && tl === 1 && t.offsetHeight > 144) bad.push(id + ' two-line row is ' + t.offsetHeight + 'px'); });
+  return bad.slice(0, 6).join('; '); })()"""
+
+
 def phone_checks(b, base, shots):
     for w, h in PHONES:
         tag = "%dx%d" % (w, h)
@@ -105,6 +122,8 @@ def phone_checks(b, base, shots):
         check(tag + " calendar: day bubbles fit on the first screen", not d, d)
         d = pg.evaluate(SHAPES)
         check(tag + " calendar: switches match, buttons are one chip shape", not d, d)
+        d = pg.evaluate(ROWS)
+        check(tag + " calendar: row text sizes (time, price, town), none under 12px", not d, d)
         if shots:
             pg.screenshot(path=os.path.join(OUT, "cal_%s.png" % tag))
 

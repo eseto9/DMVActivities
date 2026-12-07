@@ -239,6 +239,10 @@ ${P} .ms-nav button{border-radius:999px;border-color:var(--line)}
 /* day bubbles keep their two lines; same outline as the chips, corners like the cards */
 ${P} .ms-day{border-radius:14px}
 ${P} .ms-day:not([aria-pressed=true]):not(.mapday){border-color:var(--line)}
+/* 2. list rows read in order: title, then the time (ink), the price, the town (muted); the crowd line stays smallest */
+${P} .list>.tile .where{font-size:14px;line-height:1.3;color:var(--muted)}
+${P} .list>.tile .tmeta .time{font-size:14px;line-height:1.3;font-weight:600;color:var(--ink)}
+${P} .list>.tile .tmeta :is(.price,.pshort,.pfull){font-size:13px}
 }`;
   const st = document.createElement("style"); st.id = "phoneCss"; st.textContent = css; document.head.appendChild(st);
 
