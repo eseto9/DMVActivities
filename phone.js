@@ -16,7 +16,7 @@
   /* ---------- styles ---------- */
   const P = "body.look-map";
   const css = `
-#phTabs,#phHero,#phRseg,#phFilt,#phScrim{display:none}
+#phTabs,#phHero,#phRHero,#phRseg,#phFilt,#phScrim{display:none}
 @media (max-width:640px){
 ${P}{--phtab:64px;padding-bottom:calc(var(--phtab) + env(safe-area-inset-bottom,0px))}
 /* top bar: logo + search only, and it scrolls away (the day strip is the one pinned bar) */
@@ -38,11 +38,11 @@ ${P} #toTop{display:none!important}
 ${P} footer{padding-bottom:24px}
 /* calendar first screen */
 ${P} #calView #phHero{display:block;order:-3;margin:4px 0 6px}
-${P} #phHero h1{font:400 2.05rem/1.05 "Caprasimo",Georgia,serif;margin:6px 0 14px;color:var(--ink);letter-spacing:-.005em}
-${P} #phHero h1 em{font-style:normal;color:var(--brick)}
+${P} :is(#phHero,#phRHero) h1{font:400 2.05rem/1.05 "Caprasimo",Georgia,serif;margin:6px 0 14px;color:var(--ink);letter-spacing:-.005em}
+${P} :is(#phHero,#phRHero) h1 em{font-style:normal;color:var(--brick)}
 ${P} .phseg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--chip,#efe7d6);margin:0 0 14px}
 ${P} .phseg button{flex:1 1 0;min-width:0;min-height:44px;padding:0 4px;white-space:nowrap;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:none;border:0;border-radius:999px;cursor:pointer}
-${P} #phHero .phseg button{font-size:14px}
+${P} :is(#phHero,#phRHero) .phseg button{font-size:14px}
 ${P} .phseg button[aria-pressed="true"]{background:var(--ink);color:var(--cream,#fff)}
 ${P} .phpicks{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;scroll-padding-inline:20px;scrollbar-width:none;overscroll-behavior-x:contain}
 ${P} .phpicks::-webkit-scrollbar{display:none}
@@ -170,6 +170,16 @@ ${P} #hmenu .hmt{font-size:15px;font-weight:700;padding:0 4px 4px}
 ${P} #hmenu button{min-height:50px;font-size:16px!important;width:100%;text-align:left;padding:0 14px!important}
 /* Restaurants: New restaurants / Menu drops switch at the top of the tab */
 html.phv-rest body.look-map #phRseg{display:flex;margin:14px 0 6px}
+/* Restaurants first screen: the same headline + switch + swipe cards as the Calendar (the user, Dec 8) */
+html.phv-rest body.look-map:not(.drops) #phRHero{display:block;margin:8px 0 10px}
+html.phv-rest body.look-map:not(.drops) .hero :is(.hsplit,#tonight,.skyline){display:none!important}
+html.phv-rest body.look-map:not(.drops) .hero{padding:0}
+html.phv-rest body.look-map:not(.drops) .hero .hpanel{background:none;border:0;box-shadow:none;border-radius:0}
+${P} #phRHero .herofilt{display:flex;flex-wrap:nowrap;gap:8px;margin:12px 0 0;padding:0}
+${P} #phRHero .herofilt>*{flex:1 1 0;min-width:0}
+${P} #phRHero .phsur{display:flex;gap:8px;margin:10px 0 0}
+${P} #phRHero .phsur button{flex:1 1 0;min-height:44px;font:inherit;font-size:15px;font-weight:600;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+${P} #phRHero .phsur button.go{background:var(--ink);color:var(--cream,#fff);border-color:var(--ink)}
 /* restaurants slideshow caption: darker scrim so white text reads over light photos */
 ${P} #hShow .hs-cap,${P} #hShow .hs-link{text-shadow:0 1px 3px rgba(0,0,0,.6)}
 ${P} #hShow::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top,rgba(10,14,20,.86),rgba(10,14,20,.55) 45%,transparent);pointer-events:none;z-index:1}
@@ -299,6 +309,61 @@ ${P} footer button{min-height:44px!important}
   if (typeof heroShow === "function") {
     const o = heroShow; window.heroShow = heroShow = function (v, list, mode) { const r = o.apply(this, arguments); if (v === "cal") phPicks(list, mode); return r; };
   }
+
+  /* ---------- Restaurants first screen: same look as the Calendar's (the user, Dec 8) ---------- */
+  const rHero = document.createElement("section"); rHero.id = "phRHero"; rHero.setAttribute("aria-label", "Restaurant picks");
+  ($("#phRseg") || $("header.hero"))?.after(rHero);
+  const HF = $("#heroFilt"), hfHome = HF && [HF.parentNode, HF.nextSibling];
+  function hfPlace() {
+    /* the area picker + Surprise me sit under the cards on the phone's Restaurants tab, back in the old hero elsewhere */
+    if (!HF) return;
+    const here = ph() && document.documentElement.classList.contains("phv-rest") && !document.body.classList.contains("drops");
+    if (here) { if (HF.parentNode !== rHero) rHero.appendChild(HF); }
+    else if (HF.parentNode !== hfHome[0]) { if (hfHome[1] && hfHome[1].parentNode === hfHome[0]) hfHome[0].insertBefore(HF, hfHome[1]); else hfHome[0].appendChild(HF); }
+  }
+  const RLAB = { new: "Just opened", closing: "Closing soon", soon: "Opening soon" };
+  function phRPicks(view, list, mode) {
+    const sur = view === "rest-sur";
+    let L, modes = [];
+    if (sur) { const x = list[list.length - 1]; L = x && x.sur ? [x] : []; }
+    else {
+      L = list.filter(x => x.g === mode);
+      modes = ["new", "closing", "soon"].filter(m => m !== "closing" || list.some(x => x.g === "closing"));
+    }
+    const R = id => (typeof RESTAURANTS !== "undefined" ? RESTAURANTS.find(r => r.id === id) : null) || {};
+    const cards = L.map((x, i) => {
+      const sv = x.isSaved ? x.isSaved() : false, r = R(x.saveId);
+      const th = thumb({ img: x.img, c: "food", id: "phr" + x.saveId + i, ifocus: x.ifocus, fit: x.fit, hiRes: true, eager: i === 0 });
+      const kick = sur ? "Your pick" : (x.kick || RLAB[mode] || "");
+      return `<article class="phpick" data-id="${E(x.saveId)}"><a href="${E(x.href)}" aria-label="${E(x.title)}, ${E(kick)}">${th}<span class="phk">${E(kick)}</span><span class="phb"><span class="pht">${E(x.title)}</span><span class="phm">${x.meta || ""}</span>${x.one ? `<span class="pho">${E(x.one)}</span>` : sur && r.when ? `<span class="pho">${E(r.when)}</span>` : ""}</span></a>`
+        + `<button class="save" type="button" data-id="${E(x.saveId)}" data-day="" aria-pressed="${sv}" aria-label="${sv ? "Remove from saved:" : "Save"} ${E(x.title)}">${sv ? HEART_F : HEART_O}</button></article>`;
+    }).join("");
+    const hd = sur ? `<h1>Your <em>pick</em></h1>` : mode === "soon" ? `<h1>What's opening <em>soon?</em></h1>` : mode === "closing" ? `<h1>Last chance to <em>go?</em></h1>` : `<h1>Craving something <em>new?</em></h1>`;
+    const seg = sur ? `<div class="phsur"><button type="button" class="go" data-phspin="1">Spin again</button><button type="button" data-phback="1">Back to top picks</button></div>`
+      : `<div class="phseg" role="group" aria-label="Show restaurants">${modes.map(m => `<button type="button" data-phrpm="${m}" aria-pressed="${m === mode}">${RLAB[m]}</button>`).join("")}</div>`;
+    const none = `<p class="phnone">Nothing ${mode === "soon" ? "opening soon" : mode === "closing" ? "closing soon" : "new"} in this area right now. Try All areas.</p>`;
+    HF && HF.parentNode === rHero && HF.remove();
+    rHero.innerHTML = hd + (sur ? "" : seg) + (L.length ? `<div class="phpicks">${cards}</div>${L.length > 1 ? `<div class="phdots" aria-hidden="true">${L.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>` : ""}` : none) + (sur ? seg : "");
+    const row = rHero.querySelector(".phpicks");
+    if (row) row.addEventListener("scroll", () => { const w = row.firstElementChild.offsetWidth + 12, i = Math.round(row.scrollLeft / w); rHero.querySelectorAll(".phdots i").forEach((d, j) => d.classList.toggle("on", j === i)); }, { passive: true });
+    hfPlace();
+  }
+  rHero.addEventListener("click", e => {
+    const m = e.target.closest("[data-phrpm]");
+    if (m) { const t = $(`#tonight [data-rpm="${m.dataset.phrpm}"]`); if (t) t.click(); return; }   /* the page's own switch: same mode memory */
+    if (e.target.closest("[data-phspin]")) { if (typeof hsSurprise === "function") hsSurprise(); return; }
+    if (e.target.closest("[data-phback]")) { if (typeof hsSurExit === "function") hsSurExit(); return; }
+    const a = e.target.closest(".phpick a"); if (!a) return;
+    e.preventDefault();
+    try { history.pushState(null, "", a.getAttribute("href")); } catch (x) { }
+    applyHash();
+  });
+  if (typeof heroShow === "function") {
+    const o = heroShow; window.heroShow = heroShow = function (v, list, mode) { const r = o.apply(this, arguments); if (v === "rest" || v === "rest-sur") { try { phRPicks(v, list || [], mode); } catch (x) { } } return r; };
+  }
+  new MutationObserver(hfPlace).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(hfPlace).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  MQ.addEventListener?.("change", hfPlace);
 
   /* ---------- day strip: hide while scrolling down, back on the way up ---------- */
   let lastY = scrollY;
