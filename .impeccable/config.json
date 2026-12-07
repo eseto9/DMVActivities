@@ -1,3 +1,17 @@
 {
-  "hook": { "enabled": true }
+  "hook": {
+    "enabled": true
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "sans\",ui-sans-serif,system-ui,-apple-system,\"segoe ui\",sans-serif",
+        "createdAt": "2026-12-07T23:25:43.995Z",
+        "reason": "Claude: the plain list/event pages built by build-pages.js intentionally use the site's Public Sans stack with a system fallback; not a new brand font"
+      }
+    ]
+  }
 }
