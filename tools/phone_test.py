@@ -190,9 +190,13 @@ HEAD = r"""(() => { const vis = e => e && e.offsetWidth > 0 && e.offsetHeight > 
 def head_check(b, base, w, h):
     tag = "%dx%d" % (w, h)
     got = {}
-    for view in ("drops", "places", "movies", "saved"):
+    for view in ("drops", "places", "movies", "saved", "restaurants"):
         c, pg, errs = open_page(b, base, w, h, "?look=map#" + view, phone=False)
-        got[view] = pg.evaluate(HEAD)
+        if view != "saved":
+            d = pg.evaluate(BADGE)
+            check("%s %s: one filled badge per card" % (tag, view), not d, d)
+        if view != "restaurants":
+            got[view] = pg.evaluate(HEAD)
         c.close()
     bad = [v + " shows the sticker" for v, m in got.items() if m["sticker"]]
     bad += [v + " subtitle is %d lines" % m["lines"] for v, m in got.items() if m["lines"] != 1]
@@ -200,6 +204,19 @@ def head_check(b, base, w, h):
         if len(set(m[k] for m in got.values())) > 1:
             bad.append(k + " differs: " + ", ".join("%s %s" % (v, m[k]) for v, m in got.items()))
     check(tag + " one headline style on Menu drops, Places, Movies, Saved", not bad, "; ".join(bad))
+
+
+# One filled badge per card (the user, Dec 7): Top pick, else urgency, else Often sells out, else New; the rest is plain text, nothing under 12px
+BADGE = r"""(() => { const bad = [], vis = e => e.offsetWidth > 0 && e.offsetHeight > 0;
+  const filled = e => { const c = getComputedStyle(e); return c.backgroundColor !== 'rgba(0, 0, 0, 0)' || (parseFloat(c.borderTopWidth) > 0 && c.borderTopStyle !== 'none'); };
+  const tiles = [...document.querySelectorAll('.tile:not(.open)')].filter(t => vis(t) && !t.closest('#mapHero'));
+  if (!tiles.length) return 'no cards';
+  tiles.slice(0, 60).forEach(t => { const m = t.querySelector('.tmeta'); if (!m) return;
+    const f = [...m.querySelectorAll(':scope > *')].filter(e => vis(e) && filled(e));
+    if (f.length > 1) bad.push((t.dataset.id || '?') + ': ' + f.map(e => e.textContent.trim().slice(0, 14)).join(' + '));
+    [...m.querySelectorAll(':scope > *')].filter(vis).forEach(e => { if (parseFloat(getComputedStyle(e).fontSize) < 12) bad.push((t.dataset.id || '?') + ' ' + e.className + ' ' + getComputedStyle(e).fontSize); });
+    const pr = m.querySelector('.price.free'); if (pr && vis(pr) && filled(pr)) bad.push((t.dataset.id || '?') + ' Free is still a chip'); });
+  return [...new Set(bad)].slice(0, 6).join('; '); })()"""
 
 
 # the classic look keeps its outlined cards
@@ -220,6 +237,8 @@ def phone_checks(b, base, shots):
         check(tag + " calendar: row text sizes (time, price, town), none under 12px", not d, d)
         d = pg.evaluate(HEART)
         check(tag + " calendar: row heart is off the photo and clear of the title", not d, d)
+        d = pg.evaluate(BADGE)
+        check(tag + " calendar: one filled badge per card", not d, d)
         if shots:
             pg.screenshot(path=os.path.join(OUT, "cal_%s.png" % tag))
 
@@ -274,6 +293,9 @@ def phone_checks(b, base, shots):
             time.sleep(1)
             d = pg.evaluate(ONE_HERO)
             check("%s %s: only the compact headline" % (tag, view), not d, d)
+            if view != "saved":
+                d = pg.evaluate(BADGE)
+                check("%s %s: one filled badge per card" % (tag, view), not d, d)
             ov = pg.evaluate(OVERFLOW)
             check("%s %s: no sideways scroll" % (tag, view), not ov, ov)
             if shots:
@@ -290,6 +312,8 @@ def phone_checks(b, base, shots):
             check("%s %s: slideshow has cards" % (tag, view), n > 0, "%d cards" % n)
             d = pg.evaluate(CLAMP)
             check("%s %s: swipe card titles are at most three lines, same height" % (tag, view), not d, d)
+            d = pg.evaluate(BADGE)
+            check("%s %s: one filled badge per card" % (tag, view), not d, d)
             if view == "drops" and n:
                 full = pg.evaluate(LONGEST_OPEN)
                 time.sleep(1.2)
@@ -335,6 +359,8 @@ def desktop_checks(b, base, shots):
         check(tag + " map: keeps its own colours", not d, d)
         d = pg.evaluate(THEME)
         check(tag + " map look: cards, photos and colours follow the theme", not d, d)
+        d = pg.evaluate(BADGE)
+        check(tag + " calendar: one filled badge per card", not d, d)
         if shots:
             pg.query_selector("#mapHero").screenshot(path=os.path.join(OUT, "map_%s.png" % tag))
         check(tag + " map look: no script errors", not errs, " | ".join(errs[:3]))

@@ -1069,6 +1069,29 @@ body.look-map .fnav[aria-label="Plain lists"]::-webkit-scrollbar{display:none}
 body.look-map .fnav[aria-label="Plain lists"] b{display:block}
 body.look-map .fnav[aria-label="Plain lists"] a{margin-right:10px}
 body.look-map .fnav[aria-label="Plain lists"] a:last-child{margin-right:0}
+/* one filled badge per card (Dec 7, 2026), on event rows, Coming up, restaurants, Menu drops, Places and Movies; open items keep the fuller set.
+   The one that is filled, in this order: Top pick; then urgency (Last day / Today only, Closes Sunday / Closes in N days); then Often sells out; then New.
+   Like before, a row shows one item of the status set; it is now picked by that order, and a date (Thru / New Dec 2 / Until Dec 12) shows as plain text
+   when none of them applies. Price, Free, Est. prices, dates and kinds are plain text on the meta line: price ink 600, Free green 700. Nothing under 12px. */
+body.look-map .tile:not(.open) .tmeta>:is(.pickb,.savedb,.lastb,.dateb,.thrub,.rainb,.sob){display:none}
+body.look-map .tile:not(.open) .tmeta>.pickb,body.look-map .tile:not(.open):not(:has(.pickb)) .tmeta>.lastb,body.look-map .tile:not(.open):not(:has(.pickb,.lastb)) .tmeta>.sob{display:inline-block}
+body.look-map .tile:not(.open):not(:has(.pickb,.lastb,.sob)) .tmeta>:is(.savedb,.dateb,.thrub,.rainb){display:inline}
+body.look-map .tile:not(.open):not(:has(.pickb,.lastb,.sob)) .tmeta>:is(.savedb,.dateb,.thrub,.rainb)~:is(.savedb,.dateb,.thrub,.rainb){display:none}
+body.look-map .tile:not(.open) .tmeta>:is(.price,.mstat,.dateb,.thrub,.rainb,.savedb,.cuis,.bo){background:none;border:0;padding:0;border-radius:0;box-shadow:none;letter-spacing:0;text-transform:none;font-size:max(12px,.8rem);font-weight:600;color:var(--muted)}
+body.look-map .tile:not(.open) .tmeta>.price{color:var(--ink);overflow:visible}
+body.look-map .tile:not(.open) .tmeta>.price.free{color:var(--free);font-weight:700}
+body.look-map .tile:not(.open) .tmeta>.price.est{color:var(--muted)}
+body.look-map .tile:not(.open) .tmeta>.mstat.shut{color:var(--warn)}
+body.look-map .tile:not(.open) .tmeta>.mstat.newb{color:var(--ink)}
+body.look-map .tile:not(.open) .tmeta>.rainb{color:var(--rain)}
+body.look-map .tile:not(.open) .tmeta>.savedb{color:var(--heart)}
+body.look-map .tile:not(.open) .tmeta>:is(.pickb,.lastb,.sob),body.look-map .tile:not(.open):not(:has(.pickb)) .tmeta>.mstat.shut,body.look-map .tile:not(.open):not(:has(.pickb,.lastb,.mstat.shut,.sob)) .tmeta>.mstat.newb{padding:2px 8px;border:0;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:0}
+body.look-map .tile:not(.open) .tmeta>:is(.lastb,.sob),body.look-map .tile:not(.open):not(:has(.pickb)) .tmeta>.mstat.shut{background:var(--warn-soft);color:var(--warn)}
+body.look-map .tile:not(.open):not(:has(.pickb,.lastb,.mstat.shut,.sob)) .tmeta>.mstat.newb{background:var(--gold-soft);color:var(--gold-ink)}
+/* the items read as one line: a middle dot in the gap between them. The meta line is clipped 9px in from its left edge, so a dot never starts a line. */
+body.look-map .tile:not(.open) .tmeta{column-gap:9px;margin-left:-9px;padding-left:9px;clip-path:inset(-6px -6px -6px 9px)}
+body.look-map .tile:not(.open) .tmeta>*{position:relative}
+body.look-map .tile:not(.open) .tmeta>*+*::before{content:"·";position:absolute;left:-4.5px;top:50%;transform:translate(-50%,-52%);color:var(--muted);font-weight:700;line-height:1}
 /* one headline style (Dec 7, 2026): no round sticker on any tab; Menu drops, Places, Movies and Saved share the headline's size, weight,
    left edge and top spacing, one subtitle line under it, and the filter row the same distance below; the Restaurants panel's headline matches */
 body.look-map .heroart{display:none!important}
@@ -3462,7 +3485,7 @@ function anyCard(it){return tile({share:"a="+it.id,sms:1,sdate:it.hrs?`Open toda
 const restTitle=r=>{const m=r.name.match(/^(.*?)\s*\(([^)]+)\)\s*$/);if(!m)return r.name;const hay=((r.w||"")+" "+townOf(r)+" "+(r.loc||"")).toLowerCase();return hay.includes(m[2].toLowerCase())?m[1]:r.name;};
 function closeIn(r){if(r.status!=="closing"||!r.date)return "";const n=Math.round((P(r.date)-TODAY)/864e5);if(n<0)return "";if(n===0)return "closes today";if(n===1)return "closes tomorrow";if(n<7)return "closes "+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][P(r.date).getDay()];return "closes in "+n+" days";}
 function restCard(r){r=restNorm(r);
-  const town=townOf(r),badge=`<span class="mstat${r.status==="new"?"":r.status==="closing"||r.status==="closed"?" shut":" soon"}">${r.status==="closing"?"Closing":r.status==="closed"?"Closed":r.status==="new"?"New":"Opening"}</span><span class="cuis">${esc(r.cuisine||"Restaurant")}</span>`;
+  const town=townOf(r),badge=`<span class="mstat${r.status==="new"?" newb":r.status==="closing"||r.status==="closed"?" shut":" soon"}">${r.status==="closing"?"Closing":r.status==="closed"?"Closed":r.status==="new"?"New":"Opening"}</span><span class="cuis">${esc(r.cuisine||"Restaurant")}</span>`;
   return tile({mapName:r.name.replace(/\s*\([^)]*\)/g,""),share:"r="+r.id,id:r.id,c:"food",img:r.img,t:restTitle(r),w:r.w,town,badge:closeIn(r)?badge.replace(">Closing<",">"+closeIn(r).replace(/^./,c=>c.toUpperCase())+"<"):badge,time:r.when,price:r.p,priceCls:"",when:r.when+(r.hours?" · "+r.hours:""),note:r.n,u:r.u,src:r.s,srcPre:"Via",site:r.status==="closed"?"":(r.site||""),siteKind:r.ig?"instagram":"",
     sms:r.status==="closed"?0:1,ask:r.status==="new"?"Want to try this new place?":r.status==="closing"?"Want to go before it closes?":"Want to try this when it opens?",sdate:r.when,stime:r.hours||"",sprice:r.p,snote:(r.cuisine?r.cuisine+". ":"")+(r.n||"")});
 }
