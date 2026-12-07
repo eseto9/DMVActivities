@@ -233,7 +233,7 @@ ${P} footer button{min-height:44px!important}
   const dayPick = (it, k) => ({ g: "d", img: it.img, fit: it.fit, ifocus: it.ifocus, wx: hsWx(k, false), kick: fmtD(k), one: hsOne(it, k), title: it.t,
     meta: `${esc(townOf(it))} · ${esc(timeStr(it, k))} · <b>${esc(shortPrice((it.est ? "Est. " : "") + priceStr(it, k)))}</b>`, href: `#e=${encodeURIComponent(it.id)}&d=${k}`,
     saveId: it.id, saveDay: k, multi: it.days.length > 1, isSaved: () => saved.has(it.id) || saved.has(it.id + "@" + k) });
-  /* This week (the user, Dec 7): the 3 best events of the next 7 days (today included), by the same tnScore,
+  /* This week (the user, Dec 7): the 5 best events of the next 7 days (today included), by the same tnScore,
      one per day where possible so the week is spread out, each event once */
   function weekPicks() {
     if (!onFn) return [];
@@ -243,8 +243,8 @@ ${P} footer button{min-height:44px!important}
       onFn(k).forEach(it => { const sc = tnScore(it, k), b = best.get(it.id); if (!b || sc > b.s) best.set(it.id, { it, k, s: sc }); });
     }
     const all = [...best.values()].sort((a, b) => b.s - a.s), out = [], days = new Set();
-    for (const x of all) { if (out.length < 3 && !days.has(x.k)) { out.push(x); days.add(x.k); } }
-    for (const x of all) { if (out.length < 3 && !out.includes(x)) out.push(x); }
+    for (const x of all) { if (out.length < 5 && !days.has(x.k)) { out.push(x); days.add(x.k); } }
+    for (const x of all) { if (out.length < 5 && !out.includes(x)) out.push(x); }
     return out.sort((a, b) => a.k < b.k ? -1 : a.k > b.k ? 1 : b.s - a.s).map(x => dayPick(x.it, x.k));
   }
   function phPicks(list, mode) {
@@ -283,7 +283,7 @@ ${P} footer button{min-height:44px!important}
     try { history.replaceState(null, "", a.getAttribute("href")); } catch (x) { }
     fromCard = true; try { applyHash(); } finally { fromCard = false; }
   });
-  if (typeof hsPicks === "function") { const o = hsPicks; window.hsPicks = hsPicks = function (on) { onFn = on; return o.apply(this, arguments); }; }
+  if (typeof hsPicks === "function") { const o = hsPicks; window.hsPicks = hsPicks = function (on) { onFn = typeof pickOk === "function" ? k => on(k).filter(pickOk) : on; return o.apply(this, arguments); }; }
   if (typeof heroShow === "function") {
     const o = heroShow; window.heroShow = heroShow = function (v, list, mode) { const r = o.apply(this, arguments); if (v === "cal") phPicks(list, mode); return r; };
   }
