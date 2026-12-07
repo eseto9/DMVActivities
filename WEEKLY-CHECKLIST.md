@@ -106,6 +106,15 @@ The site is now the complete DMV guide, so the goal is coverage: every event tha
 - A **Sells out** tag only for events that really do sell out or fill up, like timed-entry light shows, candlelight tours, owl prowls and headline comedians.
 - A **can't-miss** flag only if it truly is one. The Coming up row holds about 15–25 at a time.
 
+## Every new entry is finished before it goes live
+(Rule from Dec 7, 2026.) When the refresh finds something new (an event, restaurant, place or menu drop), it does an in-depth search for that one item before adding it:
+- **Photo:** a real photo of the event, venue, restaurant or item, from the organizer's or venue's own pages first.
+- **Price:** the exact ticket price, or a real range from the restaurant's own menu (not just $ signs).
+- **Description:** written from the venue's own page: what it is, what's included, what's notable.
+- **Location:** venue name, full street address, town and map coordinates, in the right area.
+- Plus date and time, hours, website and official link.
+If something still can't be found after a real search, that one field is left empty (never guessed), the report lists it under "Incomplete entries", and the next runs try again. Each run also goes back to finish up to 15 recent entries that are still missing a photo, price or address.
+
 ## 4. Places, Movies and Cheap movie Tuesday
 - **Places** (the tab was called "Any day" before Dec 1, 2026): add 2–4 new places each week with confirmed hours, price and a typical-day crowd estimate. Idea sources include the DC Hotspots "DC Date Ideas (A–Z)" pages, Washingtonian's "50 Great Date Ideas" and the Date Nights DC hub.
 - **Movies:** rebuild as the top 10 in theaters from last weekend's box office (Box Office Mojo, or The Numbers as backup), plus notable films opening in the next ~10 weeks. Each gets its Wikipedia poster and an estimated date it leaves theaters. Films in theaters show their US box office: last weekend's rank and gross, and the total so far.
