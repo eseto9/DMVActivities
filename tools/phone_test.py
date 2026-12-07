@@ -126,6 +126,17 @@ HEART = """(() => { const bad = [];
   return [...new Set(bad)].slice(0, 6).join('; '); })()"""
 
 
+# Places and Movies show only the compact headline on a phone (the user, Dec 7): no sticker, subtitle or skyline,
+# Caprasimo at the Calendar headline's size, brick last word, and the filters or list right under it
+ONE_HERO = """(() => { const vis = e => e && e.offsetWidth > 0 && e.offsetHeight > 0 && getComputedStyle(e).visibility !== 'hidden', bad = [];
+  ['.hero .heroart', '.hero .lede', '.hero .skyline', '.hero .hdraw'].forEach(s => { if ([...document.querySelectorAll(s)].some(vis)) bad.push(s + ' is showing'); });
+  const h = [...document.querySelectorAll('header.hero h1')].find(vis); if (!h) return 'no headline';
+  const c = getComputedStyle(h); if (!/Caprasimo/.test(c.fontFamily) || Math.abs(parseFloat(c.fontSize) - 2.05 * parseFloat(getComputedStyle(document.documentElement).fontSize)) > 0.5) bad.push('headline ' + c.fontFamily.slice(0, 20) + ' ' + c.fontSize);
+  const em = h.querySelector('em'); if (!em || getComputedStyle(em).color !== getComputedStyle(document.body).getPropertyValue('--brick').trim() && !/163, 60, 38/.test(getComputedStyle(em).color)) bad.push('last word is not brick');
+  const nx = [...document.querySelectorAll('#anyChips, #movStatus')].find(vis); if (nx) { const g = nx.getBoundingClientRect().top - h.getBoundingClientRect().bottom; if (g > 20) bad.push(g + 'px gap under the headline'); }
+  return bad.join('; '); })()"""
+
+
 def phone_checks(b, base, shots):
     for w, h in PHONES:
         tag = "%dx%d" % (w, h)
@@ -187,6 +198,18 @@ def phone_checks(b, base, shots):
         check(tag + " calendar: no broken photos", not bad, "; ".join(bad[:6]) + (" (+%d more)" % (len(bad) - 6) if len(bad) > 6 else ""))
         check(tag + " calendar: no script errors", not errs, " | ".join(errs[:3]))
         c.close()
+
+        for view in ("places", "movies"):
+            c, pg, errs = open_page(b, base, w, h, "?look=map#" + view)
+            time.sleep(1)
+            d = pg.evaluate(ONE_HERO)
+            check("%s %s: only the compact headline" % (tag, view), not d, d)
+            ov = pg.evaluate(OVERFLOW)
+            check("%s %s: no sideways scroll" % (tag, view), not ov, ov)
+            if shots:
+                pg.screenshot(path=os.path.join(OUT, "%s_%s.png" % (view, tag)))
+            check("%s %s: no script errors" % (tag, view), not errs, " | ".join(errs[:3]))
+            c.close()
 
         for view, hero in (("restaurants", "#phRHero"), ("drops", "#phDHero")):
             c, pg, errs = open_page(b, base, w, h, "?look=map#" + view)

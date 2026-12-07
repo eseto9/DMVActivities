@@ -251,6 +251,14 @@ ${P} .list>.tile .tbody{padding-right:6px!important}
 /* only the title's first line steps aside for the heart (a float one line tall); a long title may take a third line instead of being cut */
 ${P} .list>.tile .t4::before{content:"";float:right;width:30px;height:1em}
 ${P} .list>.tile:not(.open) .t4{-webkit-line-clamp:3;line-clamp:3}
+/* 4. Places and Movies get the same compact headline as the other tabs: no sticker, subtitle, skyline or empty gap */
+html:is(.phv-any,.phv-mov) ${P} header.hero{padding:0!important;margin:0!important;min-height:0!important;background:none}
+html:is(.phv-any,.phv-mov) ${P} header.hero :is(.skyline,.heroart,.lede,.hdraw,#heroFilt,#hShow){display:none!important}
+html:is(.phv-any,.phv-mov) ${P} header.hero :is(.hpanel,.hsplit,.hleft,.hero-top,.hero-copy){display:block;padding:0!important;margin:0!important;min-height:0!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important}
+html:is(.phv-any,.phv-mov) ${P} header.hero h1{font:400 2.05rem/1.05 "Caprasimo",Georgia,serif;margin:10px 0 14px;padding:0;color:var(--ink);letter-spacing:-.005em;max-width:none;text-wrap:wrap}
+${P} #anyView{padding-top:0}
+${P} #anyView>#anyChips,${P} #movView>#movStatus{margin-top:0}
+html:is(.phv-any,.phv-mov) ${P} header.hero h1 em{font-style:normal;color:var(--brick)}
 }`;
   const st = document.createElement("style"); st.id = "phoneCss"; st.textContent = css; document.head.appendChild(st);
 
@@ -289,6 +297,8 @@ ${P} .list>.tile:not(.open) .t4{-webkit-line-clamp:3;line-clamp:3}
     $$("#phTabs button").forEach(b => { if (b.dataset.ph === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     const n = $("#savedCount"), o = $("#phTabs .phn"); if (n && o) { o.textContent = n.textContent; o.hidden = n.hidden || !n.textContent.trim(); }
     document.documentElement.classList.toggle("phv-rest", t === "rest");
+    document.documentElement.classList.toggle("phv-any", t === "any");
+    document.documentElement.classList.toggle("phv-mov", t === "mov");
     const rs = $("#phRseg"); if (rs) { const d = document.body.classList.contains("drops"); rs.children[0].setAttribute("aria-pressed", String(!d)); rs.children[1].setAttribute("aria-pressed", String(d)); }
   }
   nav.addEventListener("click", e => {
