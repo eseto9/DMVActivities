@@ -9,3 +9,6 @@
 **/.impeccable/critique/*
 !**/.impeccable/critique/ignore.md
 # impeccable-ignore-end
+
+# test screenshots and push screenshots
+tools/out/

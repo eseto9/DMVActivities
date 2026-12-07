@@ -1,0 +1,227 @@
+"""DMV Tonight regression test: the bugs the user has caught on a phone, checked automatically.
+
+usage:  python -I tools/phone_test.py            run every check (about a minute)
+        python -I tools/phone_test.py --shots    also save phone screenshots to tools/out/
+        python -I tools/phone_test.py --photos   also check that every photo URL in the data still loads
+
+Serves this checkout on a free local port (no dev server needed), drives Microsoft Edge with
+Playwright and prints PASS/FAIL per check. Exit code 1 if anything failed.
+Run it before every commit that touches index.html, phone.js or map.js.
+Add a check here whenever the user reports a new bug, so it stays fixed.
+"""
+import functools, http.server, json, os, re, socketserver, sys, threading, time
+
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if "--root" in sys.argv:  # test another checkout (e.g. an old commit) with this copy of the checks
+    ROOT = os.path.abspath(sys.argv[sys.argv.index("--root") + 1])
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+PHONES = [(375, 667), (390, 655), (390, 844), (430, 932)]
+DESKTOPS = [(1024, 768), (1200, 800), (1366, 768), (1600, 900)]
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append((name, bool(ok), detail))
+    print(("PASS " if ok else "FAIL ") + name + (("  -- " + detail) if detail and not ok else ""), flush=True)
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+def serve():
+    socketserver.TCPServer.allow_reuse_address = True
+    srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, "http://127.0.0.1:%d/" % srv.server_address[1]
+
+
+def open_page(b, base, w, h, path="?look=map", phone=True):
+    c = b.new_context(viewport={"width": w, "height": h}, is_mobile=phone, has_touch=phone, device_scale_factor=1)
+    pg = c.new_page()
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
+    pg.goto(base + path)
+    pg.wait_for_load_state("load")
+    if phone:
+        pg.wait_for_function("!!document.querySelector('#phTabs') && (!!document.querySelector('.ms-day') || location.hash.length > 1)", timeout=15000)
+    else:
+        pg.wait_for_function("!!document.querySelector('#mapHero text')", timeout=15000)
+    time.sleep(1.5)
+    return c, pg, errs
+
+
+OVERFLOW = "document.documentElement.scrollWidth > innerWidth + 1 ? 'page is ' + document.documentElement.scrollWidth + 'px wide' : ''"
+
+# Day bubbles fully visible above the tab bar on the first screen (the user, Dec 7)
+FIRST_SCREEN = """(() => { scrollTo(0, 0);
+  const tabs = document.querySelector('#phTabs').getBoundingClientRect().top;
+  const strip = document.querySelector('.ms-days'); if (!strip) return 'no day strip';
+  const r = strip.getBoundingClientRect();
+  return r.bottom <= Math.min(tabs, innerHeight) + 0.5 ? '' : 'day bubbles end at ' + Math.round(r.bottom) + 'px, tab bar starts at ' + Math.round(tabs) + 'px'; })()"""
+
+TODAY_IN_STRIP = """(() => { const k = iso(TODAY); const d = document.querySelector('.ms-day[data-k="' + k + '"]');
+  return d ? '' : 'today (' + k + ') is not in the date strip; strip starts ' + (document.querySelector('.ms-day') || {dataset: {}}).dataset.k; })()"""
+
+BROKEN = """(async () => { for (let i = 0; i < 10; i++) { scrollBy(0, innerHeight); await new Promise(r => setTimeout(r, 400)); }
+  await new Promise(r => setTimeout(r, 3500));
+  const bad = [...document.images].filter(i => i.src && !i.src.startsWith('data:') && i.complete && i.naturalWidth === 0).map(i => i.src.slice(0, 100));
+  scrollTo(0, 0); return [...new Set(bad)]; })()"""
+
+# Map labels (states, rivers, roads, towns) must not sit on each other (I-70 on MARYLAND, the user, Dec 7)
+LABELS = """(() => { const H = document.getElementById('mapHero'); if (!H) return ['no map'];
+  const t = [...H.querySelectorAll('g[opacity=".62"] > text')].map(e => [e.textContent.trim(), e.getBoundingClientRect()]).filter(([, r]) => r.width > 0);
+  const o = [];
+  for (let i = 0; i < t.length; i++) for (let j = i + 1; j < t.length; j++) { const a = t[i][1], b = t[j][1];
+    if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) o.push(t[i][0] + ' / ' + t[j][0]); }
+  return o; })()"""
+
+
+def phone_checks(b, base, shots):
+    for w, h in PHONES:
+        tag = "%dx%d" % (w, h)
+        c, pg, errs = open_page(b, base, w, h)
+        check(tag + " calendar: no sideways scroll", not pg.evaluate(OVERFLOW), pg.evaluate(OVERFLOW))
+        d = pg.evaluate(FIRST_SCREEN)
+        check(tag + " calendar: day bubbles fit on the first screen", not d, d)
+        if shots:
+            pg.screenshot(path=os.path.join(OUT, "cal_%s.png" % tag))
+
+        # This week card on a later day keeps today in the strip (the user, Dec 7)
+        pg.click("#phHero [data-tn=week]")
+        time.sleep(0.6)
+        href = pg.evaluate("""(() => { const t = iso(TODAY);
+          const a = [...document.querySelectorAll('#phHero .phpick a')].find(a => { const m = a.getAttribute('href').match(/(\\d{4}-\\d\\d-\\d\\d)/); return m && m[1] > t; });
+          return a ? a.getAttribute('href') : ''; })()""")
+        if href:
+            pg.click('#phHero .phpick a[href="%s"]' % href)
+            time.sleep(1.2)
+            d = pg.evaluate(TODAY_IN_STRIP)
+            check(tag + " This week card on a later day: today stays in the strip", not d, d)
+            pg.go_back()
+            time.sleep(0.8)
+            d = pg.evaluate(TODAY_IN_STRIP)
+            check(tag + " ...and after closing its sheet", not d, d)
+        else:
+            check(tag + " This week has a card on a later day (nothing to test)", True)
+
+        # Coming up card stays in the row after its sheet closes (the user, Dec 7)
+        pg.goto(base + "?look=map")
+        pg.wait_for_function("!!document.querySelector('#bigs .bigcard')", timeout=15000)
+        time.sleep(1)
+        cid = pg.evaluate("(document.querySelector('#bigs .bigcard') || {dataset: {}}).dataset.id || ''")
+        if cid:
+            pg.evaluate("document.querySelector('#bigs .bigcard').scrollIntoView({block: 'center'})")
+            pg.click('#bigs .bigcard[data-id="%s"]' % cid)
+            time.sleep(1.2)
+            opened = pg.evaluate("!!document.querySelector('.dpanel.lpanel')")
+            check(tag + " Coming up card opens a sheet", opened)
+            if opened:
+                # the description inside the sheet scrolls (the user, Dec 7)
+                sc = pg.evaluate("""(() => { const p = document.querySelector('.dpanel.lpanel'); const s = getComputedStyle(p);
+                  return p.scrollHeight <= p.clientHeight + 2 || /auto|scroll/.test(s.overflowY) ? '' : 'sheet content is taller than the sheet but overflow-y is ' + s.overflowY; })()""")
+                check(tag + " sheet scrolls when its content is long", not sc, sc)
+            pg.go_back()
+            time.sleep(1.2)
+            still = pg.evaluate("!!document.querySelector('#bigs .bigcard[data-id=\"%s\"]')" % cid)
+            check(tag + " Coming up card is still there after closing its sheet", still)
+            d = pg.evaluate(TODAY_IN_STRIP)
+            check(tag + " ...and the strip still has today", not d, d)
+
+        bad = pg.evaluate(BROKEN)
+        check(tag + " calendar: no broken photos", not bad, "; ".join(bad[:6]) + (" (+%d more)" % (len(bad) - 6) if len(bad) > 6 else ""))
+        check(tag + " calendar: no script errors", not errs, " | ".join(errs[:3]))
+        c.close()
+
+        for view, hero in (("restaurants", "#phRHero"), ("drops", "#phDHero")):
+            c, pg, errs = open_page(b, base, w, h, "?look=map#" + view)
+            time.sleep(1)
+            ov = pg.evaluate(OVERFLOW)
+            check("%s %s: no sideways scroll" % (tag, view), not ov, ov)
+            n = pg.evaluate("document.querySelectorAll('%s .phpick').length" % hero)
+            check("%s %s: slideshow has cards" % (tag, view), n > 0, "%d cards" % n)
+            if view == "drops" and n:
+                pg.click("%s .phpick a" % hero)
+                time.sleep(1.2)
+                op = pg.evaluate("!!document.querySelector('#drpList .tile.open, .dpanel.lpanel, #shared:not([hidden])')")
+                check(tag + " drops: tapping a slideshow card opens that drop", op)
+            if shots:
+                pg.screenshot(path=os.path.join(OUT, "%s_%s.png" % (view, tag)))
+            check("%s %s: no script errors" % (tag, view), not errs, " | ".join(errs[:3]))
+            c.close()
+
+
+def desktop_checks(b, base, shots):
+    for w, h in DESKTOPS:
+        tag = "%dx%d" % (w, h)
+        c, pg, errs = open_page(b, base, w, h, phone=False)
+        time.sleep(1.5)
+        o = pg.evaluate(LABELS)
+        check(tag + " map: no labels on top of each other", not o, "; ".join(o))
+        ov = pg.evaluate(OVERFLOW)
+        check(tag + " map look: no sideways scroll", not ov, ov)
+        if shots:
+            pg.query_selector("#mapHero").screenshot(path=os.path.join(OUT, "map_%s.png" % tag))
+        check(tag + " map look: no script errors", not errs, " | ".join(errs[:3]))
+        c.close()
+    # the classic look still loads cleanly
+    c = b.new_context(viewport={"width": 1366, "height": 768})
+    pg = c.new_page()
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
+    pg.goto(base + "?look=classic")
+    pg.wait_for_load_state("load")
+    time.sleep(2)
+    check("classic look: no script errors", not errs, " | ".join(errs[:3]))
+    c.close()
+
+
+def photo_urls():
+    html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    return sorted(set(re.findall(r'\bimg\s*:\s*"(https?://[^"]+)"', html)))
+
+
+def photos_check():
+    import concurrent.futures, urllib.request
+    urls = photo_urls()
+
+    def get(u):
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-2047"}), timeout=20)
+            ct = r.headers.get("Content-Type", "")
+            return u, "" if r.status in (200, 206) and ct.startswith("image") else "%s %s" % (r.status, ct)
+        except Exception as e:
+            return u, str(e)[:60]
+
+    with concurrent.futures.ThreadPoolExecutor(12) as ex:
+        bad = [(u, e) for u, e in ex.map(get, urls) if e]
+    check("photos: all %d photo URLs load" % len(urls), not bad, "%d dead:\n  " % len(bad) + "\n  ".join("%s  (%s)" % (u[:110], e) for u, e in bad[:40]))
+
+
+def main():
+    shots = "--shots" in sys.argv
+    if shots:
+        os.makedirs(OUT, exist_ok=True)
+    srv, base = serve()
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch(channel="msedge")
+            phone_checks(b, base, shots)
+            desktop_checks(b, base, shots)
+            b.close()
+        if "--photos" in sys.argv:
+            photos_check()
+    finally:
+        srv.shutdown()
+    bad = [r for r in results if not r[1]]
+    print("\n%d checks, %d failed" % (len(results), len(bad)))
+    if shots:
+        print("screenshots in " + OUT)
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()
