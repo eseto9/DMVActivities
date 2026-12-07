@@ -208,6 +208,8 @@ ${body || "<p>Nothing confirmed for these days yet.</p>"}
 // Town pages   t/<town>/      towns with 3+ events in the next 14 days
 // Guides       g/<slug>/      evergreen lists rebuilt from the data (GUIDES below)
 // Info pages   about/ privacy/ submit/
+// visit counts: the same GoatCounter code as index.html (empty = off)
+const GC = (html.match(/const GC_CODE="([a-z0-9-]*)"/) || [])[1] || "";
 const IG = "https://www.instagram.com/dmvactivitiestonight/", IG_DM = "https://ig.me/m/dmvactivitiestonight";
 const imgOf = (u, w) => !u ? "" : /upload\.wikimedia\.org/.test(u) ? u : "https://wsrv.nl/?url=" + encodeURIComponent(u) + "&w=" + w + "&output=webp";
 const slugify = s => String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -245,7 +247,8 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ""}<link rel="icon" hr
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Public+Sans:wght@400;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>${CSS}\n${EXTRA_CSS}</style>
-${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` : ""}</head>
+${GC ? `<script async data-goatcounter="https://${GC}.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+` : ""}${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` : ""}</head>
 <body>
 <div class="w">
 <a class="b" href="${up}">${MARK}<span>DMV Tonight</span></a>
