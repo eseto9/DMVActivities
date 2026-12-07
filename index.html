@@ -2807,7 +2807,8 @@ const MN=["January","February","March","April","May","June","July","August","Sep
 const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const TODAY=(d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()))(new Date());
-let cat="all",saved=new Set(),mi=0,openId=null;const TILES={};
+let cat="all",saved=new Set(),mi=0,openId=null,openDay=null;const TILES={};
+const openTile=()=>openId&&(openDay&&TILES[openId+"@"+openDay]||TILES[openId]);
 try{saved=new Set(JSON.parse(localStorage.getItem("dmvDateSaved2")||"[]"));}catch(e){}
 const savedOn=(it,k)=>saved.has(it.id)||(!!k&&saved.has(it.id+"@"+k));
 const savedAnyOf=(it,ks)=>saved.has(it.id)||ks.some(k=>saved.has(it.id+"@"+k));
@@ -2841,7 +2842,8 @@ function wxSvg(c,k=""){
 const wxCls=c=>c===0?"wx-sun":c<=2?"wx-part":c===3?"wx-cloud":c<=48?"wx-fog":c<=67||(c>=80&&c<=82)?"wx-rain":c<=77||c<=86?"wx-snow":"wx-storm";
 const wxText=w=>`high ${w.hi}°, low ${w.lo}°${w.pp>=30?`, ${w.pp}% chance of rain`:""}`;
 async function loadWx(){try{let c=null;try{c=JSON.parse(localStorage.getItem("dmvWx")||"null");}catch(e){}
-  if(c&&c.v===2&&Date.now()-c.t<3600e3)WX=c.d;else{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=38.9&longitude=-77.04&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&hourly=weather_code,precipitation_probability&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=16");const j=await r.json();WX={};
+  const stale=()=>{if(c&&c.v===2&&c.d&&Date.now()-c.t<3*864e5&&!Object.keys(WX).length){WX=c.d;render();}};
+  if(c&&c.v===2&&Date.now()-c.t<3600e3)WX=c.d;else{let r;try{r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=38.9&longitude=-77.04&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&hourly=weather_code,precipitation_probability&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=16");}catch(e){stale();return;}const j=r.ok?await r.json().catch(()=>null):null;if(!j||!j.daily||!j.daily.time){stale();return;}WX={};
     // Icon and rain chance describe 8 AM to midnight (date-night hours), not overnight rain that is over by morning
     const H={};(j.hourly&&j.hourly.time||[]).forEach((t,i)=>{const h=+t.slice(11,13);if(h<8)return;const k=t.slice(0,10);(H[k]=H[k]||[]).push({c:j.hourly.weather_code[i],pp:j.hourly.precipitation_probability[i]});});
     const dayWx=(k,i)=>{const hs=H[k];if(!hs||hs.length<8)return {c:j.daily.weather_code[i],pp:j.daily.precipitation_probability_max[i]||0};
@@ -2912,9 +2914,9 @@ const PIN=`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor
 const HEART_O='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>',HEART_F='<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>',X_ICO='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',CAL_ICO='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',EXT_ICO='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>';
 function shortPrice(p){p=String(p||"");if(p.length<=16)return p;{const d=p.match(/^\$+(?=[\s(]|$)/);if(d)return d[0];}{const any=p.match(/\$[\d,.]+(?:\s?[–-]\s?\$?[\d,.]+)?/);if(any&&!/^(?:Est\. |About )?(?:Free|\$)/.test(p))return any[0];}const m=p.match(/^(?:Est\. |About )?(Free|\$[\d,.]+(?:\s?[–-]\s?\$?[\d,.]+)?)/);if(!m)return p.slice(0,15)+"…";const rest=p.slice(m[0].length);return m[0]+(/\$/.test(rest)?"+":"");}
 function tile(o){
-  if(!o.forceOpen)TILES[o.id]=o;
+  if(!o.forceOpen){TILES[o.id]=o;if(o.day)TILES[o.id+"@"+o.day]=o;}
   const on=o.on!==undefined?o.on:saved.has(o.id),open=!!o.forceOpen;
-  return `<article class="tile${on?" pinned":""}${open?" open":""}${open&&!o.img?" nomedia":""}${o.movie?" movie":""}" data-id="${o.id}">
+  return `<article class="tile${on?" pinned":""}${open?" open":""}${open&&!o.img?" nomedia":""}${o.movie?" movie":""}" data-id="${o.id}"${o.day?` data-k="${o.day}"`:""}>
     <div class="topen" role="button" tabindex="0" data-open="${o.id}" aria-expanded="${openId===o.id}" aria-label="${esc(o.t)}, show details">
       ${thumb({img:o.img,c:o.c||"culture",id:o.id,ifocus:o.ifocus,fit:o.fit,hiRes:open})}
       <span class="tbody"><span class="t4">${esc(o.t)}</span>${o.town||o.w?`<span class="where">${o.town?PIN:""}<span>${esc(o.town||o.w)}</span></span>`:""}
@@ -3463,7 +3465,7 @@ async function drawMap(list,ctx){const note=document.getElementById("mapNote");
   const miss=list.length-pts.length;
   note.textContent=pts.length?`${pts.length} on the map. Green square pins are free; dark round pins cost money.${miss?` ${miss} without an exact spot are in the List.`:""}`:"None of these have an exact location yet. Switch back to List.";
   setTimeout(()=>{LMAP.invalidateSize();if(pts.length)LMAP.fitBounds(pts,{padding:[34,34],maxZoom:14});else LMAP.setView([38.95,-77.1],9);},0);}
-function setHash(){const o=openId&&TILES[openId],h=o&&o.share?"#"+o.share:(curView==="calView"&&document.getElementById("savedView").hidden?stateHash():"");try{history.replaceState(history.state,"",location.pathname+location.search+h);}catch(e){}}
+function setHash(){const o=openTile(),h=o&&o.share?"#"+o.share:(curView==="calView"&&document.getElementById("savedView").hidden?stateHash():"");try{history.replaceState(history.state,"",location.pathname+location.search+h);}catch(e){}}
 let ownNav=false;document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#e="],a[href^="#r="],a[href^="#a="]');if(a){ownNav=true;setTimeout(()=>{ownNav=false;},1500);}},true);
 function openFromHash(){{let tv={restaurants:"vRest",places:"vAny",anyday:"vAny",movies:"vMov",drops:"vDrop",updates:"vUpd",calendar:"vCal"}[location.hash.slice(1)];if(tv==="vRest"&&rcat==="drops"){rcat="all";restLim={};if(curView==="restView"&&!document.getElementById("restView").hidden){renderRest();return;}}if(tv==="vDrop"){rcat="drops";restLim={};document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));if(curView==="restView"&&!document.getElementById("restView").hidden){renderRest();return;}tv="vRest";}if(tv){document.getElementById(tv).click();return;}}
   if(location.hash==="#saved"){showSaved();return;}
@@ -3650,13 +3652,13 @@ document.querySelector(".views").addEventListener("click",e=>{const b=e.target.c
 function renderAreas(){const sel=document.getElementById("areaSel");sel.innerHTML=AREAS.map(([k,l])=>`<option value="${k}"${k===area?" selected":""}>${l}</option>`).join("");document.getElementById("areas").classList.toggle("on",area!=="all");}
 renderAreas();
 document.getElementById("areaSel").addEventListener("change",e=>{area=e.target.value;restLim={};areaEvery=false;openId=null;renderAreas();render();});
-const openInList=(id,k,keepDay)=>{mapOn=false;if(!keepDay){selKey=k;start=clampStart(P(k));}openId=id;render();setHash();const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center",behavior:"smooth"});};
+const openInList=(id,k,keepDay)=>{mapOn=false;if(!keepDay){selKey=k;start=clampStart(P(k));}openId=id;openDay=k||null;render();setHash();const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center",behavior:"smooth"});};
 document.getElementById("shared").addEventListener("click",e=>{if(e.target.closest("[data-shclose]")||(sharedOpen&&sharedOpen.kind==="gone"&&e.target.closest(".tnnone"))){sharedOpen=null;renderShared();history.replaceState(null,"",location.pathname+location.search);return;}
   const d=e.target.closest("[data-shday]");if(d){const k=d.dataset.shday;sharedOpen=null;renderShared();history.replaceState(null,"",location.pathname+location.search);selKey=k;start=clampStart(P(k));render();document.getElementById("status").scrollIntoView({behavior:motionOff()?"auto":"smooth",block:"start"});return;}
   const t=e.target.closest("[data-shtab]");if(t){sharedOpen=null;renderShared();history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0});document.getElementById(t.dataset.shtab).click();}});
 document.getElementById("tonight").addEventListener("click",e=>{if(e.target.closest(".tnclose")){const fid=tnOpen&&tnOpen.id;tnOpen=null;renderTonight();try{history.replaceState(null,"",location.pathname+location.search+stateHash());}catch(x){}document.querySelector(`#tonight .tncard[data-id="${fid}"]`)?.focus();return;}if(e.target.closest(".tnpanel"))return;const pc=e.target.closest(".tncard");if(pc){const id=pc.dataset.rid||pc.dataset.id;tnOpen=tnOpen&&tnOpen.id===id?null:{kind:pc.dataset.rid?"r":"e",id,k:pc.dataset.k,fresh:true};renderTonight();try{history.replaceState(null,"",location.pathname+location.search+(tnOpen&&tnOpen.kind==="e"?"#e="+tnOpen.id+"&d="+tnOpen.k:stateHash()));}catch(x){}const p=document.querySelector("#tonight .tnpanel");if(p){p.querySelector(".tnclose")?.focus({preventScroll:true});const r=p.getBoundingClientRect();if(r.bottom>innerHeight)p.scrollIntoView({block:"nearest",behavior:motionOff()?"auto":"smooth"});}return;}const tr=e.target.closest("[data-tr]");if(tr){tnRMode=tr.dataset.tr;try{localStorage.setItem("dmvTnRest",tnRMode);}catch(x){}rcat=tnRMode;restLim={};document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));renderRest();renderTonight();swapIn([...document.querySelectorAll("#tonight .tncard, #tonight .tnnone")],45);return;}const ra=e.target.closest("[data-rall]");if(ra){rcat=ra.dataset.rall;rq="";document.getElementById("restQ").value="";restLim={};document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));renderRest();document.getElementById("restView").scrollIntoView({behavior:"smooth",block:"start"});return;}if(e.target.closest("[data-surprise]")){hsSurprise();return;}const rp=e.target.closest("[data-rpm]");if(rp){HS.sur=null;rpMode=rp.dataset.rpm;try{localStorage.setItem("dmvRpMode",rpMode);}catch(x){}renderTonight();swapIn([...document.querySelectorAll("#tonight .tncard, #tonight .tnnone")],45);return;}const m=e.target.closest("[data-tn]");if(m){tnMode=m.dataset.tn;wkHi=null;try{localStorage.setItem("dmvTnMode",tnMode);}catch(x){}renderTonight();swapIn([...document.querySelectorAll("#tonight .tncard, #tonight .tnnone")],45);return;}if(e.target.closest(".tnrest")){document.getElementById("vRest").click();window.scrollTo({top:0,behavior:"smooth"});return;}const w=e.target.closest(".tnall[data-wk]");if(w){wkHi=weekendKeys();selKey=null;start=clampStart(P(w.dataset.k));openId=null;mapOn=false;render();setHash();document.querySelector(".cal").scrollIntoView({behavior:"smooth",block:"start"});return;}const a=e.target.closest(".tnall");if(a){selKey=a.dataset.k;start=clampStart(P(selKey));openId=null;mapOn=false;render();setHash();document.getElementById("status").scrollIntoView({behavior:"smooth",block:"start"});}});
 document.addEventListener("click",e=>{const b=e.target.closest(".mgo");if(b)openInList(b.dataset.id,b.dataset.k,true);});
-document.getElementById("bigs").addEventListener("click",e=>{const b=e.target.closest(".bigcard");if(!b)return;selKey=b.dataset.k;start=clampStart(P(selKey));openId=b.dataset.id;render();setHash();const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center",behavior:"smooth"});});
+document.getElementById("bigs").addEventListener("click",e=>{const b=e.target.closest(".bigcard");if(!b)return;selKey=b.dataset.k;start=clampStart(P(selKey));openId=b.dataset.id;openDay=selKey;render();setHash();const d=document.querySelector(".dpanel");if(d)d.scrollIntoView({block:"center",behavior:"smooth"});});
 document.getElementById("chips").innerHTML=`<div class="catrow" role="group" aria-label="Type of event">${CATS.map(([k,l,i])=>`<button data-c="${k}" aria-pressed="${k===cat}"${["outdoors","class","sports","volunteer"].includes(k)?' class="xtra"':""}><span class="ci" aria-hidden="true">${i}</span>${l}<span class="cn"></span></button>`).join("")}<button class="cmore" type="button" aria-expanded="false">More</button></div><button class="freet" id="freeTgl" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Free only</button>`;
 {const f=document.getElementById("freeTgl"),h=document.getElementById("calFilt");if(f&&h){h.appendChild(f);f.addEventListener("click",()=>{freeOnly=!freeOnly;f.setAttribute("aria-pressed",freeOnly);render();});}}
 document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="freeTgl"){freeOnly=!freeOnly;b.setAttribute("aria-pressed",freeOnly);render();return;}if(b.classList.contains("cmore")){const r=b.closest(".catrow"),o=r.classList.toggle("open");b.setAttribute("aria-expanded",String(o));b.textContent=o?"Fewer":"More";return;}if(!b.dataset.c)return;cat=b.dataset.c;document.querySelectorAll("#chips .catrow button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cat));render();});
@@ -3676,17 +3678,17 @@ strip.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouc
 document.getElementById("calView").addEventListener("keydown",e=>{if(e.target.closest(".strip")){if(e.key==="ArrowLeft")shiftWeek(-7);if(e.key==="ArrowRight")shiftWeek(7);}});
 const dlg=document.getElementById("calDlg");
 function placePanel(){
-  const src=openId&&[...document.querySelectorAll(".list > .tile")].find(t=>t.dataset.id===openId&&t.offsetParent);
+  const cands=openId?[...document.querySelectorAll(".list > .tile")].filter(t=>t.dataset.id===openId&&t.offsetParent):[],src=cands.find(t=>openDay&&t.dataset.k===openDay)||cands[0],srcK=src&&src.dataset.k,data=srcK&&TILES[openId+"@"+srcK]||TILES[openId];
   let last=src;if(src)for(const t of src.parentElement.querySelectorAll(":scope > .tile"))if(t.offsetTop===src.offsetTop)last=t;if(src&&src.parentElement.classList.contains("lastrow"))last=src.parentElement;
   const cur=document.querySelector(".dpanel.lpanel"),prevFor=cur&&cur.dataset.for;
-  if(src&&TILES[openId]&&cur&&cur.dataset.for===openId&&last.nextElementSibling===cur){src.classList.add("active");return cur;}
+  if(src&&data&&cur&&cur.dataset.for===openId&&last.nextElementSibling===cur){src.classList.add("active");return cur;}
   document.querySelectorAll(".dpanel.lpanel").forEach(e=>e.remove());
   document.querySelectorAll(".list .tile.active").forEach(e=>e.classList.remove("active"));
   document.querySelectorAll('.list .topen[aria-expanded="true"]').forEach(e=>e.setAttribute("aria-expanded","false"));
-  if(!src||!TILES[openId])return null;
+  if(!src||!data)return null;
   src.classList.add("active");src.querySelector(".topen")?.setAttribute("aria-expanded","true");
   const div=document.createElement("div");div.className="dpanel lpanel"+(prevFor!==openId&&!motionOff()?" enter":"");div.dataset.for=openId;div.addEventListener("animationend",ev=>{if(ev.target===div)div.classList.remove("enter");});
-  div.innerHTML=`<button class="pclose" aria-label="Close details">${X_ICO}</button>`+tile({...TILES[openId],forceOpen:true});
+  div.innerHTML=`<button class="pclose" aria-label="Close details">${X_ICO}</button>`+tile({...data,forceOpen:true});
   last.after(div);return div;
 }
 const hmenu=document.createElement("div");hmenu.id="hmenu";hmenu.hidden=true;document.body.appendChild(hmenu);
@@ -3715,7 +3717,7 @@ document.body.addEventListener("click",e=>{
       hmenu.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+scrollX+"px";hmenu.style.top=r.bottom+6+scrollY+"px";return;}
     saved.add(id);persist();render();celebrateSave(id,day?"for "+fmtD(day):"");return;}
   if(e.target.closest(".pclose")){openId=null;placePanel();setHash();return;}
-  const o=e.target.closest(".topen");if(o&&!o.closest(".dpanel")){openId=openId===o.dataset.open?null:o.dataset.open;const d=placePanel();setHash();if(d){const r=d.getBoundingClientRect();if(r.bottom>innerHeight)d.scrollIntoView({block:"nearest",behavior:"smooth"});}}
+  const o=e.target.closest(".topen");if(o&&!o.closest(".dpanel")){const ok=o.closest(".tile")?.dataset.k||null;openId=openId===o.dataset.open&&openDay===ok?null:o.dataset.open;openDay=openId?ok:null;const d=placePanel();setHash();if(d){const r=d.getBoundingClientRect();if(r.bottom>innerHeight)d.scrollIntoView({block:"nearest",behavior:"smooth"});}}
 });
 document.body.addEventListener("keydown",e=>{const o=e.target.closest&&e.target.closest(".topen");if(o&&(e.key==="Enter"||e.key===" ")){e.preventDefault();o.click();}});
 /* ---- schema.org Event data so Google can list upcoming events ---- */

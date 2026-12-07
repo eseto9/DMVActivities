@@ -51,7 +51,9 @@ ${P} .phpick:only-child{flex-basis:100%}
 ${P} .phpick a{display:block;color:inherit;text-decoration:none}
 ${P} .phpick .thumb{width:100%!important;height:auto!important;aspect-ratio:4/3;border-radius:0!important;margin:0!important}
 /* the first screen fits: the photo gives up height on short screens so the Calendar's day bubbles show in full above the tab bar (the user, Dec 8) */
-${P} :is(#phHero,#phRHero,#phDHero) .phpick .thumb{aspect-ratio:auto;height:clamp(130px,calc(100vh - 450px),58vw)!important;height:clamp(130px,calc(100dvh - 450px),58vw)!important}
+${P} :is(#phHero,#phRHero,#phDHero) .phpick .thumb{aspect-ratio:auto;height:clamp(130px,calc(100vh - 470px),58vw)!important;height:clamp(130px,calc(100dvh - 470px),58vw)!important}
+/* the One night only / Last day tag sits on the photo so a pick with a tag is no taller than one without (a rainy-day set of picks pushed the day bubbles under the tab bar, 2026-12-07) */
+${P} :is(#phHero,#phRHero,#phDHero) .phpick .pho{position:absolute;left:12px;top:calc(clamp(130px,calc(100vh - 470px),58vw) - 40px);top:calc(clamp(130px,calc(100dvh - 470px),58vw) - 40px);margin:0;background:var(--cream,#fff8e6);border-radius:999px;padding:6px 11px;box-shadow:0 2px 8px rgba(0,0,0,.18);max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 ${P} .phpick .phk{display:inline-flex;align-items:center;gap:6px;position:absolute;left:12px;top:12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--cream,#fff8e6);border-radius:999px;padding:6px 11px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 ${P} .phpick .phb{display:block;padding:12px 14px 14px}
 ${P} .phpick .pht{display:block;font-size:19px;font-weight:700;line-height:1.2;color:var(--ink);padding-right:2px}

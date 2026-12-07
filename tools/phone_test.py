@@ -40,8 +40,38 @@ def serve():
     return srv, "http://127.0.0.1:%d/" % srv.server_address[1]
 
 
+def fake_meteo(route):
+    """Answer Open-Meteo with a made-up forecast. Every test page used to cost ~21 real API calls
+    (the rain grid asks for 20 points) and a few runs used up the PC's daily limit (Dec 7), which
+    left the live site on this PC with no weather icons."""
+    from urllib.parse import urlparse, parse_qs
+    import datetime
+    q = parse_qs(urlparse(route.request.url).query)
+    days = int((q.get("forecast_days") or ["7"])[0])
+    d0 = datetime.date.today()
+    keys = [(d0 + datetime.timedelta(i)).isoformat() for i in range(days)]
+    hours = ["%sT%02d:00" % (k, h) for k in keys for h in range(24)]
+    codes = [0, 2, 3, 61, 0, 1, 71, 3, 0, 2, 45, 63, 0, 1, 3, 95]
+    one = {"daily": {"time": keys, "weather_code": [codes[i % 16] for i in range(days)],
+                     "temperature_2m_max": [44 + i % 9 for i in range(days)], "temperature_2m_min": [30 + i % 7 for i in range(days)],
+                     "precipitation_probability_max": [(i * 23) % 100 for i in range(days)],
+                     "sunrise": [k + "T07:15" for k in keys], "sunset": [k + "T16:47" for k in keys]},
+           "hourly": {"time": hours, "weather_code": [codes[(i // 24) % 16] for i in range(len(hours))],
+                      "precipitation_probability": [(i * 7) % 100 for i in range(len(hours))],
+                      "precipitation": [0.2 if (i * 7) % 100 > 70 else 0 for i in range(len(hours))]}}
+    n = len((q.get("latitude") or ["0"])[0].split(","))
+    route.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"},
+                  body=json.dumps(one if n == 1 else [one] * n))
+
+
+def new_ctx(b, **kw):
+    c = b.new_context(**kw)
+    c.route("https://api.open-meteo.com/**", fake_meteo)
+    return c
+
+
 def open_page(b, base, w, h, path="?look=map", phone=True):
-    c = b.new_context(viewport={"width": w, "height": h}, is_mobile=phone, has_touch=phone, device_scale_factor=1)
+    c = new_ctx(b, viewport={"width": w, "height": h}, is_mobile=phone, has_touch=phone, device_scale_factor=1)
     pg = c.new_page()
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
@@ -418,6 +448,39 @@ def desktop_checks(b, base, shots):
             pg.query_selector("#mapHero").screenshot(path=os.path.join(OUT, "map_%s.png" % tag))
         check(tag + " map look: no script errors", not errs, " | ".join(errs[:3]))
         c.close()
+    for w, h in [(1366, 768), (1600, 900)]:
+        tag = "%dx%d" % (w, h)
+        c, pg, errs = open_page(b, base, w, h, phone=False)
+        pg.wait_for_function("document.querySelectorAll('.ms-day .wxsvg').length > 0", timeout=8000)
+        d = pg.evaluate("""(()=>{const b=[...document.querySelectorAll('.ms-day')].filter(x=>x.offsetWidth);
+          const bad=b.filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>x.dataset.k);
+          return {days:b.length,icons:b.filter(x=>x.querySelector('.wxsvg')).length,bad};})()""")
+        check(tag + " day strip: every day with a forecast shows a weather icon", d["days"] and d["icons"] == d["days"] and not d["bad"], str(d))
+        c.close()
+    # week view: an event listed on several days opens under the copy that was clicked (user, 2026-12-07:
+    # Winter Walk of Lights on Wednesday opened under Monday's copy, off screen, so "nothing happens")
+    c, pg, errs = open_page(b, base, 1300, 900, path="?look=map#w=" + __import__("datetime").date.today().isoformat(), phone=False)
+    d = pg.evaluate("""(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const ts=[...document.querySelectorAll('#list .list > .tile[data-k]')];
+      const by={};ts.forEach(t=>(by[t.dataset.id]=by[t.dataset.id]||[]).push(t));const id=Object.keys(by).find(k=>by[k].length>1);if(!id)return 'no event listed on two days';
+      const last=by[id][by[id].length-1],k=last.dataset.k;last.scrollIntoView({block:'center'});last.querySelector('.topen').click();await w(700);
+      const p=document.querySelector('.dpanel.lpanel');if(!p)return 'no details opened';const pb=p.previousElementSibling&&p.parentElement.querySelectorAll(':scope > .tile[data-k="'+k+'"]').length;
+      const same=[...p.parentElement.querySelectorAll(':scope > .tile')].some(t=>t.dataset.id===id&&t.dataset.k===k);
+      return same?'':'details for '+id+' opened under another day than '+k;})()""")
+    check("1300x900 week view: an event on several days opens under the card you clicked", not d, d)
+    check("1300x900 week view: no script errors", not errs, " | ".join(errs[:3]))
+    c.close()
+    # a refused forecast (daily limit) falls back to the saved one instead of no weather
+    c = new_ctx(b, viewport={"width": 1366, "height": 768})
+    pg = c.new_page()
+    pg.goto(base + "?look=map"); pg.wait_for_load_state("load")
+    pg.wait_for_function("document.querySelectorAll('.ms-day .wxsvg').length > 0", timeout=10000)
+    pg.evaluate("(()=>{const c=JSON.parse(localStorage.getItem('dmvWx'));c.t-=7200e3;localStorage.setItem('dmvWx',JSON.stringify(c));})()")
+    c.unroute("https://api.open-meteo.com/**")
+    c.route("https://api.open-meteo.com/**", lambda r: r.fulfill(status=429, content_type="application/json", body='{"error":true,"reason":"Daily API request limit exceeded."}'))
+    pg.reload(); pg.wait_for_load_state("load"); time.sleep(2.5)
+    n = pg.evaluate("document.querySelectorAll('.ms-day .wxsvg').length")
+    check("weather: refused forecast falls back to the saved one", n > 0, "%d icons" % n)
+    c.close()
     # town panel shows venue + description when the window is tall enough, drops them when short (user, 2026-12-07)
     PANEL = r"""(()=>{const p=document.getElementById('mhPanel');if(!p||p.hidden)return {err:'panel not open'};
       const vis=s=>[...p.querySelectorAll(s)].filter(x=>x.offsetHeight>0).length,r=p.querySelectorAll('.m-row').length;
@@ -450,7 +513,7 @@ def desktop_checks(b, base, shots):
         check(tag + " tablet: no script errors", not errs, " | ".join(errs[:3]))
         c.close()
     # the classic look still loads cleanly
-    c = b.new_context(viewport={"width": 1366, "height": 768})
+    c = new_ctx(b, viewport={"width": 1366, "height": 768})
     pg = c.new_page()
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)[:160]))

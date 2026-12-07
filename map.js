@@ -513,7 +513,7 @@ function loadRain(){let c=null;try{c=JSON.parse(localStorage.getItem("dmvMapRain
     const hr=s=>+s.slice(11,13)+(+s.slice(14,16))/60,mid=j[7],sunT={};mid.daily.time.forEach((k,i)=>{sunT[k]=[hr(mid.daily.sunrise[i]),hr(mid.daily.sunset[i])];});
     RAIN={v:1,t:Date.now(),d0:j[0].hourly.time[0].slice(0,10),n:j[0].hourly.time.length,pp:j.map(x=>x.hourly.precipitation_probability),pr:j.map(x=>x.hourly.precipitation.map(v=>v==null?0:Math.round(v*10)/10)),sun:sunT};
     rainState="ok";try{localStorage.setItem("dmvMapRain",JSON.stringify(RAIN));}catch(e){}done();})
-   .catch(()=>{RAIN=null;rainState="fail";done();});}
+   .catch(()=>{if(c&&c.v===1&&Date.now()-c.t<12*3600e3&&c.pp&&c.pp.length===20){RAIN=c;rainState="ok";}else{RAIN=null;rainState="fail";}done();});}
 function rainSetup(){const cv=rcv=$("mhRain");RDPR=Math.min(window.devicePixelRatio||1,1.5);RW=WW;RH=VH;cv.width=Math.max(1,Math.round(RW*RDPR));cv.height=Math.max(1,Math.round(RH*RDPR));cv.style.width=RW+"px";cv.style.height=RH+"px";
   rctx=cv.getContext("2d");GW=Math.ceil(RW/CELL)+1;GH=Math.ceil(RH/CELL)+1;GFX=new Float32Array(GW);GFY=new Float32Array(GH);
   for(let i=0;i<GW;i++)GFX[i]=clamp((ipw(KX,(i*CELL-B[0])/(B[2]-B[0]))-GLNG[0])/(GLNG[4]-GLNG[0]))*4;
