@@ -282,4 +282,6 @@ Everything above describes the classic look (`?look=classic`), which stays exact
 
 The Calendar map (`#mapHero`, map.js) keeps the colours it was drawn with: `#mapHero` pins `--bg` #F3F5E4, `--line` #DDD2B0 and `--blossom`/`--river` #2D6A3E, so the theme never reaches it.
 
-**Headlines (map look).** No round sticker (the activity badge) on any tab. Menu drops, Places, Movies and Saved share one headline: Caprasimo at the same size, left edge and top spacing (40px under the bar on desktop and tablet), one subtitle line (shorter map-look wording in `HERO[v][3]`, no "DMV Tonight." prefix), and the first row 42px under the subtitle. The Restaurants panel's headline is the same size. The pale skyline stays behind them.
+**Headlines (map look).** No round sticker (the activity badge) on any tab. Menu drops, Places, Movies and Saved share one headline ("Your saved **plans**": only the last word in brick): Caprasimo at the same size, left edge and top spacing (40px under the bar on desktop and tablet), one subtitle line (shorter map-look wording in `HERO[v][3]`, no "DMV Tonight." prefix), and the first row 42px under the subtitle. The Restaurants panel's headline is the same size. The pale skyline stays behind them.
+
+On phones, Places, Movies and Saved show only the compact headline (no subtitle, sticker or skyline), with the filters, list or empty-state card right under it.

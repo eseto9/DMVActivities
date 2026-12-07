@@ -136,7 +136,7 @@ ONE_HERO = """(() => { const vis = e => e && e.offsetWidth > 0 && e.offsetHeight
   const h = [...document.querySelectorAll('header.hero h1')].find(vis); if (!h) return 'no headline';
   const c = getComputedStyle(h); if (!/Caprasimo/.test(c.fontFamily) || Math.abs(parseFloat(c.fontSize) - 2.05 * parseFloat(getComputedStyle(document.documentElement).fontSize)) > 0.5) bad.push('headline ' + c.fontFamily.slice(0, 20) + ' ' + c.fontSize);
   const em = h.querySelector('em'); if (!em || getComputedStyle(em).color !== getComputedStyle(document.body).getPropertyValue('--brick').trim() && !/163, 60, 38/.test(getComputedStyle(em).color)) bad.push('last word is not brick');
-  const nx = [...document.querySelectorAll('#anyChips, #movStatus')].find(vis); if (nx) { const g = nx.getBoundingClientRect().top - h.getBoundingClientRect().bottom; if (g > 20) bad.push(g + 'px gap under the headline'); }
+  const nx = [...document.querySelectorAll('#anyChips, #movStatus, #savedList > *')].find(vis); if (nx) { const g = nx.getBoundingClientRect().top - h.getBoundingClientRect().bottom; if (g > 20) bad.push(g + 'px gap under the headline'); }
   return bad.join('; '); })()"""
 
 
@@ -269,7 +269,7 @@ def phone_checks(b, base, shots):
         check(tag + " calendar: no script errors", not errs, " | ".join(errs[:3]))
         c.close()
 
-        for view in ("places", "movies"):
+        for view in ("places", "movies", "saved"):
             c, pg, errs = open_page(b, base, w, h, "?look=map#" + view)
             time.sleep(1)
             d = pg.evaluate(ONE_HERO)
