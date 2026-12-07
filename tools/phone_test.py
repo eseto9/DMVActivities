@@ -155,6 +155,15 @@ def phone_checks(b, base, shots):
 
 
 def desktop_checks(b, base, shots):
+    # Wikimedia answers HTTP 400 to non-standard thumbnail widths (the map card asked for 400px, Dec 7)
+    c, pg, errs = open_page(b, base, 1366, 768, phone=False)
+    bad = pg.evaluate("""(() => { const ok = new Set([20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840]), bad = new Set();
+      const all = [...ITEMS, ...ANYTIME, ...RESTAURANTS, ...(typeof DROPS !== 'undefined' ? DROPS : [])].map(x => x.img).filter(u => u && /wikimedia\\.org/.test(u));
+      for (const u of all) for (const w of [300, 400, 500, 700, 960]) { const r = imgSized(u, w), m = r.match(/\\/(\\d+)px-[^/]+$|[?&]width=(\\d+)/);
+        if (m && !ok.has(+(m[1] || m[2]))) bad.add(w + ' -> ' + r.slice(-60)); }
+      return [...bad].slice(0, 8); })()""")
+    check("Wikimedia photos are only asked for at widths Wikimedia serves", not bad, "; ".join(bad))
+    c.close()
     for w, h in DESKTOPS:
         tag = "%dx%d" % (w, h)
         c, pg, errs = open_page(b, base, w, h, phone=False)
