@@ -21,7 +21,10 @@
 ${P}{--phtab:64px;padding-bottom:calc(var(--phtab) + env(safe-area-inset-bottom,0px))}
 /* top bar: logo + search only, and it scrolls away (the day strip is the one pinned bar) */
 ${P} .topbar{position:relative!important;top:auto!important}
-${P} .topbar .views,${P} .topbar #savedBtn,${P} .topbar a.iglink[href*="instagram"]{display:none!important}
+${P} .topbar .views,${P} .topbar a.iglink[href*="instagram"]{display:none!important}
+${P} .topbar .brand>span{display:inline!important;font-size:1.3rem;white-space:nowrap}
+${P} .topbar .tbr{display:flex!important;align-items:center;gap:8px;margin-left:auto}
+${P} .topbar #savedBtn{order:-1;width:44px;height:44px;display:inline-grid!important;place-items:center;position:relative}
 /* bottom tab bar */
 ${P} #phTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--cream,#fff8e6);border-top:1px solid var(--tbline,var(--line));padding:4px 4px env(safe-area-inset-bottom,0px);box-shadow:0 -4px 18px rgba(20,30,40,.06)}
 ${P} #phTabs button{flex:1 1 0;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:12px;font-weight:600;line-height:1.1;color:var(--muted);background:none;border:0;border-radius:12px;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
@@ -176,7 +179,7 @@ ${P} footer button{min-height:44px!important}
     mov: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',
     saved: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>'
   };
-  const TABS = [["cal", "Calendar", "vCal"], ["rest", "Restaurants", "vRest"], ["any", "Places", "vAny"], ["mov", "Movies", "vMov"], ["saved", "Saved", "savedBtn"]];
+  const TABS = [["cal", "Calendar", "vCal"], ["rest", "Restaurants", "vRest"], ["any", "Places", "vAny"], ["mov", "Movies", "vMov"]];
   const nav = document.createElement("nav"); nav.id = "phTabs"; nav.setAttribute("aria-label", "Sections");
   nav.innerHTML = TABS.map(([k, l]) => `<button type="button" data-ph="${k}">${IC[k]}<span>${l}</span>${k === "saved" ? '<b class="phn" hidden></b>' : ""}</button>`).join("");
   document.body.appendChild(nav);
@@ -218,32 +221,48 @@ ${P} footer button{min-height:44px!important}
   const hero = document.createElement("section"); hero.id = "phHero"; hero.setAttribute("aria-label", "Top picks");
   $("#calView")?.prepend(hero);
   let pickMode = "t", fromCard = false;
+  /* the picks follow the day picked in the strip (the user, Dec 7): today = the slideshow's Tonight picks,
+     any other day = that day's top 3 by the same tnScore; This weekend stays one tap away */
+  let lastList = [], lastSel, onFn = null;
+  const dayPick = (it, k) => ({ g: "d", img: it.img, fit: it.fit, ifocus: it.ifocus, wx: hsWx(k, false), kick: fmtD(k), one: hsOne(it, k), title: it.t,
+    meta: `${esc(townOf(it))} · ${esc(timeStr(it, k))} · <b>${esc(shortPrice((it.est ? "Est. " : "") + priceStr(it, k)))}</b>`, href: `#e=${encodeURIComponent(it.id)}&d=${k}`,
+    saveId: it.id, saveDay: k, multi: it.days.length > 1, isSaved: () => saved.has(it.id) || saved.has(it.id + "@" + k) });
   function phPicks(list, mode) {
-    pickMode = mode || "t";
-    const L = (list || []).filter(x => x.g === pickMode);
+    if (list) lastList = list;
+    const today = iso(TODAY), k = (typeof selKey !== "undefined" && selKey) || today;
+    if (k !== lastSel) { if (lastSel !== undefined || k !== today) pickMode = "d"; lastSel = k; }
+    else if (mode && pickMode !== "d" && pickMode !== "w") pickMode = "d";
+    let L, word, dayLab = "Tonight";
+    if (pickMode === "w") { L = lastList.filter(x => x.g === "w"); word = "this weekend?"; if (k !== today) dayLab = fmtD(k); }
+    else if (k === today || !onFn) { L = lastList.filter(x => x.g === "t"); word = L[0] && L[0].kick === "Tomorrow" ? "tomorrow?" : "tonight?"; }
+    else {
+      L = onFn(k).map(it => ({ it, s: tnScore(it, k) })).sort((a, b) => b.s - a.s).slice(0, 3).map(x => dayPick(x.it, k));
+      const tm = iso(addD(TODAY, 1)); dayLab = fmtD(k);
+      word = k === tm ? "tomorrow?" : "on " + new Date(k + "T12:00").toLocaleDateString("en-US", { weekday: "long" }) + "?";
+    }
     const it = id => (typeof ITEMS !== "undefined" ? ITEMS.find(x => x.id === id) : null) || {};
-    const word = pickMode === "w" ? "this weekend?" : (L[0] && L[0].kick === "Tomorrow" ? "tomorrow?" : "tonight?");
     const cards = L.map((x, i) => {
       const s = x.isSaved ? x.isSaved() : false, ev = it(x.saveId);
       const th = thumb({ img: x.img, c: ev.c || "culture", id: "ph" + x.saveId + i, ifocus: x.ifocus, fit: x.fit, hiRes: true, eager: i === 0 });
       return `<article class="phpick" data-id="${E(x.saveId)}"><a href="${E(x.href)}" aria-label="${E(x.title)}, ${E(x.kick)}">${th}<span class="phk">${E(x.kick)}${x.wx ? " · " + x.wx.replace(/<[^>]+>/g, "") : ""}</span><span class="phb"><span class="pht">${E(x.title)}</span><span class="phm">${x.meta || ""}</span>${x.one ? `<span class="pho">${String(x.one).replace(/<[^>]+>/g, "")}</span>` : ""}</span></a>`
         + `<button class="save" type="button" data-id="${E(x.saveId)}" data-day="${E(x.saveDay)}"${x.multi ? ' data-multi="1"' : ""} aria-pressed="${s}" aria-label="${s ? "Remove from saved:" : "Save"} ${E(x.title)}">${s ? HEART_F : HEART_O}</button></article>`;
     }).join("");
-    hero.innerHTML = `<h1>Got plans <em>${E(word)}</em></h1>`
-      + `<div class="phseg" role="group" aria-label="Show top picks for"><button type="button" data-tn="tonight" aria-pressed="${pickMode !== "w"}">Tonight</button><button type="button" data-tn="weekend" aria-pressed="${pickMode === "w"}">This weekend</button></div>`
+    hero.innerHTML = `<h1>Got plans ${word.startsWith("on ") ? "on " : ""}<em>${E(word.replace(/^on /, ""))}</em></h1>`
+      + `<div class="phseg" role="group" aria-label="Show top picks for"><button type="button" data-tn="tonight" aria-pressed="${pickMode !== "w"}">${E(dayLab)}</button><button type="button" data-tn="weekend" aria-pressed="${pickMode === "w"}">This weekend</button></div>`
       + (L.length ? `<div class="phpicks" aria-label="${E(L[0].head || "Top picks")}">${cards}</div>${L.length > 1 ? `<div class="phdots" aria-hidden="true">${L.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>` : ""}`
-        : `<p class="phnone">Nothing confirmed for ${pickMode === "w" ? "this weekend" : "tonight"} yet. Pick a day below.</p>`);
+        : `<p class="phnone">Nothing confirmed for ${pickMode === "w" ? "this weekend" : dayLab === "Tonight" ? "tonight" : dayLab} yet. Pick another day below.</p>`);
     const row = hero.querySelector(".phpicks");
     if (row) row.addEventListener("scroll", () => { const w = row.firstElementChild.offsetWidth + 12, i = Math.round(row.scrollLeft / w); hero.querySelectorAll(".phdots i").forEach((d, j) => d.classList.toggle("on", j === i)); }, { passive: true });
   }
   hero.addEventListener("click", e => {
     const sb = e.target.closest("[data-tn]");
-    if (sb) { const t = document.querySelector(`#tonight [data-tn="${sb.dataset.tn}"]`); if (t) t.click(); return; }
+    if (sb) { pickMode = sb.dataset.tn === "weekend" ? "w" : "d"; phPicks(); return; }
     const a = e.target.closest(".phpick a"); if (!a) return;
     e.preventDefault();
     try { history.replaceState(null, "", a.getAttribute("href")); } catch (x) { }
     fromCard = true; try { applyHash(); } finally { fromCard = false; }
   });
+  if (typeof hsPicks === "function") { const o = hsPicks; window.hsPicks = hsPicks = function (on) { onFn = on; return o.apply(this, arguments); }; }
   if (typeof heroShow === "function") {
     const o = heroShow; window.heroShow = heroShow = function (v, list, mode) { const r = o.apply(this, arguments); if (v === "cal") phPicks(list, mode); return r; };
   }
