@@ -3740,7 +3740,7 @@ document.body.addEventListener("keydown",e=>{const o=e.target.closest&&e.target.
     g.push(e);}
   const sc=document.createElement("script");sc.type="application/ld+json";sc.textContent=JSON.stringify({"@context":"https://schema.org","@graph":g});document.head.appendChild(sc);}catch(e){}})();
 /* ---- privacy-friendly visit counts (GoatCounter: no cookies, no personal data) ---- */
-const GC_CODE="";
+const GC_CODE="dmvactivities";
 if(GC_CODE&&!/^(localhost|127\.)/.test(location.hostname)){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;document.head.appendChild(sc);}
 const gcCount=p=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:p,event:true});}catch(x){}};
 document.addEventListener("click",e=>{if(!GC_CODE)return;const t=e.target;let p=null,x;
