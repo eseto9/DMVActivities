@@ -205,8 +205,39 @@ ${P} .tnsurp,${P} .rqtoggle,${P} #tonight .tnseg button,${P} #tonight [data-rpm]
 ${P} #hShow .hs-arr{width:44px!important;height:44px!important}
 ${P} footer a{padding-left:6px;padding-right:6px}
 ${P} footer button{min-height:44px!important}
+/* ---- theme pass (Dec 7, 2026): layers that read apart, photo fill behind letterboxed photos, one job per colour ---- */
+/* 1. layers: a deeper sage page; cards are cream-white on a soft shadow with no outline; switch tracks sit a step below the page */
+${P}{--bg:#e7ecd4;--line:#d2d5b8;--phtrack:#d6dcc0;--phlift:0 1px 2px rgba(40,50,20,.07),0 8px 18px -10px rgba(40,50,20,.3)}
+${P} .list>.tile,${P} .phpick,${P} .cal{border-color:transparent;box-shadow:var(--phlift)}
+${P} .phseg,${P} #status .vtog{background:var(--phtrack)}
+${P} .phdots i{background:color-mix(in srgb,var(--ink) 22%,var(--bg))}${P} .phdots i.on{background:var(--ink)}
+${P} #mapStrip,${P} #phDay{border-bottom-color:var(--line)}
+/* 2. photo fill: a photo that can't fill its frame sits on a blurred copy of itself (added by photoFill below), never on blank bars */
+${P} .thumb.lb,${P} #movRow .tile .thumb{background:var(--phtrack)}
+${P} .thumb img.tbg{object-fit:cover!important;filter:blur(12px) saturate(1.1) brightness(.9);transform:scale(1.3);opacity:1}
+${P} .phpick .thumb img.tbg{filter:blur(22px) saturate(1.1) brightness(.88)}
+/* 3. one job per colour: navy = switched on or selected, brick = the brand word and the tab you are on, green = Free and Top pick only */
+${P}{--blossom:var(--ink);--river:var(--ink)}
+${P} .pickb{background:var(--free)}
 }`;
   const st = document.createElement("style"); st.id = "phoneCss"; st.textContent = css; document.head.appendChild(st);
+
+  /* ---------- photo fill ---------- */
+  /* A letterboxed photo (or a movie poster) gets a blurred copy of itself behind it, so the frame is never half blank.
+     Same file as the photo, so nothing extra downloads. Open sheets show the photo whole and hide the copy (see the sheet rules). */
+  function photoFill(img) {
+    try {
+      const t = img && img.parentElement; if (!t || !img.classList.contains("tfg")) return;
+      const want = ph() && (t.classList.contains("lb") || !!t.closest("#movRow")), src = img.currentSrc || img.getAttribute("src");
+      let bg = t.querySelector("img.tbg");
+      if (!want || !src) { if (bg) bg.remove(); return; }
+      if (!bg) { bg = document.createElement("img"); bg.className = "tbg"; bg.alt = ""; bg.referrerPolicy = "no-referrer"; bg.decoding = "async"; bg.onerror = () => bg.remove(); t.insertBefore(bg, img); }
+      if (bg.getAttribute("src") !== src) bg.src = src;
+    } catch (x) { }
+  }
+  if (typeof thumbFit === "function") { const o = thumbFit; window.thumbFit = thumbFit = function (img) { const r = o.apply(this, arguments); photoFill(img); return r; }; }
+  const fillAll = () => $$(".thumb img.tfg.in").forEach(photoFill);
+  fillAll(); MQ.addEventListener("change", fillAll);
 
   /* ---------- bottom tab bar ---------- */
   const IC = {
