@@ -1058,6 +1058,40 @@ body.look-map #hmenu,body.look-map #copySheet,body.look-map #toTop{border-color:
 body.look-map #mapEl .leaflet-tile-pane,body.look-map #mapEl.dk .leaflet-tile-pane{filter:none}
 body.look-map .bigs{scrollbar-color:var(--tbline) transparent}
 body.look-map ::selection{background:#ffb648;color:#0e1a30}
+/* footer (map look, Dec 7, 2026): three labelled groups made by footLayout: Browse by area (the area links), About (the tab's note, Send us an event,
+   the Instagram line, All updates) and Display (Pause animations, the look switch). Desktop: area links on one row; About and Display side by side
+   with their last lines on one baseline, so All updates / Pause animations / the look switch read as one line (the user's Dec 6 rule). */
+body.look-map footer.fgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:56px;row-gap:26px;align-items:end;margin-top:40px;padding-top:24px}
+body.look-map footer.fgrid>.frow{display:none}
+body.look-map footer.fgrid>.fgrp{max-width:none;min-width:0}
+body.look-map footer .fg-area{grid-column:1/-1}
+body.look-map footer .fg-about{max-width:62em}
+body.look-map footer .fh{margin:0 0 6px;font:700 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+body.look-map footer .fgrp .fnav{margin:0}
+body.look-map footer .fgrp .fnav b{display:none}
+body.look-map footer .fg-about .fnote{line-height:1.6}
+body.look-map footer .flinks{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin-top:8px}
+body.look-map footer .flinks>.fnav{display:contents}
+body.look-map footer .flinks .igfoot{display:inline-flex;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;min-height:44px;font-size:inherit;font-weight:600;color:var(--blossom);text-decoration:underline;text-underline-offset:3px}
+/* on the Calendar the "Like these? Follow" card sits right above, so the footer leaves its own Instagram line out there (as before) */
+:root:is([data-view="calView"],:not([data-view])) body.look-map footer .flinks .igfoot{display:none}
+body.look-map footer .flinks .igfoot .ico{width:18px;height:18px;color:var(--ink)}
+body.look-map footer .flinks .igfoot b{font-weight:700}
+body.look-map footer .flinks .updbtn{margin:0;min-height:44px;font-size:inherit;font-weight:600;color:var(--blossom)}
+body.look-map footer .fg-disp{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}
+body.look-map footer .fg-disp .fh{flex:0 0 100%}
+body.look-map footer .fg-disp .motionbtn{margin:0;min-height:44px;font-size:inherit}
+body.look-map footer .fg-disp #motionBtn[hidden]+#lookSep{display:none}
+/* the area links wrap where one row would not fit (below ~1180px), so none hide off the edge */
+@media (max-width:1179px){
+ body.look-map footer .fnav[aria-label="Plain lists"]{display:flex;flex-wrap:wrap;white-space:normal;overflow:visible;gap:0 18px}
+ body.look-map footer .fnav[aria-label="Plain lists"] a{margin-right:0}
+}
+@media (max-width:640px){
+ body.look-map footer.fgrid{display:block;margin-top:28px;padding-top:20px}
+ body.look-map footer.fgrid>.fgrp+.fgrp{margin-top:22px}
+ body.look-map #calView>.followend{margin-bottom:0}
+}
 /* footer (map look): the area links on one line that scrolls sideways when it does not fit; the look switch sits on the "All updates · Pause animations" line (setLook moves it) */
 body.look-map footer{max-width:none}
 body.look-map footer>:not(nav):not(.frow){max-width:62em}
@@ -3736,10 +3770,26 @@ function showCopy(body){window.__copyFrom=document.activeElement;let d=document.
 setTimeout(()=>{booted=true;},0);setTimeout(()=>document.documentElement.removeAttribute("data-boot"),0);
 persist();render();openFromHash();loadWx();
 // Two looks: "map" (default; map.js is loaded only then) and "classic". Saved in localStorage.dmvLook; ?look=map or ?look=classic also sets it.
+/* map look footer (Dec 7, 2026): three labelled groups, Browse by area / About / Display, made from the footer's own elements;
+   the classic look gets every element back where it was */
+let footHome=null;
+function footLayout(l){const f=document.querySelector("footer");if(!f)return;
+  if(l!=="map"){if(!footHome)return;footHome.reverse().forEach(([el,par,nx])=>{if(nx&&nx.parentNode===par)par.insertBefore(el,nx);else par.appendChild(el);});footHome=null;f.querySelectorAll(".fgrp").forEach(g=>g.remove());f.classList.remove("fgrid");return;}
+  if(footHome)return;footHome=[];
+  const mv=(el,to)=>{if(!el)return;footHome.push([el,el.parentNode,el.nextSibling]);to.appendChild(el);};
+  const grp=(cls,t)=>{const s=document.createElement("section");s.className="fgrp "+cls;s.setAttribute("aria-label",t);s.innerHTML=`<h2 class="fh">${t}</h2>`;return s;};
+  const A=grp("fg-area","Browse by area"),B=grp("fg-about","About"),C=grp("fg-disp","Display"),L=document.createElement("div");L.className="flinks";
+  mv(f.querySelector('.fnav[aria-label="Plain lists"]'),A);
+  f.querySelectorAll(".fnote").forEach(n=>mv(n,B));
+  mv(f.querySelector('.fnav[aria-label="Contact"]'),L);mv(f.querySelector(".igfoot"),L);mv(f.querySelector(".updbtn"),L);B.appendChild(L);
+  mv(document.getElementById("motionBtn"),C);mv(document.getElementById("lookSep"),C);mv(document.getElementById("lookBtn"),C);
+  f.prepend(A,B,C);f.classList.add("fgrid");}
 function setLook(l,save){window.DMV_LOOK=l;if(save)try{localStorage.setItem("dmvLook",l);}catch(x){}document.body.classList.toggle("look-map",l==="map");const b=document.getElementById("lookBtn");if(b){b.textContent=l==="map"?"Classic look":"Try the new map look";if(l==="map")b.setAttribute("aria-label","Switch back to the classic look");else b.removeAttribute("aria-label");}
   // map look only: always the light theme (the classic dark rules are keyed off data-theme), and the look switch joins the "All updates · Pause animations" line
   {const de=document.documentElement;if(l==="map")de.setAttribute("data-theme","light");else if(de.getAttribute("data-theme")==="light")de.removeAttribute("data-theme");
-   const fr=document.querySelector("footer .frow");let sp=document.getElementById("lookSep");if(b&&fr){if(l==="map"){if(!sp){sp=document.createElement("span");sp.id="lookSep";sp.className="fsep";sp.setAttribute("aria-hidden","true");sp.textContent="·";}fr.append(sp,b);}else{if(sp)sp.remove();if(b.parentNode===fr)fr.after(b);}}}
+   if(l!=="map")footLayout(l);
+   const fr=document.querySelector("footer .frow");let sp=document.getElementById("lookSep");if(b&&fr){if(l==="map"){if(!sp){sp=document.createElement("span");sp.id="lookSep";sp.className="fsep";sp.setAttribute("aria-hidden","true");sp.textContent="·";}fr.append(sp,b);}else{if(sp)sp.remove();if(b.parentNode===fr)fr.after(b);}}
+   if(l==="map")footLayout(l);}
   if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=412c4b1f";document.head.appendChild(s);}if(!document.getElementById("phoneJs")){const q=document.createElement("script");q.id="phoneJs";q.src="phone.js?v=e9d7f5d8";document.head.appendChild(q);}}else if(save)render();
   // map look only: the headline font (Caprasimo), the browser's bar colour, and the top bar's search state
   let tc=document.getElementById("lookTheme");if(l==="map"){if(!tc){tc=document.createElement("meta");tc.id="lookTheme";tc.name="theme-color";tc.content="#fff8e6";document.head.prepend(tc);}

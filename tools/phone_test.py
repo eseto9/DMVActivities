@@ -219,6 +219,19 @@ BADGE = r"""(() => { const bad = [], vis = e => e.offsetWidth > 0 && e.offsetHei
   return [...new Set(bad)].slice(0, 6).join('; '); })()"""
 
 
+# Footer in three labelled groups (the user, Dec 7): Browse by area / About / Display; no sideways overflow on a phone (the area
+# links wrap); on desktop All updates, Pause animations and the look switch share one line
+FOOT = r"""(() => { const f = document.querySelector('footer'), bad = [], vis = e => e && e.offsetWidth > 0 && e.offsetHeight > 0;
+  const heads = [...f.querySelectorAll('.fgrp > .fh')].map(e => e.textContent.trim());
+  if (heads.join('|') !== 'Browse by area|About|Display') bad.push('groups: ' + heads.join('|'));
+  [...f.querySelectorAll('*')].forEach(e => { if (vis(e) && e.getBoundingClientRect().right > innerWidth + 1) bad.push('runs off the edge: ' + (e.textContent || '').trim().slice(0, 20)); });
+  const nav = f.querySelector('.fnav[aria-label="Plain lists"]'); if (nav && nav.scrollWidth > nav.clientWidth + 1) bad.push('area links scroll sideways');
+  if (innerWidth > 640) { const t = ['.updbtn', '#motionBtn', '#lookBtn'].map(s => f.querySelector(s)).filter(vis).map(e => Math.round(e.getBoundingClientRect().top));
+    if (t.length === 3 && Math.max(...t) - Math.min(...t) > 4) bad.push('All updates / Pause / look switch not on one line: ' + t.join(','));
+    const a = [...nav.querySelectorAll('a')].map(e => Math.round(e.getBoundingClientRect().top)); if (innerWidth >= 1200 && new Set(a).size > 1) bad.push('area links on more than one row'); }
+  return [...new Set(bad)].slice(0, 5).join('; '); })()"""
+
+
 # the classic look keeps its outlined cards
 CLASSIC = """(() => { const t = [...document.querySelectorAll('.list>.tile')].find(e => e.offsetHeight); if (!t) return 'no cards';
   const c = getComputedStyle(t); return parseFloat(c.borderTopWidth) > 0 && c.borderTopColor !== 'rgba(0, 0, 0, 0)' ? '' : 'classic card lost its outline'; })()"""
@@ -239,6 +252,8 @@ def phone_checks(b, base, shots):
         check(tag + " calendar: row heart is off the photo and clear of the title", not d, d)
         d = pg.evaluate(BADGE)
         check(tag + " calendar: one filled badge per card", not d, d)
+        d = pg.evaluate(FOOT)
+        check(tag + " footer: three groups, nothing runs off the edge", not d, d)
         if shots:
             pg.screenshot(path=os.path.join(OUT, "cal_%s.png" % tag))
 
@@ -361,6 +376,8 @@ def desktop_checks(b, base, shots):
         check(tag + " map look: cards, photos and colours follow the theme", not d, d)
         d = pg.evaluate(BADGE)
         check(tag + " calendar: one filled badge per card", not d, d)
+        d = pg.evaluate(FOOT)
+        check(tag + " footer: three groups, links and display switches on one line", not d, d)
         if shots:
             pg.query_selector("#mapHero").screenshot(path=os.path.join(OUT, "map_%s.png" % tag))
         check(tag + " map look: no script errors", not errs, " | ".join(errs[:3]))
@@ -374,6 +391,8 @@ def desktop_checks(b, base, shots):
         check(tag + " tablet: no sideways scroll", not ov, ov)
         d = pg.evaluate(THEME)
         check(tag + " tablet: cards, photos and colours follow the theme", not d, d)
+        d = pg.evaluate(FOOT)
+        check(tag + " tablet: footer in three groups, nothing runs off the edge", not d, d)
         check(tag + " tablet: no script errors", not errs, " | ".join(errs[:3]))
         c.close()
     # the classic look still loads cleanly
@@ -387,6 +406,18 @@ def desktop_checks(b, base, shots):
     check("classic look: no script errors", not errs, " | ".join(errs[:3]))
     d = pg.evaluate(CLASSIC)
     check("classic look: cards keep their outline", not d, d)
+    d = pg.evaluate("document.querySelectorAll('footer .fgrp').length")
+    check("classic look: footer keeps its old layout", not d, "%s groups" % d)
+    FSHAPE = "[...document.querySelectorAll('footer *')].map(e => e.tagName + '.' + e.className + '#' + e.id).join(' ')"
+    fresh = pg.evaluate(FSHAPE)
+    c.close()
+    # switching from the map look puts every footer element back where the classic look has it
+    c, pg, errs = open_page(b, base, 1366, 768, phone=False)
+    pg.click("#lookBtn")
+    time.sleep(1.5)
+    back = pg.evaluate(FSHAPE)
+    check("map -> classic switch: footer is the classic footer again", back == fresh, "differs")
+    check("map -> classic switch: no script errors", not errs, " | ".join(errs[:3]))
     c.close()
 
 
