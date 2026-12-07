@@ -108,7 +108,7 @@ function eventLd(it, k) {
   return o;
 }
 
-const CSS = `:root{--bg:#F1F4F2;--surface:#fff;--ink:#1D2125;--muted:#5F6368;--line:#DCE3DF;--green:#2E5B53;--gold:#946F31}
+const CSS = `:root{--bg:#F1F4F2;--surface:#fff;--ink:#1D2125;--muted:#5F6368;--line:#DCE3DF;--green:#2E5B53;--gold:#7A5A22} /* gold was #946F31: 4.1:1 on the page colour, under WCAG AA */
 @media(prefers-color-scheme:dark){:root{--bg:#111416;--surface:#181C1F;--ink:#ECE9E2;--muted:#A3A8AC;--line:#2A3034;--green:#8DBDB1;--gold:#D2AE6E}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Public Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 .w{max-width:760px;margin:0 auto;padding:16px 20px 56px}a{color:var(--green);text-underline-offset:3px}
