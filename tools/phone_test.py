@@ -177,6 +177,31 @@ MAPVARS = """(() => { const H = document.getElementById('mapHero'); if (!H) retu
   for (const k in want) { const v = c.getPropertyValue(k).trim(); if (v !== want[k]) bad.push(k + ' is ' + v); }
   return bad.join('; '); })()"""
 
+# One headline style on desktop and tablet (the user, Dec 7): no sticker, and Menu drops, Places, Movies and Saved share the
+# headline's size, left edge and top, one subtitle line, and the first row the same distance below it
+HEAD = r"""(() => { const vis = e => e && e.offsetWidth > 0 && e.offsetHeight > 0 && getComputedStyle(e).visibility !== 'hidden';
+  const h = document.querySelector('header.hero h1'), ld = document.querySelector('header.hero .lede'), art = document.getElementById('heroArt');
+  const v = ['restView', 'anyView', 'movView', 'savedView'].map(id => document.getElementById(id)).find(e => e && !e.hidden && vis(e));
+  const first = v && [...v.querySelectorAll(':scope > *')].find(vis), r = h.getBoundingClientRect(), l = ld.getBoundingClientRect();
+  return { sticker: vis(art), left: Math.round(r.left), top: Math.round(r.top), size: getComputedStyle(h).fontSize,
+    lines: Math.round(l.height / parseFloat(getComputedStyle(ld).lineHeight)), gap: first ? Math.round(first.getBoundingClientRect().top - l.bottom) : -1 }; })()"""
+
+
+def head_check(b, base, w, h):
+    tag = "%dx%d" % (w, h)
+    got = {}
+    for view in ("drops", "places", "movies", "saved"):
+        c, pg, errs = open_page(b, base, w, h, "?look=map#" + view, phone=False)
+        got[view] = pg.evaluate(HEAD)
+        c.close()
+    bad = [v + " shows the sticker" for v, m in got.items() if m["sticker"]]
+    bad += [v + " subtitle is %d lines" % m["lines"] for v, m in got.items() if m["lines"] != 1]
+    for k in ("left", "top", "size", "gap"):
+        if len(set(m[k] for m in got.values())) > 1:
+            bad.append(k + " differs: " + ", ".join("%s %s" % (v, m[k]) for v, m in got.items()))
+    check(tag + " one headline style on Menu drops, Places, Movies, Saved", not bad, "; ".join(bad))
+
+
 # the classic look keeps its outlined cards
 CLASSIC = """(() => { const t = [...document.querySelectorAll('.list>.tile')].find(e => e.offsetHeight); if (!t) return 'no cards';
   const c = getComputedStyle(t); return parseFloat(c.borderTopWidth) > 0 && c.borderTopColor !== 'rgba(0, 0, 0, 0)' ? '' : 'classic card lost its outline'; })()"""
@@ -314,6 +339,8 @@ def desktop_checks(b, base, shots):
             pg.query_selector("#mapHero").screenshot(path=os.path.join(OUT, "map_%s.png" % tag))
         check(tag + " map look: no script errors", not errs, " | ".join(errs[:3]))
         c.close()
+    for w, h in TABLETS + [(1366, 768)]:
+        head_check(b, base, w, h)
     for w, h in TABLETS:
         tag = "%dx%d" % (w, h)
         c, pg, errs = open_page(b, base, w, h, phone=False)

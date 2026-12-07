@@ -1069,10 +1069,25 @@ body.look-map .fnav[aria-label="Plain lists"]::-webkit-scrollbar{display:none}
 body.look-map .fnav[aria-label="Plain lists"] b{display:block}
 body.look-map .fnav[aria-label="Plain lists"] a{margin-right:10px}
 body.look-map .fnav[aria-label="Plain lists"] a:last-child{margin-right:0}
+/* one headline style (Dec 7, 2026): no round sticker on any tab; Menu drops, Places, Movies and Saved share the headline's size, weight,
+   left edge and top spacing, one subtitle line under it, and the filter row the same distance below; the Restaurants panel's headline matches */
+body.look-map .heroart{display:none!important}
+body.look-map .lede .ledebrand{display:none}
+@media (min-width:641px){
+ body.look-map .hero:not(.split){padding:40px 0 0}
+ body.look-map .hero:not(.split) .hero-top{display:block}
+ body.look-map .hero:not(.split) .hero-copy h1{margin:0 0 10px}
+ body.look-map .hero:not(.split) .lede{max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ /* the first row under the subtitle starts 42px below it on every one of these tabs (Places and Menu drops get that from their own spacing) */
+ body.look-map #movView>#movStatus{margin-top:42px}
+ body.look-map #savedView>#savedList{margin-top:34px}
+}
+/* the Restaurants panel's text side is a little wider so its headline (now the same size as the other tabs') keeps to two lines */
+@media (min-width:1101px){body.look-map .hero.split .hleft{flex-basis:540px}}
 /* headlines in Caprasimo (one weight). body.cap is set once the font has loaded, so nothing shows in a thin fallback. */
 body.look-map.cap :is(.hero h1,h2.sec,.status h3,.tnlabel,.cal-head h2){font-family:"Caprasimo",var(--display);font-weight:400;font-synthesis:none;font-variation-settings:normal;letter-spacing:0}
 body.look-map.cap .hero h1{font-size:clamp(2.1rem,5.4vw,3.7rem);line-height:1.04}
-body.look-map.cap .hero.split h1{font-size:clamp(2.1rem,4.3vw,3.4rem)}
+body.look-map.cap .hero.split h1{font-size:clamp(2.1rem,5.4vw,3.7rem)}
 body.look-map.cap h2.sec{font-size:1.5rem;line-height:1.15}
 body.look-map.cap .status h3{font-size:clamp(1.3rem,2.9vw,1.75rem);line-height:1.15}
 body.look-map.cap .tnlabel{font-size:1.2rem;line-height:1.15}
@@ -3029,14 +3044,16 @@ function restLine(){const t=iso(TODAY),cut=iso(addD(TODAY,-14)),soon=iso(addD(TO
   return "";}
 const HERO={calView:["Got plans ","tonight?","Everything going on around the DMV, with real times and prices."],
   restView:["Craving something ","new?","New restaurants around the DMV: what just opened, what's opening soon, and last chances."],
-  anyView:["Up for an ","adventure?","Places worth a visit whenever you're free, with today's hours and prices."],
-  updView:["What's ","new here?","Every update to DMV Tonight, newest first. Tap a day to see everything it added."],
+  anyView:["Up for an ","adventure?","Places worth a visit whenever you're free, with today's hours and prices.","Places worth a visit, with today's hours and prices."],
+  updView:["What's ","new here?","Every update to DMV Tonight, newest first. Tap a day to see everything it added.","Every update to DMV Tonight, newest first."],
   movView:["Movie ","night?","What's in theaters now and what's opening soon."],
-  drops:["What's new on the ","menu?","Limited-time and seasonal items at fast food, coffee and dessert chains, with dates and prices from each chain's own site."],
+  drops:["What's new on the ","menu?","Limited-time and seasonal items at fast food, coffee and dessert chains, with dates and prices from each chain's own site.","Limited-time items at chain restaurants, with dates and prices."],
   savedView:["Your ","saved plans","Everything you saved, soonest first. It stays on this device."]};
+/* the map look's headline has one subtitle line (the 4th entry, where there is one) */
+const heroSub=h=>h[3]&&document.body.classList.contains("look-map")?h[3]:h[2];
 let curView="calView",tnRMode="new";try{const m=localStorage.getItem("dmvTnRest");if(m==="soon"||m==="closing")tnRMode=m;}catch(x){}
 function heroFor(v){const was=curView,wasD=document.body.classList.contains("drops");curView=HERO[v]&&v!=="drops"?v:"calView";const dm=curView==="restView"&&rcat==="drops";document.body.classList.toggle("drops",dm);{const hr=document.querySelector(".hero");const sp=(curView==="calView"||curView==="restView")&&!dm;if(hr)hr.classList.toggle("split",sp);if(!sp)hsHide();if(curView!=="restView")document.querySelectorAll("#heroFilt .tnsurp").forEach(b=>b.remove());}const h=dm?HERO.drops:HERO[curView],h1=document.querySelector(".hero h1"),ld=document.querySelector(".hero .lede");
-  if(h1)h1.innerHTML=`${h[0]}<em>${h[1]}</em>`;if(ld)ld.innerHTML=`<b class="ledebrand">DMV Tonight.</b> ${esc(h[2])}`;if(typeof window.heroArtSet==="function")window.heroArtSet(curView==="restView"?FOOD_ART:HERO_ART);renderTonight();if(was!==curView||wasD!==dm)swapIn([h1,ld,document.getElementById("tonight")],40);if(typeof window.skylineFit==="function")window.skylineFit();}
+  if(h1)h1.innerHTML=`${h[0]}<em>${h[1]}</em>`;if(ld)ld.innerHTML=`<b class="ledebrand">DMV Tonight.</b> ${esc(heroSub(h))}`;if(typeof window.heroArtSet==="function")window.heroArtSet(curView==="restView"?FOOD_ART:HERO_ART);renderTonight();if(was!==curView||wasD!==dm)swapIn([h1,ld,document.getElementById("tonight")],40);if(typeof window.skylineFit==="function")window.skylineFit();}
 function renderRestPicks(el){const S=restPickSets(),B=S.B,mode=rpMode&&(rpMode!=="closing"||S.closing.list.length)?rpMode:S.def,G=S[mode],top=G.top;el.hidden=false;el.setAttribute("aria-label","Restaurant openings");
   const cards=top.length?`<div class="tnl">${top.map(r=>`<button class="tncard" type="button" data-rid="${r.id}">${thumb({img:r.img,c:"food",id:r.id,ifocus:r.ifocus})}<span class="tnb"><span class="tnt">${esc(restTitle(r))}</span><span class="tnm">${esc(townOf(r))} · ${esc(r.when||"")}</span><span class="cuis">${esc(r.cuisine||"Restaurant")}</span></span></button>`).join("")}</div>`
     :`<p class="tnnone">${EMPTY_PLATE}Nothing ${mode==="soon"?"opening soon":"new"}${area!=="all"?" in this area":""} right now. Try All areas.</p>`;
@@ -3722,7 +3739,7 @@ function setLook(l,save){window.DMV_LOOK=l;if(save)try{localStorage.setItem("dmv
  sx.addEventListener("click",()=>{if(tq.value){tq.value="";push();tq.focus();}else{open(false);sb.focus();}});
  window.addEventListener("keydown",e=>{if(e.key!=="/"||e.metaKey||e.ctrlKey||e.altKey||!isMap())return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();e.stopImmediatePropagation();open(true);tq.focus();},true);
  window.tbSync=()=>{if(document.activeElement!==tq&&tq.value.trim()!==calQ)tq.value=calQ;mark();if(!tq.value&&document.activeElement!==tq)open(false);};}
-document.getElementById("lookBtn")?.addEventListener("click",()=>{setLook(window.DMV_LOOK==="map"?"classic":"map",true);window.scrollTo({top:0});});setLook(window.DMV_LOOK);
+document.getElementById("lookBtn")?.addEventListener("click",()=>{setLook(window.DMV_LOOK==="map"?"classic":"map",true);try{heroFor(curView);}catch(x){}window.scrollTo({top:0});});setLook(window.DMV_LOOK);
 function applyHash(){const h=location.hash||"";fromPop=true;try{
   if(/^#(restaurants|places|anyday|movies|drops|updates|calendar|saved)$/.test(h)||/^#[ear]=/.test(h)||/^#(d|w|every|area|free|cat|when|sort|map)=/.test(h)){if(/^#e=/.test(h)){const pp=new URLSearchParams(h.slice(1)),eid=pp.get("e"),it=ITEMS.find(x=>x.id===eid);if(it){if(curView!=="calView"||!document.getElementById("savedView").hidden)document.getElementById("vCal").click();sharedOpen=null;renderShared();const k=pp.get("d")&&it.days.includes(pp.get("d"))?pp.get("d"):(it.days.find(d=>d>=iso(TODAY))||it.days[0]);openInList(eid,k);return;}}
   if(/^#(d|w|every|area|free|cat|when|sort|map)=/.test(h)){if(curView!=="calView"||!document.getElementById("savedView").hidden){document.getElementById("vCal").click();}openId=null;tnOpen=null;}openFromHash();}
