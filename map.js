@@ -34,13 +34,16 @@ body.look-map #mapHero{background:var(--land)}body.look-map #mapHero.sel{backgro
 #mapHero.tight .m-pv .m-tn{position:static;justify-self:start;margin:6px 8px 0;max-width:calc(100% - 16px);box-shadow:none;line-height:16px}
 #mapHero.tight .m-pv b{font-size:12.5px;line-height:15px;padding:4px 8px 0}#mapHero.tight .m-pv small{padding:1px 8px 7px;font-size:11px;line-height:14px}
 #mhBase .ring{fill:#fff;stroke:#0a0f1c;stroke-width:1.9px;transition:fill 1.4s,stroke 1.4s,stroke-width 1.4s}#mhBase .ring2{fill:none;stroke:#0a0f1c;stroke-width:1.5px;pointer-events:none}
-#mhBase .car{fill:#f4f6f7;stroke:#0e1a30;stroke-width:1.3}#mhBase .mhd{fill:#ffb648;stroke:#0e1a30;stroke-width:.6;opacity:0;transition:opacity .7s}#mapHero.night .mhd{opacity:.8}
+#mhBase .car{fill:#f4f6f7;stroke:#0e1a30;stroke-width:1.3}#mhBase .mhd{opacity:calc(var(--nt,0)*1)}#mhBase .mhd .hc{fill:#fff4c2;stroke:#0e1a30;stroke-width:.5}
 #mhBase .rc{fill:none;stroke:var(--edge);stroke-width:7;stroke-linecap:round;opacity:.5}#mhBase .rf{fill:none;stroke:var(--road);stroke-width:3.6;stroke-linecap:round}
 #mhHl{fill:none;stroke:#f0a23a;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:.1 26;opacity:0;animation:mhDrive 4s linear infinite}
 @keyframes mhDrive{to{stroke-dashoffset:-52.2}}
 #mapHero.still #mhHl,body.nomotion #mhHl{animation-play-state:paused}
-#mhDusk{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(100deg,#ffab7d,#f0a8a8 45%,#b3a0e0)}
-#mhRain,#mhCloud{position:absolute;left:0;top:0;pointer-events:none}
+#mhBase .dsk{mix-blend-mode:soft-light;opacity:var(--dk,0)}#mhBase .vig{opacity:calc(var(--nt,0)*.5)}
+#mhLamps{opacity:var(--nt,0)}#mhLamps .lc{fill:#fff7d6}
+#mapHero.night #mhBase .car{fill:#fff8e2}
+#mapHero.night #mhBase .ring{fill:#fffaf0}
+#mhRain,#mhCloud{position:absolute;left:0;top:0;pointer-events:none}#mhCloud{mix-blend-mode:multiply;image-rendering:auto}
 #mhShade{position:absolute;inset:0;background:rgba(255,248,230,.38);opacity:0;transition:opacity .25s;pointer-events:none}
 #mapHero.sel #mhShade{opacity:1}
 #mhLead{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
@@ -54,11 +57,13 @@ body.look-map #mapHero{background:var(--land)}body.look-map #mapHero.sel{backgro
 #mapHero.sel .m-town:not(.cur){opacity:.4}
 .m-town.cur{z-index:2}
 .m-glow{position:absolute;left:-75px;top:-62px;width:150px;height:110px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,96,.85),rgba(255,170,70,.3) 55%,rgba(255,170,70,0));opacity:0;transition:opacity .6s;pointer-events:none}
-.m-glow.lit{opacity:.8}#mapHero.night .m-glow.lit{opacity:1}#mapHero.sel #mhGlows{opacity:.45}
+.m-glow.lit{opacity:.8}#mapHero.night .m-glow.lit{opacity:1}
+#mapHero.night .m-glow{left:-86px;top:-74px;width:172px;height:128px;background:radial-gradient(closest-side,rgba(255,218,128,.95),rgba(255,184,82,.5) 45%,rgba(255,170,70,.12) 75%,rgba(255,170,70,0))}
+#mapHero.night .m-town.lit .m-clu{filter:drop-shadow(0 0 2px rgba(255,196,84,.9)) drop-shadow(0 0 5px rgba(255,170,60,.45))}#mapHero.sel #mhGlows{opacity:.45}
 .m-clu{position:absolute;bottom:0;display:block;overflow:visible;transform-origin:50% 100%;transform:scale(var(--cs))}
 .m-town.ev .m-clu{cursor:pointer}
 .m-clu text{font:800 6px var(--sans);fill:#fff3d9}
-.mw{fill:rgba(14,26,48,.3);transition:fill .7s}#mapHero.night .mw0,.m-town.lit .mw{fill:#ffb23e}
+.mw{fill:rgba(14,26,48,.3);transition:fill .7s}#mapHero.night .mw0,.m-town.lit .mw{fill:#ffb23e}#mapHero.night .mw0,#mapHero.night .m-town.lit .mw{fill:#ffc12e}
 .mne{fill:var(--roof);transition:fill .7s}#mapHero.night .mne{fill:#e8452c}
 .m-lb{position:absolute;display:flex;flex-direction:column;gap:2px;white-space:nowrap;align-items:center}
 .m-lb.b{top:3px;left:0;transform:translateX(-50%)}
@@ -67,6 +72,7 @@ body.look-map #mapHero{background:var(--land)}body.look-map #mapHero.sel{backgro
 /* a town with a Metro station: its ring sits on the line at the town's anchor, the name right beside the ring, the landmark beside both */
 .m-town.ms .m-lb.b{top:calc(var(--rr) + 3px)}.m-town.ms .m-lb.u{bottom:calc(var(--rr) + 3px)}
 .m-town.ms .m-lb.l{right:calc(var(--rr) + 4px);top:0;transform:translateY(-50%)}.m-town.ms .m-lb.r{left:calc(var(--rr) + 4px);top:0;transform:translateY(-50%)}
+.m-ld{position:absolute;left:0;top:-.8px;height:1.6px;background:var(--mink);transform-origin:0 50%;opacity:.8;pointer-events:none}
 .m-md{display:inline-block;width:6px;height:6px;border-radius:50%;margin-left:3px;box-shadow:0 0 0 1px #0e1a30}
 .m-ql{font-size:11px;font-weight:600;line-height:16px;color:var(--ltx);text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 2px var(--land)}
 #mapHero .m-tl{position:relative;display:inline-flex;align-items:center;background:var(--mink);color:var(--mcream);border:0;border-radius:5px;padding:2px 4px 2px 7px;font-weight:700;font-size:12px;line-height:16px;box-shadow:0 0 0 1.5px rgba(255,243,217,.55)}
@@ -192,14 +198,18 @@ body:not(.look-map) #mapStripSub{display:none}
 const T0={fr:['Frederick','MD',39.414,-77.411,'b'],ga:['Gaithersburg','MD',39.143,-77.201,'u'],np:['North Potomac','MD',39.083,-77.265,'b'],ro:['Rockville','MD',39.084,-77.153,'b',1],ol:['Olney','MD',39.153,-77.067,'b'],be:['Bethesda','MD',38.985,-77.095,'l'],cc:['Chevy Chase','MD',38.971,-77.077,'r'],ss:['Silver Spring','MD',38.991,-77.026,'b',1],gb:['Greenbelt','MD',39.005,-76.876,'u'],gd:['Glenn Dale','MD',38.988,-76.820,'b'],bl:['Bladensburg','MD',38.939,-76.934,'b'],co:['Columbia','MD',39.204,-76.861,'l'],ec:['Ellicott City','MD',39.267,-76.798,'u'],ba:['Baltimore','MD',39.290,-76.612,'b',1],an:['Annapolis','MD',38.978,-76.492,'b'],nh:['National Harbor','MD',38.783,-77.017,'r',1],
 wp:['Woodley Park','DC',38.925,-77.052,'l'],du:['Dupont','DC',38.910,-77.043,'l'],br:['Brookland','DC',38.933,-76.995,'l'],nm:['National Mall','DC',38.889,-77.023,'r'],wh:['The Wharf','DC',38.879,-77.024,'b'],dt:['Downtown','DC',38.900,-77.030,'l'],
 ar:['Arlington','VA',38.881,-77.105,'b',1],al:['Alexandria','VA',38.805,-77.047,'l'],mc:['McLean','VA',38.934,-77.177,'b'],ty:['Tysons','VA',38.918,-77.231,'u',0,'Layered pastry cafe just opened'],vi:['Vienna','VA',38.901,-77.265,'l'],fc:['Falls Church','VA',38.882,-77.171,'b',0,'Bagel Beast opens Sat Dec 5'],gf:['Great Falls','VA',38.998,-77.288,'r',0,'Colvin Run Mill lantern tour, Dec 18'],re:['Reston','VA',38.959,-77.357,'r',1],he:['Herndon','VA',38.970,-77.386,'b',0,'Narenj Iranian Restaurant just opened'],st:['Sterling','VA',39.006,-77.429,'r'],le:['Leesburg','VA',39.116,-77.564,'b'],fx:['Fairfax','VA',38.846,-77.306,'b'],ce:['Centreville','VA',38.840,-77.429,'b'],sp:['Springfield','VA',38.789,-77.187,'b'],oc:['Occoquan','VA',38.684,-77.260,'b']};
-// The map is light at every hour. These are the daytime colours; around sunset (and before sunrise) each one is mixed a little
-// toward a warm tint that moves from gold through peach to lavender: a soft dusk, never a dark night.
-const R={'--land':'cfd9a4','--park':'9dbf7c','--water':'86c2d6','--road':'fbf3d6','--edge':'8d9a68','--bld0':'f1e4c8','--bld1':'ddc9a6','--roof':'b5533c','--tree':'5f8f55','--ltx':'46522f','--lead':'0e1a30'};
-for(const k in R)R[k]=[0,2,4].map(i=>parseInt(R[k].substr(i,2),16));
-const TINT=[[-.85,[236,198,124],0],[-.25,[244,172,130],.11],[.1,[226,160,170],.15],[.65,[178,160,214],.17]],KEEP={'--ltx':.35,'--lead':0,'--roof':.5,'--tree':.7,'--edge':.7};
-// u = hours past sunset (or before sunrise): the tint colour and how much of it
-function tone(u){if(!(u>TINT[0][0]))return [TINT[0][1],0];let i=0;while(i<TINT.length-2&&u>TINT[i+1][0])i++;const a=TINT[i],b=TINT[i+1],f=clamp((u-a[0])/(b[0]-a[0]));return [a[1].map((v,j)=>v+(b[1][j]-v)*f),a[2]+(b[2]-a[2])*f];}
-const ramp=(k,t)=>{const m=t[1]*(k in KEEP?KEEP[k]:1);return 'rgb('+R[k].map((v,j)=>Math.round(v+(t[0][j]-v)*m))+')'};
+// The map is light at every hour: no dark night. Each colour has four looks, picked by u = hours past sunset (or before sunrise):
+// day; golden hour (warm land, apricot water); dusk (rose water, lilac stone); blue hour, which holds all evening (cool mint land,
+// periwinkle water, lamp-lit gold roads). Hues stay clean: the land cools toward mint, never toward grey, and the labels keep their ink.
+const PAL={'--land':['cfd9a4','d9dc9a','d1dba9','c4dcb2'],'--park':['9dbf7c','a6c274','9dbf86','8fbd92'],'--water':['86c2d6','f1cc96','d8bddb','a3b5ee'],
+ '--road':['fbf3d6','fff1c4','ffebc8','ffe39c'],'--edge':['8d9a68','949a60','8d9a74','7c967e'],'--bld0':['f1e4c8','f9e5c2','f8e2d4','f1e6ef'],'--bld1':['ddc9a6','eacb9e','e6c6ba','d8c9dc'],
+ '--roof':['b5533c','c2553a','b94d40','ad4542'],'--tree':['5f8f55','5c8a4c','588a5a','4b8364'],'--ltx':['46522f','4a4b2b','465039','33463f'],'--lead':['0e1a30','0e1a30','0e1a30','0e1a30'],
+ '--dk1':['ffffff','ffb43c','ffa47c','8d8cf2'],'--dk2':['ffffff','ffc27a','c99cf0','f6a3c4']};
+const PU=[-1,-.2,.45,1.1];
+for(const k in PAL)PAL[k]=PAL[k].map(h=>[0,2,4].map(i=>parseInt(h.substr(i,2),16)));
+// how far into the evening: 0 = day, 3 = blue hour
+const phase=u=>u<=PU[0]?0:u>=PU[3]?3:(i=>i+(u-PU[i])/(PU[i+1]-PU[i]))(PU.findIndex((v,i)=>u<PU[i+1]));
+const ramp=(k,f)=>{const P=PAL[k],i=Math.min(2,Math.floor(f)),g=f-i,a=P[i],b=P[i+1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*g))+')'};
 // projection: real lat/lng, with the crowded centre stretched (not to scale, but north stays north and west stays west)
 const KX=[[-77.66,0],[-77.45,.065],[-77.31,.2],[-77.07,.49],[-77.01,.66],[-76.93,.755],[-76.36,1]],KY=[[39.47,0],[39.2,.1],[39.02,.25],[38.94,.38],[38.87,.7],[38.77,.89],[38.6,1]];
 const pw=(K,v)=>{let i=0;const up=K[1][0]>K[0][0];while(i<K.length-2&&(up?v>K[i+1][0]:v<K[i+1][0]))i++;const a=K[i],b=K[i+1];return a[1]+(v-a[0])/(b[0]-a[0])*(b[1]-a[1])};
@@ -209,7 +219,7 @@ const X=ln=>B[0]+pw(KX,ln)*(B[2]-B[0]),Y=la=>B[1]+pw(KY,la)*(B[3]-B[1]);
 function sm(pts,closed){const P=pts.map(([la,ln])=>[X(ln),Y(la)]),n=P.length,g=i=>closed?P[(i+n)%n]:P[clamp(i,0,n-1)];let d='M'+P[0].map(v=>v.toFixed(1));
  for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);d+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,c[0],c[1]].map(v=>v.toFixed(1))}return d+(closed?'Z':'')}
 const RIV=[[39.36,-77.78],[39.27,-77.55],[39.16,-77.52],[39.07,-77.36],[39.0,-77.25],[38.965,-77.18],[38.93,-77.115],[38.902,-77.068],[38.87,-77.04],[38.83,-77.035],[38.79,-77.032],[38.72,-77.045],[38.66,-77.1],[38.56,-77.2],[38.4,-77.25]],
- ANA=[[38.955,-76.93],[38.92,-76.95],[38.885,-76.972],[38.868,-77.005],[38.855,-77.03]],OCC=[[38.75,-77.44],[38.7,-77.32],[38.68,-77.25],[38.655,-77.19],[38.64,-77.13]],
+ ANA=[[38.955,-76.93],[38.92,-76.94],[38.87,-76.95],[38.83,-76.965],[38.805,-76.995],[38.81,-77.035]],OCC=[[38.75,-77.44],[38.7,-77.32],[38.68,-77.25],[38.655,-77.19],[38.64,-77.13]],
  BAY=[[39.62,-76.2],[39.42,-76.3],[39.31,-76.42],[39.26,-76.5],[39.275,-76.59],[39.245,-76.59],[39.2,-76.48],[39.08,-76.42],[39.0,-76.44],[38.972,-76.475],[38.93,-76.46],[38.8,-76.52],[38.68,-76.53],[38.5,-76.5],[38.3,-76.5]],
  DCB=[[38.996,-77.041],[38.893,-76.909],[38.791,-77.039],[38.83,-77.035],[38.87,-77.04],[38.902,-77.068],[38.934,-77.118]],
  BELT=[[39.02,-77.1],[39.012,-77.03],[39.02,-76.95],[38.992,-76.89],[38.93,-76.855],[38.85,-76.87],[38.8,-76.95],[38.793,-77.04],[38.797,-77.12],[38.79,-77.18],[38.85,-77.215],[38.92,-77.21],[38.97,-77.18],[39.0,-77.15]],
@@ -228,19 +238,38 @@ host.innerHTML=`<p class="m-hint" id="mhHint" hidden>Drag the map sideways</p>
   <div class="m-track" id="mhTrack"><span id="mhMarks"></span><input type="range" id="mhRange" min="8" max="24" step="0.25" value="18" aria-label="Time of day, 8 am to midnight"></div></div>
  <div class="m-now"><p id="mhCnt"></p><p id="mhOut" hidden><button type="button" class="m-outb" id="mhOutB"></button></p><p id="mhRainNote"></p></div>
 </div>`;
-world.innerHTML=`<svg id="mhBase" aria-hidden="true"></svg><div id="mhDusk"></div><canvas id="mhCloud" aria-hidden="true" hidden></canvas><canvas id="mhRain" aria-hidden="true"></canvas><div id="mhShade"></div><div id="mhOver"><div id="mhGlows" aria-hidden="true"></div><svg id="mhLead" aria-hidden="true"></svg><div id="mhTowns"></div><div id="mhCards"></div></div>`;
+world.innerHTML=`<svg id="mhBase" aria-hidden="true"></svg><canvas id="mhCloud" aria-hidden="true" hidden></canvas><canvas id="mhRain" aria-hidden="true"></canvas><div id="mhShade"></div><div id="mhOver"><div id="mhGlows" aria-hidden="true"></div><svg id="mhLead" aria-hidden="true"></svg><div id="mhTowns"></div><div id="mhCards"></div></div>`;
 host.prepend(world);
 const base=$("mhBase"),over=$("mhOver"),panel=$("mhPanel"),bar=$("mhBar"),range=$("mhRange");
 function draw(){seed=11;let pk='',dots='';const rd=sm(BELT,1)+ROADS.map(a=>sm(a)).join('');
  PARKS.forEach(([la,ln,rx,ry])=>{const cx=X(ln),cy=Y(la);pk+=`<ellipse cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" rx="${rx}" ry="${ry}"/>`;for(let i=0;i<7;i++)dots+=`<circle cx="${(cx+(rnd()*2-1)*rx*.8).toFixed(0)}" cy="${(cy+(rnd()*2-1)*ry*.7).toFixed(0)}" r="${(3+rnd()*3).toFixed(1)}"/>`});
  base.setAttribute('width',WW);base.setAttribute('height',VH);
  base.innerHTML=`<rect x="-80" y="-80" width="${WW+160}" height="${VH+160}" fill="var(--land)"/><g fill="var(--park)">${pk}</g><g fill="var(--tree)" opacity=".7">${dots}</g>
- <path fill="var(--water)" d="${sm(BAY)}L${WW+80} ${VH+120}L${WW+80} -80L${X(-76.2).toFixed(0)} -80Z"/>
- <g fill="none" stroke="var(--water)" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="9" d="${sm(RIV)}"/><path stroke-width="24" d="${sm(RIV.slice(8))}"/><path stroke-width="7" d="${sm(ANA)}"/><path stroke-width="6" d="${sm(OCC)}"/></g>
+ <path class="wb" fill="var(--water)" d="${sm(BAY)}L${WW+80} ${VH+120}L${WW+80} -80L${X(-76.2).toFixed(0)} -80Z"/>
+ <g fill="none" stroke="var(--water)" stroke-linecap="round" stroke-linejoin="round"><path class="wv" stroke-width="9" d="${sm(RIV)}"/><path class="wv" stroke-width="24" d="${sm(RIV.slice(8))}"/><path class="wv" stroke-width="7" d="${sm(ANA)}"/><path class="wv" stroke-width="6" d="${sm(OCC)}"/></g>
  <path d="M${DCB.map(([la,ln])=>X(ln).toFixed(0)+' '+Y(la).toFixed(0)).join('L')}Z" fill="none" stroke="var(--ltx)" stroke-width="1.6" stroke-dasharray="3 7" opacity=".7"/>
  <path class="rc" d="${rd}"/><path class="rf" d="${rd}"/><path id="mhHl" d="${rd}"/>
+ <defs><linearGradient id="mhDg" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" style="stop-color:var(--dk1)"/><stop offset="1" style="stop-color:var(--dk2)"/></linearGradient>
+ <radialGradient id="mhVg" cx=".5" cy=".46" r=".72"><stop offset=".5" stop-color="#8d8cf2" stop-opacity="0"/><stop offset="1" stop-color="#8d8cf2" stop-opacity=".55"/></radialGradient>
+ <radialGradient id="mhLg"><stop offset="0" stop-color="#ffd36e" stop-opacity=".95"/><stop offset=".45" stop-color="#ffbe55" stop-opacity=".45"/><stop offset="1" stop-color="#ffb040" stop-opacity="0"/></radialGradient></defs>
  <g opacity=".62">${TXT.map(([s,la,ln,rot,sml])=>{const x=X(ln).toFixed(0),y=Y(la).toFixed(0);return `<text ${sml?'class="sm" ':''}x="${x}" y="${y}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${s}</text>`}).join('')}</g>
- <rect x="18" y="${Y1-33}" width="124" height="21" rx="10.5" fill="#0e1a30" stroke="#fff3d9" stroke-opacity=".4" stroke-width="1.2"/><text class="lg" x="30" y="${Y1-18.5}">Metro</text>${Object.values(MC).map((c,i)=>`<circle cx="${78+i*10}" cy="${Y1-22.5}" r="3.4" fill="${c}"/>`).join('')}${metro()}`;HL=$('mhHl');rails()}
+ <rect class="dsk" x="-80" y="-80" width="${WW+160}" height="${VH+160}" fill="url(#mhDg)"/><rect class="vig" x="0" y="0" width="${WW}" height="${VH}" fill="url(#mhVg)"/><g id="mhLamps"></g>
+ <rect x="18" y="${Y1-33}" width="124" height="21" rx="10.5" fill="#0e1a30" stroke="#fff3d9" stroke-opacity=".4" stroke-width="1.2"/><text class="lg" x="30" y="${Y1-18.5}">Metro</text>${Object.values(MC).map((c,i)=>`<circle cx="${78+i*10}" cy="${Y1-22.5}" r="3.4" fill="${c}"/>`).join('')}${metro()}`;HL=$('mhHl');rails();lamps()}
+// Street lamps along the roads (lit from sunset), and the points where wet roads and water catch the light in the rain
+let LAMPS=[],RPTS=[],WPTS=[];
+// points every `step` px along the same smooth curve sm() draws (sampled here in JS: asking the SVG path is far slower)
+function curve(pts,closed,step){const P=pts.map(([la,ln])=>[X(ln),Y(la)]),n=P.length,g=i=>closed?P[(i+n)%n]:P[clamp(i,0,n-1)],out=[];let carry=0;
+ for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2),c1=[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6],c2=[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6];
+  let px=b[0],py=b[1];for(let k=1;k<=24;k++){const t=k/24,u=1-t,x=u*u*u*b[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*c[0],y=u*u*u*b[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*c[1],l=Math.hypot(x-px,y-py);
+   let d=step-carry;while(d<=l){const f=d/l;out.push([px+(x-px)*f,py+(y-py)*f,Math.atan2(y-py,x-px)]);d+=step;}carry=l-(d-step);px=x;py=y;}}return out;}
+function lamps(){seed=23;LAMPS=[];RPTS=[];WPTS=[];const inMap=(x,y)=>x>4&&x<WW-4&&y>4&&y<Y1-4;let h='';
+ [[BELT,1],...ROADS.map(r=>[r,0])].forEach(([r,c])=>{let px=-99,py=-99,i=0;for(const [x,y] of curve(r,c,6)){i++;if(!inMap(x,y))continue;
+   if(i%6==0&&Math.hypot(x-px,y-py)>22){px=x;py=y;LAMPS.push([x,y]);h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="url(#mhLg)"/><circle class="lc" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.3"/>`;}
+   if(i%2==0)RPTS.push([x+(rnd()-.5)*2,y+(rnd()-.5)*2,rnd()]);}});
+ [[RIV,9],[RIV.slice(8),24],[ANA,7],[OCC,6]].forEach(([r,w])=>{for(const [x0,y0,a] of curve(r,0,9)){const o=(rnd()*2-1)*w*.32,x=x0-Math.sin(a)*o,y=y0+Math.cos(a)*o;if(inMap(x,y))WPTS.push([x,y,rnd()]);}});
+ const poly=curve(BAY,0,14).map(q=>[q[0],q[1]]).concat([[WW+80,VH+120],[WW+80,-80],[X(-76.2),-80]]),inP=(x,y)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;};
+ const bx=Math.max(0,Math.min(...poly.map(q=>q[0])));for(let i=0;i<700&&WPTS.length<1400;i++){const x=bx+rnd()*(WW-bx),y=rnd()*Y1;if(inMap(x,y)&&inP(x,y))WPTS.push([x,y,rnd()]);}
+ $('mhLamps').innerHTML=h;}
 // ---- Metro: six lines drawn like the official diagram (straight runs, rounded 45-degree bends, parallel stripes on shared track).
 // A station that belongs to a drawn town sits on that town; the others are placed from the towns so the runs come out straight.
 const MC={O:'#ED8B00',S:'#919D9D',B:'#009CDE',Y:'#FFD100',G:'#00B140',R:'#BF0D3E'};
@@ -257,15 +286,22 @@ const stop=k=>!ST[k]||ST[k][2],EDG={},ON={},TR=[],RR={};let M=[],ax=0,ay=0,TS=1,
 const hitA=(a,b,m)=>Math.max(0,Math.min(a[2],b[2]+m)-Math.max(a[0],b[0]-m))*Math.max(0,Math.min(a[3],b[3]+m)-Math.max(a[1],b[1]-m)); // overlap area of two boxes
 LN.forEach(([c,ks],li)=>{ks.forEach((k,i)=>{if(stop(k))(ON[k]=ON[k]||[]).push(c);if(i){const a=ks[i-1],e=a<k?a+k:k+a;(EDG[e]=EDG[e]||{d:a,l:[]}).l.push(li)}});
  const n=ks.filter(stop).length,m=li==3||li==4?2:3;for(let j=0;j<m;j++)TR.push({l:li,i:Math.round((j+.3)*(n-1)/m),d:j%2?-1:1,w:.4+j*.7+li*.13,s:null})}); // 2 or 3 trains a line, parked at stations to begin with
+// Downtown is drawn as a diagram, not from its real spots (they are a few hundred metres apart and would pile up): Metro Center (Downtown),
+// Gallery Place and Union Station on one flat run, L'Enfant Plaza (National Mall) a 45-degree step south-east of Metro Center, the Wharf
+// below it on the water, Dupont and Woodley Park up the Red Line to the north-west, and Pentagon, National Airport and Alexandria stacked
+// on the Yellow and Blue to the south-west. Offsets in pixels at 1440 wide, from where Metro Center really projects; the real
+// lat/lng still decide which town an event belongs to.
+const CORE={du:[-56,-52],wp:[-114,-108],nm:[84,76],wh:[84,150],br:[178,-104],al:[-44,214],nh:[96,244]};let KD=1;
+function core(){KD=clamp(WW/1440,.86,1.1);const a=[T.dt.x,T.dt.y];for(const k in CORE){T[k].x=a[0]+CORE[k][0]*KD;T[k].y=a[1]+CORE[k][1]*KD;}}
 // where every station and bend sits, in map pixels
-function geo(k){const p={};for(const q in T)p[q]=[T[q].x,T[q].y];const {dt,nm,al,ar,br,ss,gb,he,ro,be,wh}=p,u=Math.hypot(be[0]-ro[0],be[1]-ro[1])||1;
+function geo(k){const p={};for(const q in T)p[q]=[T[q].x,T[q].y];const {dt,nm,al,ar,br,ss,gb,he,ro,be,wh}=p,u=Math.hypot(be[0]-ro[0],be[1]-ro[1])||1,d=KD;
  p.sg=[ro[0]-(be[0]-ro[0])/u*36*k,ro[1]-(be[1]-ro[1])/u*36*k];                   // Red: Shady Grove carries the Rockville–Bethesda run on up
- p.gp=[nm[0],dt[1]];p.us=[br[0],dt[1]];p.ft=[br[0],br[1]-30*k];p.gm=[ss[0],ss[1]-66*k]; // flat run Metro Center–Gallery Place–Union Station, then north; Glenmont due north of Silver Spring
- p.mv=[nm[0],dt[1]-36*k];p.ch=[nm[0],p.ft[1]];p.cp=[gb[0]-46*k,gb[1]];           // Green and Yellow go north from L'Enfant; Green turns east at Columbia Heights
- p.ny=[wh[0]+76*k,wh[1]];p.an=[wh[0]+110*k,wh[1]];p.bv=[p.an[0]+64*k,p.an[1]+64*k];
- p.hu=[al[0],al[1]+42*k];p.na=[al[0],al[1]-L.al[1]*CS-20];p.pe=[al[0],Math.min(nm[1]+nm[0]-al[0],p.na[1]-26*k)]; // National Airport and Pentagon clear the top of Alexandria's landmark; Pentagon as near as it can to where a 45-degree run reaches L'Enfant
- p.ry=[Math.min(ar[0]+Math.abs(ar[1]-dt[1])+18*k,dt[0]-40*k),dt[1]];
- p.sa=[nm[0]+104*k,nm[1]];p.lg=[p.sa[0]+124*k,nm[1]];p.nc=[p.sa[0]+94*k,nm[1]-94*k];
+ p.gp=[nm[0],dt[1]];p.us=[br[0],dt[1]];p.ft=[br[0],br[1]-34*d];p.gm=[ss[0],ss[1]-66*k]; // flat run Metro Center–Gallery Place–Union Station, then north; Glenmont due north of Silver Spring
+ p.mv=[nm[0],dt[1]-62*d];p.ch=[nm[0],p.ft[1]];p.cp=[gb[0]-46*k,gb[1]];           // Green and Yellow go north from L'Enfant; Green turns east at Columbia Heights
+ p.ny=[wh[0]+86*d,wh[1]];p.an=[wh[0]+124*d,wh[1]];p.bv=[p.an[0]+64*k,p.an[1]+64*k];
+ p.hu=[al[0],al[1]+42*k];p.na=[al[0],al[1]-40*d];p.pe=[al[0],p.na[1]-40*d];    // Alexandria, National Airport, Pentagon: one straight run up the Yellow and Blue
+ p.ry=[Math.min(ar[0]+Math.abs(ar[1]-dt[1])+18*k,dt[0]-128*d),dt[1]];
+ p.sa=[nm[0]+112*d,nm[1]];p.lg=[p.sa[0]+124*k,nm[1]];p.nc=[p.sa[0]+94*k,nm[1]-94*k];
  p.ia=[he[0]-64*k,he[1]];p.as=[p.ia[0]-50*k,p.ia[1]-50*k];return p}
 function metro(){const k=clamp(WW/1440,.66,1.1),p=geo(k),LW=5*k,GAP=LW+1.3,RAD=12*k,big={},f1=v=>v.toFixed(1);SL=[];LR=[];let cas='',col='',rg='',tx='',tr='';TS=clamp(k*1.2,.85,1.25);
  const elbow=(a,b,m)=>{const dx=b[0]-a[0],dy=b[1]-a[1],mn=Math.min(Math.abs(dx),Math.abs(dy)),mx=Math.max(Math.abs(dx),Math.abs(dy));
@@ -274,7 +310,7 @@ function metro(){const k=clamp(WW/1440,.66,1.1),p=geo(k),LW=5*k,GAP=LW+1.3,RAD=1
   ks.forEach((b,i)=>{if(i){const a=ks[i-1],e=EDG[a<b?a+b:b+a],f=e.d===a,n=e.l.length,el=elbow(p[f?a:b],p[f?b:a],EM[f?a+b:b+a]),off=(e.l.indexOf(li)-(n-1)/2)*GAP*(f?1:-1);
     big[a]=Math.max(big[a]||1,n);big[b]=Math.max(big[b]||1,n);if(el){P.push(el);sg.push([0,0,off,n])}sg.push([0,0,off,n])}
    P.push(p[b]);if(stop(b))si.push(P.length-1)});const atStop=new Set(si);
-  sg.forEach((s,i)=>{const dx=P[i+1][0]-P[i][0],dy=P[i+1][1]-P[i][1],l=Math.hypot(dx,dy)||1;s[0]=dx/l;s[1]=dy/l;const h=LW/2+2+(s[3]-1)*GAP/2;for(let d=0;d<=l;d+=10)LR.push([P[i][0]+s[0]*d-h,P[i][1]+s[1]*d-h,P[i][0]+s[0]*d+h,P[i][1]+s[1]*d+h])}); // unit direction and sideways offset of each stretch
+  sg.forEach((s,i)=>{const dx=P[i+1][0]-P[i][0],dy=P[i+1][1]-P[i][1],l=Math.hypot(dx,dy)||1;s[0]=dx/l;s[1]=dy/l;const h=LW/2+2+(s[3]-1)*GAP/2;for(let d=0;d<=l;d+=4)LR.push([P[i][0]+s[0]*d-h,P[i][1]+s[1]*d-h,P[i][0]+s[0]*d+h,P[i][1]+s[1]*d+h])}); // unit direction and sideways offset of each stretch
   const Q=P.map((q,i)=>{const s=sg[Math.max(0,i-1)],u=sg[Math.min(sg.length-1,i)],cr=s[0]*u[1]-s[1]*u[0];
    if(Math.abs(cr)<.2)return [q[0]-(s[1]*s[2]+u[1]*u[2])/2,q[1]+(s[0]*s[2]+u[0]*u[2])/2];
    const t=clamp(((s[1]*s[2]-u[1]*u[2])*u[1]-(u[0]*u[2]-s[0]*s[2])*u[0])/cr,-GAP*2.5,GAP*2.5);return [q[0]-s[1]*s[2]+s[0]*t,q[1]+s[0]*s[2]+s[1]*t]});
@@ -287,10 +323,14 @@ function metro(){const k=clamp(WW/1440,.66,1.1),p=geo(k),LW=5*k,GAP=LW+1.3,RAD=1
   cas+=`<path d="${d}"/>`;col+=`<path id="ml${li}" stroke="${c}" d="${d}"/>`;return {c,sp:si.map(i=>Q[i]),ks:ks.filter(stop)}});
  for(const q in ON){const c=p[q],n=big[q]||1,hub=HUB[q],r=LW/2+1.3+(n-1)*GAP/2+(hub?2.2*k:0),s=ST[q];RR[q]=r;
   rg+=`<circle class="ring" id="rg${q}" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r)}"/>`+(hub?`<circle class="ring2" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r-3*k)}"/>`:'');
-  SL.push(Object.assign([c[0]-r-1,c[1]-r-1,c[0]+r+1,c[1]+r+1],{st:1,k:q})); // town labels keep clear of these dots and their names (see fitLabels)
-  if(s&&s[0]){const sd=s[1],ls=s[0].split('|'),w=Math.max(...ls.map(v=>v.length))*5.6,x=Math.round(c[0]+(sd=='r'?r+5:sd=='l'?-r-5:0)),y=Math.round(c[1]+(sd=='u'?-r-5-(ls.length-1)*10:sd=='b'?r+12:3.4-(ls.length-1)*5)),x0=sd=='r'?x:sd=='l'?x-w:x-w/2;
-   tx+=`<text class="sl" y="${y}" text-anchor="${sd=='r'?'start':sd=='l'?'end':'middle'}">${ls.map((v,i)=>`<tspan x="${x}"${i?' dy="10"':''}>${v}</tspan>`).join('')}</text>`;SL.push(Object.assign([x0,y-9,x0+w,y+3+(ls.length-1)*10],{st:1,tx:1}))}}
- TR.forEach((t,j)=>{tr+=`<g id="tr${j}">`+`<g><rect class="car" x="-4.8" y="-3.3" width="9.6" height="6.6" rx="2.3"/><rect x="-4.3" y="-1" width="8.6" height="2" fill="${LN[t.l][0]}"/></g>`.repeat(3)+'<circle class="mhd" r="2"/></g>'});
+  SL.push(Object.assign([c[0]-r-1,c[1]-r-1,c[0]+r+1,c[1]+r+1],{st:1,k:q}));} // town labels keep clear of these dots and their names (see fitLabels)
+ // a named station's label: its usual side if that is clear of the lines and other names, else the nearest clear side or nudge
+ for(const q in ON){const s=ST[q];if(!s||!s[0])continue;const c=p[q],r=RR[q],ls=s[0].split('|'),w=Math.max(...ls.map(v=>v.length))*5.6,nl=ls.length-1;let best=null,bs=1e12;
+  [s[1],...['r','l','u','b'].filter(v=>v!==s[1])].forEach((sd,si)=>{for(const o of [0,6,-6,12,-12,18,-18])for(const f of [0,7]){
+   const hz=sd=='r'||sd=='l',x=Math.round(c[0]+(sd=='r'?r+5+f:sd=='l'?-r-5-f:o)),y=Math.round(c[1]+(sd=='u'?-r-5-f-nl*10:sd=='b'?r+12+f:3.4-nl*5)+(hz?o:0)),x0=sd=='r'?x:sd=='l'?x-w:x-w/2,bx=[x0,y-9,x0+w,y+3+nl*10];
+   let a=si*5+Math.abs(o)+f;if(a>=bs)continue;for(const b of LR)a+=hitA(bx,b,-.5)*40;for(const b of SL)a+=hitA(bx,b,1)*40;if(a<bs){bs=a;best=[sd,x,y,bx];}}});
+  const [sd,x,y,bx]=best;tx+=`<text class="sl" data-k="${q}" y="${y}" text-anchor="${sd=='r'?'start':sd=='l'?'end':'middle'}">${ls.map((v,i)=>`<tspan x="${x}"${i?' dy="10"':''}>${v}</tspan>`).join('')}</text>`;SL.push(Object.assign(bx,{st:1,tx:1}))}
+ TR.forEach((t,j)=>{tr+=`<g id="tr${j}">`+`<g><rect class="car" x="-4.8" y="-3.3" width="9.6" height="6.6" rx="2.3"/><rect x="-4.3" y="-1" width="8.6" height="2" fill="${LN[t.l][0]}"/></g>`.repeat(3)+'<g class="mhd"><circle r="7" fill="url(#mhLg)"/><circle class="hc" r="2.1"/></g></g>'});
  return `<g fill="none" stroke-linejoin="round" stroke-linecap="round"><g stroke="#0e1a30" stroke-width="${f1(LW+2.2)}" opacity=".9">${cas}</g><g stroke-width="${f1(LW)}">${col}</g></g>${rg}${tx}<g>${tr}</g>`}
 // a station's ring is lit in the colour of a train stopped there, and stays lit until the last stopped train has left
 const lit=(r,c,on)=>{const a=r._c||(r._c=[]);if(on)a.push(c);else{const i=a.indexOf(c);if(i>=0)a.splice(i,1)}r.style.cssText=a.length?`fill:${a[a.length-1]};stroke:#fff;stroke-width:2.6px;transition:none`:''};
@@ -370,7 +410,7 @@ function run(list,done,x0,x1,MAX,G,SOFT){let score=0;const out=[],segs=done.map(
 
 // ---------------------------------------------------------------- state
 let day=null,clockDay=null,hour=18,playing=false,sel=null,EV=[],PICKS=[],OUT=0,sun={sr:7.2,ss:16.8},night=false;
-let RAIN=null,rainState="wait",raf=0,lastT=0,visible=true,ready=false,dx0=null,moved=0,sizeKey="",hookDone=false,evSig="",force=false,pending=false,toneKey="",onSig=null,sraf=0;
+let NT=0,RAIN=null,rainState="wait",raf=0,lastT=0,visible=true,ready=false,dx0=null,moved=0,sizeKey="",hookDone=false,evSig="",force=false,pending=false,toneKey="",onSig=null,sraf=0;
 // set an element's HTML only when it differs from what this script last put there (so an unchanged render touches nothing)
 const setH=(el,h)=>{if(el._h===h)return false;el._h=h;el.innerHTML=h;return true;};
 const lab=h=>{const m=Math.round(h*60),H=Math.floor(m/60),mi=m%60;return ((H+11)%12+1)+":"+String(mi).padStart(2,"0")+(H>=12&&H<24?" pm":" am")};
@@ -445,16 +485,34 @@ function rainField(){rainDirty=false;if(!FLD)return;if(!hasRainDay()||!(hour>=0)
   for(let j=0;j<GH;j++){const gy=GFY[j],r0=Math.min(2,Math.floor(gy)),fy=gy-r0;
    for(let i=0;i<GW;i++){const gx=GFX[i],c0=Math.min(3,Math.floor(gx)),fx=gx-c0,a=r0*5+c0;
     const val=(v[a]*(1-fx)+v[a+1]*fx)*(1-fy)+(v[a+5]*(1-fx)+v[a+6]*fx)*fy,q=j*GW+i;FLD[q]=val;
-    px[q*4]=70;px[q*4+1]=84;px[q*4+2]=112;px[q*4+3]=Math.round(sstep(.4,.62,val)*44);}}
+    px[q*4]=176;px[q*4+1]=204;px[q*4+2]=255;px[q*4+3]=Math.round(sstep(.4,.62,val)*72);}}
   cldX.putImageData(cldD,0,0);cldEl.hidden=false;}
+// Rain as light catches it: fine pale streaks with a faint cool edge, roads and water that glint and ripple where it is wet, and at
+// night the street lamps reflected in the wet road. Everything is stroked inside the wet cells only; the canvas is wiped every frame.
+let RT=0;
+const BK=4,bks=()=>Array.from({length:BK},()=>new Path2D());
 function rainDraw(dt){if(!rctx)return;if(rainDirty)rainField();
   if(!rainOn){if(!rainClean){rainClear();rainClean=true;}return;} // dry: wipe once, then leave the canvas alone
-  rainClear();rainClean=false;dt=dt>0?Math.min(dt,.05):0;
+  rainClear();rainClean=false;dt=dt>0?Math.min(dt,.05):0;RT+=dt;
+  const wet=(x,y)=>{const ci=Math.min(GW-1,Math.max(0,Math.round(x/CELL))),cj=Math.min(GH-1,Math.max(0,Math.round(y/CELL))),v=FLD[cj*GW+ci];return v>=.4?sstep(.4,.62,v):0;};
+  // glints on wet roads and water: short bright dashes that twinkle; small rings spreading on the water
+  const gl=bks(),rp=bks(),lr=new Path2D();let nl=0;
+  for(const [x,y,ph] of RPTS){const w=wet(x,y);if(!w)continue;const a=w*Math.pow(.5+.5*Math.sin(RT*1.6+ph*40),5);if(a<.12)continue;const b=Math.min(BK-1,a*BK|0);gl[b].moveTo(x-1.6,y);gl[b].lineTo(x+1.6,y);}
+  for(const [x,y,ph] of WPTS){const w=wet(x,y);if(!w)continue;
+   if(ph<.45){const fr=(RT*.5+ph*9)%1,r=1.2+5.5*fr,a=w*(1-fr);if(a<.1)continue;const b=Math.min(BK-1,a*BK|0);rp[b].moveTo(x+r,y);rp[b].ellipse(x,y,r,r*.42,0,0,6.2832);}
+   else{const a=w*Math.pow(.5+.5*Math.sin(RT*1.3+ph*50),4);if(a<.12)continue;const b=Math.min(BK-1,a*BK|0);gl[b].moveTo(x-2.2,y);gl[b].lineTo(x+2.2,y);}}
+  if(NT>.05)for(const [x,y] of LAMPS){if(wet(x,y)<.3)continue;lr.moveTo(x,y+2.5);lr.lineTo(x,y+10);nl++;}
+  rctx.lineCap="round";
+  if(nl){rctx.strokeStyle="#ffcf6e";rctx.lineWidth=2.2;rctx.globalAlpha=NT*(.5+.12*Math.sin(RT*2.2));rctx.stroke(lr);}
+  rctx.lineWidth=1.1;rctx.strokeStyle="#ffffff";for(let b=0;b<BK;b++){rctx.globalAlpha=.3+.7*(b+1)/BK;rctx.stroke(gl[b]);}
+  rctx.lineWidth=.9;rctx.strokeStyle="#f2f7ff";for(let b=0;b<BK;b++){rctx.globalAlpha=.25+.55*(b+1)/BK;rctx.stroke(rp[b]);}
+  // the streaks
   const lo=new Path2D(),hi=new Path2D(),n=STK.length/4;
   for(let i=0;i<n;i++){let y=STK[i*4+1]+STK[i*4+2]*dt;if(!(y<=RH+10))y=y>RH+10&&y<RH*2?y-(RH+24):-14;STK[i*4+1]=y;const x=STK[i*4];
    const ci=Math.min(GW-1,Math.max(0,Math.round(x/CELL))),cj=Math.min(GH-1,Math.max(0,Math.round(y/CELL))),val=FLD[cj*GW+ci];
-   if(!(val>=.4)||STK[i*4+3]>(val-.3)/.6)continue;const p=val>=.58?hi:lo;p.moveTo(x,y);p.lineTo(x-5,y+13);}
-  rctx.lineCap="round";rctx.lineWidth=1.5;rctx.strokeStyle="#4a6288";rctx.globalAlpha=.42;rctx.stroke(lo);rctx.globalAlpha=.8;rctx.stroke(hi);rctx.globalAlpha=1;}
+   if(!(val>=.4)||STK[i*4+3]>(val-.3)/.6)continue;const p=val>=.58?hi:lo;p.moveTo(x,y);p.lineTo(x-3.2,y+11);}
+  rctx.lineWidth=1.6;rctx.strokeStyle="#3f63a8";rctx.globalAlpha=.16;rctx.stroke(lo);rctx.globalAlpha=.24;rctx.stroke(hi);
+  rctx.lineWidth=.9;rctx.strokeStyle="#ffffff";rctx.globalAlpha=.62;rctx.stroke(lo);rctx.globalAlpha=.92;rctx.stroke(hi);rctx.globalAlpha=1;}
 
 // ---------------------------------------------------------------- measure the block, project the towns, draw the base map
 // the map fills the first screen: index.html sets its height to the viewport less --maptop, the distance from the top of the page to the map
@@ -467,7 +525,7 @@ function measure(){const de=document.documentElement,tb=document.querySelector("
   CS=panMode?.86:clamp(Math.min(VW/1340,(Y1-Y0)/540),.62,1);host.style.setProperty("--cs",CS.toFixed(3));CW=panMode?150:VW<1180?198:176;host.style.setProperty("--cw",CW+"px");
   B=[panMode?74:60,Y0+40*CS+12,WW-(panMode?74:66),Y1-24];C=[X(-77.045),Y(38.915)];CX=X(-77.085);
   for(const k in T){const t=T[k];t.x=X(t.ln);t.y=Y(t.la);}
-  draw();rainSetup();MEM.clear();toneKey="";rainKey="";
+  core();CX=T.dt.x-20*KD;draw();rainSetup();MEM.clear();toneKey="";rainKey=""; // a phone opens on downtown
   $("mhHint").hidden=!panMode||hintGone;
   panY=0;if(sel&&!panel.hidden)showTown(sel,false);else setPan(panMode?VW/2-CX:0,false);
   return true;}
@@ -483,9 +541,9 @@ function showTown(k,ease){const t=T[k],ph=host.classList.contains("ph");panY=0;
 // least Metro line under it. A town with no station: where it always stood, unless a Metro line runs through it; then it steps sideways
 // until it is clear, so it never reads as a stop.
 function markSpot(t,w,h,dx){const W=w*CS,H=h*CS,st=ON[t.k],g=(RR[t.k]||0)+3;
-  const cs=st?[[0,-g],[-(W/2+g),H/2],[W/2+g,H/2],[-(W/2+g*.7),-g*.7],[W/2+g*.7,-g*.7],[0,H+g+2]]:[0,1,-1,2,-2,3,-3,4,-4,5,-5].map(i=>[dx+i*9,0]);let best=null,bs=1e12;
+  const cs=st?[[0,-g],[-(W/2+g*.7),-g-1],[W/2+g*.7,-g-1],[-(W/2+g),H/2],[W/2+g,H/2],[-(W/2+g*.7),H+g*.7],[W/2+g*.7,H+g*.7],[0,H+g+2]]:[0,1,-1,2,-2,3,-3,4,-4,5,-5].map(i=>[dx+i*9,0]);let best=null,bs=1e12;
   cs.forEach(([ox,oy],i)=>{const q=[t.x+ox-W/2-2,t.y+oy-H-2,t.x+ox+W/2+2,t.y+oy+2];let s=i*(st?40:30);
-   for(const p of LR)s+=hitA(q,p,st?0:3);for(const p of SL)if(!(p.st&&p.k===t.k))s+=hitA(q,p,1)*3;for(const p of MKS)s+=hitA(q,p,2)*2;
+   for(const p of LR)s+=hitA(q,p,st?0:3)*3;for(const p of SL)if(!(p.st&&p.k===t.k))s+=hitA(q,p,1)*3;for(const p of MKS)s+=hitA(q,p,2)*2;
    if(q[0]<2||q[2]>WW-2||q[1]<2||q[3]>Y1)s+=1e6;if(s<bs){bs=s;best=[ox,oy,q];}});
   MKS.push(best[2]);return best;}
 function buildTowns(){const box=$("mhTowns"),glows=$("mhGlows");box.textContent="";glows.textContent="";MKS=[];
@@ -493,8 +551,8 @@ function buildTowns(){const box=$("mhTowns"),glows=$("mhGlows");box.textContent=
   for(const k in T){const t=T[k],n=t.ev.length,[w,h,g]=L[k],[dx,oy]=spot[k],d=document.createElement("div"),md=n?(ON[k]||[]).map(c=>`<i class="m-md" style="background:${c}"></i>`).join(""):""; // line-colour dots only inside a busy town's pill
    d.className="m-town"+(n?" ev":"")+(ON[k]?" ms":"")+(sel===k?" cur":"");d.dataset.t=k;
    d.style.cssText=`--lh:${h}px;--rr:${(RR[k]||0).toFixed(1)}px;--o:calc(${Math.max(5,w/2+(t.sd=="l"?-dx:dx))}px*var(--cs) + 4px);translate:${t.x.toFixed(1)}px ${t.y.toFixed(1)}px`; // "translate", so the hover "scale" grows it from this anchor
-   d.innerHTML=`<svg class="m-clu" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="left:${(dx-w/2).toFixed(1)}px;bottom:${(-oy).toFixed(1)}px" aria-hidden="true">${g}</svg><div class="m-lb ${t.sd}">${n?`<button type="button" class="m-tl" aria-expanded="${sel===k}" aria-controls="mhPanel" aria-label="${esc(t.nm)}, ${n} event${n===1?"":"s"}">${esc(t.nm)}${md}<b>${n}</b></button>`:`<span class="m-ql">${esc(t.nm)}${md}</span>`}</div>`;
-   box.appendChild(d);t.gl=null;if(n){const g=t.gl=document.createElement("i");g.className="m-glow";g.style.transform=`translate(${t.x.toFixed(1)}px,${t.y.toFixed(1)}px) scale(var(--cs))`;glows.appendChild(g);}t.el=d;t.lb=d.querySelector(".m-lb");t.mk=d.querySelector(".m-clu");t.tl=d.querySelector(".m-tl");t.lit=false;}}
+   d.innerHTML=`<svg class="m-clu" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="left:${(dx-w/2).toFixed(1)}px;bottom:${(-oy).toFixed(1)}px" aria-hidden="true">${g}</svg><i class="m-ld" hidden></i><div class="m-lb ${t.sd}">${n?`<button type="button" class="m-tl" aria-expanded="${sel===k}" aria-controls="mhPanel" aria-label="${esc(t.nm)}, ${n} event${n===1?"":"s"}">${esc(t.nm)}${md}<b>${n}</b></button>`:`<span class="m-ql">${esc(t.nm)}${md}</span>`}</div>`;
+   box.appendChild(d);t.gl=null;if(n){const g=t.gl=document.createElement("i");g.className="m-glow";g.style.transform=`translate(${t.x.toFixed(1)}px,${t.y.toFixed(1)}px) scale(var(--cs))`;glows.appendChild(g);}t.el=d;t.lb=d.querySelector(".m-lb");t.ld=d.querySelector(".m-ld");t.mk=d.querySelector(".m-clu");t.tl=d.querySelector(".m-tl");t.lit=false;}}
 const ovl=(a,b,m)=>a[0]<b[2]+m&&a[2]>b[0]-m&&a[1]<b[3]+m&&a[3]>b[1]-m;
 // keep names apart: a busy town's label may move to another side; a quiet town's label (and landmark) steps aside when it would touch a busy one
 function fitLabels(){host.classList.add("fit");try{fitLabels0();}finally{host.classList.remove("fit");}} // measured at rest, never while a town is grown by hover
@@ -504,12 +562,25 @@ function fitLabels0(){const o=over.getBoundingClientRect(),rc=el=>{const r=el.ge
   placed.push(Object.assign([14,Y1-37,146,Y1-8],{mk:1})); // Metro legend
   busy.forEach(t=>{const r=rc(t.mk);r.k=t.k;r.mk=1;t.mr=r;placed.push(r);});
   const tight=host.classList.contains("tight");SL.forEach(r=>{if(!r.tx||!tight)placed.push(r);}); // Metro station dots and their names
-  const NUDGE0=[[0,0],[0,13],[0,-13],[18,0],[-18,0],[0,26],[0,-26],[36,0],[-36,0]],NUDGE1=[[0,0],[0,9],[0,-9],[9,0],[-9,0],[0,16],[0,-16],[16,0],[-16,0]],hit=hitA; // a station town's name stays within reach of its ring
-  busy.forEach(t=>{t.el.hidden=false;t.lb.hidden=false;const sides=[t.sd,...["b","u","r","l"].filter(s=>s!==t.sd)],NUDGE=ON[t.k]?NUDGE1:NUDGE0;let best=null,bs=1e12;
-   find:for(const [nx,ny] of NUDGE)for(let si=0;si<4;si++){const s=sides[si];t.lb.className="m-lb "+s;t.lb.style.translate=nx||ny?nx+"px "+ny+"px":"";const r=rc(t.lb);
-    let a=(r[0]<4||r[2]>WW-4||r[1]<4||r[3]>Y1+6)?1e6:0;for(const p of placed)if(!p.st||p.k!==t.k)a+=hit(r,p,p.mk?(p.k===t.k?-1:1):3);for(const p of LR)a+=hit(r,p,0)*.12; // town and station names first, then as little Metro line as it can cover
-    if(a>0)a+=si+Math.abs(nx)+Math.abs(ny);if(a<bs){bs=a;best=[s,nx,ny];}if(a===0)break find;}
-   t.lb.className="m-lb "+best[0];t.lb.style.translate=best[1]||best[2]?best[1]+"px "+best[2]+"px":"";const ok=rc(t.lb);ok.k=t.k;t.lr=ok;placed.push(ok);});
+  // Candidate spots: each side of the town, nudged along it and (for a station) pushed out from its ring; a name never covers another name,
+  // a station ring, a landmark or a Metro line if any spot can avoid it, and the nearest clear spot wins. The label's size is measured
+  // once a side and the nudges are worked out from that, so the search costs four layouts a town.
+  const NUDGE0=[],NUDGE1=[];for(const x of [0,12,-12,24,-24,36,-36,50,-50])for(const y of [0,10,-10,20,-20,30,-30,42,-42])NUDGE0.push([x,y]);
+  for(const out of [0,8,16,26,38,52])for(const side of [0,7,-7,14,-14,22,-22,32,-32,44,-44])NUDGE1.push([out,side]); // [away from the ring, along the side]
+  const hit=hitA;
+  busy.forEach(t=>{t.el.hidden=false;t.lb.hidden=false;t.ld.hidden=true;const st=!!ON[t.k],sides=[t.sd,...["b","u","r","l"].filter(s=>s!==t.sd)];let best=null,bs=1e12;
+   const lr=LR.filter(p=>Math.abs(p[0]-t.x)<300&&Math.abs(p[1]-t.y)<160); // only the stretches of line near this town
+   for(let si=0;si<4;si++){const s=sides[si];t.lb.className="m-lb "+s;t.lb.style.translate="";const r0=rc(t.lb),hz=s=="l"||s=="r",sg=s=="l"||s=="u"?-1:1;
+    for(const [n0,n1] of st?NUDGE1:NUDGE0){const nx=st?(hz?sg*n0:n1):n0,ny=st?(hz?n1:sg*n0):n1,r=[r0[0]+nx,r0[1]+ny,r0[2]+nx,r0[3]+ny];let c=Math.abs(nx)+Math.abs(ny)+si*6;if(c>=bs)continue;
+     let a=(r[0]<4||r[2]>WW-4||r[1]<4||r[3]>Y1+6)?1e6:0;
+     for(const p of placed){if(p.st&&p.k===t.k&&!p.tx){if(hit(r,p,-1))a+=1e4;continue;}a+=hit(r,p,p.mk?(p.k===t.k?-1:1):3)*40;}
+     for(const p of lr)a+=hit(r,p,-.5)*40;
+     if(st&&a<1e4){const px=clamp(t.x,r[0],r[2]),py=clamp(t.y,r[1],r[3]),D=Math.hypot(px-t.x,py-t.y);if(D>(RR[t.k]||0)+8){const sg=[t.x,t.y,px,py]; // a leader may not cross a landmark or another name
+       for(const p of placed)if((p.mk||!p.st)&&lh(sg,[p[0]+1,p[1]+1,p[2]-1,p[3]-1])){a+=1e4;break;}c+=D*.6;}}
+     if(a>0)a+=1e4;a+=c;if(a<bs){bs=a;best=[s,nx,ny];}}}
+   t.lb.className="m-lb "+best[0];t.lb.style.translate=best[1]||best[2]?best[1]+"px "+best[2]+"px":"";const ok=rc(t.lb);ok.k=t.k;t.lr=ok;placed.push(ok);
+   if(st){const el=t.lb.firstElementChild,b=el?rc(el):ok,x0=b[0]-t.x,y0=b[1]-t.y,x1=b[2]-t.x,y1=b[3]-t.y,px=clamp(0,x0,x1),py=clamp(0,y0,y1),D=Math.hypot(px,py),rr=RR[t.k]||0; // pushed away from its ring: a short leader joins them
+    if(D>rr+8){const ux=px/D,uy=py/D;t.ld.hidden=false;t.ld.style.cssText=`width:${(D-rr-2).toFixed(1)}px;transform:translate(${(ux*(rr+1)).toFixed(1)}px,${(uy*(rr+1)).toFixed(1)}px) rotate(${(Math.atan2(uy,ux)*57.2958).toFixed(1)}deg)`;}}});
   quiet.forEach(t=>{t.el.hidden=false;t.lb.hidden=false;t.mk.style.visibility="";const m=rc(t.mk),r=rc(t.lb);t.mr=m;t.lr=r;
    const hitM=placed.some(p=>!p.mk&&!p.st&&ovl(m,p,1)),hitL=placed.some(p=>(!p.st||p.k!==t.k)&&ovl(r,p,p.mk?0:2));
    if(hitM){t.el.hidden=true;t.lr=t.mr=null;return;}if(hitL){t.lb.hidden=true;t.lr=null;}else{r.k=t.k;placed.push(r);}});
@@ -590,8 +661,9 @@ function marks(){let s="";for(let h=8;h<=24;h++){const txt=h===8?"8 am":h===12?"
 function setPlay(on){playing=!!on;const b=$("mhPlay");if(!b)return;b.setAttribute("aria-pressed",String(playing));b.setAttribute("aria-label",playing?"Pause the clock":"Play the day, 8 am to midnight");b.innerHTML=playing?PAUSE:PLAY;if(playing)kick();}
 let lastTxt="";
 // everything that follows the clock: sky colours, which towns glow, the previews, the count line and the rain
-function scene(){if(!ready)return;const h=hour,ss=sun.ss,sr=sun.sr,u=Math.max(h-ss,sr-h),t=tone(u),tn=t[1]?t[0].map(Math.round)+"|"+t[1].toFixed(3):"day";
-  if(tn!==toneKey){toneKey=tn;for(const k in R)host.style.setProperty(k,ramp(k,t));$("mhDusk").style.opacity=(t[1]*.85).toFixed(3);if(HL)HL.style.opacity=(clamp((u+.25)/.9)*.55).toFixed(2);}
+function scene(){if(!ready)return;const h=hour,ss=sun.ss,sr=sun.sr,u=Math.max(h-ss,sr-h),f=phase(u),tn=f.toFixed(3);
+  if(tn!==toneKey){toneKey=tn;for(const k in PAL)host.style.setProperty(k,ramp(k,f));NT=clamp((u+.15)/.75);host.style.setProperty("--nt",NT.toFixed(3));host.style.setProperty("--dk",(Math.min(1,f)*.55).toFixed(3));
+   if(HL)HL.style.opacity=(clamp((u+.25)/.9)*.55).toFixed(2);}
   const nt=u>=.02;if(nt!==night){night=nt;host.classList.toggle("night",nt);}
   let n=0;const fwd=h>lastH,began=[];lastH=h;EV.forEach(e=>{const was=e.on;e.on=isOn(e,h);if(e.on){n++;if(!was&&fwd&&e.w&&e.k)began.push(e);}});
   for(const k in T){const t=T[k];if(!t.el)continue;const lit=t.ev.some(e=>e.on);if(lit!==t.lit){t.lit=lit;t.el.classList.toggle("lit",lit);if(t.gl)t.gl.classList.toggle("lit",lit);}}
