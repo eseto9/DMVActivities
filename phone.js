@@ -50,6 +50,8 @@ ${P} .phpick{flex:0 0 86%;scroll-snap-align:start;position:relative;background:v
 ${P} .phpick:only-child{flex-basis:100%}
 ${P} .phpick a{display:block;color:inherit;text-decoration:none}
 ${P} .phpick .thumb{width:100%!important;height:auto!important;aspect-ratio:4/3;border-radius:0!important;margin:0!important}
+/* the first screen fits: the photo gives up height on short screens so the Calendar's day bubbles show in full above the tab bar (the user, Dec 8) */
+${P} :is(#phHero,#phRHero,#phDHero) .phpick .thumb{aspect-ratio:auto;height:clamp(130px,calc(100vh - 450px),58vw)!important;height:clamp(130px,calc(100dvh - 450px),58vw)!important}
 ${P} .phpick .phk{display:inline-flex;align-items:center;gap:6px;position:absolute;left:12px;top:12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--cream,#fff8e6);border-radius:999px;padding:6px 11px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 ${P} .phpick .phb{display:block;padding:12px 14px 14px}
 ${P} .phpick .pht{display:block;font-size:19px;font-weight:700;line-height:1.2;color:var(--ink);padding-right:2px}
