@@ -70,6 +70,9 @@ It doesn't lean on The MoCo Show alone: it also checks liquor-license hearing ag
 
 **Every week: check "Opening date not confirmed yet".** The site automatically moves an "Opening soon" place into this group at the bottom of the Restaurants tab when its expected date has passed (for example "Expected November" on Dec 1, or a sort date earlier than today). Each weekly update looks up every place in that group and does one of three things: gives it a new date (it moves back up), marks it opened (it moves to Just opened), or removes it if the plan was dropped. The goal is for this group to be empty after each update.
 
+### Restaurant deals
+The Restaurants menu has a **Deals** page (#deals) since Dec 7, 2026: chain promos (BOGO, value meals, free-item days, app deals, holiday promos), local restaurants' weekly specials, kids eat free nights and food happy hours. Drink-only happy hours stay out. Every deal is confirmed on the restaurant's or chain's own site with its exact price, days and times. Each run drops deals that ended and re-checks weekly specials that haven't been confirmed in a month; the Thursday run looks for new chain and local deals, Rockville, Bethesda and Tysons first.
+
 ### Eventbrite sweep
 Eventbrite's search pages get swept for food festivals, festivals, fairs, markets and food tours in DC, Baltimore, Fairfax, Arlington, Alexandria, Columbia, Rockville, Sterling and National Harbor. Each event page is then checked for exact time, price and sold-out status.
 

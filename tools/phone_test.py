@@ -222,7 +222,7 @@ HEAD = r"""(() => { const vis = e => e && e.offsetWidth > 0 && e.offsetHeight > 
 def head_check(b, base, w, h):
     tag = "%dx%d" % (w, h)
     got = {}
-    for view in ("drops", "places", "movies", "saved", "restaurants"):
+    for view in ("drops", "deals", "places", "movies", "saved", "restaurants"):
         c, pg, errs = open_page(b, base, w, h, "?look=map#" + view, phone=False)
         if view != "saved":
             d = pg.evaluate(BADGE)
@@ -235,7 +235,7 @@ def head_check(b, base, w, h):
     for k in ("left", "top", "size", "gap"):
         if len(set(m[k] for m in got.values())) > 1:
             bad.append(k + " differs: " + ", ".join("%s %s" % (v, m[k]) for v, m in got.items()))
-    check(tag + " one headline style on Menu drops, Places, Movies, Saved", not bad, "; ".join(bad))
+    check(tag + " one headline style on Menu drops, Deals, Places, Movies, Saved", not bad, "; ".join(bad))
 
 
 # One filled badge per card (the user, Dec 7): Top pick, else urgency, else Often sells out, else New; the rest is plain text, nothing under 12px
@@ -424,6 +424,27 @@ def phone_checks(b, base, shots):
                 pg.screenshot(path=os.path.join(OUT, "%s_%s.png" % (view, tag)))
             check("%s %s: no script errors" % (tag, view), not errs, " | ".join(errs[:3]))
             c.close()
+
+        # Restaurants > Deals (the user, 2026-12-07): its own headline, the three-way switch on one line, a list of deals
+        c, pg, errs = open_page(b, base, w, h, "?look=map#deals")
+        time.sleep(1)
+        ov = pg.evaluate(OVERFLOW)
+        check(tag + " deals: no sideways scroll", not ov, ov)
+        d = pg.evaluate(RSEG)
+        check(tag + " deals: headline first, the switch right under it", not d, d)
+        d = pg.evaluate("""(() => { const bad = [], s = document.getElementById('phRseg'), bs = [...s.querySelectorAll('button')];
+          if (bs.length !== 3) bad.push(bs.length + ' switch buttons');
+          if (bs.some(b => b.scrollWidth > b.clientWidth + 1 || b.offsetHeight > 60)) bad.push('a switch label wraps or is cut');
+          if (bs[2] && bs[2].getAttribute('aria-pressed') !== 'true') bad.push('Deals not selected');
+          if (!/deal/i.test(document.querySelector('header.hero h1')?.textContent || '')) bad.push('headline is not the deals one');
+          if (!document.getElementById('restLists').hidden || document.getElementById('dlsWrap').hidden) bad.push('restaurant list shows instead of deals');
+          if (!document.querySelectorAll('#dlsList .tile').length) bad.push('no deals listed');
+          return bad.join('; '); })()""")
+        check(tag + " deals: switch on one line, deals listed instead of restaurants", not d, d)
+        if shots:
+            pg.screenshot(path=os.path.join(OUT, "deals_%s.png" % tag))
+        check(tag + " deals: no script errors", not errs, " | ".join(errs[:3]))
+        c.close()
 
 
 def desktop_checks(b, base, shots):

@@ -175,6 +175,8 @@ ${P} #hmenu .hmt{font-size:15px;font-weight:700;padding:0 4px 4px}
 ${P} #hmenu button{min-height:50px;font-size:16px!important;width:100%;text-align:left;padding:0 14px!important}
 /* Restaurants: New restaurants / Menu drops switch at the top of the tab */
 html.phv-rest body.look-map #phRseg{display:flex;margin:14px 0 6px}
+/* three choices since Deals (2026-12-07): each sized to its words so "New restaurants" never wraps */
+${P} #phRseg button{flex:1 1 auto;padding:0 10px}
 /* the switch sits right under the tab's headline (segPlace moves it there), like every other tab (the user, Dec 7) */
 ${P} :is(#phRHero,#phDHero)>h1+#phRseg{margin:0 0 10px}
 /* Places: one row, the area picker + a Filters chip; Free only and the kinds of place live in the Filters sheet (the user, Dec 7) */
@@ -188,10 +190,10 @@ ${P} #phFilt[data-mode=any] :is([data-s=area],[data-s=sort]){display:none}
 ${P} #phFilt #anyChips{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:0!important;padding:0!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important}
 ${P} #phFilt #anyFree{display:inline-flex!important;min-height:44px}
 /* Restaurants first screen: the same headline + switch + swipe cards as the Calendar (the user, Dec 8) */
-html.phv-rest body.look-map:not(.drops) #phRHero{display:block;margin:8px 0 10px}
-html.phv-rest body.look-map:not(.drops) .hero :is(.hsplit,#tonight,.skyline){display:none!important}
-html.phv-rest body.look-map:not(.drops) .hero{padding:0}
-html.phv-rest body.look-map:not(.drops) .hero .hpanel{background:none;border:0;box-shadow:none;border-radius:0}
+html.phv-rest body.look-map:not(.drops):not(.deals) #phRHero{display:block;margin:8px 0 10px}
+html.phv-rest body.look-map:not(.drops):not(.deals) .hero :is(.hsplit,#tonight,.skyline){display:none!important}
+html.phv-rest body.look-map:not(.drops):not(.deals) .hero{padding:0}
+html.phv-rest body.look-map:not(.drops):not(.deals) .hero .hpanel{background:none;border:0;box-shadow:none;border-radius:0}
 ${P} #phRHero .herofilt{display:flex;flex-wrap:nowrap;gap:8px;margin:12px 0 0;padding:0}
 ${P} #phRHero .herofilt>*{flex:1 1 0;min-width:0}
 /* area picker wide, Surprise me compact (the user, Dec 8) */
@@ -209,7 +211,7 @@ ${P} #hShow::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6
 /* tap targets */
 ${P} .chips button,${P} #restChips button,${P} #drpChips button,${P} #anyChips button,${P} .catrow button{min-height:44px}
 ${P} .linkbtn,${P} .howpick summary{min-height:44px;display:inline-flex;align-items:center}
-${P} #drpChips button.ph0{display:none}
+${P} :is(#drpChips,#dlsChips) button.ph0{display:none}
 ${P} .topbar .brand{min-height:44px;min-width:44px;display:inline-flex;align-items:center}
 ${P} #tbSB{width:44px!important;height:44px!important}
 ${P} #msNav button{min-width:44px;min-height:44px}
@@ -256,16 +258,16 @@ ${P} .list>.tile .tbody{padding-right:6px!important}
 ${P} .list>.tile .t4{padding-right:34px;box-sizing:border-box}
 ${P} .list>.tile:not(.open) .t4{-webkit-line-clamp:3;line-clamp:3}
 /* 4. Places, Movies and Saved get the same compact headline as the other tabs: no sticker, subtitle, skyline or empty gap */
-html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero{padding:0!important;margin:0!important;min-height:0!important;background:none}
-html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero :is(.skyline,.heroart,.lede,.hdraw,#heroFilt,#hShow){display:none!important}
-html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero :is(.hpanel,.hsplit,.hleft,.hero-top,.hero-copy){display:block;padding:0!important;margin:0!important;min-height:0!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important}
-html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1{font:400 2.05rem/1.05 "Caprasimo",Georgia,serif;margin:10px 0 14px;padding:0;color:var(--ink);letter-spacing:-.005em;max-width:none;text-wrap:wrap}
+html:is(.phv-any,.phv-mov,.phv-sav,.phv-deal) ${P} header.hero{padding:0!important;margin:0!important;min-height:0!important;background:none}
+html:is(.phv-any,.phv-mov,.phv-sav,.phv-deal) ${P} header.hero :is(.skyline,.heroart,.lede,.hdraw,#heroFilt,#hShow){display:none!important}
+html:is(.phv-any,.phv-mov,.phv-sav,.phv-deal) ${P} header.hero :is(.hpanel,.hsplit,.hleft,.hero-top,.hero-copy){display:block;padding:0!important;margin:0!important;min-height:0!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important}
+html:is(.phv-any,.phv-mov,.phv-sav,.phv-deal) ${P} header.hero h1{font:400 2.05rem/1.05 "Caprasimo",Georgia,serif;margin:10px 0 14px;padding:0;color:var(--ink);letter-spacing:-.005em;max-width:none;text-wrap:wrap}
 ${P} #anyView,${P} #savedView{padding-top:0}
 ${P} #savedView>#savedList{margin-top:0}
 ${P} #anyView>#anyChips,${P} #movView>#movStatus{margin-top:0}
 /* 5. swipe card titles stop at three lines (the full title is in the link's label and in the open sheet) */
 ${P} .phpick .pht{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
-html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;color:var(--brick)}
+html:is(.phv-any,.phv-mov,.phv-sav,.phv-deal) ${P} header.hero h1 em{font-style:normal;color:var(--brick)}
 }`;
   const st = document.createElement("style"); st.id = "phoneCss"; st.textContent = css; document.head.appendChild(st);
 
@@ -309,7 +311,9 @@ html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;col
     document.documentElement.classList.toggle("phv-any", t === "any");
     document.documentElement.classList.toggle("phv-mov", t === "mov");
     document.documentElement.classList.toggle("phv-sav", t === "saved");
-    const rs = $("#phRseg"); if (rs) { const d = document.body.classList.contains("drops"); rs.children[0].setAttribute("aria-pressed", String(!d)); rs.children[1].setAttribute("aria-pressed", String(d)); }
+    const dl = document.body.classList.contains("deals");
+    document.documentElement.classList.toggle("phv-deal", t === "rest" && dl);
+    const rs = $("#phRseg"); if (rs) { const m = document.body.classList.contains("drops") ? 1 : dl ? 2 : 0; [...rs.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === m))); }
     try { segPlace(); anyPlace(); } catch (x) { }
   }
   nav.addEventListener("click", e => {
@@ -332,7 +336,7 @@ html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;col
     const rv = $("#restView");
     if (rv) {
       const s = document.createElement("div"); s.id = "phRseg"; s.className = "phseg"; s.setAttribute("role", "group"); s.setAttribute("aria-label", "Show");
-      s.innerHTML = '<button type="button" data-h="#restaurants" aria-pressed="true">New restaurants</button><button type="button" data-h="#drops" aria-pressed="false">Menu drops</button>';
+      s.innerHTML = '<button type="button" data-h="#restaurants" aria-pressed="true">New restaurants</button><button type="button" data-h="#drops" aria-pressed="false">Menu drops</button><button type="button" data-h="#deals" aria-pressed="false">Deals</button>';
       (document.querySelector("header.hero") || rv).before(s);
       s.addEventListener("click", e => { const b = e.target.closest("button[data-h]"); if (!b || b.getAttribute("aria-pressed") === "true") return; try { history.pushState(null, "", b.dataset.h); } catch (x) { } openFromHash(); syncTabs(); });
     }
@@ -413,18 +417,18 @@ html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;col
   function hfPlace() {
     /* the area picker + Surprise me sit under the cards on the phone's Restaurants tab, back in the old hero elsewhere */
     if (!HF) return;
-    const here = ph() && document.documentElement.classList.contains("phv-rest") && !document.body.classList.contains("drops");
+    const here = ph() && document.documentElement.classList.contains("phv-rest") && !document.body.classList.contains("drops") && !document.body.classList.contains("deals");
     if (here) { if (HF.parentNode !== rHero) rHero.appendChild(HF); }
     else if (HF.parentNode !== hfHome[0]) { if (hfHome[1] && hfHome[1].parentNode === hfHome[0]) hfHome[0].insertBefore(HF, hfHome[1]); else hfHome[0].appendChild(HF); }
   }
   const RLAB = { new: "Just opened", closing: "Closing soon", soon: "Opening soon" };
   /* New restaurants / Menu drops switch: right under the visible headline; parked before the hero while a headline is rebuilt */
-  function segOut() { const rs = $("#phRseg"), hd = $("header.hero"); if (rs && rs.closest("#phRHero,#phDHero") && hd) hd.before(rs); }
+  function segOut() { const rs = $("#phRseg"), hd = $("header.hero"); if (rs && rs.closest("#phRHero,#phDHero,header.hero") && hd) hd.before(rs); }
   function segPlace() {
     const rs = $("#phRseg"); if (!rs) return;
-    const host = document.body.classList.contains("drops") ? $("#phDHero") : rHero, h = host && host.querySelector(":scope>h1");
+    const host = document.body.classList.contains("drops") ? $("#phDHero") : document.body.classList.contains("deals") ? $("header.hero") : rHero, h = host && (host.matches("header.hero") ? host.querySelector("h1") : host.querySelector(":scope>h1"));
     if (h) { if (h.nextElementSibling !== rs) h.after(rs); }
-    else if (rs.closest("#phRHero,#phDHero")) segOut();
+    else if (rs.closest("#phRHero,#phDHero,header.hero")) segOut();
   }
   function phRPicks(view, list, mode) {
     const sur = view === "rest-sur";
@@ -727,8 +731,9 @@ html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero h1 em{font-style:normal;col
   }
 
   /* ---------- menu drops: hide chips with nothing in them ---------- */
-  function zeroChips() { $$("#drpChips button").forEach(b => { const n = b.querySelector(".cn"); b.classList.toggle("ph0", !!n && n.textContent.trim() === "0" && b.getAttribute("aria-pressed") !== "true"); }); }
+  function zeroChips() { $$("#drpChips button,#dlsChips button").forEach(b => { const n = b.querySelector(".cn"); b.classList.toggle("ph0", !!n && n.textContent.trim() === "0" && b.getAttribute("aria-pressed") !== "true"); }); }
   if (typeof renderDrops === "function") { const o = renderDrops; window.renderDrops = renderDrops = function () { const r = o.apply(this, arguments); zeroChips(); return r; }; }
+  if (typeof renderDeals === "function") { const o = renderDeals; window.renderDeals = renderDeals = function () { const r = o.apply(this, arguments); zeroChips(); return r; }; }
   /* the date strip always keeps today on a phone when the picked day is in the coming week: opening a
      This week card (or Coming up) for Saturday used to start the strip on Saturday with no way back (the user, Dec 8) */
   if (typeof render === "function") { const o = render; window.render = render = function () {
