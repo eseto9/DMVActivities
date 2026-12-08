@@ -1,6 +1,21 @@
-# Weekly update checklist
+# Nightly update checklist
 
-What the automatic update does for the DMV Tonight calendar (formerly Date Nights in the DMV). It runs **every day around 3 AM** and every run is pushed **before 7 AM**. Friday to Wednesday is a quick pass: restaurants, menu drops, and (since Dec 6) a full event sweep of the home areas, Rockville & Bethesda and Tysons & Fairfax, including a re-check of their events in the next 7 days; the other seven areas get only obvious new events. **Thursday is the full run below**: every source on this page gets checked and helpers never stop early for time; the early start leaves room, and anything not reached by 6:50 AM is listed in the report. It only runs if there's enough usage left to finish (weekly **88% or below**, 5-hour window **50% or below**), and it ends by committing and pushing to GitHub.
+What the automatic update does for DMV Tonight (formerly Date Nights in the DMV). It runs **every night at midnight** and every run is pushed **before 7 AM**. It only runs if there's enough usage left to finish (weekly **88% or below**, 5-hour window **50% or below**); above 75% weekly it does a light night (everything under "Every night", no deep focus). It ends by committing and pushing to GitHub and texting you a summary.
+
+**Is the page full?** Each night starts by counting what's on the site and comparing it with minimums: 50+ events on each of the next 7 days (4+ family, 7+ fitness across the week), a minimum per area, 100+ restaurants opening soon and 30+ opened in the last 30 days, 35+ deals on every weekday, 150+ menu drops out now. Anything below its minimum gets an extra helper that night, aimed only at that gap. It also tracks the backlog (restaurants missing a real price, events with estimated prices, entries without a photo) and works it down every night.
+
+**Every night:** home-area event sweep (Rockville & Bethesda, Tysons & Fairfax), a re-check of every event in the next 7 days in all areas, restaurant openings/closings and the "opening date not confirmed" re-check, all-you-can-eat search, expired deals and new chain promos, new menu drops, and at least 15 restaurant prices, 5 estimated event prices and every missing photo.
+
+**Plus one deep focus by night:**
+| Night starts | Deep focus |
+|---|---|
+| Monday | Events in DC (with Georgetown), Arlington & Alexandria, Prince George's, up to 8 weeks out |
+| Tuesday | Restaurants in every area, every source; 60+ new real prices |
+| Wednesday | Events in Baltimore & Howard, Annapolis, Frederick, Reston & Dulles; Places and Movies |
+| Thursday | Deals (chain and local) and Menu drops (all chains + soda), ready for the weekend |
+| Friday (Thursday night) | **Full run below**: every source on this page, helpers never stop early for time; Thursday's weekend roundups are out by then |
+| Saturday | Pictures and prices: every photo not yet reviewed, dead photo links, estimated prices, 60+ restaurant prices |
+| Sunday | Looking ahead 2–8 weeks in all nine areas, Eventbrite sweep, every roundup and creator account, Coming up picks |
 
 **It never needs you.** It never stops to ask a question or wait for an approval. If something would need you (a site that asks to be allowed in the browser, a sign-in, a blocked tool), it skips just that item and lists it in its report under "Needed you (skipped)".
 
@@ -54,7 +69,7 @@ Every run searches **all nine areas**, going source by source through each area'
 - **Tysons, Fairfax and NoVA:** The Fairfax Girl site, @northernvirginiamag, Fun in Fairfax VA
 - **Baltimore and day trips:** @baltimorecity.events, @itssummerssomewhere, @wechoseadventures
 
-**Who you follow on Instagram:** every Thursday it opens the list of accounts @dmvactivitiestonight follows and picks up any that post DMV activities, restaurant news or new snacks and menu items at chains. New ones join the lists above (or the Menu drops sources) and their recent posts get checked. It only reads the list; it never follows, likes or messages anyone. If Instagram asks for a sign-in, it skips this and says so in the report.
+**Who you follow on Instagram:** on the full run (Friday, Thursday night) it opens the list of accounts @dmvactivitiestonight follows and picks up any that post DMV activities, restaurant news or new snacks and menu items at chains. New ones join the lists above (or the Menu drops sources) and their recent posts get checked. It only reads the list; it never follows, likes or messages anyone. If Instagram asks for a sign-in, it skips this and says so in the report.
 
 Accounts that go quiet get dropped, and good new ones get added. Their posts are only leads: each pick is confirmed on the venue's own page (date, time, price, real photo) before it goes in, and drink-focused posts are skipped.
 
