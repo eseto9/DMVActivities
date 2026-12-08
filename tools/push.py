@@ -8,6 +8,8 @@ usage:  python -I tools/push.py              push, then wait for the live site a
    push on their own). A rebase conflict is aborted and reported; nothing is forced.
 3. Stamps phone.js?v= and map.js?v= in index.html with a hash of each file, so phones never keep a
    stale copy. Commits the stamp if it changed. (No more bumping the numbers by hand.)
+3b. Runs build-pages.js on a throwaway copy of HEAD; if it fails, nothing is pushed (the publish workflow
+   runs the same script, and a failure there leaves the live site old: Dec 8, a 10-minute NOT LIVE wait).
 4. Pushes HEAD to main; if the remote moved in the meantime, fetches, rebases and tries again (3 tries).
 5. Waits until https://eseto9.github.io/DMVActivities serves exactly the pushed index.html, phone.js and
    map.js (up to 10 minutes), then saves a phone-width screenshot of the live site to tools/out/ and prints
@@ -105,6 +107,20 @@ def live_shot():
     return not errs
 
 
+def build_check():
+    """The publish workflow runs build-pages.js first; run it here on a copy so a break never reaches GitHub."""
+    import shutil, tempfile
+    tmp = tempfile.mkdtemp(prefix="dmv-build-")
+    wt = os.path.join(tmp, "wt")
+    git("worktree", "add", "-q", "--detach", wt, "HEAD")
+    try:
+        r = subprocess.run(["node", "build-pages.js"], cwd=wt, capture_output=True, text=True, encoding="utf-8")
+        return r.returncode == 0, (r.stdout + r.stderr).strip()[-800:]
+    finally:
+        git("worktree", "remove", "--force", wt, check=False)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     dirty = git("status", "--porcelain", "--untracked-files=no").stdout.strip()
     if dirty:
@@ -112,6 +128,9 @@ def main():
     for attempt in range(3):
         rebase()
         stamp()
+        ok, out = build_check()
+        if not ok:
+            raise SystemExit("NOT PUSHED: build-pages.js fails on this commit, so the live site would not update:\n" + out)
         r = git("push", "-q", "origin", "HEAD:main", check=False)
         if r.returncode == 0:
             break

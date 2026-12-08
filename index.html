@@ -2518,7 +2518,7 @@ function imgRetry(img){const n=+(img.dataset.rt||0);if(n>=2||!/wikimedia\.org/.t
   const alt=img.src.replace(/\/(\d+)px-/,(m,w)=>"/"+({"960":"1280","500":"330","1280":"960","330":"500","250":"330","1920":"1280"}[w]||w)+"px-");
   img.dataset.w0=Date.now()+(n?4000:1500);setTimeout(()=>{if(img.isConnected)img.src=alt;},n?4000:1500);return true;}
 /* a photo on screen that has neither loaded nor failed after 8s counts as failed, so a stalled request never leaves an endless shimmer */
-setInterval(()=>{if(document.hidden)return;document.querySelectorAll(".thumb img.tfg:not(.in)").forEach(i=>{if(i.complete&&i.naturalWidth)return;const r=i.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;
+if(typeof setInterval==="function")setInterval(()=>{if(document.hidden)return;document.querySelectorAll(".thumb img.tfg:not(.in)").forEach(i=>{if(i.complete&&i.naturalWidth)return;const r=i.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;
   const t=+i.dataset.w0||0,now=Date.now();if(!t){i.dataset.w0=now;return;}if(now-t>8000){i.dataset.w0=now;imgErr(i);}});},3000);
 /* first fallback for a Wikimedia photo: the same file through WordPress's image CDN (i0.wp.com), which Wikimedia doesn't turn away (wsrv.nl gets 429) */
 function imgPhoton(img){if(img.dataset.ph||!/^https:\/\/upload\.wikimedia\.org\//.test(img.src))return false;img.dataset.ph="1";img.dataset.w0=Date.now();
