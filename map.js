@@ -124,7 +124,7 @@ body.cap #mapHero.ph .m-head h2{font-size:1.18rem}
 .m-tk i{font-style:normal}.m-tk .nw,#mapHero.ph .m-tk .wd,#mapHero.mid .m-tk .wd{display:none}#mapHero.ph .m-tk .nw,#mapHero.mid .m-tk .nw{display:inline}
 .m-tk.e span{left:auto;right:-8px;transform:none}.m-tk.s span{left:-8px;transform:none}
 .m-hatch{position:absolute;top:22px;height:10px;border-radius:5px;background:repeating-linear-gradient(115deg,#3f73b8 0 3px,#dbe7f3 3px 7px);box-shadow:inset 0 0 0 1px #3f73b8}
-.m-sun{position:absolute;top:21px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#ff8a3c;box-shadow:0 0 0 1.5px var(--mink)}
+.m-sun{position:absolute;top:21px;width:12px;height:12px;margin-left:-6px;pointer-events:none} /* just the "sunset" label, no dot (the user, 2026-12-08) */
 .m-sun u,.m-hl{position:absolute;top:0;white-space:nowrap;text-decoration:none;font-size:11px;font-weight:600;line-height:1;color:var(--mgrey)}
 .m-sun u{top:-19px;left:50%;transform:translateX(-50%)}
 .m-hl{transform:translateX(-50%);color:#2c5a90}
