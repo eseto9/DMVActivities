@@ -208,13 +208,13 @@ body.look-map #mapRail{display:block;position:absolute;right:calc(100% + 40px);t
 body.look-map #mapRail2{display:block;position:absolute;left:calc(100% + 40px);top:var(--rtop0,900px);bottom:0;overflow:hidden;width:min(320px,calc((100vw - 1200px)/2 - 28px));font-family:var(--sans);color:var(--ink)}}
 #mapRail2{display:none}
 /* smaller laptops and iPads held sideways (the user, 2026-12-08): the day-at-a-glance column sits inside a wider page, no Coming up column;
-   it scrolls with the page and keeps all its rows, and the day list stays 4 across (3 under 1280px, 2 under 1024px) */
+   it stays put while the events scroll (rows are one line shorter so more fit; railFit drops what still doesn't), and the day list stays 4 across (3 under 1280px, 2 under 1024px) */
 @media (min-width:860px) and (max-width:1819px){
 body.look-map .wrap:has(>#calView:not([hidden])){max-width:1640px}
 body.look-map:has(#calView:not([hidden])) .ms-in{max-width:1640px;padding-left:40px;padding-right:40px}
 body.look-map #calView{position:relative;--rw:clamp(230px,21vw,300px);--rg:28px}
 body.look-map #mapRail{display:block;position:absolute;left:0;top:var(--rtop0,900px);bottom:0;width:var(--rw);font-family:var(--sans);color:var(--ink)}
-body.look-map #mapRail .mr-in{position:static}
+body.look-map #mapRail .mr-pick p{display:none}
 body.look-map #calView>:is(.calfilt,.chips,.status,.list,.restbar,.bigwrap,.followend){margin-left:calc(var(--rw) + var(--rg))}
 body.look-map #list .list{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 body.look-map #mapRail h2{font-size:1.6rem}}
@@ -841,8 +841,7 @@ function rail2Render(cv,top){
 function r2Grow(){if(!rail2||!rail2.offsetParent)return;const ls=rail2.querySelector(".mr-sec");if(!ls)return;
   for(let i=0;i<20&&r2N<r2Pool.length;i++){const lb=ls.getBoundingClientRect().bottom;if(lb>innerHeight+500||lb>rail2.getBoundingClientRect().bottom-120)break;r2N+=8;r2Fill();}}
 // no scrollbar in the rail: drop rows from the bottom (Coming up first) until it fits under the sticky top
-function railFit(){const inn=rail&&rail.querySelector(".mr-in");if(!inn||!matchMedia("(min-width:1820px)").matches)return; // narrower screens: the rail scrolls with the page and keeps every row
-
+function railFit(){const inn=rail&&rail.querySelector(".mr-in");if(!inn)return;
   const room=innerHeight-(parseFloat(getComputedStyle(rail).getPropertyValue("--rtop"))||150)-16;
   for(let i=0;i<40&&inn.scrollHeight>room;i++){const secs=inn.querySelectorAll(".mr-sec");const last=secs[secs.length-1];if(!last)break;
    const rows=last.querySelectorAll(".mr-row");if(rows.length>1)rows[rows.length-1].remove();else last.remove();}}
