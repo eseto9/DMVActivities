@@ -3416,7 +3416,7 @@ const partGuess=(it,k)=>{const ts=String(timeStr(it,k)||"");if(/dusk|sunset|sund
 function render(){
   const end=addD(start,6),keys=weekKeys(),sm=start.getMonth(),em=end.getMonth();
   document.getElementById("banner").innerHTML=SCENES[seasonOf((selKey&&keys.includes(selKey)?P(selKey):start).getMonth())];
-  document.getElementById("mTitle").textContent=sm===em?MN[sm]:MS[sm]+"–"+MS[em];document.getElementById("mSub").innerHTML=`<small>${MS[sm]} ${start.getDate()} – ${MS[em]} ${end.getDate()}, ${end.getFullYear()}</small>${CHECKED_ON?`<small class="checked">Every listing checked ${CHECKED_ON} · real time and price</small>`:""}`;
+  document.getElementById("mTitle").textContent=sm===em?MN[sm]:MS[sm]+"–"+MS[em];document.getElementById("mSub").innerHTML=`<small>${MS[sm]} ${start.getDate()} – ${MS[em]} ${end.getDate()}, ${end.getFullYear()}</small>${(u=>u?`<small class="checked">${u} · real time and price</small>`:"")(updatedText())}`;
   document.getElementById("prevW").disabled=start<=RMIN;
   document.getElementById("nextW").disabled=end>=RMAX;
   const inW=ITEMS.filter(it=>catOk(it)&&it.days.some(k=>keys.includes(k)));

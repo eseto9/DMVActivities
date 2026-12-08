@@ -765,8 +765,8 @@ function buildStrip(){const wk=weekKeys(),tk=iso(TODAY),act=document.activeEleme
   if(!sub){sub=document.createElement("div");sub.id="mapStripSub";sub.innerHTML=`<span id="msRange"></span><span id="msActs"></span><span id="msNav"></span>`;stripEl.after(sub);
    const hp=document.querySelector("#calView .cal .howpick");if(hp){const c=hp.cloneNode(true);c.removeAttribute("open");sub.appendChild(c);}
    sub.addEventListener("click",onStripClick);}
-  const a=P(wk[0]),b=P(wk[6]),ck=typeof CHECKED_ON==="string"&&CHECKED_ON;
-  {const el=$("msRange"),tx=`${MS[a.getMonth()]} ${a.getDate()} – ${MS[b.getMonth()]} ${b.getDate()}, ${b.getFullYear()}${ck?` · Every listing checked ${ck} · real time and price`:""}`;if(el.textContent!==tx)el.textContent=tx;}
+  const a=P(wk[0]),b=P(wk[6]),ck=typeof updatedText==="function"&&updatedText();
+  {const el=$("msRange"),tx=`${MS[a.getMonth()]} ${a.getDate()} – ${MS[b.getMonth()]} ${b.getDate()}, ${b.getFullYear()}${ck?` · ${ck} · real time and price`:""}`;if(el.textContent!==tx)el.textContent=tx;}
   setH($("msActs"),(selKey&&wk.includes(selKey)?`<button class="linkbtn" type="button" data-act="all">Show the whole week</button>`:"")+(wk.includes(tk)||!inRange?"":` <button class="linkbtn" type="button" data-act="today">Back to today</button>`));
   setH($("msNav"),nav);}
 function onStripClick(ev){const d=ev.target.closest(".ms-day");
