@@ -52,6 +52,10 @@ ${P} .phpick a{display:block;color:inherit;text-decoration:none}
 ${P} .phpick .thumb{width:100%!important;height:auto!important;aspect-ratio:4/3;border-radius:0!important;margin:0!important}
 /* the first screen fits: the photo gives up height on short screens so the Calendar's day bubbles show in full above the tab bar (the user, Dec 8) */
 ${P} :is(#phHero,#phRHero,#phDHero) .phpick .thumb{aspect-ratio:auto;height:clamp(130px,calc(100vh - 470px),58vw)!important;height:clamp(130px,calc(100dvh - 470px),58vw)!important}
+/* measured fit: when a long pick title makes the card taller than the 470px guess, fitFirst() shrinks the photo just enough
+   that the day bubbles still end above the tab bar (failed at 375x667 and 390x655, fixed 2026-12-07) */
+${P} #phHero.phfit .phpick .thumb{height:var(--phth)!important}
+${P} #phHero.phfit .phpick .pho{top:calc(var(--phth) - 40px)}
 /* the One night only / Last day tag sits on the photo so a pick with a tag is no taller than one without (a rainy-day set of picks pushed the day bubbles under the tab bar, 2026-12-07) */
 ${P} :is(#phHero,#phRHero,#phDHero) .phpick .pho{position:absolute;left:12px;top:calc(clamp(130px,calc(100vh - 470px),58vw) - 40px);top:calc(clamp(130px,calc(100dvh - 470px),58vw) - 40px);margin:0;background:var(--cream,#fff8e6);border-radius:999px;padding:6px 11px;box-shadow:0 2px 8px rgba(0,0,0,.18);max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 ${P} .phpick .phk{display:inline-flex;align-items:center;gap:6px;position:absolute;left:12px;top:12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--cream,#fff8e6);border-radius:999px;padding:6px 11px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -396,7 +400,30 @@ html:is(.phv-any,.phv-mov,.phv-sav,.phv-deal) ${P} header.hero h1 em{font-style:
         : `<p class="phnone">Nothing confirmed for ${pickMode === "w" ? "this weekend" : pickMode === "k" ? "this week" : dayLab === "Tonight" ? "tonight" : dayLab} yet. Pick another day below.</p>`);
     const row = hero.querySelector(".phpicks");
     if (row) row.addEventListener("scroll", () => { const w = row.firstElementChild.offsetWidth + 12, i = Math.round(row.scrollLeft / w); hero.querySelectorAll(".phdots i").forEach((d, j) => d.classList.toggle("on", j === i)); }, { passive: true });
+    fitSoon();
   }
+  /* the first screen ends with the whole day strip above the tab bar, whatever the length of the picks' titles */
+  var fitPending = false;   /* var: phPicks can run before this line does */
+  function fitFirst() {
+    hero.classList.remove("phfit"); hero.style.removeProperty("--phth");
+    if (!ph() || curTab() !== "cal") return;
+    if (scrollY > 4) { fitPending = true; return; }   // the strip is sticky: measure only at the top of the page
+    fitPending = false;
+    const s = $(".ms-days"), t = $("#phTabs"), th = hero.querySelector(".phpick .thumb");
+    if (!s || !t || !th || !s.offsetHeight) return;
+    const over = s.getBoundingClientRect().bottom + 4 - Math.min(t.getBoundingClientRect().top, innerHeight);
+    if (over <= 0) return;
+    hero.style.setProperty("--phth", Math.max(130, Math.floor(th.offsetHeight - over)) + "px"); hero.classList.add("phfit");
+  }
+  /* measure after the page has laid out (the strip renders after the picks; fonts change line counts) */
+  var fitRaf = 0;
+  function fitSoon() { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(() => requestAnimationFrame(fitFirst)); }
+  addEventListener("resize", fitSoon);
+  addEventListener("load", fitSoon);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSoon);
+  setTimeout(fitSoon, 1500);
+  if (typeof render === "function") { const o = render; window.render = render = function () { const r = o.apply(this, arguments); try { fitSoon(); } catch (x) { } return r; }; }
+  addEventListener("scroll", () => { if (fitPending && scrollY <= 4) fitFirst(); }, { passive: true });
   hero.addEventListener("click", e => {
     const sb = e.target.closest("[data-tn]");
     if (sb) { pickMode = sb.dataset.tn === "weekend" ? "w" : sb.dataset.tn === "week" ? "k" : "d"; phPicks(); return; }
