@@ -203,7 +203,14 @@ body:not(.look-map) #mapStripSub{display:none}
 #mapRail{display:none}
 @media (min-width:1820px){
 body.look-map #calView{position:relative}
-body.look-map #mapRail{display:block;position:absolute;right:calc(100% + 40px);top:var(--rtop0,900px);bottom:0;width:min(320px,calc((100vw - 1200px)/2 - 28px));font-family:var(--sans);color:var(--ink)}}
+body.look-map #mapRail{display:block;position:absolute;right:calc(100% + 40px);top:var(--rtop0,900px);bottom:0;width:min(320px,calc((100vw - 1200px)/2 - 28px));font-family:var(--sans);color:var(--ink)}
+/* right rail: Coming up, a long list that grows as the page scrolls (the user, 2026-12-07) */
+body.look-map #mapRail2{display:block;position:absolute;left:calc(100% + 40px);top:var(--rtop0,900px);bottom:0;overflow:hidden;width:min(320px,calc((100vw - 1200px)/2 - 28px));font-family:var(--sans);color:var(--ink)}}
+#mapRail2{display:none}
+#mapRail2 .mr-sec{gap:4px}
+#mapRail2 .mr-more{height:1px}
+.mr-pick p{margin:2px 0 0;font-size:.8rem;line-height:1.4;color:var(--ink);opacity:.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mr-pick{align-items:flex-start!important}.mr-pick .thumb{margin-top:2px!important}
 /* the rail stays put while the page scrolls and never scrolls on its own (the user, 2026-12-07): rows that don't fit the window are dropped by railFit */
 .mr-in{position:sticky;top:var(--rtop,150px);display:flex;flex-direction:column;gap:14px;overflow:hidden;padding:2px 4px 8px 2px}
 #mapRail h2{margin:0;font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
@@ -216,12 +223,12 @@ body.cap #mapRail h2{font-family:"Caprasimo",var(--display);font-weight:400;lett
 #mapRail .mr-map:hover{background:var(--ink);color:var(--surface)}
 #mapRail .mr-map svg{width:15px;height:15px}
 .mr-sec{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 8px 8px}
-#mapRail h3{margin:0 6px 4px;font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-#mapRail .mr-row{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:none;border:0;border-radius:10px;padding:6px;color:inherit;font:inherit;cursor:pointer}
-#mapRail .mr-row:hover{background:var(--chip)}
-#mapRail .mr-row:focus-visible,#mapRail .mr-map:focus-visible{outline:2px solid var(--blossom);outline-offset:2px}
+:is(#mapRail,#mapRail2) h3{margin:0 6px 4px;font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+:is(#mapRail,#mapRail2) .mr-row{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:none;border:0;border-radius:10px;padding:6px;color:inherit;font:inherit;cursor:pointer}
+:is(#mapRail,#mapRail2) .mr-row:hover{background:var(--chip)}
+:is(#mapRail,#mapRail2) .mr-row:focus-visible,#mapRail .mr-map:focus-visible{outline:2px solid var(--blossom);outline-offset:2px}
 .mr-up{align-items:flex-start!important}.mr-up i{font-style:normal;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mbrick,#a33c26)}
-.mr-up p{margin:3px 0 0;font-size:.82rem;line-height:1.45;color:var(--ink);opacity:.85}
+.mr-up p{margin:3px 0 0;font-size:.82rem;line-height:1.45;color:var(--ink);opacity:.85;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .mr-up .thumb{margin-top:3px!important}
 .mr-row .thumb{flex:none;width:52px;height:52px;border-radius:9px;margin:0}
 .mr-row span{min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -771,6 +778,8 @@ stripEl.addEventListener("click",onStripClick);
 // ---------------------------------------------------------------- left rail (wide screens): the day at a glance beside the list
 let rail=null;
 const MAP_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+// a top pick with its one-line note under the time (the user asked for fuller top picks, 2026-12-07)
+function railPick(e){const it=e.it,town=e.k?T[e.k].nm:String(townOf(it)).split(",")[0],n=String(it.n||"").split(/(?<=[.!?])\s/)[0];return `<button type="button" class="mr-row mr-pick" data-e="${esc(it.id)}">${thumb(it)}<span><b>${esc(it.t)}</b><small>${esc(e.time)} · ${esc(shortPrice(priceOf(it)))} · ${esc(town)}</small>${n?`<p>${esc(n)}</p>`:""}</span></button>`;}
 function railRow(e){const it=e.it,town=e.k?T[e.k].nm:String(townOf(it)).split(",")[0];return `<button type="button" class="mr-row" data-e="${esc(it.id)}">${thumb(it)}<span><b>${esc(it.t)}</b><small>${esc(e.time)} · ${esc(shortPrice(priceOf(it)))} · ${esc(town)}</small></span></button>`;}
 // Coming up: the page's big upcoming events (the same ones as its Coming up row), each with its whole paragraph, since the margin has the room
 function railUp(x){const {it,k}=x,town=String(townOf(it)).split(",")[0];return `<button type="button" class="mr-row mr-up" data-e="${esc(it.id)}" data-k="${k}">${thumb(it)}<span><i>${esc(fmtD(k))}${it.days.length>1&&it.days.filter(q=>q>k).length?` · +${it.days.filter(q=>q>k).length} more days`:""}</i><b>${esc(it.t)}</b><small>${esc(town)} · ${esc(shortPrice(priceStr(it,k)))}</small><p>${esc(whyText(it,k))}</p></span></button>`;}
@@ -780,21 +789,41 @@ function railRender(){const cv=$("calView");if(!cv||!ready)return;
     if(ev.target.closest(".mr-map"))host.scrollIntoView({behavior:mOK()?"smooth":"auto",block:"start"});});}
   if(!matchMedia("(min-width:1820px)").matches)return;
   const tk=iso(TODAY),today=day===tk,d=P(day),w=WX[day],n=new Date(),nowH=n.getHours()+n.getMinutes()/60;
-  const picks=PICKS.slice(0,3),pk=new Set(picks),started=today?EV.filter(e=>e.w&&isOn(e,nowH)).length:0;
+  const picks=[...PICKS,...EV.filter(e=>!PICKS.includes(e)&&e.id!=="cheapmovietue"&&!(today&&e.w&&e.w.e!=null&&e.w.e<=nowH)).sort((a,b)=>b.sc-a.sc)].slice(0,6),pk=new Set(picks),started=today?EV.filter(e=>e.w&&isOn(e,nowH)).length:0;
   let more=[],moreT="";
   if(today){more=EV.filter(e=>e.w&&!pk.has(e)&&e.w.s>=nowH-.01&&e.w.s<=nowH+4).sort((a,b)=>a.w.s-b.w.s).slice(0,3);moreT="Starting soon";}
   else{more=EV.filter(e=>e.w&&!pk.has(e)&&e.w.s>=17).sort((a,b)=>b.sc-a.sc).slice(0,3);moreT="This evening";}
-  const lim=typeof RMAX!=="undefined"?iso(RMAX):"9999",ups=ITEMS.filter(it=>it.big&&areaOk(it)&&!it.days.includes(day)).map(it=>({it,k:it.days.find(q=>q>=tk)})).filter(x=>x.k&&x.k<=lim).sort((a,b)=>a.k.localeCompare(b.k)).slice(0,6);
   const dn=d.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
   setH(rail,`<div class="mr-in"><h2>Got plans <em>${today?"tonight":esc(d.toLocaleDateString("en-US",{weekday:"long"}))}?</em></h2>
    <p class="mr-day">${w?wxSvg(w.c,day):"<span></span>"}<b>${today?"Today, ":""}${esc(dn)}</b><span>${w?`${w.hi}° / ${w.lo}°${w.pp>=30?` · ${w.pp}% rain`:""}`:"&nbsp;"}</span></p>
    <p class="mr-cnt">${today?`<b>${started}</b> on right now · `:""}${EV.length} event${EV.length===1?"":"s"} ${today?"today":"that day"}</p>
    <button type="button" class="mr-map">${MAP_ICO}Back to the map</button>
-   ${picks.length?`<section class="mr-sec"><h3>Top picks</h3>${picks.map(railRow).join("")}</section>`:""}
-   ${more.length?`<section class="mr-sec"><h3>${moreT}</h3>${more.map(railRow).join("")}</section>`:""}
-   ${ups.length?`<section class="mr-sec"><h3>Coming up</h3>${ups.map(railUp).join("")}</section>`:""}</div>`);
+   ${picks.length?`<section class="mr-sec"><h3>Top picks for ${today?"today":esc(d.toLocaleDateString("en-US",{weekday:"long"}))}</h3>${picks.map(railPick).join("")}</section>`:""}
+   ${more.length?`<section class="mr-sec"><h3>${moreT}</h3>${more.map(railRow).join("")}</section>`:""}</div>`);
   const sub=$("mapStripSub")||stripEl,cr=cv.getBoundingClientRect(),sr=sub.getBoundingClientRect();
-  rail.style.setProperty("--rtop0",Math.round(sr.bottom-cr.top+24)+"px");rail.style.setProperty("--rtop",Math.round((parseFloat(getComputedStyle(document.body).getPropertyValue("--tbh"))||67)+stripEl.offsetHeight+20)+"px");railFit();}
+  rail.style.setProperty("--rtop0",Math.round(sr.bottom-cr.top+24)+"px");rail.style.setProperty("--rtop",Math.round((parseFloat(getComputedStyle(document.body).getPropertyValue("--tbh"))||67)+stripEl.offsetHeight+20)+"px");railFit();
+  rail2Render(cv,Math.round(sr.bottom-cr.top+24)+"px");}
+// ---------------------------------------------------------------- right rail: Coming up, more as you scroll (the user, 2026-12-07)
+// The page's big upcoming events plus each coming day's best four, in date order; 8 at first, 8 more each time its end scrolls near.
+let rail2=null,r2Sig="",r2N=8,r2Pool=[];
+function r2Fill(){const ls=rail2&&rail2.querySelector(".mr-sec");if(!ls)return;const have=ls.querySelectorAll(".mr-row").length;
+  if(have<Math.min(r2N,r2Pool.length))ls.insertAdjacentHTML("beforeend",r2Pool.slice(have,r2N).map(railUp).join(""));}
+function rail2Render(cv,top){
+  if(!rail2){rail2=document.createElement("aside");rail2.id="mapRail2";rail2.setAttribute("aria-label","Coming up");cv.appendChild(rail2);
+   rail2.addEventListener("click",ev=>{const r=ev.target.closest("[data-e]");if(r)openInList(r.dataset.e,r.dataset.k);});
+   addEventListener("scroll",r2Grow,{passive:true});}
+  rail2.style.setProperty("--rtop0",top);
+  const tk=iso(TODAY),lim=typeof RMAX!=="undefined"?iso(RMAX):"9999",sig=day+"|"+area+"|"+qNow()+"|"+ITEMS.length;
+  if(sig!==r2Sig){r2Sig=sig;r2N=8;
+    const first=it=>it.days.find(q=>q>tk&&q!==day),seen=new Set(),per={};
+    const cand=ITEMS.filter(it=>areaOk(it)&&catOk(it)&&!it.days.includes(day)).map(it=>({it,k:first(it)})).filter(x=>x.k&&x.k<=lim).map(x=>({...x,sc:tnScore(x.it,x.k)}));
+    cand.sort((a,b)=>a.k.localeCompare(b.k)||(b.it.big?1:0)-(a.it.big?1:0)||b.sc-a.sc);
+    r2Pool=cand.filter(x=>{if(seen.has(x.it.id))return false;per[x.k]=(per[x.k]||0)+1;if(!x.it.big&&per[x.k]>4)return false;seen.add(x.it.id);return true;});
+    setH(rail2,r2Pool.length?`<section class="mr-sec"><h3>Coming up</h3></section>`:"");
+    r2Fill();}r2Grow();}
+// add 8 more when the list's end comes within 500px of the window, while it still ends above the bottom of the day list beside it
+function r2Grow(){if(!rail2||!rail2.offsetParent)return;const ls=rail2.querySelector(".mr-sec");if(!ls)return;
+  for(let i=0;i<20&&r2N<r2Pool.length;i++){const lb=ls.getBoundingClientRect().bottom;if(lb>innerHeight+500||lb>rail2.getBoundingClientRect().bottom-120)break;r2N+=8;r2Fill();}}
 // no scrollbar in the rail: drop rows from the bottom (Coming up first) until it fits under the sticky top
 function railFit(){const inn=rail&&rail.querySelector(".mr-in");if(!inn)return;
   const room=innerHeight-(parseFloat(getComputedStyle(rail).getPropertyValue("--rtop"))||150)-16;

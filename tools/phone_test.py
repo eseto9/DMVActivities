@@ -471,7 +471,35 @@ def desktop_checks(b, base, shots):
           if(r.top<0||r.bottom>innerHeight)bad.push('not pinned in view '+Math.round(r.top)+'..'+Math.round(r.bottom));
           return bad.join('; ')}""")
         check(tag + " side rail: pinned, fits the window, no scrollbar of its own", not d, d)
+        # left rail says "Top picks for today"; Coming up lives in a right rail that grows as you scroll (the user, 2026-12-07)
+        d = pg.evaluate(r"""()=>{const bad=[],h=[...document.querySelectorAll('#mapRail h3')].map(x=>x.textContent);
+          if(!h.some(t=>/^Top picks for /.test(t)))bad.push('no "Top picks for ..." ('+h.join(', ')+')');
+          if(h.includes('Coming up'))bad.push('Coming up still in the left rail');
+          const r2=document.getElementById('mapRail2');if(!r2||!r2.offsetWidth)return bad.concat('no right rail').join('; ');
+          const a=r2.getBoundingClientRect(),l=document.getElementById('list').getBoundingClientRect();
+          if(a.left<l.right)bad.push('right rail overlaps the list');if(a.right>innerWidth)bad.push('right rail runs off the page');
+          if(!r2.querySelectorAll('.mr-row').length)bad.push('right rail empty');return bad.join('; ')}""")
+        check(tag + " rails: Top picks for today on the left, Coming up on the right", not d, d)
+        if h == 1080:
+            c.close()
+            c, pg, errs = open_page(b, base, w, h, phone=False)
+            time.sleep(1.5)
+            n0 = pg.evaluate("document.querySelectorAll('#mapRail2 .mr-row').length")
+            for _ in range(4):
+                pg.mouse.wheel(0, 2500)
+                time.sleep(0.4)
+            n1 = pg.evaluate("document.querySelectorAll('#mapRail2 .mr-row').length")
+            check(tag + " right rail: more Coming up events load as you scroll", n1 > n0, "%d -> %d" % (n0, n1))
         c.close()
+    # the restaurant line under the day list opens Restaurants (it did nothing, the user 2026-12-07)
+    c, pg, errs = open_page(b, base, 1366, 768, phone=False)
+    time.sleep(1)
+    if pg.evaluate("!!document.querySelector('#restBar .tnrest')"):
+        pg.click("#restBar .tnrest")
+        time.sleep(0.8)
+        d = pg.evaluate("curView==='restView'&&!document.getElementById('restView').hidden&&document.querySelectorAll('#restLists .tile').length>0")
+        check("1366x768 restaurant line opens the Restaurants tab", d)
+    c.close()
     for w, h in DESKTOPS:
         tag = "%dx%d" % (w, h)
         c, pg, errs = open_page(b, base, w, h, phone=False)
