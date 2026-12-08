@@ -615,6 +615,33 @@ def desktop_checks(b, base, shots):
     c.close()
 
 
+# Wikimedia turns away busy shared connections with HTTP 429 (iPhone on iCloud Private Relay showed an endless shimmer, the user Dec 8):
+# every Wikimedia address fails the first time it is asked for; the open sheet's photo must still end up loaded
+def wiki_429_check(b, base):
+    c = new_ctx(b, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=1)
+    seen = set()
+    def flaky(route):
+        u = route.request.url
+        if u in seen:
+            route.continue_()
+        else:
+            seen.add(u)
+            route.fulfill(status=429, body="")
+    c.route("https://upload.wikimedia.org/**", flaky)
+    pg = c.new_page()
+    pg.goto(base + "?look=map#e=vol-wreaths&d=2026-12-19")
+    pg.wait_for_load_state("load")
+    ok = False
+    for _ in range(30):
+        time.sleep(0.5)
+        ok = pg.evaluate("""(() => { const i = [...document.querySelectorAll('.thumb img.tfg')].find(x => /Wreaths_Across/.test(x.src) && x.getBoundingClientRect().width > 200);
+          return !!i && i.classList.contains('in') && i.naturalWidth > 0; })()""")
+        if ok:
+            break
+    check("390x844 Wikimedia 429 once: sheet photo still loads (retry)", ok)
+    c.close()
+
+
 def photo_urls():
     html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     return sorted(set(re.findall(r'\bimg\s*:\s*"(https?://[^"]+)"', html)))
@@ -653,6 +680,7 @@ def main():
             b = p.chromium.launch(channel="msedge")
             phone_checks(b, base, shots)
             desktop_checks(b, base, shots)
+            wiki_429_check(b, base)
             if "--photos" in sys.argv:
                 photos_check(b)
             b.close()
