@@ -616,18 +616,10 @@ def desktop_checks(b, base, shots):
 
 
 # Wikimedia turns away busy shared connections with HTTP 429 (iPhone on iCloud Private Relay showed an endless shimmer, the user Dec 8):
-# every Wikimedia address fails the first time it is asked for; the open sheet's photo must still end up loaded
+# every Wikimedia address is refused; the open sheet's photo must still load (WordPress image CDN fallback)
 def wiki_429_check(b, base):
     c = new_ctx(b, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=1)
-    seen = set()
-    def flaky(route):
-        u = route.request.url
-        if u in seen:
-            route.continue_()
-        else:
-            seen.add(u)
-            route.fulfill(status=429, body="")
-    c.route("https://upload.wikimedia.org/**", flaky)
+    c.route("https://upload.wikimedia.org/**", lambda r: r.fulfill(status=429, body=""))
     pg = c.new_page()
     pg.goto(base + "?look=map#e=vol-wreaths&d=2026-12-19")
     pg.wait_for_load_state("load")
@@ -638,7 +630,7 @@ def wiki_429_check(b, base):
           return !!i && i.classList.contains('in') && i.naturalWidth > 0; })()""")
         if ok:
             break
-    check("390x844 Wikimedia 429 once: sheet photo still loads (retry)", ok)
+    check("390x844 Wikimedia refuses every photo: sheet photo still loads", ok)
     c.close()
 
 
