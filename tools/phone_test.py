@@ -157,7 +157,7 @@ HEART = """(() => { const bad = [];
     if (s.left < h.right && s.top < h.bottom && s.bottom > h.top) bad.push(id + ' heart covers the photo');
     if (c.right - s.right > 6 || s.top - c.top > 6) bad.push(id + ' heart not in the top right corner');
     const dot = { l: s.left + 8, r: s.right - 8, t: s.top + 8, b: s.bottom - 8 }, rg = document.createRange(); rg.selectNodeContents(t4);
-    [...rg.getClientRects()].forEach(r => { if (r.width && r.right > dot.l && r.left < dot.r && r.bottom > dot.t + 4 && r.top < dot.b - 4) bad.push(id + ' title runs under the heart'); }); });
+    [...rg.getClientRects()].forEach(r => { if (r.width && r.right > dot.l && r.left < dot.r && r.bottom > dot.t && r.top < dot.b) bad.push(id + ' title runs under the heart: ' + t4.textContent.slice(0, 30)); }); });
   return [...new Set(bad)].slice(0, 6).join('; '); })()"""
 
 
@@ -313,6 +313,17 @@ def phone_checks(b, base, shots):
         check(tag + " calendar: row text sizes (time, price, town), none under 12px", not d, d)
         d = pg.evaluate(HEART)
         check(tag + " calendar: row heart is off the photo and clear of the title", not d, d)
+        # every day in the strip, not only today: long titles on Sun Dec 13 ran under the heart (the user, 2026-12-07)
+        bad = []
+        for i in range(1, pg.evaluate("document.querySelectorAll('#strip .sday').length")):
+            pg.evaluate("i => document.querySelectorAll('#strip .sday')[i].click()", i)
+            time.sleep(0.25)
+            d = pg.evaluate(HEART)
+            if d:
+                bad.append(d)
+        check(tag + " calendar: on every day, no title runs under the row heart", not bad, "; ".join(bad[:3]))
+        pg.evaluate("document.querySelectorAll('#strip .sday')[0].click()")
+        time.sleep(0.25)
         d = pg.evaluate(BADGE)
         check(tag + " calendar: one filled badge per card", not d, d)
         d = pg.evaluate(FOOT)

@@ -252,8 +252,8 @@ ${P} .list>.tile>.save{left:auto;right:0;top:0}
 ${P} .list>.tile>.save::before{inset:8px;box-shadow:none;background:var(--chip,#efe7d6)}
 ${P} .list>.tile>.save svg{width:16px;height:16px}
 ${P} .list>.tile .tbody{padding-right:6px!important}
-/* only the title's first line steps aside for the heart (a float one line tall); a long title may take a third line instead of being cut */
-${P} .list>.tile .t4::before{content:"";float:right;width:30px;height:1em}
+/* the whole title keeps clear of the heart (a one-line float let the 2nd line run under it, and Safari ignores the float in a clamped title: the user, 2026-12-07); a long title may take a third line instead of being cut */
+${P} .list>.tile .t4{padding-right:34px;box-sizing:border-box}
 ${P} .list>.tile:not(.open) .t4{-webkit-line-clamp:3;line-clamp:3}
 /* 4. Places, Movies and Saved get the same compact headline as the other tabs: no sticker, subtitle, skyline or empty gap */
 html:is(.phv-any,.phv-mov,.phv-sav) ${P} header.hero{padding:0!important;margin:0!important;min-height:0!important;background:none}
