@@ -208,7 +208,7 @@ body.look-map #mapRail{display:block;position:absolute;right:calc(100% + 40px);t
 body.look-map #mapRail2{display:block;position:absolute;left:calc(100% + 40px);top:var(--rtop0,900px);bottom:0;overflow:hidden;width:min(320px,calc((100vw - 1200px)/2 - 28px));font-family:var(--sans);color:var(--ink)}}
 #mapRail2{display:none}
 /* smaller laptops and iPads held sideways (the user, 2026-12-08): the day-at-a-glance column sits inside a wider page, no Coming up column;
-   it stays put while the events scroll (rows are one line shorter so more fit; railFit drops what still doesn't), and the day list stays 4 across (3 under 1280px, 2 under 1024px) */
+   it stays put while the events scroll (rows are one line shorter so more fit; railFit drops what still doesn't), and the day list stays 4 across, iPads included (the user, 2026-12-08), 3 under 1024px */
 @media (min-width:860px) and (max-width:1819px){
 body.look-map .wrap:has(>#calView:not([hidden])){max-width:1640px}
 body.look-map:has(#calView:not([hidden])) .ms-in{max-width:1640px;padding-left:40px;padding-right:40px}
@@ -218,8 +218,10 @@ body.look-map #mapRail .mr-pick p{display:none}
 body.look-map #calView>:is(.calfilt,.chips,.status,.list,.restbar,.bigwrap,.followend){margin-left:calc(var(--rw) + var(--rg))}
 body.look-map #list .list{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 body.look-map #mapRail h2{font-size:1.6rem}}
-@media (min-width:860px) and (max-width:1279px){body.look-map #list .list{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:860px) and (max-width:1023px){body.look-map #list .list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:860px) and (max-width:1279px){body.look-map .wrap:has(>#calView:not([hidden])){padding-left:24px;padding-right:24px}
+body.look-map:has(#calView:not([hidden])) .ms-in{padding-left:24px;padding-right:24px}
+body.look-map #calView{--rw:200px;--rg:22px}body.look-map #list .list{gap:12px}}
+@media (min-width:860px) and (max-width:1023px){body.look-map #list .list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* the phone's "Updated" line is for phones only; wider screens have it in the subtitle */
 @media (min-width:641px){#phUpd{display:none}}
 #mapRail2 .mr-sec{gap:4px}
