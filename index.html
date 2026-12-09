@@ -786,15 +786,15 @@ a.txt .ico{width:1.25em;height:1.25em}
 .pairh{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.015em;line-height:1.1;margin-bottom:4px}
 .pairsub{margin:0 0 10px;font-size:.84rem;line-height:1.45;color:var(--muted)}
 .pairl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
-.pairc{display:flex;gap:10px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;transition:border-color .15s,transform 160ms var(--ease-out)}
-.pairc:hover{border-color:var(--blossom)}
-.pairc img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:0 0 auto}
-.pairc span{display:flex;flex-direction:column;min-width:0;line-height:1.3}
-.pairc b{font-size:.88rem;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pairc small{font-size:.76rem;color:var(--muted);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pairc em{font-style:normal;font-size:.8rem;font-weight:600;color:var(--blossom)}
-.pairc em.dist{color:var(--ink);font-weight:500}
-.pairc em.last{color:var(--warn)}
+:is(.pairc,.evpc){display:flex;gap:10px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;transition:border-color .15s,transform 160ms var(--ease-out)}
+:is(.pairc,.evpc):hover{border-color:var(--blossom)}
+:is(.pairc,.evpc) img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:0 0 auto}
+:is(.pairc,.evpc) span{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+:is(.pairc,.evpc) b{font-size:.88rem;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:is(.pairc,.evpc) small{font-size:.76rem;color:var(--muted);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:is(.pairc,.evpc) em{font-style:normal;font-size:.8rem;font-weight:600;color:var(--blossom)}
+:is(.pairc,.evpc) em.dist{color:var(--ink);font-weight:500}
+:is(.pairc,.evpc) em.last{color:var(--warn)}
 #backEvt{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;max-width:calc(100% - 32px);display:flex;align-items:center;gap:8px;
   font:inherit;font-size:.9rem;color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:12px 20px;cursor:pointer;box-shadow:var(--shadow-lg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #backEvt b{overflow:hidden;text-overflow:ellipsis;font-weight:600}
@@ -1155,6 +1155,100 @@ body.look-map.cap .status h3{font-size:clamp(1.3rem,2.9vw,1.75rem);line-height:1
 body.look-map.cap .tnlabel{font-size:1.2rem;line-height:1.15}
 body.look-map.cap .cal-head h2{font-size:clamp(1.4rem,3.4vw,1.8rem);line-height:1.1}
 body.look-map.cap .cal-head h2 small,body.look-map.cap h2.sec small{font-family:var(--sans)}
+/* ---- Restaurants makeover (2026-12-09): map in the tab, "Hungry tonight?" timeline, food tiles, Last chances band, short lists ---- */
+:root:is([data-view="restView"],[data-boot="restView"]:not([data-view])) body.look-map:not(.drops):not(.deals) .hero{padding:0}
+:root:is([data-view="restView"],[data-boot="restView"]:not([data-view])) body.look-map:not(.drops):not(.deals) .hero :is(.hsplit,#tonight,.skyline){display:none}
+:root:is([data-view="restView"],[data-boot="restView"]:not([data-view])) body.look-map:not(.drops):not(.deals) .hero .hpanel{background:none;border:0;box-shadow:none;border-radius:0}
+:root:is([data-view="restView"],[data-boot="restView"]:not([data-view])) body.look-map:not(.drops):not(.deals) .hero .shared:not([hidden]){margin:14px 0}
+body.look-map #restView>#mapHero{margin-top:-14px;margin-bottom:22px}
+body:is(.drops,.deals) #restView>#mapHero,body:is(.drops,.deals) #restTL,body:is(.drops,.deals) #restQuick{display:none!important}
+body:not(.drops):not(.deals) #restChips{display:none}
+.rtl{position:relative;background:var(--cream,#fff8e6);color:var(--ink);border-radius:14px;box-shadow:0 0 0 1px var(--line),0 4px 16px rgba(60,45,10,.12);display:grid;grid-template-columns:minmax(200px,auto) minmax(0,1fr) minmax(200px,280px);gap:8px 26px;align-items:center;padding:14px 20px;margin:4px 0 22px}
+.rtl.inmap{margin:0;background:#fff8e6;color:#0e1a30;box-shadow:0 0 0 1px #d6c79c,0 4px 16px rgba(60,45,10,.18);--muted:#4a556e}
+.rtl-head{min-width:0}
+.rtl-head h2{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.25rem,2.1vw,1.7rem);line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.rtl-head h2 em{font-style:normal;color:#a33c26}
+body.cap .rtl-head h2{font-family:"Caprasimo",var(--display);font-weight:400;font-synthesis:none;letter-spacing:0;font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.1}
+.rtl-head p{margin:5px 0 0;font-size:.8rem;line-height:1.35;color:var(--muted);max-width:30ch}
+.rtl-track{position:relative;display:flex;align-items:flex-start;gap:2px;min-width:0}
+.rtl-legend{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;min-width:0}
+.rtl-lg{display:flex;align-items:center;gap:8px;min-width:0}
+.rtl-lg .dot{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff8e6,0 0 0 4.5px var(--c);flex:0 0 auto}
+.rtl-lg b{font-size:1.3rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.rtl-lg>span{display:flex;flex-direction:column;font-size:.84rem;font-weight:700;line-height:1.15}
+.rtl-lg small{font-size:.72rem;font-weight:500;color:var(--muted)}
+@media (max-width:640px){body.look-map .rtl:not(.inmap) .rtl-head{display:none}}
+.rtl-lg.new{--c:#2f8f4e}.rtl-lg.soon{--c:#ffb648}.rtl-lg.closing{--c:#C8322B}
+.rtl-track::before{content:"";position:absolute;left:8%;right:8%;top:15px;height:3px;border-radius:2px;background:#d6c79c}
+.rtl-stop{position:relative;z-index:1;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;background:none;border:0;padding:6px 3px 7px;border-radius:10px;cursor:pointer;color:inherit;text-align:center;transition:background-color .16s,transform .16s var(--ease-out)}
+.rtl-stop .dot{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff8e6,0 0 0 4.5px var(--c);margin:0 0 6px;transition:transform .2s var(--ease-out)}
+.rtl-stop b{font-size:1.08rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.rtl-stop span{font-size:.74rem;font-weight:500;color:var(--muted);line-height:1.2}
+.rtl-stop:hover:not(:disabled){background:rgba(14,26,48,.06)}.rtl-stop:hover:not(:disabled) .dot{transform:scale(1.2)}
+.rtl-stop:active:not(:disabled){transform:scale(.97)}
+.rtl-stop[aria-pressed="true"]{background:#0e1a30;color:#fff8e6}.rtl-stop[aria-pressed="true"] span{color:#f1e8cf}
+.rtl-stop[aria-pressed="true"] .dot{box-shadow:0 0 0 3px #0e1a30,0 0 0 4.5px #fff8e6}
+.rtl-stop:disabled{opacity:.42;cursor:default}
+.rtl-stop:focus-visible{outline:3px solid #0e1a30;outline-offset:2px}
+.rtl-stop.new{--c:#2f8f4e}.rtl-stop.soon{--c:#ffb648}.rtl-stop.closing{--c:#C8322B}
+.rtl-today{position:relative;z-index:1;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#a33c26;padding:0 4px}
+.rtl-today i{width:3px;height:30px;background:#a33c26;border-radius:2px;margin-bottom:3px}
+.rtl-side{display:flex;flex-direction:column;gap:7px;align-items:flex-start;font-size:.86rem;min-width:0}
+.rtl-cnt{margin:0;line-height:1.3}.rtl-cnt b{font-weight:800;color:#a33c26;font-size:1.05rem}
+.rtl-area:empty{display:none}.rtl-area .areas{margin:0}
+.rtl-all{font:inherit;font-size:.8rem;font-weight:600;background:none;border:0;padding:0;color:#a33c26;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+#mapHero.mid .rtl{grid-template-columns:minmax(170px,auto) minmax(0,1fr) minmax(170px,230px);gap:6px 16px;padding:10px 16px}
+#mapHero.mid .rtl-head p{display:none}
+@media (max-width:1060px){.rtl:not(.inmap){grid-template-columns:1fr 1fr}.rtl:not(.inmap) .rtl-legend{grid-column:1/-1;grid-row:2}}
+@media (max-width:640px){.rtl:not(.inmap){grid-template-columns:1fr;gap:10px;padding:14px 14px 12px;margin:0 -6px 18px}.rtl:not(.inmap) .rtl-track{grid-row:auto;overflow-x:auto;scrollbar-width:none;margin:0 -8px;padding:0 4px}.rtl-track::-webkit-scrollbar{display:none}.rtl-stop{min-width:62px}.rtl-stop span{font-size:.7rem}.rtl-head p{max-width:none}.rtl-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px}}
+/* food tiles */
+.rquick.rqgrid{display:block;margin:0 0 14px;padding:0;overflow:visible}
+.rqgrid .sec{margin-top:0}
+.rqnav{display:flex;margin-bottom:10px}.rqnav button{width:34px;height:34px}
+.rqhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.rqhead .sec{margin-bottom:10px}
+.rqtiles{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px 2px 8px;margin:0 -2px}.rqtiles::-webkit-scrollbar{display:none}.rquick .rqt{flex:0 0 92px;scroll-snap-align:start}
+.rquick .rqt,body.look-map .rquick .rqt{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px 10px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;white-space:normal;transition:transform .16s var(--ease-out),box-shadow .16s}
+body.look-map .rquick .rqt{border-color:transparent;box-shadow:var(--phlift)}
+.rqi{width:50px;height:50px;border-radius:50%;background:var(--rq);display:grid;place-items:center;transition:transform .2s var(--ease-out)}
+.rqi svg{width:36px;height:36px}
+.rql{font-size:.8rem;font-weight:600;line-height:1.2;text-align:center;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.rqn{margin-top:auto;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.rquick .rqt:hover:not([aria-pressed="true"]){border-color:var(--ink)}.rquick .rqt:hover .rqi{transform:rotate(-6deg) scale(1.06)} /* the tile itself never moves on hover: a lift made it flicker with the pointer on its edge (the user, Dec 9) */
+.rquick .rqt[aria-pressed="true"],body.look-map .rquick .rqt[aria-pressed="true"]{background:var(--ink);color:var(--cream,#fff8e6);border-color:var(--ink)}
+.rquick .rqt[aria-pressed="true"] .rqn{color:#f1e8cf}
+.rquick .rqt.zero:not([aria-pressed="true"]){opacity:.55}
+@media (max-width:640px){.rqtiles{margin:0 -20px;padding:2px 20px 10px;scroll-padding-inline:20px}.rquick .rqt{flex-basis:84px}.rqnav{display:none}}
+@media (prefers-reduced-motion:reduce){.rquick .rqt,.rqi,.rtl-stop,.rtl-stop .dot{transition:none}.rquick .rqt:hover .rqi{transform:none}}
+body.nomotion .rquick .rqt:hover .rqi{transform:none}
+/* Last chances band */
+.lastband{background:#7d2a1c;color:#fff8e6;border-radius:18px;padding:18px 18px 8px;margin:6px 0 30px;box-shadow:0 10px 26px -14px rgba(90,25,10,.55)}
+.lastband .sec{color:#fff8e6;margin-top:0}.lastband .secn{background:rgba(255,248,230,.16);color:#fff8e6}.lastband .secnote{color:#f6d6cf}
+.lastband .more{background:#fff8e6;color:#0e1a30;border-color:transparent;margin-bottom:10px}
+.lastband :is(.tile,.dpanel){color:var(--ink)}
+.cdown{position:absolute;left:10px;top:10px;z-index:2;display:flex;flex-direction:column;align-items:center;min-width:62px;padding:6px 8px 6px;border-radius:12px;background:#C8322B;color:#fff8e6;box-shadow:0 0 0 2px #fff8e6,0 4px 10px rgba(60,15,5,.35);line-height:1;pointer-events:none}
+.cdown b{font-family:var(--display);font-size:1.75rem;font-weight:800;letter-spacing:-.02em}
+body.cap .cdown b{font-family:"Caprasimo",var(--display);font-weight:400}
+.cdown small{font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:3px;white-space:nowrap}
+@media (max-width:560px){.lastband{margin-left:-20px;margin-right:-20px;border-radius:0;padding:16px 20px 6px}}
+/* short lists */
+.pkwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:4px 0 30px}
+.pklist{background:var(--surface);border-radius:16px;padding:14px 14px 6px;box-shadow:var(--phlift,var(--shadow));min-width:0}
+.pklist h3{margin:0;font-size:1.02rem;font-weight:800;line-height:1.2;display:flex;align-items:center;gap:8px}
+.pklist>p{margin:3px 0 10px;font-size:.8rem;color:var(--muted)}
+.pkc{display:flex;gap:11px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);padding:9px 0;cursor:pointer}
+.pkimg{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:var(--chip)}
+.pkimg{display:block;overflow:hidden;position:relative}.pkimg .thumb{width:100%!important;height:100%!important;margin:0!important;border-radius:inherit!important;aspect-ratio:auto!important}
+.pkc.big{flex-direction:column;align-items:stretch;border-top:0;padding:2px 0 12px;gap:9px}
+.pkc.big .pkimg{width:100%;height:160px;border-radius:12px}
+.pkb{display:flex;flex-direction:column;min-width:0;gap:1px}
+.pkb b{font-size:.92rem;font-weight:700;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkc.big .pkb b{font-size:1.05rem;white-space:normal}
+.pkb small{font-size:.76rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkb em{font-style:normal;font-size:.75rem;font-weight:700;color:#2f8f4e}
+.pkw{align-self:flex-start;font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:#ffb648;color:#0e1a30;padding:2px 7px;border-radius:5px;margin-bottom:3px}
+.pkc:hover b{text-decoration:underline;text-underline-offset:2px}
+.pkc:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+a.evpc{text-decoration:none}
 </style>
 </head>
 <body>
@@ -1231,10 +1325,10 @@ body.look-map.cap .cal-head h2 small,body.look-map.cap h2.sec small{font-family:
     <div class="list" id="anyList"></div>
   </section>
   <section id="restView" hidden>
-
+    <div class="rtl" id="restTL"></div>
     <div class="chips" id="restChips" role="group" aria-label="Filter restaurants"></div>
-    <div class="rsearch"><span class="rsi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" id="restQ" placeholder="Search by food: sushi, pizza, Korean, bagels…" aria-label="Search restaurants by type of food" autocomplete="off"><span class="rcount" id="restCount"></span></div>
     <div class="rquick" id="restQuick" role="group" aria-label="Popular kinds of food"></div>
+    <div class="rsearch"><span class="rsi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" id="restQ" placeholder="Search a food or a place: sushi, Bethesda, Korean…" aria-label="Search restaurants by food, town or address" autocomplete="off"><span class="rcount" id="restCount"></span></div>
     <div id="restLists"></div>
     <div id="drpWrap" hidden>
     <div class="chips" id="drpChips" role="group" aria-label="Filter fast food drops"></div>
@@ -2565,7 +2659,8 @@ const RESTCATS=[["all","All"],["new","Opened this season"],["soon","Opening soon
 let rcat="all",rq="",restLim={},rqLink=false;const RBATCH=12,restOpen=new Set();
 const RQUICK=[["All you can eat","all-you-can-eat|ayce"],["Pizza","pizza"],["Sushi & Japanese","sushi|japanese|ramen|izakaya"],["Korean","korean"],["Chinese","chinese|dumpling|sichuan|hunan|cantonese"],["Thai","thai"],["Vietnamese","vietnam|pho|banh"],["Indian","indian|biryani|desi|himalayan|nepal"],["Mexican & tacos","mexican|taco|taqueria|burrito|tex-mex"],["Latin","peruv|colombi|salvador|arepa|empanada|latin|cuban|brazil"],["Middle Eastern","middle eastern|lebanese|mediterranean|persian|afghan|turkish|shawarma|kabob|kebab|halal|greek|falafel"],["Italian","italian|pasta|trattoria|osteria"],["Burgers","burger"],["Chicken","chicken|wings"],["Seafood","seafood|crab|oyster|fish"],["BBQ & steak","bbq|barbecue|smokehouse|steak"],["Bagels & bakery","bagel|bakery|bake|pastr|bread|croissant"],["Coffee & tea","coffee|espresso|tea|boba|matcha"],["Dessert","dessert|ice cream|gelato|cookie|donut|doughnut|cake|creamery|sweet|chocolate"],["Vegetarian","vegan|vegetarian|plant"],["Breakfast & brunch","breakfast|brunch"]];
 const rqTerms=q=>q.toLowerCase().split(/\s+/).filter(Boolean);
-const rqOk=r=>{if(!rq)return true;const hay=(r.name+" "+(r.cuisine||"")+" "+(r.n||"")+(r.ayce?" all-you-can-eat":"")).toLowerCase();return rqTerms(rq).every(t=>t.split("|").some(a=>a&&hay.includes(a)));};
+/* a typed search also matches the town and address (the user, Dec 9); a food tile matches food only */
+const rqOk=r=>{if(!rq)return true;const food=RQUICK.some(x=>x[1]===rq),hay=(r.name+" "+(r.cuisine||"")+" "+(r.n||"")+(r.ayce?" all-you-can-eat":"")+(food?"":" "+(r.w||"")+" "+(r.loc||"")+" "+townOf(r))).toLowerCase();return rqTerms(rq).every(t=>t.split("|").some(a=>a&&hay.includes(a)));};
 const RESTAURANTS=[
 {"id": "r-chez-mamie-bethesda", "ll": [38.99067, -77.09812], "name": "Chez Mamie (Bethesda)", "status": "soon", "date": "", "sk": "2027-03-15", "when": "Expected March 2027", "cuisine": "Café & wine bar (family play café)", "w": "4841 Del Ray Ave., Bethesda", "loc": "Bethesda, MD", "p": "$$", "n": "A European-style play café for families with kids up to 6, with Lost Sock coffee, pastries from Boulangerie Christophe and Bien Cuit, and a small wine and beer bar. Permits are issued and construction is underway.", "site": "https://chezmamiecafe.com/", "u": "https://mocoshow.com/2026/12/05/european-style-play-cafe-and-wine-bar-targeting-march-opening-in-bethesda/", "s": "The MoCo Show", "img": "https://chezmamiecafe.com/__l5e/assets-v1/848e4b61-eda8-48c5-9103-faa670d107a8/chez-mamie-interior-window.jpg"},
 {"id": "r-watershed-bwi", "ll": [39.1774, -76.6684], "name": "Watershed (BWI Airport)", "status": "soon", "date": "", "sk": "2027-03-15", "when": "Expected March 2027", "cuisine": "Maryland seafood", "w": "BWI Marshall Airport, Terminal A (former Miss Shirley's Cafe), 7050 Friendship Rd, Linthicum", "loc": "Linthicum, MD", "p": "Mains $29–$52, sandwiches $19–$39 (prices from its Cross Street Market restaurant)", "n": "Atlas Restaurant Group is bringing an 85-seat version of its Cross Street Market seafood spot to Terminal A, with rockfish, Eastern Shore-style fried chicken, jumbo lump crab cakes and orange crushes. It replaces Miss Shirley's Cafe.", "site": "https://www.watershedbaltimore.com/", "u": "https://www.thebanner.com/culture/food-drink/bwi-airport-restaurants-atlas-group-EDFFO4GS5RFGLBAFGKUPCX4QYI/", "s": "The Baltimore Banner", "img": "https://www.thebanner.com/resizer/v2/YAYMKVHMNZEAPESD5BHFQ6A5OM.jpg?auth=eb82942630775219068834c21b1ec8276ea57ab5768cdfa55ae5f76f38398b91&quality=85&width=768&height=512&smart=true"},
@@ -3112,7 +3207,7 @@ function tile(o){
       </span>
     </div>
     ${o.heart===false?"":`<button class="save" data-id="${o.id}"${o.day?` data-day="${o.day}"`:""}${o.multi?' data-multi="1"':""} aria-pressed="${on}" aria-label="${on?"Remove from saved:":"Save"} ${esc(o.t)}">${on?HEART_F:HEART_O}</button>`}
-    <div class="tdetail"${open?"":" hidden"}>${o.when||o.town&&o.w?`<div class="facts">${o.when?`<div class="fact when">${CAL_ICO}<span>${esc(o.when)}${o.time&&!o.movie&&!o.when.includes(o.time)?` · ${esc(o.time)}`:""}</span></div>`:""}${o.town&&o.w?`<div class="fact addr">${PIN}<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(((o.mapName&&!o.w.toLowerCase().includes(o.mapName.toLowerCase()))?o.mapName+", ":"")+o.w.replace(/\s*\([^)]*\)/g,"")+(o.town&&!o.w.toLowerCase().includes(String(o.town).split(",")[0].toLowerCase())?", "+o.town:""))}" target="_blank" rel="noopener" title="Open in Google Maps">${esc(o.w)}<span class="vh"> (opens in Google Maps)</span></a></div>`:""}</div>`:""}${o.hours&&o.hours!==o.time?`<div class="hours">Hours: ${esc(o.hours)}</div>`:""}${o.estNote?`<div class="est">Price not published; our guess</div>`:""}<p class="note">${esc(o.note||"")}</p>${o.prices&&o.prices.length?`<ul class="plist" aria-label="Prices">${o.prices.map(r=>`<li><span>${esc(r[0])}</span><b>${esc(r[1])}</b>${r[2]?`<small>${esc(r[2])}</small>`:""}</li>`).join("")}</ul>`:""}${o.pick||""}${o.sms||o.u||o.site?`<div class="acts">${o.sms?`<a class="txt" href="sms:?&body=${esc(encodeURIComponent(smsText(o)))}" title="Send a text message" aria-label="Send a text message"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1-.2 1.4-.9 2.7-1.9 3.6 2.1 0 4-.7 5.4-1.8 1 .2 2 .4 3.1.4 5.5 0 10-3.6 10-8.3S17.5 3 12 3z"/></svg><span class="lbl-touch">Send a text</span><span class="lbl-fine">Copy a text</span></a>`:""}${o.ics?`<button class="evlink icsbtn" type="button" data-ics="${o.id}" data-day="${o.day||""}">Add to calendar</button><button class="evlink icsbtn" type="button" data-gcal="${o.id}" data-day="${o.day||""}">Google Calendar</button>`:""}${o.site?`<a class="evlink" href="${esc(o.site)}" target="_blank" rel="noopener">${o.siteKind==="instagram"?"Instagram":"Website"}${EXT_ICO}</a>`:""}${o.movie?`<a class="evlink" href="https://www.google.com/search?q=${encodeURIComponent(o.t+" showtimes near me")}" target="_blank" rel="noopener">Showtimes near you${EXT_ICO}</a>`:""}${o.u?`<a class="evlink" href="${o.u}" target="_blank" rel="noopener" title="${esc((o.srcPre||"Via")+" "+(o.src||"the source"))}">${o.movie?"Official movie site":o.src?(o.srcPre==="Confirmed via"?"Confirmed on ":o.srcPre==="Via"?"Read on ":o.srcPre==="Date and time via"?"Date & time from ":"More on ")+esc(o.src):/^[ra]=/.test(o.share||"")?"Website":"Event page"}${EXT_ICO}</a>`:""}</div>`:""}${open&&o.pair?pairHtml(o.pair):""}${open&&/^[era]=/.test(o.share||"")?`<p class="rpt"><a href="https://ig.me/m/dmvactivitiestonight" target="_blank" rel="noopener">Wrong time or price, sold out or cancelled? Tell us</a></p>`:""}${!o.u&&o.src?`<div class="src">${o.srcPre||""} ${esc(o.src)}</div>`:""}</div>
+    <div class="tdetail"${open?"":" hidden"}>${o.when||o.town&&o.w?`<div class="facts">${o.when?`<div class="fact when">${CAL_ICO}<span>${esc(o.when)}${o.time&&!o.movie&&!o.when.includes(o.time)?` · ${esc(o.time)}`:""}</span></div>`:""}${o.town&&o.w?`<div class="fact addr">${PIN}<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(((o.mapName&&!o.w.toLowerCase().includes(o.mapName.toLowerCase()))?o.mapName+", ":"")+o.w.replace(/\s*\([^)]*\)/g,"")+(o.town&&!o.w.toLowerCase().includes(String(o.town).split(",")[0].toLowerCase())?", "+o.town:""))}" target="_blank" rel="noopener" title="Open in Google Maps">${esc(o.w)}<span class="vh"> (opens in Google Maps)</span></a></div>`:""}</div>`:""}${o.hours&&o.hours!==o.time?`<div class="hours">Hours: ${esc(o.hours)}</div>`:""}${o.estNote?`<div class="est">Price not published; our guess</div>`:""}<p class="note">${esc(o.note||"")}</p>${o.prices&&o.prices.length?`<ul class="plist" aria-label="Prices">${o.prices.map(r=>`<li><span>${esc(r[0])}</span><b>${esc(r[1])}</b>${r[2]?`<small>${esc(r[2])}</small>`:""}</li>`).join("")}</ul>`:""}${o.pick||""}${o.sms||o.u||o.site?`<div class="acts">${o.sms?`<a class="txt" href="sms:?&body=${esc(encodeURIComponent(smsText(o)))}" title="Send a text message" aria-label="Send a text message"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1-.2 1.4-.9 2.7-1.9 3.6 2.1 0 4-.7 5.4-1.8 1 .2 2 .4 3.1.4 5.5 0 10-3.6 10-8.3S17.5 3 12 3z"/></svg><span class="lbl-touch">Send a text</span><span class="lbl-fine">Copy a text</span></a>`:""}${o.ics?`<button class="evlink icsbtn" type="button" data-ics="${o.id}" data-day="${o.day||""}">Add to calendar</button><button class="evlink icsbtn" type="button" data-gcal="${o.id}" data-day="${o.day||""}">Google Calendar</button>`:""}${o.site?`<a class="evlink" href="${esc(o.site)}" target="_blank" rel="noopener">${o.siteKind==="instagram"?"Instagram":"Website"}${EXT_ICO}</a>`:""}${o.movie?`<a class="evlink" href="https://www.google.com/search?q=${encodeURIComponent(o.t+" showtimes near me")}" target="_blank" rel="noopener">Showtimes near you${EXT_ICO}</a>`:""}${o.u?`<a class="evlink" href="${o.u}" target="_blank" rel="noopener" title="${esc((o.srcPre||"Via")+" "+(o.src||"the source"))}">${o.movie?"Official movie site":o.src?(o.srcPre==="Confirmed via"?"Confirmed on ":o.srcPre==="Via"?"Read on ":o.srcPre==="Date and time via"?"Date & time from ":"More on ")+esc(o.src):/^[ra]=/.test(o.share||"")?"Website":"Event page"}${EXT_ICO}</a>`:""}</div>`:""}${open&&o.pair?pairHtml(o.pair):""}${open&&o.evnear?evNearHtml(o.evnear):""}${open&&/^[era]=/.test(o.share||"")?`<p class="rpt"><a href="https://ig.me/m/dmvactivitiestonight" target="_blank" rel="noopener">Wrong time or price, sold out or cancelled? Tell us</a></p>`:""}${!o.u&&o.src?`<div class="src">${o.srcPre||""} ${esc(o.src)}</div>`:""}</div>
   </article>`;
 }
 const SNACK=/dessert|pretzel|coffee|espresso|\btea\b|tea house|teahouse|boba|juice|smoothie|ice cream|gelato|donut|doughnut|cookie|bakery|bagel|creamery|candy|chocolate|kiosk|acai|italian ice|soda|frozen yogurt|crepe|cake/i;
@@ -3719,7 +3814,7 @@ function closeIn(r){if(r.status!=="closing"||!r.date)return "";const n=Math.roun
 function restCard(r){r=restNorm(r);
   const town=townOf(r),badge=`<span class="mstat${r.status==="new"?" newb":r.status==="closing"||r.status==="closed"?" shut":" soon"}">${r.status==="closing"?"Closing":r.status==="closed"?"Closed":r.status==="new"?"New":"Opening"}</span><span class="cuis">${esc(r.cuisine||"Restaurant")}</span>`;
   return tile({mapName:r.name.replace(/\s*\([^)]*\)/g,""),share:"r="+r.id,id:r.id,c:"food",img:r.img,t:restTitle(r),w:r.w,town,badge:closeIn(r)?badge.replace(">Closing<",">"+closeIn(r).replace(/^./,c=>c.toUpperCase())+"<"):badge,time:r.when,price:r.p,priceCls:"",when:r.when+(r.hours?" · "+r.hours:""),note:r.n,u:r.u,src:r.s,srcPre:"Via",site:r.status==="closed"?"":(r.site||""),siteKind:r.ig?"instagram":"",
-    sms:r.status==="closed"?0:1,ask:r.status==="new"?"Want to try this new place?":r.status==="closing"?"Want to go before it closes?":"Want to try this when it opens?",sdate:r.when,stime:r.hours||"",sprice:r.p,snote:(r.cuisine?r.cuisine+". ":"")+(r.n||"")});
+    evnear:r.status==="closed"?null:{ll:r.ll,town},sms:r.status==="closed"?0:1,ask:r.status==="new"?"Want to try this new place?":r.status==="closing"?"Want to go before it closes?":"Want to try this when it opens?",sdate:r.when,stime:r.hours||"",sprice:r.p,snote:(r.cuisine?r.cuisine+". ":"")+(r.n||"")});
 }
 const MONTHN=["january","february","march","april","may","june","july","august","september","october","november","december"];
 function staleSoon(r){if(r.status!=="soon")return false;const t=iso(TODAY);if(r.sk&&r.sk<t)return true;
@@ -3737,12 +3832,12 @@ function restBuckets(l0){const today=iso(TODAY);
   const closing=l.filter(r=>r.status==="closing").sort((a,b)=>hv(a,b)||(a.date||"9").localeCompare(b.date||"9"));
   const closed=l.filter(r=>r.status==="closed"&&(!r.date||r.date>=ccut)).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   return {stale,soon,fresh,closing,closed};}
-function renderRest(){
+function renderRest0(){
   const el=document.getElementById("restLists");if(!el)return;
   {const isD=rcat==="drops",isL=rcat==="deals",sub=isD||isL;if(curView==="restView"&&(document.body.classList.contains("drops")!==isD||document.body.classList.contains("deals")!==isL))heroFor("restView");document.querySelectorAll(".vmenu a").forEach(a=>a.setAttribute("aria-current",String(curView==="restView"&&a.dataset.vm===(isD?"drops":isL?"deals":"all"))));document.getElementById("drpWrap").hidden=!isD;document.getElementById("dlsWrap").hidden=!isL;el.hidden=sub;document.getElementById("restQuick").hidden=sub;document.getElementById("restQ").closest(".rsearch").hidden=sub;}
   const {stale,soon,fresh,closing,closed}=restBuckets(RESTAURANTS.filter(r=>areaOk(r)&&rqOk(r)));
   const total=stale.length+soon.length+fresh.length+closing.length+closed.length;
-  const sec=(title,arr,note,cnt)=>{if(!arr.length)return "";const lim=restLim[title]||(rq?999:rcat==="all"&&innerWidth<=640?(title==="Closing soon & just opened"?8:4):RBATCH),left=arr.length-lim;return `<h2 class="sec">${title} <span class="secn">${cnt??arr.length}</span></h2>${note?`<p class="secnote">${note}</p>`:""}`+`<div class="list">${arr.slice(0,lim).map(restCard).join("")}</div>`+(left>0?`<button class="more" data-sec="${esc(title)}">Show ${Math.min(left,RBATCH)} more <span>(${left} left)</span></button>`:"");};
+  const sec=(title,arr,note,cnt)=>{if(!arr.length)return "";const lim=restLim[title]||(rq?999:rcat==="all"?8:RBATCH),left=arr.length-lim;return `<h2 class="sec">${title} <span class="secn">${cnt??arr.length}</span></h2>${note?`<p class="secnote">${note}</p>`:""}`+`<div class="list">${arr.slice(0,lim).map(restCard).join("")}</div>`+(left>0?`<button class="more" data-sec="${esc(title)}">Show ${Math.min(left,RBATCH)} more <span>(${left} left)</span></button>`:"");};
   {const rc=document.getElementById("restCount");if(rc){rc.textContent=rq?`${total} match${total===1?"":"es"}`:"";rc.parentElement.classList.toggle("has",!!rq);}}
   const cnt={all:total,soon:soon.length,new:fresh.length,closing:closing.length,drops:DROPS.filter(d=>d.dmv!==false&&(!d.end||d.end>=iso(TODAY))).length};const b2=iso(addD(TODAY,-14)),fresh2=fresh.filter(r=>r.date&&r.date>=b2),freshOld=fresh.filter(r=>!r.date||r.date<b2);
   document.querySelectorAll("#restChips button").forEach(b=>{const c=b.querySelector(".cn");if(c)c.textContent=cnt[b.dataset.c]??"";b.disabled=cnt[b.dataset.c]===0&&b.dataset.c!==rcat;});
@@ -3757,9 +3852,116 @@ function renderRest(){
   const fold=(title,arr,note)=>rq?sec(title,arr,note):arr.length?`<details class="rfold"${restOpen.has(title)?" open":""}><summary><span class="rft">${title}</span> <span class="secn">${arr.length}</span></summary>${sec(title,arr,note).replace(/^<h2 class="sec">[\s\S]*?<\/h2>/,"")}</details>`:"";
   const wk7=iso(addD(TODAY,7)),shownTop=soon.filter(r=>r.date&&r.date<=wk7).length>=2?soon.filter(r=>r.date&&r.date<=wk7).slice(0,3).map(r=>r.id):[];
   const soonRest=soon.filter(r=>!shownTop.includes(r.id));
-  if(rcat==="all"){const lastCh=[...closing].sort((a,b)=>((a.date?0:1)-(b.date?0:1))||(a.date||"").localeCompare(b.date||"")||a.name.localeCompare(b.name));const wk1=iso(addD(TODAY,-6)),jo=[...fresh2].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||a.name.localeCompare(b.name));const joGroups=[["This week",jo.filter(r=>r.date>=wk1)],["Last week",jo.filter(r=>r.date<wk1)]].filter(g=>g[1].length);const lastHtml=lastCh.length?`<h2 class="sec">Last chances <span class="secn">${lastCh.length}</span></h2><p class="secnote">Closing soon, soonest first. Swipe for more.</p><div class="list lastrow">${lastCh.map(restCard).join("")}</div>`:"";const joHtml=jo.length?`<h2 class="sec">Just opened <span class="secn">${jo.length}</span></h2>${joGroups.map(([t,a])=>`<h3 class="subsec">${t}</h3><div class="list">${a.map(restCard).join("")}</div>`).join("")}`:"";el.innerHTML=linkBar+lastHtml+joHtml+fold("Opened earlier this season",freshOld)+sec("Opening soon",soonRest,shownTop.length?`The ${shownTop.length} opening this week are at the top of the page.`:"",soon.length)+fold("Recently closed",closed)+fold("Opening date not confirmed yet",stale,"The last date we heard has passed. We'll move these up once a new date is announced.");return;}
+  if(rcat==="all"){const G=restGroups();
+    if(rtl){const a=G[rtl];el.innerHTML=linkBar+(a.length?(rtl==="closing"?lastBand(a)+fold("Recently closed",closed):sec(RTL_TITLE[rtl],a)+(rtl==="later"?fold("Opening date not confirmed yet",stale,"The last date we heard has passed. We'll move these up once a new date is announced."):"")):`<div class="rempty">${EMPTY_PLATE}<p><b>Nothing here${area!=="all"?" in this area":""} right now.</b></p><div class="racts"><button class="pri" type="button" data-tlreset="1">Show everything</button></div></div>`);return;}
+    const jo=[...fresh2].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||a.name.localeCompare(b.name));
+    const row=(t,a,n)=>{if(!a.length)return "";const lim=restLim[t]||(rq?999:8),left=a.length-lim;return `<h2 class="sec">${t} <span class="secn">${a.length}</span></h2><p class="secnote">${n}</p><div class="list">${a.slice(0,lim).map(restCard).join("")}</div>`+(left>0?`<button class="more" data-sec="${esc(t)}">Show ${Math.min(left,RBATCH)} more <span>(${left} left)</span></button>`:"");};
+    el.innerHTML=linkBar+lastBand(closing)+row("Just opened",jo,"Opened in the last 2 weeks, newest first.")+row("Opening soon",soon,"Soonest first.")+(rq?"":pickLists(fresh))+row("Opened earlier this season",freshOld,"Newest first.")+fold("Recently closed",closed)+fold("Opening date not confirmed yet",stale,"The last date we heard has passed. We'll move these up once a new date is announced.");return;}
   el.innerHTML=(rcat==="soon"?sec("Opening soon",soon)+notConfirmed:"")+(rcat==="new"?justOpened:"")+(rcat==="closing"?sec("Closing soon: last chance",closing)+sec("Recently closed",closed):"");
 }
+/* ---- food tiles (2026-12-09): one flat drawing per RQUICK entry, same order, in the map's colours ---- */
+const RQK="#0e1a30",RQI_=(b)=>`<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="${RQK}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const RQI=[
+ /* all you can eat: plate, fork and knife */ RQI_(`<circle cx="24" cy="25" r="13" fill="#fff8e6"/><circle cx="24" cy="25" r="8.5" fill="#f1e8cf"/><path d="M6 12v8a2.5 2.5 0 0 0 5 0v-8M8.5 12v26"/><path d="M41 12c-2.6 1.6-3.6 5-3.6 9.5V27h3.6v11" fill="#d6dcc0"/>`),
+ /* pizza */ RQI_(`<path d="M9 13c9.6-4.7 20.4-4.7 30 0L24 42z" fill="#ffd27a"/><path d="M9 13c9.6-4.7 20.4-4.7 30 0l-1.6 3.6c-8.6-4-18.2-4-26.8 0z" fill="#d98a3d"/><circle cx="20" cy="21" r="2.6" fill="#C8322B"/><circle cx="28" cy="23" r="2.6" fill="#C8322B"/><circle cx="24" cy="31" r="2.3" fill="#C8322B"/>`),
+ /* sushi */ RQI_(`<path d="M8 30c0-5 7-8 16-8s16 3 16 8-7 7-16 7-16-2-16-7z" fill="#fff8e6"/><path d="M7 26c3-6 10-9 17-9s14 3 17 9c-4 2-10 3-17 3s-13-1-17-3z" fill="#ff8a5c"/><path d="M13 22.5l3 4.5M21 20l2 6M29 20l-1 6M35 22.5l-3 4.5" stroke="#fff8e6" stroke-width="1.4"/><path d="M21 21h6v15h-6z" fill="#1d2f2a"/>`),
+ /* korean: stone bowl with egg */ RQI_(`<path d="M7 24h34c0 8.8-7.6 15-17 15S7 32.8 7 24z" fill="#3b4256"/><path d="M10 24c1-4 5-7 9-7l2 2 3-3 4 3 4-2c3 1 6 4 7 7z" fill="#2f8f4e"/><path d="M14 22c2-2 4-2 6 0" stroke="#d98a3d"/><path d="M28 21c2-1.6 4-1.6 6 0" stroke="#C8322B"/><ellipse cx="24" cy="20" rx="6" ry="4" fill="#fff8e6"/><circle cx="24" cy="20" r="2.2" fill="#ffb648" stroke="none"/>`),
+ /* chinese: takeout box */ RQI_(`<path d="M17 18c0-6 14-6 14 0" fill="none"/><path d="M10 18h28l-4 21H14z" fill="#fff8e6"/><path d="M10 18l5-5h18l5 5" fill="#f1e8cf"/><path d="M19 27a5 5 0 0 0 10 0" stroke="#C8322B" stroke-width="2.2"/><path d="M24 25v4" stroke="#C8322B" stroke-width="2.2"/>`),
+ /* thai: chili */ RQI_(`<path d="M14 15c-4 8 0 19 12 21 7 1 12-2 13-4-9 1-14-4-16-10-1-4-3-7-9-7z" fill="#C8322B"/><path d="M14 15c0-3 2-5 5-5" stroke="#2f8f4e" stroke-width="2.4"/><path d="M12 14c2-2 5-1 7 1" fill="#2f8f4e"/><path d="M18 20c1 4 3 7 6 9" stroke="#ff8a7a" stroke-width="1.6"/>`),
+ /* vietnamese: banh mi */ RQI_(`<path d="M5 27c0-6 8-11 19-11s19 5 19 11c0 3-3 5-6 5H11c-3 0-6-2-6-5z" fill="#e9b66b"/><path d="M8 27h32" stroke="#2f8f4e" stroke-width="3.4"/><path d="M10 27.5h28" stroke="#ff8a5c" stroke-width="1.6"/><path d="M14 20l3 3M21 18.5l3 3M28 18.5l3 3" stroke="#c88a3e"/>`),
+ /* indian: curry and naan */ RQI_(`<path d="M4 24c0-6 6-10 12-9 6 1 8 6 7 12-1 5-5 9-10 9-6 0-9-6-9-12z" fill="#f2d6a2"/><circle cx="10" cy="22" r="1.2" fill="#c88a3e" stroke="none"/><circle cx="15" cy="28" r="1.2" fill="#c88a3e" stroke="none"/><path d="M19 27h26c0 6.6-5.8 11-13 11s-13-4.4-13-11z" fill="#fff8e6"/><ellipse cx="32" cy="27" rx="12" ry="3.4" fill="#e8892f"/><circle cx="29" cy="26.5" r="1.4" fill="#2f8f4e" stroke="none"/><path d="M30 20c-1-2 1-3 0-5M35 20c-1-2 1-3 0-5" stroke="#4a556e" stroke-width="1.4"/>`),
+ /* mexican: taco */ RQI_(`<path d="M6 34c0-10 8-18 18-18s18 8 18 18z" fill="#ffd27a"/><path d="M10 26c2-4 5-6 8-6l3 3 4-3 4 3 4-2c3 1 5 3 6 5" fill="#2f8f4e"/><circle cx="18" cy="24" r="2" fill="#C8322B"/><circle cx="29" cy="23" r="2" fill="#C8322B"/><path d="M6 34c0-10 8-18 18-18s18 8 18 18" fill="none"/>`),
+ /* latin: empanada */ RQI_(`<path d="M6 32c0-9 8-16 18-16s18 7 18 16z" fill="#e9a84e"/><path d="M6 32c0-9 8-16 18-16s18 7 18 16" stroke-dasharray="1 4.2" stroke-width="3.6" stroke="#c07a2a"/><path d="M15 26c3-2 6-2 9 0M25 23c3-1.6 6-1.6 9 0" stroke="#c07a2a" stroke-width="1.4"/><path d="M6 32h36" />`),
+ /* middle eastern: pita with falafel */ RQI_(`<path d="M8 20c0 11 7 19 16 19s16-8 16-19z" fill="#f2d6a2"/><circle cx="16" cy="19" r="4.2" fill="#8a5a2b"/><circle cx="24.5" cy="17" r="4.2" fill="#8a5a2b"/><circle cx="32.5" cy="19.5" r="4" fill="#8a5a2b"/><path d="M9 21c4 2 26 2 30 0" stroke="#2f8f4e" stroke-width="3"/><path d="M8 20c0 11 7 19 16 19s16-8 16-19" fill="none"/>`),
+ /* italian: pasta */ RQI_(`<ellipse cx="24" cy="31" rx="18" ry="7" fill="#fff8e6"/><path d="M13 29c0-7 5-12 11-12s11 5 11 12" fill="#ffd27a"/><path d="M15 27c2-5 6-7 9-7s7 2 9 7M17 30c1-4 4-6 7-6s6 2 7 6M20 31c1-2 2-3 4-3s3 1 4 3" stroke="#d9a441" stroke-width="1.3"/><circle cx="24" cy="20" r="3.4" fill="#C8322B"/><path d="M27 17l4-3" stroke="#2f8f4e" stroke-width="2.6"/>`),
+ /* burger */ RQI_(`<path d="M9 21c0-7 7-11 15-11s15 4 15 11z" fill="#e9a84e"/><path d="M8 24h32" stroke="#2f8f4e" stroke-width="3.6"/><path d="M9 27h30v3H9z" fill="#ffb648"/><rect x="9" y="29" width="30" height="5" rx="2.5" fill="#7a3e1d"/><path d="M9 35h30c0 2.6-2 4-5 4H14c-3 0-5-1.4-5-4z" fill="#e9a84e"/><path d="M17 15l1 1M24 13l1 1M31 15l1 1" stroke="#fff8e6" stroke-width="1.4"/>`),
+ /* chicken drumstick */ RQI_(`<path d="M27 8c-8 0-14 6-14 13 0 3 1 6 3 8l-4 5c-2-.6-4 .6-4 2.6s2 3.4 4 2.4c0 2 2 3.4 4 2.6 2-.8 2-3 .8-4.2l4-5c2 1.4 5 2 7 1.6 7-1 12-7 12-14 0-7-5-12-12.8-12z" fill="#d98a3d"/><path d="M12 34l4.6-5" stroke="#fff8e6" stroke-width="3"/><path d="M24 15c3-2 7-2 9 1" stroke="#f2c27a" stroke-width="2"/>`),
+ /* seafood: blue crab, Maryland's */ RQI_(`<path d="M8 22c-3-3-2-8 1-9-1 3 0 5 3 6M40 22c3-3 2-8-1-9 1 3 0 5-3 6" fill="#C8322B"/><path d="M10 30l-5 3M11 33l-4 5M38 30l5 3M37 33l4 5" stroke-width="2.2"/><ellipse cx="24" cy="28" rx="15" ry="9" fill="#C8322B"/><circle cx="19" cy="21" r="1.6" fill="#fff8e6"/><circle cx="29" cy="21" r="1.6" fill="#fff8e6"/><path d="M19 19v-3M29 19v-3"/><path d="M17 30c4 2 10 2 14 0" stroke="#ff8a7a"/>`),
+ /* bbq and steak */ RQI_(`<path d="M10 22c0-8 8-12 16-12 9 0 14 6 14 13 0 9-7 15-17 15-8 0-13-5-13-11z" fill="#9b3a26"/><path d="M15 23c0-5 5-8 10-8 6 0 9 4 9 8.5 0 6-5 10-11 10-5 0-8-4-8-8z" fill="#c4553a"/><circle cx="33" cy="17" r="3" fill="#fff8e6"/><path d="M18 22l9 6M20 28l9-8" stroke="#7a2a1a" stroke-width="1.4"/>`),
+ /* bagels and bakery */ RQI_(`<ellipse cx="24" cy="26" rx="17" ry="12" fill="#d99a4e"/><ellipse cx="24" cy="25" rx="5" ry="3.2" fill="#f1e8cf"/><path d="M12 22l1 1M16 17l1 .6M23 14.6h1.4M31 16.4l1-.6M36 21l1-1M14 31l1 .6M33 31.6l1-.6M22 35h1.4" stroke="#fff8e6" stroke-width="1.8"/>`),
+ /* coffee and tea */ RQI_(`<path d="M10 19h24v8c0 7-5 12-12 12s-12-5-12-12z" fill="#fff8e6"/><path d="M34 22h3a4 4 0 0 1 0 8h-4"/><ellipse cx="22" cy="19" rx="12" ry="2.6" fill="#8a5a2b"/><path d="M6 41h32"/><path d="M17 13c-1.4-2 1.4-3 0-5M23 13c-1.4-2 1.4-3 0-5M29 13c-1.4-2 1.4-3 0-5" stroke="#4a556e" stroke-width="1.4"/>`),
+ /* dessert: ice cream cone */ RQI_(`<path d="M15 24l9 19 9-19z" fill="#e9b66b"/><path d="M18 27l9 6M17 31l4 3M30 27l-8 8" stroke="#c88a3e" stroke-width="1.3"/><circle cx="18.5" cy="19" r="6.5" fill="#ff9db0"/><circle cx="29.5" cy="19" r="6.5" fill="#fff8e6"/><circle cx="24" cy="12" r="6.5" fill="#8a5a2b"/><circle cx="24" cy="6.5" r="2" fill="#C8322B"/>`),
+ /* vegetarian: leaf */ RQI_(`<path d="M10 38C9 22 18 10 39 9c1 18-8 30-25 29z" fill="#2f8f4e"/><path d="M10 38C17 29 24 22 33 15M18 30l-1-7M24 24l5 1M23 25l-1-7" stroke="#d8ecd9" stroke-width="1.6"/>`),
+ /* breakfast: egg and bacon */ RQI_(`<path d="M8 22c-2-7 4-13 11-12 4-4 12-3 14 2 6 1 8 8 4 12 2 6-4 11-10 9-4 4-12 3-14-2-5-1-7-6-5-9z" fill="#fff8e6"/><circle cx="22" cy="23" r="6" fill="#ffb648"/><path d="M29 36c3-2 5 1 8-1s5 1 8-1" stroke="#C8322B" stroke-width="3.4"/><circle cx="20" cy="21" r="1.6" fill="#ffe2a8" stroke="none"/>`)
+];
+const RQC=["#e8dfc4","#ffe2a8","#ffd9cc","#d8ecd9","#f6d6cf","#ffe2a8","#d8ecd9","#ffe2a8","#d8ecd9","#ffe2a8","#e8dfc4","#f6d6cf","#ffe2a8","#ffd9cc","#d6e6f0","#f6d6cf","#ffe2a8","#e8dfc4","#ffd9e1","#d8ecd9","#ffe2a8"];
+/* ---- Restaurants makeover (2026-12-09, the user asked for all six ideas): the Calendar's map now also shows restaurants, a "Hungry
+   tonight?" timeline replaces the hero and the old status chips, food tiles replace the food pills, Last chances is a red band with a
+   countdown, three short lists sit above Just opened, and an open restaurant lists events nearby this week. ---- */
+let rtl=null;
+const setHtml=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h;}};
+const RTL_STOPS=[["season","Earlier this season","new"],["two","Last 2 weeks","new"],["closing","Closing soon","closing"],["month","Next 30 days","soon"],["later","Later","soon"]];
+const RTL_TITLE={season:"Opened earlier this season",two:"Opened in the last 2 weeks",closing:"Last chances",month:"Opening in the next 30 days",later:"Opening later"};
+function restGroups(){const b=restBuckets(RESTAURANTS.filter(r=>areaOk(r)&&rqOk(r))),b2=iso(addD(TODAY,-14)),m30=iso(addD(TODAY,31)),dk=r=>r.date||r.sk||"";
+  return {...b,two:b.fresh.filter(r=>r.date&&r.date>=b2),season:b.fresh.filter(r=>!r.date||r.date<b2),month:b.soon.filter(r=>dk(r)&&dk(r)<=m30),later:b.soon.filter(r=>!dk(r)||dk(r)>m30)};}
+const restDays=r=>r.date?Math.round((P(r.date)-TODAY)/864e5):null;
+function restMapLab(r){if(r.status==="closing"){const c=closeIn(r);return c?c.replace(/^./,x=>x.toUpperCase()):"Closing soon";}
+  if(r.status==="new")return r.date?"Opened "+MS[P(r.date).getMonth()]+" "+P(r.date).getDate():"New";
+  if(r.date)return "Opens "+MS[P(r.date).getMonth()]+" "+P(r.date).getDate();const w=String(r.when||"Opening soon").replace(/\s*,?\s*20\d\d\b/,"");return w.length>22?"Opening soon":w;}
+function restMapScore(r){const d=restDays(r),im=r.img?.3:0;
+  if(r.status==="closing")return 3+im-Math.min(d??45,60)/60;
+  if(r.status==="new")return 2.4+im-Math.min(-(d??-60),120)/60;
+  return (r.date?2-Math.min(d,90)/60:.8)+im;}
+window.restMapList=()=>{const g=restGroups(),l=rtl?g[rtl]:[...g.closing,...g.two,...g.season,...g.month,...g.later];
+  return l.map(r=>({it:{...r,t:restTitle(r),c:"food"},st:r.status==="closing"?"closing":r.status==="new"?"new":"soon",lab:restMapLab(r),sc:restMapScore(r),top:true}));};
+window.openRestFromMap=id=>{const t=[...document.querySelectorAll("#restLists .list > .tile")].find(x=>x.dataset.id===id&&x.offsetParent);
+  const go=el=>el&&el.scrollIntoView({block:"center",behavior:motionOff()?"auto":"smooth"});
+  if(t){if(openId!==id)t.querySelector(".topen").click();setTimeout(()=>go(document.querySelector(".dpanel.lpanel")||t),40);return;}
+  location.hash="r="+id;setTimeout(()=>{const s=document.getElementById("shared");if(s&&!s.hidden)s.scrollIntoView({block:"start",behavior:motionOff()?"auto":"smooth"});},80);};
+// the timeline sits in the map's bar when the map shows (wide screens, map look), otherwise at the top of the tab
+function placeTL(){const tl=document.getElementById("restTL"),rv=document.getElementById("restView"),bar=document.getElementById("mhBar");if(!tl||!rv)return;
+  const b=document.body,inMap=!!(bar&&bar.closest("#restView")&&b.classList.contains("look-map")&&!b.classList.contains("drops")&&!b.classList.contains("deals")&&matchMedia("(min-width:860px)").matches);
+  if(inMap){if(tl.parentElement!==bar)bar.appendChild(tl);}else if(tl.parentElement!==rv){const mh=document.getElementById("mapHero");if(mh&&mh.parentElement===rv)mh.after(tl);else rv.prepend(tl);}
+  tl.classList.toggle("inmap",inMap);}
+window.restTLPlace=placeTL;
+function placeMap(v){const mh=document.getElementById("mapHero"),rv=document.getElementById("restView"),cv=document.getElementById("calView");if(!mh||!rv||!cv)return;
+  if(v==="restView"){if(mh.parentElement!==rv)rv.prepend(mh);}else if(mh.parentElement!==cv)cv.prepend(mh);placeTL();}
+{let pt=0;addEventListener("resize",()=>{clearTimeout(pt);pt=setTimeout(()=>{if(curView==="restView"){placeTL();if(window.DMVMap)DMVMap.render();}},160);});}
+function renderRestTL(g){const el=document.getElementById("restTL");if(!el)return;
+  if(!el.firstChild){el.setAttribute("role","region");el.setAttribute("aria-label","Restaurant timeline");
+    el.innerHTML=`<div class="rtl-head"><h2>Craving something <em>new?</em></h2><p>Every restaurant that just opened, is opening soon or is about to close around the DMV.</p></div><div class="rtl-legend"></div><div class="rtl-side"><p class="rtl-cnt"></p><div class="rtl-area" id="rtlArea"></div><button type="button" class="rtl-all" data-tl="" hidden>Show everything</button></div>`;
+    el.addEventListener("click",e=>{const b=e.target.closest("[data-tl]");if(!b||b.disabled)return;const k=b.dataset.tl||null;rtl=rtl===k?null:k;restLim={};renderRest();});
+    if(curView==="restView")placeAreas("restView");}
+  const lg=(cls,n,lab,sub)=>`<span class="rtl-lg ${cls}"><i class="dot" aria-hidden="true"></i><b>${n}</b><span>${lab}<small>${sub}</small></span></span>`;
+  setHtml(el.querySelector(".rtl-legend"),lg("new",g.two.length,"Just opened","last 2 weeks")+lg("soon",g.soon.length,"Opening soon",g.month.length+" in the next 30 days")+lg("closing",g.closing.length,"Closing soon","last chances"));
+  const tot=g.season.length+g.two.length+g.closing.length+g.month.length+g.later.length,qv=document.getElementById("restQ").value.trim(),n=rtl?g[rtl].length:tot;
+  setHtml(el.querySelector(".rtl-cnt"),`<b>${n}</b> ${rtl?esc(RTL_STOPS.find(s=>s[0]===rtl)[1].toLowerCase()):"new, opening or closing"}${qv?` · “${esc(qv)}”`:""}`);
+  el.querySelector(".rtl-all").hidden=!rtl;}
+// Last chances: a red band, each card with how many days are left
+function lastCard(r){const d=restDays(restNorm(r)),big=d==null?"Soon":d<=0?"Today":String(d),sm=d==null?"closing":d<=0?"last day":d===1?"day left":"days left";
+  return restCard(r).replace(/(<div class="thumb"[^>]*>)/,`$1<span class="cdown"><b>${big}</b><small>${sm}</small></span>`);}
+function lastBand(arr,note){if(!arr.length)return "";const l=[...arr].sort((a,b)=>((a.date?0:1)-(b.date?0:1))||(a.date||"").localeCompare(b.date||"")||a.name.localeCompare(b.name));
+  const lim=restLim["Last chances"]||8,left=l.length-lim;
+  return `<section class="lastband" aria-label="Last chances"><h2 class="sec">Last chances <span class="secn">${l.length}</span></h2><p class="secnote">${note||"Closing soon, soonest first. Go before they’re gone."}</p><div class="list">${l.slice(0,lim).map(lastCard).join("")}</div>${left>0?`<button class="more" data-sec="Last chances">Show ${Math.min(left,RBATCH)} more <span>(${left} left)</span></button>`:""}</section>`;}
+// three short lists: cheap, date night, sweets. The first with a photo leads each list.
+const pNums=p=>(String(p||"").match(/\$\s?\d+(?:\.\d+)?/g)||[]).map(x=>+x.replace(/[^\d.]/g,""));
+const pCheap=r=>{const p=String(r.p||"").trim();if(p==="$")return true;const n=pNums(p);return n.length>0&&Math.max(...n)<=15;};
+const pSweet=r=>SNACK.test((r.cuisine||"")+" "+r.name);
+const pFancy=r=>{if(pSweet(r))return false;const p=String(r.p||"").trim();if(/^\${3,4}$/.test(p))return true;const n=pNums(p);return n.length>0&&Math.max(...n)>=30;};
+function pickCard(r,big){ // the list's own thumb(), so photos get the same fallbacks (smaller copy, image proxy) as the cards
+  return `<button type="button" class="pkc${big?" big":""}" data-rid="${esc(r.id)}"><span class="pkimg">${thumb({img:r.img,c:"food",id:"pk"+r.id,hiRes:big})}</span><span class="pkb">${big?`<i class="pkw">Pick of the week</i>`:""}<b>${esc(restTitle(r))}</b><small>${esc(r.cuisine||"Restaurant")} · ${esc(townOf(r).split(",")[0])}</small><em>${esc(restMapLab(r))}</em></span></button>`;}
+function pickLists(fresh){const by=a=>[...a].sort((x,y)=>(y.date||"").localeCompare(x.date||"")||x.name.localeCompare(y.name));
+  const L=[["New and under $15","Cheap eats that opened this season.",by(fresh.filter(r=>pCheap(r)&&!pSweet(r)))],["New date-night spots","Sit-down places worth dressing up for.",by(fresh.filter(pFancy))],["New bakeries, coffee and sweets","A morning stop or dessert after dinner.",by(fresh.filter(pSweet))]].filter(x=>x[2].length>=3);
+  if(!L.length)return "";
+  return `<h2 class="sec">Short lists <span class="secn">${L.length}</span></h2><p class="secnote">New places this season, by budget and mood.</p><div class="pkwrap">${L.map(([t,n,a])=>{const lead=a.find(r=>r.img),rest=a.filter(r=>r!==lead).slice(0,lead?4:5);
+    return `<section class="pklist" aria-label="${esc(t)}"><h3>${esc(t)} <span class="secn">${a.length}</span></h3><p>${esc(n)}</p>${lead?pickCard(lead,true):""}${rest.map(r=>pickCard(r,false)).join("")}</section>`;}).join("")}</div>`;}
+document.getElementById("restLists").addEventListener("click",e=>{const b=e.target.closest(".pkc");if(!b)return;window.openRestFromMap(b.dataset.rid);});
+// events on near a restaurant in the next 7 days (the same distance rule as "Make a night of it" on events)
+function eventsNear(p){if(!p||!p.town)return [];const isDC=p.town.endsWith(", DC"),maxMi=isDC?1.2:15/(1.35/21*60),tk=iso(TODAY),lim=iso(addD(TODAY,7)),out=[];
+  for(const it of ITEMS){const k=it.days.find(d=>d>=tk&&d<=lim&&!(d===tk&&endedToday(it)));if(!k)continue;const tw=townOf(it);let d=null;
+    if(!isDC&&tw.endsWith(", DC"))continue;
+    if(p.ll&&it.ll){d=miles(p.ll,it.ll);if(d>maxMi)continue;}else if(isDC||tw!==p.town)continue;
+    out.push({it,k,d,dc:isDC,sc:tnScore(it,k)});}
+  return out.sort((a,b)=>a.k.localeCompare(b.k)||b.sc-a.sc).slice(0,3);}
+function evNearHtml(p){const l=eventsNear(p);if(!l.length)return "";const tk=iso(TODAY);
+  return `<div class="pair evpair"><div class="pairh">Make a night of it: on nearby this week</div><p class="pairsub">Events close to this restaurant in the next 7 days. Tap one to see it on the Calendar.</p><div class="pairl">${l.map(({it,k,d,dc})=>{const dist=d!=null?(dc?(d<0.1?"Steps away":d.toFixed(1)+" mi away"):"~"+driveMin(d)+" min drive"):"";const src=it.img?imgSized(it.img,200):"";
+    return `<a class="evpc" href="#e=${esc(it.id)}&amp;d=${k}">${src?`<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span><b>${esc(it.t)}</b><small>${k===tk?"Today":esc(fmtD(k))} · ${esc(timeStr(it,k))}</small>${dist?`<em class="dist">${esc(dist)}</em>`:""}<em>${esc(shortPrice(priceStr(it,k)))}</em></span></a>`;}).join("")}</div></div>`;}
+function renderRest(){
+  if(rcat==="new"||rcat==="soon"||rcat==="closing"){const g=restGroups();rtl=rcat==="new"?(g.two.length?"two":"season"):rcat==="soon"?(g.month.length?"month":"later"):"closing";rcat="all";document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.c==="all")));}
+  renderRest0();
+  if(rcat!=="drops"&&rcat!=="deals"){renderRestTL(restGroups());rqCounts();}
+  placeTL();if(curView==="restView"&&window.DMVMap&&!document.getElementById("restView").hidden)DMVMap.render();}
+document.getElementById("restLists").addEventListener("click",e=>{if(!e.target.closest("[data-tlreset]"))return;rtl=null;restLim={};renderRest();});
 document.getElementById("restLists").addEventListener("click",e=>{const b=e.target.closest("[data-rx],[data-rq]");if(!b)return;const qi=document.getElementById("restQ");restLim={};
   if(b.dataset.rx==="clear"){rq="";qi.value="";rqLink=false;}
   else if(b.dataset.rx==="areas"){area="all";renderAreas();render();}
@@ -3837,11 +4039,16 @@ function renderMovies(){const el=document.getElementById("movRow");if(!el)return
 document.getElementById("anyChips").innerHTML=ANYCATS.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===acat}">${l}</button>`).join("");
 document.getElementById("restChips").innerHTML=RESTCATS.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===rcat}">${l}<span class="cn"></span></button>`).join("");
 {const qi=document.getElementById("restQ"),qk=document.getElementById("restQuick");
-  qk.innerHTML=RQUICK.map(([l,q])=>`<button data-q="${q}" aria-pressed="false">${l}</button>`).join("")+`<button class="rqmore" type="button" aria-expanded="false">More foods</button>`;qk.insertAdjacentHTML("afterbegin",`<button class="rqtoggle" type="button" aria-expanded="false">Filter by food</button>`);qk.classList.add("closed");
-  const sync=()=>{qk.querySelectorAll("button[data-q]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===rq));const on=[...qk.querySelectorAll("button[data-q]")].findIndex(b=>b.dataset.q===rq);if(on>=6)qk.classList.add("all");if(rq)qk.classList.remove("closed");const tg=qk.querySelector(".rqtoggle");if(tg){const open=!qk.classList.contains("closed");tg.textContent=open?"Hide food filters":"Filter by food";tg.setAttribute("aria-expanded",String(open));}const m=qk.querySelector(".rqmore");m.textContent=qk.classList.contains("all")?"Fewer":"More foods";m.setAttribute("aria-expanded",qk.classList.contains("all"));};
+  qk.className="rquick rqgrid all";qk.setAttribute("aria-label","Kinds of food");
+  qk.innerHTML=`<div class="rqhead"><h2 class="sec">What are you craving?</h2><div class="bignav rqnav"><button type="button" data-rqdir="-1" aria-label="Scroll foods back"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-rqdir="1" aria-label="Scroll foods forward"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="rqtiles">${RQUICK.map(([l,q],i)=>`<button type="button" class="rqt" data-q="${q}" aria-pressed="false"><span class="rqi" style="--rq:${RQC[i]}">${RQI[i]}</span><span class="rql">${l}</span><span class="rqn"></span></button>`).join("")}</div>`;
+  const sync=()=>{qk.querySelectorAll("button[data-q]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.q===rq)));};
   qi.addEventListener("rsync",sync);
   let qt=0;qi.addEventListener("input",()=>{rqLink=false;clearTimeout(qt);qt=setTimeout(()=>{restLim={};const v=qi.value.trim(),m=RQUICK.find(([l])=>l.toLowerCase()===v.toLowerCase());rq=m?m[1]:v;sync();renderRest();},120);});
-  qk.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.classList.contains("rqmore")){qk.classList.toggle("all");sync();return;}if(b.classList.contains("rqtoggle")){qk.classList.toggle("closed");sync();return;}restLim={};const on=rq===b.dataset.q;rq=on?"":b.dataset.q;qi.value=on?"":b.textContent;if(!on)rq=b.dataset.q;sync();renderRest();});}
+  qk.addEventListener("click",e=>{const d=e.target.closest("[data-rqdir]");if(d){const t=qk.querySelector(".rqtiles");t.scrollBy({left:+d.dataset.rqdir*t.clientWidth*.8,behavior:motionOff()?"auto":"smooth"});return;}const b=e.target.closest("button[data-q]");if(!b)return;restLim={};rqLink=false;const on=rq===b.dataset.q;rq=on?"":b.dataset.q;qi.value=on?"":b.querySelector(".rql").textContent;sync();renderRest();});}
+// how many live restaurants (new, opening or closing) each food tile would show, in the chosen area
+function rqCounts(){const qk=document.getElementById("restQuick");if(!qk)return;const b=restBuckets(RESTAURANTS.filter(areaOk)),live=[...b.fresh,...b.soon,...b.closing];
+  qk.querySelectorAll("button[data-q]").forEach(btn=>{const ts=btn.dataset.q.split("|"),n=live.filter(r=>{const h=(r.name+" "+(r.cuisine||"")+" "+(r.n||"")+(r.ayce?" all-you-can-eat":"")).toLowerCase();return ts.some(t=>t&&h.includes(t));}).length;
+    const c=btn.querySelector(".rqn");if(c&&c.textContent!==String(n))c.textContent=n?String(n):"none yet";btn.classList.toggle("zero",!n);btn.setAttribute("aria-label",`${btn.querySelector(".rql").textContent}: ${n}`);});}
 try{history.scrollRestoration="manual";}catch(e){}
 let backTo=null;const backBtn=document.createElement("button");backBtn.id="backEvt";backBtn.hidden=true;document.body.appendChild(backBtn);
 function goBackToEvent(fromPop){if(!backTo)return;const b=backTo;backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");
@@ -3863,12 +4070,12 @@ document.addEventListener("click",e=>{const b=e.target.closest(".pairc");if(!b)r
 document.getElementById("list").addEventListener("click",e=>{const bb=e.target.closest(".more[data-band]");if(bb){const nm=bb.dataset.band,sec=bb.closest(".band"),cnt=sec.querySelectorAll(".list > .tile").length;bandLim[nm]=9999;render();const ns=[...document.querySelectorAll("#list .band")].find(x=>x.getAttribute("aria-label")===nm);ns?.querySelectorAll(".list > .tile .topen")[cnt]?.focus();return;}const sb=e.target.closest(".more[data-season]");if(sb){seasonLim.n+=12;render();return;}const b=e.target.closest(".more[data-cal]");if(!b)return;const was=calLim.n;calLim.n=9999;render();document.querySelectorAll("#list > .tile .topen")[was]?.focus();});
 document.getElementById("list").addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("seasonfold"))seasonOpen=e.target.open;},true);
 document.getElementById("restLists").addEventListener("toggle",e=>{const d=e.target;if(!d.classList||!d.classList.contains("rfold"))return;const t=d.querySelector(".rft")?.textContent;if(t)d.open?restOpen.add(t):restOpen.delete(t);},true);
-document.getElementById("restLists").addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;const k=b.dataset.sec;restLim[k]=(restLim[k]||(rcat==="all"&&innerWidth<=640?4:RBATCH))+RBATCH;renderRest();});
+document.getElementById("restLists").addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;const k=b.dataset.sec;restLim[k]=(restLim[k]||(rcat==="all"?8:RBATCH))+RBATCH;renderRest();});
 document.getElementById("restChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;restLim={};rcat=b.dataset.c;document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));renderRest();});
 document.getElementById("anyList").addEventListener("click",e=>{if(!e.target.closest("[data-anyreset]"))return;acat="all";anyFree=false;document.getElementById("anyFree")?.setAttribute("aria-pressed","false");document.querySelectorAll("#anyChips button[data-c]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));if(area!=="all"){area="all";renderAreas();render();}renderAny();});
 document.getElementById("anyChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="anyFree"){anyFree=!anyFree;b.setAttribute("aria-pressed",String(anyFree));renderAny();return;}acat=b.dataset.c;document.querySelectorAll("#anyChips button[data-c]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===acat));renderAny();});
 document.getElementById("anyChips").insertAdjacentHTML("afterbegin",`<button class="freet" id="anyFree" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Free only</button>`);
-function placeAreas(v){heroFor(v);const host={calView:"calFilt",anyView:"anyChips",restView:"heroFilt"}[v],a=document.getElementById("areas");a.hidden=!host;if(host)document.getElementById(host).prepend(a);const f=document.getElementById("freeTgl");if(f)f.hidden=v!=="calView";}
+function placeAreas(v){heroFor(v);const host={calView:"calFilt",anyView:"anyChips",restView:document.getElementById("rtlArea")?"rtlArea":"heroFilt"}[v],a=document.getElementById("areas");a.hidden=!host;if(host)document.getElementById(host).prepend(a);const f=document.getElementById("freeTgl");if(f)f.hidden=v!=="calView";}
 document.querySelector(".brand").addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();
   tnMode="tonight";wkHi=null;try{localStorage.removeItem("dmvTnMode");}catch(x){}
   sharedOpen=null;tnOpen=null;openId=null;mapOn=false;resetFilters();selKey=inRange?iso(TODAY):null;start=clampStart(TODAY);calQ="";const q=document.getElementById("calQ");if(q)q.value="";
@@ -3885,7 +4092,7 @@ document.getElementById("savedBtn").addEventListener("click",()=>{const v=docume
   document.addEventListener("click",e=>{if(!dd.contains(e.target))set(false);});
   window.addEventListener("scroll",()=>{if(dd.classList.contains("open"))set(false);},{passive:true});
   dd.addEventListener("keydown",e=>{if(e.key==="Escape"){set(false);btn.focus();}});})();
-document.querySelector(".views").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="vRest"&&e.isTrusted&&(rcat==="drops"||rcat==="deals")){rcat="all";restLim={};}if(e.isTrusted&&!fromPop){const tv={restView:"#restaurants",anyView:"#places",movView:"#movies",updView:"#updates"}[b.dataset.v]||(selKey&&selKey!==iso(TODAY)?"#d="+selKey:"");if(location.hash!==tv)try{history.pushState(null,"",location.pathname+location.search+tv);}catch(x){}document.getElementById("toast")?.classList.remove("on");if(/^#[ear]=/.test(location.hash)){openId=null;history.replaceState(null,"",location.pathname+location.search);}}document.getElementById("savedView").hidden=true;document.getElementById("savedBtn").setAttribute("aria-pressed","false");if(backTo&&!backBtn.hidden&&b.dataset.v!=="restView"&&e.isTrusted){backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");}if(e.isTrusted&&sharedOpen){sharedOpen=null;renderShared();history.replaceState(null,"",location.pathname+location.search);}document.documentElement.dataset.view=b.dataset.v;placeAreas(b.dataset.v);document.querySelectorAll(".views button").forEach(x=>{x.setAttribute("aria-pressed",x===b);document.getElementById(x.dataset.v).hidden=x!==b;});renderVisible();if(e.isTrusted&&!backTo)window.scrollTo({top:0});});
+document.querySelector(".views").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="vRest"&&e.isTrusted&&(rcat==="drops"||rcat==="deals")){rcat="all";restLim={};}if(e.isTrusted&&!fromPop){const tv={restView:"#restaurants",anyView:"#places",movView:"#movies",updView:"#updates"}[b.dataset.v]||(selKey&&selKey!==iso(TODAY)?"#d="+selKey:"");if(location.hash!==tv)try{history.pushState(null,"",location.pathname+location.search+tv);}catch(x){}document.getElementById("toast")?.classList.remove("on");if(/^#[ear]=/.test(location.hash)){openId=null;history.replaceState(null,"",location.pathname+location.search);}}document.getElementById("savedView").hidden=true;document.getElementById("savedBtn").setAttribute("aria-pressed","false");if(backTo&&!backBtn.hidden&&b.dataset.v!=="restView"&&e.isTrusted){backTo=null;backBtn.hidden=true;document.body.classList.remove("hasback");}if(e.isTrusted&&sharedOpen){sharedOpen=null;renderShared();history.replaceState(null,"",location.pathname+location.search);}document.documentElement.dataset.view=b.dataset.v;placeAreas(b.dataset.v);placeMap(b.dataset.v);document.querySelectorAll(".views button").forEach(x=>{x.setAttribute("aria-pressed",x===b);document.getElementById(x.dataset.v).hidden=x!==b;});renderVisible();if(b.dataset.v!=="restView"&&window.DMVMap)DMVMap.render();if(e.isTrusted&&!backTo)window.scrollTo({top:0});});
 function renderAreas(){const sel=document.getElementById("areaSel");sel.innerHTML=AREAS.map(([k,l])=>`<option value="${k}"${k===area?" selected":""}>${l}</option>`).join("");document.getElementById("areas").classList.toggle("on",area!=="all");}
 renderAreas();
 document.getElementById("areaSel").addEventListener("change",e=>{area=e.target.value;restLim={};areaEvery=false;openId=null;renderAreas();render();});
@@ -4036,7 +4243,7 @@ function setLook(l,save){window.DMV_LOOK=l;if(save)try{localStorage.setItem("dmv
    if(l!=="map")footLayout(l);
    const fr=document.querySelector("footer .frow");let sp=document.getElementById("lookSep");if(b&&fr){if(l==="map"){if(!sp){sp=document.createElement("span");sp.id="lookSep";sp.className="fsep";sp.setAttribute("aria-hidden","true");sp.textContent="·";}fr.append(sp,b);}else{if(sp)sp.remove();if(b.parentNode===fr)fr.after(b);}}
    if(l==="map")footLayout(l);}
-  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=9ff2d471";document.head.appendChild(s);}if(!document.getElementById("phoneJs")){const q=document.createElement("script");q.id="phoneJs";q.src="phone.js?v=1d897cec";document.head.appendChild(q);}}else if(save)render();
+  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=d679f322";document.head.appendChild(s);}if(!document.getElementById("phoneJs")){const q=document.createElement("script");q.id="phoneJs";q.src="phone.js?v=1d897cec";document.head.appendChild(q);}}else if(save)render();
   // map look only: the headline font (Caprasimo), the browser's bar colour, and the top bar's search state
   let tc=document.getElementById("lookTheme");if(l==="map"){if(!tc){tc=document.createElement("meta");tc.id="lookTheme";tc.name="theme-color";tc.content="#fff8e6";document.head.prepend(tc);}
     if(!document.getElementById("capFont")){const k=document.createElement("link");k.id="capFont";k.rel="stylesheet";k.href="https://fonts.googleapis.com/css2?family=Caprasimo&display=swap";

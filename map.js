@@ -11,6 +11,9 @@ if(!host||!stripEl)return;
 const $=id=>document.getElementById(id),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const mOK=()=>!document.body.classList.contains("nomotion")&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
 const QS=new URLSearchParams(location.search);
+// Restaurants mode (2026-12-09): index.html moves #mapHero into #restView and the same map shows restaurant openings, closings and
+// last chances town by town instead of the day's events. The clock is not used there; the page puts its own timeline bar in #mhBar.
+const RM=()=>!!host.closest("#restView");
 
 // ---------------------------------------------------------------- styles
 const css=`
@@ -19,6 +22,16 @@ html:has(body.look-map){scroll-padding-top:calc(150px + env(safe-area-inset-top,
 body.look-map #mapHero{background:var(--land)}body.look-map #mapHero.sel{background:var(--water)}
 #mapHero *{box-sizing:border-box}
 #mapHero [hidden]{display:none!important}
+#mapHero .m-next{position:absolute;z-index:7;top:12px;left:12px;display:none;align-items:center;gap:8px;background:#fff8e6;color:#0e1a30;border-radius:999px;padding:5px 13px 5px 6px;font-weight:700;font-size:12.5px;box-shadow:0 0 0 1.5px #0e1a30,0 4px 12px rgba(40,30,10,.2);font-variant-numeric:tabular-nums;pointer-events:none}
+#mapHero.rest .m-next{display:flex}
+#mapHero .m-next svg{width:22px;height:22px;transform:rotate(-90deg)}
+#mapHero .m-nb{fill:none;stroke:#e8dfc4;stroke-width:3}#mapHero .m-nr{fill:none;stroke:#C8322B;stroke-width:3;stroke-linecap:round;stroke-dasharray:56.5;stroke-dashoffset:56.5;transition:stroke-dashoffset .15s linear}
+#mapHero .m-next.paused .m-nr{stroke:#8a8f9c}
+#mapHero.rest .m-bar{display:block;min-height:0;padding:0;background:none;box-shadow:none}#mapHero.rest .m-bar>:not(.rtl){display:none!important}
+#mapHero .m-pv .m-tp.st-n{background:#2f8f4e;color:#fff8e6}#mapHero .m-pv .m-tp.st-c{background:#C8322B;color:#fff8e6}
+#mapHero.rest .m-pv small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mapHero.rest .m-pv .m-tp{max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis}
+#mapHero .m-st{font-weight:700;font-size:12px;padding:1px 6px;border-radius:4px;background:#ffe2a8;color:#5c3b00}#mapHero .m-st.new{background:#d8ecd9;color:#1f5d33}#mapHero .m-st.closing{background:#f6d6cf;color:#8f2a1f}
 #mapHero button{font:inherit;cursor:pointer}
 #mapHero :focus-visible{outline:3px solid var(--mink);outline-offset:2px}
 #mhWorld,#mhOver{position:absolute;left:0;top:0;height:100%}#mhOver{width:100%}
@@ -302,6 +315,7 @@ host.innerHTML=`<p class="m-hint" id="mhHint" hidden>Pinch to zoom · drag to mo
 </div>`;
 world.innerHTML=`<svg id="mhBase" aria-hidden="true"></svg><canvas id="mhCloud" aria-hidden="true" hidden></canvas><canvas id="mhRain" aria-hidden="true"></canvas><div id="mhShade"></div><div id="mhOver"><div id="mhGlows" aria-hidden="true"></div><svg id="mhLead" aria-hidden="true"></svg><div id="mhTowns"></div><div id="mhCards"></div></div>`;
 host.prepend(world);
+{const n=document.createElement("div");n.className="m-next";n.id="mhNext";n.setAttribute("aria-hidden","true");n.innerHTML=`<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" class="m-nb"/><circle cx="11" cy="11" r="9" class="m-nr"/></svg><span></span>`;host.appendChild(n);}
 const base=$("mhBase"),over=$("mhOver"),panel=$("mhPanel"),bar=$("mhBar"),range=$("mhRange");
 function draw(){seed=11;let pk='',dots='';const rd=sm(BELT,1)+ROADS.map(a=>sm(a)).join('');
  PARKS.forEach(([la,ln,rx,ry])=>{const cx=X(ln),cy=Y(la);pk+=`<ellipse cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" rx="${rx}" ry="${ry}"/>`;for(let i=0;i<7;i++)dots+=`<circle cx="${(cx+(rnd()*2-1)*rx*.8).toFixed(0)}" cy="${(cy+(rnd()*2-1)*ry*.7).toFixed(0)}" r="${(3+rnd()*3).toFixed(1)}"/>`});
@@ -499,7 +513,35 @@ const dayList=k=>{const tk=iso(TODAY),qw=qNow().toLowerCase().split(/\s+/).filte
 const isOn=(e,h)=>{const w=e.w;if(!w)return true;if(w.e==null)return h>=w.s&&h<w.s+2;return h>=w.s&&(h<w.e||(w.e>=24&&h>=24));};
 // Returns true when the day's events (which ones, their times, scores and top picks) differ from the last render. When nothing differs the
 // old list is kept as it is, with its previews and their places, so a repeated render changes nothing on the map.
-function collect(){const tk=iso(TODAY),wk=weekKeys();
+// Restaurants mode: the previews take turns, one at a time (the user, Dec 9). The order deals closing, new and opening-soon in turn, each
+// group best first (closing soonest first). The map opens full, then every few seconds the one that has been up longest
+// folds away and the next in the order pops in. A pill in the corner counts down to the next one; it pauses while the pointer is on a restaurant.
+let RORD=[],SH=[],ROTP=0,NEXT_AT=0,PER=1,PLEFT=0,FILLED=false;const TICK=5000,FILLT=1500;
+function rotOrder(){const g={closing:[],new:[],soon:[]};EV.forEach(e=>{(g[e.st]||g.soon).push(e);});for(const k in g)g[k].sort((a,b)=>b.sc-a.sc);
+  RORD=[];const n=Math.max(g.closing.length,g.new.length,g.soon.length);for(let i=0;i<n;i++)for(const k of ["closing","new","soon"])if(g[k][i])RORD.push(g[k][i]);}
+function rotReset(){EV.forEach(e=>{e.top=false;e.rk=0;});SH=[];ROTP=0;PER=TICK;NEXT_AT=performance.now()+TICK;PLEFT=0;FILLED=false;}
+function rotStep(){const N=CAP();if(!RORD.length||!N)return;SH=SH.filter(e=>e.top);
+  while(SH.length>=N){const o=SH.shift();o.top=false;}
+  const towns=new Set(SH.map(townId));let added=false;
+  for(let t=0;t<Math.min(RORD.length,40)&&!added;t++){const e=RORD[ROTP%RORD.length];ROTP++;if(e.top||towns.has(townId(e))||!e.t)continue;
+    e.top=true;e.rk=10;SH.push(e);EPOCH++;onSig=null;popSync();if(e.up)added=true;else{e.top=false;SH.pop();}}
+  if(!added)popSync();}
+setInterval(()=>{const pill=$("mhNext");if(!RM()||!ready||!host.offsetWidth){return;}const now=performance.now(),paused=!visible||document.hidden||!!host.querySelector(".m-pv:hover,#mhPanel .m-row:hover"); // only a pointer on a restaurant holds it (the user, Dec 9)
+  if(!FILLED){FILLED=true;for(let i=0;i<CAP()+6&&SH.filter(e=>e.up).length<CAP();i++)rotStep();PER=TICK;NEXT_AT=now+TICK;} // the map opens already full
+  if(paused){if(!PLEFT)PLEFT=Math.max(1,NEXT_AT-now);NEXT_AT=now+PLEFT;}else PLEFT=0;
+  if(!paused&&now>=NEXT_AT){rotStep();PER=TICK;NEXT_AT=now+PER;}
+  if(pill){const left=Math.max(0,NEXT_AT-now),f=1-left/PER,sec=Math.max(1,Math.ceil(left/1000));pill.classList.toggle("paused",paused);
+   const tx=paused?"Paused":`Next restaurant in ${sec}s`;if(pill._t!==tx){pill._t=tx;pill.querySelector("span").textContent=tx;}
+   pill.querySelector(".m-nr").style.strokeDashoffset=(56.5*(1-Math.min(1,Math.max(0,f)))).toFixed(1);}},150);
+function collect(){const tk=iso(TODAY);
+  if(RM()){day=tk;const L=typeof window.restMapList==="function"?window.restMapList():[];
+   const ev=L.map(x=>({it:x.it,id:x.it.id,k:townKey(x.it),time:x.lab,w:null,on:true,sc:x.sc,up:false,top:!!x.top,st:x.st,rest:1}));
+   ev.sort((a,b)=>b.sc-a.sc||a.it.t.localeCompare(b.it.t));
+   const sig="R|"+ev.map(e=>e.id+"~"+e.k+"~"+e.st+"~"+e.time+"~"+(e.it.img||"")).join("|"),changed=sig!==evSig;
+   if(changed){evSig=sig;EV=ev;rotOrder();rotReset();PICKS=[];for(const k in T)T[k].ev=[];OUT=0;EV.forEach(e=>{if(e.k)T[e.k].ev.push(e);else OUT++;});}
+   if(clockDay!=="R"){clockDay="R";MEM.clear();setPlay(false);setAll(false);}
+   return changed;}
+  const wk=weekKeys();
   day=selKey&&wk.includes(selKey)?selKey:wk.includes(tk)?tk:wk[0];
   const ev=dayList(day).map(it=>{const time=timeStr(it,day);return {it,id:it.id,k:townKey(it),time,w:timeRange(time),on:false,sc:tnScore(it,day),up:false,top:false};});
   ev.sort((a,b)=>((a.w?a.w.s:99)-(b.w?b.w.s:99))||a.it.t.localeCompare(b.it.t));
@@ -527,7 +569,7 @@ let rctx=null,rcv=null,cldEl=null,cldX=null,cldD=null,RDPR=1,RW=0,RH=0,GW=0,GH=0
 const rval=(p,i)=>{const pp=RAIN.pp[p][i]||0,pr=RAIN.pr[p][i]||0;return (pr>.1?Math.max(pp,55):pp)/100;};
 const rwet=(p,i)=>(RAIN.pp[p][i]||0)>=50||(RAIN.pr[p][i]||0)>.1;
 const dayOff=k=>RAIN?Math.round((P(k)-P(RAIN.d0))/864e5):-1;
-const hasRainDay=()=>{const o=dayOff(day);return rainState==="ok"&&o>=0&&(o+1)*24<=RAIN.n;};
+const hasRainDay=()=>{if(RM())return false;const o=dayOff(day);return rainState==="ok"&&o>=0&&(o+1)*24<=RAIN.n;};
 const sstep=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t);};
 function loadRain(){let c=null;try{c=JSON.parse(localStorage.getItem("dmvMapRain")||"null");}catch(e){}
   const done=()=>{sun=sunFor(day);marks();rainDirty=true;scene();kick();};
@@ -622,10 +664,10 @@ function markSpot(t,w,h,dx){const W=w*CS,H=h*CS,st=ON[t.k],g=(RR[t.k]||0)+3;
   MKS.push(best[2]);return best;}
 function buildTowns(){const box=$("mhTowns"),glows=$("mhGlows");box.textContent="";glows.textContent="";MKS=[];
   const order=Object.keys(T).sort((a,b)=>(ON[b]?1:0)-(ON[a]?1:0)),spot={};order.forEach(k=>{spot[k]=markSpot(T[k],L[k][0],L[k][1],L[k][3]||0);}); // station towns choose first
-  for(const k in T){const t=T[k],n=t.ev.length,[w,h,g]=L[k],[dx,oy]=spot[k],d=document.createElement("div"),md=n?(ON[k]||[]).map(c=>`<i class="m-md" style="background:${c}"></i>`).join(""):""; // line-colour dots only inside a busy town's pill
+  for(const k in T){const t=T[k],n=t.ev.length,[w,h,g]=L[k],[dx,oy]=spot[k],d=document.createElement("div"),md=n?(RM()?[["new","#2f8f4e"],["soon","#ffb648"],["closing","#C8322B"]].filter(([s])=>t.ev.some(e=>e.st===s)).map(([s,c])=>c):(ON[k]||[])).map(c=>`<i class="m-md" style="background:${c}"></i>`).join(""):""; // line-colour dots only inside a busy town's pill
    d.className="m-town"+(n?" ev":"")+(ON[k]?" ms":"")+(sel===k?" cur":"");d.dataset.t=k;
    d.style.cssText=`--lh:${h}px;--rr:${(RR[k]||0).toFixed(1)}px;--o:calc(${Math.max(5,w/2+(t.sd=="l"?-dx:dx))}px*var(--cs) + 4px);translate:${t.x.toFixed(1)}px ${t.y.toFixed(1)}px`; // "translate", so the hover "scale" grows it from this anchor
-   d.innerHTML=`<svg class="m-clu" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="left:${(dx-w/2).toFixed(1)}px;bottom:${(-oy).toFixed(1)}px" aria-hidden="true">${g}</svg><i class="m-ld" hidden></i><div class="m-lb ${t.sd}">${n?`<button type="button" class="m-tl" aria-expanded="${sel===k}" aria-controls="mhPanel" aria-label="${esc(t.nm)}, ${n} event${n===1?"":"s"}">${esc(t.nm)}${md}<b>${n}</b></button>`:`<span class="m-ql">${esc(t.nm)}${md}</span>`}</div>`;
+   d.innerHTML=`<svg class="m-clu" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="left:${(dx-w/2).toFixed(1)}px;bottom:${(-oy).toFixed(1)}px" aria-hidden="true">${g}</svg><i class="m-ld" hidden></i><div class="m-lb ${t.sd}">${n?`<button type="button" class="m-tl" aria-expanded="${sel===k}" aria-controls="mhPanel" aria-label="${esc(t.nm)}, ${n} ${RM()?"restaurant":"event"}${n===1?"":"s"}">${esc(t.nm)}${md}<b>${n}</b></button>`:`<span class="m-ql">${esc(t.nm)}${md}</span>`}</div>`;
    box.appendChild(d);t.gl=null;if(n){const g=t.gl=document.createElement("i");g.className="m-glow";g.style.transform=`translate(${t.x.toFixed(1)}px,${t.y.toFixed(1)}px) scale(var(--cs))`;glows.appendChild(g);}t.el=d;t.lb=d.querySelector(".m-lb");t.ld=d.querySelector(".m-ld");t.mk=d.querySelector(".m-clu");t.tl=d.querySelector(".m-tl");t.lit=false;}}
 const ovl=(a,b,m)=>a[0]<b[2]+m&&a[2]>b[0]-m&&a[1]<b[3]+m&&a[3]>b[1]-m;
 // keep names apart: a busy town's label may move to another side; a quiet town's label (and landmark) steps aside when it would touch a busy one
@@ -678,7 +720,13 @@ const BARE=QS.get("mapbare")==="1",HYS=.5,NS="http://www.w3.org/2000/svg"; // ?m
 const CAP=()=>BARE||ALL?0:VW>=1280?9:VW>=860?6:3,townId=e=>e.k||e.id;
 let ALL=false; // "See all day": every event of the day counts as on, the previews fold away and each town just shows its number
 let UP=[],GONE=[],EPOCH=0,firstPop=true,lastH=NaN;const MEM=new Map();
-function card(e){const it=e.it,town=e.k?T[e.k].nm:String(townOf(it)).split(",")[0],b=document.createElement("button"),src=it.img?imgSized(it.img,400):"";b.type="button";b.className="m-pv"+(e.top?" top":"");b.dataset.e=it.id;
+const ST_TAG={closing:"m-tp st-c",new:"m-tp st-n",soon:"m-tp st-s"};
+function restCardEl(e){const it=e.it,town=e.k?T[e.k].nm:String(townOf(it)).split(",")[0],b=document.createElement("button"),src=it.img?imgSized(it.img,400):"";b.type="button";b.className="m-pv rest";b.dataset.e=it.id;
+  b.setAttribute("aria-label",`${it.t}, ${town}, ${e.time}${it.cuisine?", "+it.cuisine:""}`);
+  b.innerHTML=`<span class="m-ph${src?"":" no"}">${src?`<img src="${esc(src)}"${src!==it.img?` data-orig="${esc(it.img)}"`:""} alt="" decoding="async" referrerpolicy="no-referrer">`:""}</span><span class="m-tn">${esc(town)}</span><i class="${ST_TAG[e.st]||"m-tp"}">${esc(e.time)}</i><b>${esc(it.t)}</b><small>${esc(it.cuisine||"Restaurant")}</small>`;
+  const im=b.querySelector("img");if(im)im.onerror=()=>{const og=im.dataset.orig;if(og&&im.src!==og){im.removeAttribute("data-orig");im.src=og;return;}im.parentNode.classList.add("no");im.remove();};
+  return b;}
+function card(e){if(e.rest)return restCardEl(e);const it=e.it,town=e.k?T[e.k].nm:String(townOf(it)).split(",")[0],b=document.createElement("button"),src=it.img?imgSized(it.img,400):"";b.type="button";b.className="m-pv"+(e.top?" top":"");b.dataset.e=it.id;
   b.setAttribute("aria-label",`${e.top?"Top pick: ":""}${it.t}, ${town}, ${e.time}, ${priceOf(it)}`);
   b.innerHTML=`<span class="m-ph${src?"":" no"}">${src?`<img src="${esc(src)}"${src!==it.img?` data-orig="${esc(it.img)}"`:""} alt="" decoding="async" referrerpolicy="no-referrer">`:""}</span><span class="m-tn">${esc(town)}</span>${e.top?'<i class="m-tp">Top pick</i>':""}<b>${esc(it.t)}</b><small>${esc(e.time)} · <em>${esc(shortPrice(priceOf(it)))}</em></small>`;
   const im=b.querySelector("img");if(im)im.onerror=()=>{const og=im.dataset.orig;if(og&&im.src!==og){im.removeAttribute("data-orig");im.src=og;return;}im.parentNode.classList.add("no");im.remove();};
@@ -704,7 +752,7 @@ function fold(e,inst){e.up=false;UP=UP.filter(x=>x!==e);e.b.classList.remove("in
 function quietSync(){for(const k in T){const t=T[k];if(t.ev.length||t.oi<0||!t.el||t.gone)continue;t.el.hidden=UP.some(e=>ovl(e.q,OB[t.oi],1));}}
 function popSync(again){const box=$("mhCards");if(!ready&&!box)return;const N=CAP(),inst=firstPop||!mOK(),a=popArea(),inA=q=>q[0]>=a[0]-1&&q[2]<=a[1]+1&&q[1]>=a[2]-1&&q[3]<=a[3]+1;let folded=0;
   const cand=EV.filter(e=>e.t&&e.id!=="cheapmovietue"&&(e.w?e.on:e.top)); // no readable time: it does not pop, unless it is a top pick
-  cand.forEach(e=>{e.pr=e.sc+(e.up||e.keep?HYS:0);});cand.sort((x,y)=>y.pr-x.pr);const live=new Set(cand);
+  cand.forEach(e=>{e.pr=e.rest?e.rk:e.sc+(e.up||e.keep?HYS:0);});cand.sort((x,y)=>y.pr-x.pr);const live=new Set(cand);
   UP.slice().forEach(e=>{if(!live.has(e)){fold(e,inst);folded++;}}); // ended
   UP.slice().forEach(e=>{if(inA(e.q))return;const q=spot(e,UP.filter(x=>x!==e).map(x=>x.q).concat(GONE.map(g=>g.q)),a);if(q)setSpot(e,q);else{fold(e,inst);folded++;}}); // under the town panel: move, or fold
   const towns=new Set();let n=0;
@@ -731,7 +779,12 @@ function rowMore(it){const v=venueOf(it),c=catOf(it),n=String(it.n||"").trim();
 function fitPanel(){const ol=panel.querySelector("ol");if(!ol)return;panel.classList.remove("d1","d2","d3");
   for(const d of ["d1","d2","d3"]){if(ol.scrollHeight<=ol.clientHeight+1)return;if(d==="d3"&&ol.clientHeight>=360)return;panel.classList.add(d);}}
 let fitRO=null;
+const ST_ORD={closing:0,new:1,soon:2};
 function renderPanel(){if(!sel){panel.hidden=true;return;}const t=T[sel],n=t.ev.length,ol=panel.querySelector("ol"),top=ol?ol.scrollTop:0;
+  if(RM()){panel.setAttribute("aria-label",`Restaurants in ${t.nm}`);const ev=t.ev.slice().sort((a,b)=>(ST_ORD[a.st]-ST_ORD[b.st])||b.sc-a.sc);
+   setH(panel,`<header><h3 id="mhPT" tabindex="-1">${esc(t.nm)} · ${n} restaurant${n===1?"":"s"}<small>Last chances first, then the newest. Pick one to see it in the list below.</small></h3><button type="button" class="m-x" aria-label="Close ${esc(t.nm)}">${X_ICO}</button></header><ol>${ev.map(e=>{const it=e.it;
+    return `<li><button type="button" class="m-row" data-e="${esc(it.id)}">${thumb({...it,c:"food"})}<span class="m-rb"><b>${esc(it.t)}</b><span class="m-rm"><span class="m-st ${e.st}">${esc(e.time)}</span></span><span class="m-rw">${esc(it.cuisine||"Restaurant")}${it.p&&it.p.length<14?" · "+esc(it.p):""}</span></span></button></li>`;}).join("")}</ol>`);
+   panel.hidden=false;fitPanel();panel.querySelector("ol").scrollTop=top;return;}
   panel.setAttribute("aria-label",`Events in ${t.nm} on ${dayLabel(day)}`);
   setH(panel,`<header><h3 id="mhPT" tabindex="-1">${esc(t.nm)} · ${esc(dayLabel(day))} · ${n} event${n===1?"":"s"}<small>In the order they start. Pick one to open it in the list below.</small></h3><button type="button" class="m-x" aria-label="Close ${esc(t.nm)}">${X_ICO}</button></header><ol>${t.ev.map(e=>{const it=e.it,tg=tagOf(it),on=savedOn(it,day),pr=priceOf(it);
    return `<li><button type="button" class="m-row" data-e="${esc(it.id)}">${thumb(it)}<span class="m-rb"><b>${esc(it.t)}</b><span class="m-rm"><span class="m-tm">${esc(e.time)}</span><span class="price${it.est?" est":isFree(it)?" free":""}" title="${esc(pr)}">${esc(shortPrice(pr))}</span>${tg?`<span class="lastb">${tg}</span>`:""}</span>${rowMore(it)}</span></button><button class="save" type="button" data-id="${esc(it.id)}" data-day="${day}"${it.days.length>1?' data-multi="1"':""} aria-pressed="${on}" aria-label="${on?"Remove from saved:":"Save"} ${esc(it.t)}">${on?HEART_F:HEART_O}</button></li>`;}).join("")}</ol>`);
@@ -754,12 +807,12 @@ function setAll(on){ALL=!!on;const b=$("mhAll");if(b){b.setAttribute("aria-press
 function setPlay(on){playing=!!on;const b=$("mhPlay");if(!b)return;b.setAttribute("aria-pressed",String(playing));b.setAttribute("aria-label",playing?"Pause the clock":"Play the day, 8 am to midnight");b.innerHTML=playing?PAUSE:PLAY;if(playing)kick();}
 let lastTxt="";
 // everything that follows the clock: sky colours, which towns glow, the previews, the count line and the rain
-function scene(){if(!ready)return;const h=hour,ss=sun.ss,sr=sun.sr,u=Math.max(h-ss,sr-h),f=phase(u),tn=f.toFixed(3);
+function scene(){if(!ready)return;const h=RM()?13:hour,ss=sun.ss,sr=sun.sr,u=Math.max(h-ss,sr-h),f=phase(u),tn=f.toFixed(3);
   if(tn!==toneKey){toneKey=tn;for(const k in PAL)host.style.setProperty(k,ramp(k,f));NT=clamp((u+.15)/.75);host.style.setProperty("--nt",NT.toFixed(3));host.style.setProperty("--dk",(Math.min(1,f)*.55).toFixed(3));
    if(HL)HL.style.opacity=(clamp((u+.25)/.9)*.55).toFixed(2);}
   const nt=u>=.02;if(nt!==night){night=nt;host.classList.toggle("night",nt);}
   let n=0;const fwd=h>lastH,began=[];lastH=h;EV.forEach(e=>{const was=e.on;e.on=ALL||isOn(e,h);if(e.on){n++;if(!was&&fwd&&e.w&&e.k)began.push(e);}});
-  for(const k in T){const t=T[k];if(!t.el)continue;const lit=t.ev.some(e=>e.on);if(lit!==t.lit){t.lit=lit;t.el.classList.toggle("lit",lit);if(t.gl)t.gl.classList.toggle("lit",lit);}}
+  const rmNow=RM();for(const k in T){const t=T[k];if(!t.el)continue;const lit=!rmNow&&t.ev.some(e=>e.on);if(lit!==t.lit){t.lit=lit;t.el.classList.toggle("lit",lit);if(t.gl)t.gl.classList.toggle("lit",lit);}}
   {const s=EV.filter(e=>e.on).map(e=>e.id).join("|");if(firstPop||s!==onSig){onSig=s;popSync();}} // the placement pass runs only when the set of events that are on has changed
   if(mOK())began.forEach(e=>{const b=!e.up&&T[e.k].tl&&T[e.k].tl.querySelector("b");if(b){b.classList.remove("pl");void b.offsetWidth;b.classList.add("pl");}}); // another one started in a town whose preview is something else: its count pulses once
   const tk=iso(TODAY),d=P(day),q=qNow(),txt=lab(h)+"|"+n+"|"+EV.length+"|"+day+"|"+OUT+"|"+q+"|"+ALL;
@@ -800,7 +853,7 @@ function railPick(e){const it=e.it,town=e.k?T[e.k].nm:String(townOf(it)).split("
 function railRow(e){const it=e.it,town=e.k?T[e.k].nm:String(townOf(it)).split(",")[0];return `<button type="button" class="mr-row" data-e="${esc(it.id)}">${thumb(it)}<span><b>${esc(it.t)}</b><small>${esc(e.time)} · ${esc(shortPrice(priceOf(it)))} · ${esc(town)}</small></span></button>`;}
 // Coming up: the page's big upcoming events (the same ones as its Coming up row), each with its whole paragraph, since the margin has the room
 function railUp(x){const {it,k}=x,town=String(townOf(it)).split(",")[0];return `<button type="button" class="mr-row mr-up" data-e="${esc(it.id)}" data-k="${k}">${thumb(it)}<span><i>${esc(fmtD(k))}${it.days.length>1&&it.days.filter(q=>q>k).length?` · +${it.days.filter(q=>q>k).length} more days`:""}</i><b>${esc(it.t)}</b><small>${esc(town)} · ${esc(shortPrice(priceStr(it,k)))}</small><p>${esc(whyText(it,k))}</p></span></button>`;}
-function railRender(){const cv=$("calView");if(!cv||!ready)return;
+function railRender(){const cv=$("calView");if(!cv||!ready||RM())return;
   if(!rail){rail=document.createElement("aside");rail.id="mapRail";rail.setAttribute("aria-label","The day at a glance");cv.appendChild(rail);
    rail.addEventListener("click",ev=>{const r=ev.target.closest("[data-e]");if(r){openInList(r.dataset.e,r.dataset.k||day);return;}
     if(ev.target.closest(".mr-map"))host.scrollIntoView({behavior:mOK()?"smooth":"auto",block:"start"});});}
@@ -860,15 +913,16 @@ const sizeNow=()=>host.clientWidth+"x"+host.clientHeight+"x"+bar.offsetHeight;
 let probeW=0;
 function paint(){if(!document.body.classList.contains("look-map"))return;
   if(window.tbSync)tbSync();
-  if(!host.offsetWidth||!host.offsetHeight){pending=true;if(stripEl.offsetWidth){collect();buildStrip();}return;} // a phone shows no map but still uses the day strip // hidden (another tab): draw when it is back, at its real size
-  pending=false;host.classList.toggle("srch",!!qNow());
-  const changed=collect();buildStrip();let sized=false;
+  if(!host.offsetWidth||!host.offsetHeight){pending=true;if(stripEl.offsetWidth&&!RM()){collect();buildStrip();}return;} // a phone shows no map but still uses the day strip // hidden (another tab): draw when it is back, at its real size
+  pending=false;const rm=RM();host.classList.toggle("srch",!rm&&!!qNow());host.classList.toggle("rest",rm);host.setAttribute("aria-label",rm?"Map of new restaurants and last chances, town by town":"Map of the day’s events, town by town");
+  if(rm&&typeof window.restTLPlace==="function")window.restTLPlace(); // the page's timeline bar goes into #mhBar before the map is measured
+  const changed=collect();if(!rm)buildStrip();let sized=false;
   if(sizeNow()!==sizeKey||!ready){if(!measure())return;sizeKey=sizeNow();sized=true;}
   ready=true;
   setH($("mhH"),"Got plans <em>"+(day===iso(TODAY)?"tonight":P(day).toLocaleDateString("en-US",{weekday:"long"}))+"?</em>");
   {const ob=$("mhOut"),tx=panMode?`+${OUT} below`:`${OUT} more outside these towns, in the list below`,b=$("mhOutB");if(ob.hidden!==!OUT)ob.hidden=!OUT;if(OUT&&b.textContent!==tx)b.textContent=tx;}
   if(sized||changed||force){force=false;
-   refocus(()=>{if(sel&&!T[sel].ev.length){sel=null;host.classList.remove("sel");panel.hidden=true;}buildTowns();fitLabels();popReset();EV.forEach(e=>{e.on=ALL||isOn(e,hour);});popSync();renderPanel();});
+   refocus(()=>{if(sel&&!T[sel].ev.length){sel=null;host.classList.remove("sel");panel.hidden=true;}buildTowns();fitLabels();popReset();EV.forEach(e=>{e.on=ALL||e.rest||isOn(e,hour);});popSync();renderPanel();});
    probeW=T.ba.lb?T.ba.lb.offsetWidth:0;lastTxt="";}
   else if(sel)renderPanel(); // saved hearts in the open panel
   marks();scene();railRender();
@@ -887,7 +941,7 @@ function kick(){const go=shouldRun();host.classList.toggle("still",!go);if(go&&!
 
 // ---------------------------------------------------------------- events
 host.addEventListener("click",ev=>{if(moved){moved=0;return;}const x=ev.target;if(x.closest(".save"))return;
-  const row=x.closest("[data-e]");if(row){const id=row.dataset.e,k=day;if(sel)closeTown(false);openInList(id,k);return;}
+  const row=x.closest("[data-e]");if(row){const id=row.dataset.e,k=day;if(sel)closeTown(false);if(RM()){if(typeof window.openRestFromMap==="function")window.openRestFromMap(id);return;}openInList(id,k);return;}
   if(x.closest(".m-x")){closeTown(true);return;}
   if(x.closest("#mhAll")){setAll(!ALL);return;}
   if(x.closest("#mhPlay")){if(ALL)setAll(false);if(!playing&&hour>=24)hour=8;setPlay(!playing);if(!playing)kick();return;}
