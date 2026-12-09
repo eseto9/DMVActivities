@@ -507,12 +507,20 @@ const dayList=k=>{const tk=iso(TODAY),qw=qNow().toLowerCase().split(/\s+/).filte
 const isOn=(e,h)=>{const w=e.w;if(!w)return true;if(w.e==null)return h>=w.s&&h<w.s+2;return h>=w.s&&(h<w.e||(w.e>=24&&h>=24));};
 // Returns true when the day's events (which ones, their times, scores and top picks) differ from the last render. When nothing differs the
 // old list is kept as it is, with its previews and their places, so a repeated render changes nothing on the map.
+// Restaurants mode: the previews take turns (the user, Dec 9). The order deals closing, new and opening-soon in turn, each group best first
+// (closing soonest first), and every 12 seconds the next window of that order stands up while the last one folds away.
+let ROT=0,RORD=[],ROTW=0;
+function rotOrder(){const g={closing:[],new:[],soon:[]};EV.forEach(e=>{(g[e.st]||g.soon).push(e);});for(const k in g)g[k].sort((a,b)=>b.sc-a.sc);
+  RORD=[];const n=Math.max(g.closing.length,g.new.length,g.soon.length);for(let i=0;i<n;i++)for(const k of ["closing","new","soon"])if(g[k][i])RORD.push(g[k][i]);}
+function rotApply(){EPOCH++;const W=ROTW=Math.max(6,CAP()*2),L=RORD.length;EV.forEach(e=>{e.top=false;e.rk=0;});if(!L)return;
+  const s=(ROT*W)%L;for(let i=0;i<Math.min(W,L);i++){const e=RORD[(s+i)%L];e.top=true;e.rk=10-i*.1;}}
+setInterval(()=>{if(!RM()||!ready||!visible||document.hidden||sel||!host.offsetWidth||host.matches(":hover"))return;ROT++;rotApply();EV.forEach(e=>{e.keep=false;});onSig=null;popSync();},12000);
 function collect(){const tk=iso(TODAY);
   if(RM()){day=tk;const L=typeof window.restMapList==="function"?window.restMapList():[];
    const ev=L.map(x=>({it:x.it,id:x.it.id,k:townKey(x.it),time:x.lab,w:null,on:true,sc:x.sc,up:false,top:!!x.top,st:x.st,rest:1}));
    ev.sort((a,b)=>b.sc-a.sc||a.it.t.localeCompare(b.it.t));
-   const sig="R|"+ev.map(e=>e.id+"~"+e.k+"~"+e.st+(e.top?"*":"")+"~"+e.time+"~"+(e.it.img||"")).join("|"),changed=sig!==evSig;
-   if(changed){evSig=sig;EV=ev;PICKS=ev.filter(e=>e.top);for(const k in T)T[k].ev=[];OUT=0;EV.forEach(e=>{if(e.k)T[e.k].ev.push(e);else OUT++;});}
+   const sig="R|"+ev.map(e=>e.id+"~"+e.k+"~"+e.st+"~"+e.time+"~"+(e.it.img||"")).join("|"),changed=sig!==evSig;
+   if(changed){evSig=sig;EV=ev;rotOrder();ROT=0;rotApply();PICKS=ev.filter(e=>e.top);for(const k in T)T[k].ev=[];OUT=0;EV.forEach(e=>{if(e.k)T[e.k].ev.push(e);else OUT++;});}
    if(clockDay!=="R"){clockDay="R";MEM.clear();setPlay(false);setAll(false);}
    return changed;}
   const wk=weekKeys();
@@ -726,7 +734,7 @@ function fold(e,inst){e.up=false;UP=UP.filter(x=>x!==e);e.b.classList.remove("in
 function quietSync(){for(const k in T){const t=T[k];if(t.ev.length||t.oi<0||!t.el||t.gone)continue;t.el.hidden=UP.some(e=>ovl(e.q,OB[t.oi],1));}}
 function popSync(again){const box=$("mhCards");if(!ready&&!box)return;const N=CAP(),inst=firstPop||!mOK(),a=popArea(),inA=q=>q[0]>=a[0]-1&&q[2]<=a[1]+1&&q[1]>=a[2]-1&&q[3]<=a[3]+1;let folded=0;
   const cand=EV.filter(e=>e.t&&e.id!=="cheapmovietue"&&(e.w?e.on:e.top)); // no readable time: it does not pop, unless it is a top pick
-  cand.forEach(e=>{e.pr=e.sc+(e.up||e.keep?HYS:0);});cand.sort((x,y)=>y.pr-x.pr);const live=new Set(cand);
+  cand.forEach(e=>{e.pr=e.rest?e.rk:e.sc+(e.up||e.keep?HYS:0);});cand.sort((x,y)=>y.pr-x.pr);const live=new Set(cand);
   UP.slice().forEach(e=>{if(!live.has(e)){fold(e,inst);folded++;}}); // ended
   UP.slice().forEach(e=>{if(inA(e.q))return;const q=spot(e,UP.filter(x=>x!==e).map(x=>x.q).concat(GONE.map(g=>g.q)),a);if(q)setSpot(e,q);else{fold(e,inst);folded++;}}); // under the town panel: move, or fold
   const towns=new Set();let n=0;
@@ -896,9 +904,12 @@ function paint(){if(!document.body.classList.contains("look-map"))return;
   setH($("mhH"),"Got plans <em>"+(day===iso(TODAY)?"tonight":P(day).toLocaleDateString("en-US",{weekday:"long"}))+"?</em>");
   {const ob=$("mhOut"),tx=panMode?`+${OUT} below`:`${OUT} more outside these towns, in the list below`,b=$("mhOutB");if(ob.hidden!==!OUT)ob.hidden=!OUT;if(OUT&&b.textContent!==tx)b.textContent=tx;}
   if(sized||changed||force){force=false;
+   if(rm)rotApply(); // the window size depends on the measured width
    refocus(()=>{if(sel&&!T[sel].ev.length){sel=null;host.classList.remove("sel");panel.hidden=true;}buildTowns();fitLabels();popReset();EV.forEach(e=>{e.on=ALL||e.rest||isOn(e,hour);});popSync();renderPanel();});
    probeW=T.ba.lb?T.ba.lb.offsetWidth:0;lastTxt="";}
   else if(sel)renderPanel(); // saved hearts in the open panel
+  if(rm&&Math.max(6,CAP()*2)!==ROTW){rotApply();onSig=null;}
+  if(rm&&!paint.rt)paint.rt=setTimeout(()=>{paint.rt=0;if(RM()&&ready&&UP.length<CAP()){EPOCH++;popSync();}},700); // a preview that found no room while the page was still settling gets one more try
   marks();scene();railRender();
   if(!hookDone){hookDone=true;const mh=parseFloat(QS.get("maphour")),mt=QS.get("maptown"); // checking hooks: ?maphour=18 sets the clock, ?maptown=Rockville opens a town
    if(mh>=8&&mh<=24){hour=mh;firstPop=true;scene();}if(mt){const k=Object.keys(T).find(q=>T[q].nm.toLowerCase()===mt.toLowerCase());if(k){firstPop=true;openTown(k,false);}}

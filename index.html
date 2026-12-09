@@ -1213,13 +1213,13 @@ body.look-map .rquick .rqt{border-color:transparent;box-shadow:var(--phlift)}
 .rqi svg{width:36px;height:36px}
 .rql{font-size:.8rem;font-weight:600;line-height:1.2;text-align:center}
 .rqn{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.rquick .rqt:hover{transform:translateY(-2px)}.rquick .rqt:hover .rqi{transform:rotate(-6deg) scale(1.05)}
+.rquick .rqt:hover:not([aria-pressed="true"]){border-color:var(--ink)}.rquick .rqt:hover .rqi{transform:rotate(-6deg) scale(1.06)} /* the tile itself never moves on hover: a lift made it flicker with the pointer on its edge (the user, Dec 9) */
 .rquick .rqt[aria-pressed="true"],body.look-map .rquick .rqt[aria-pressed="true"]{background:var(--ink);color:var(--cream,#fff8e6);border-color:var(--ink)}
 .rquick .rqt[aria-pressed="true"] .rqn{color:#f1e8cf}
 .rquick .rqt.zero:not([aria-pressed="true"]){opacity:.55}
 @media (max-width:640px){.rqtiles{margin:0 -20px;padding:2px 20px 10px;scroll-padding-inline:20px}.rquick .rqt{flex-basis:84px}.rqnav{display:none}}
-@media (prefers-reduced-motion:reduce){.rquick .rqt,.rqi,.rtl-stop,.rtl-stop .dot{transition:none}.rquick .rqt:hover,.rquick .rqt:hover .rqi{transform:none}}
-body.nomotion .rquick .rqt:hover,body.nomotion .rquick .rqt:hover .rqi{transform:none}
+@media (prefers-reduced-motion:reduce){.rquick .rqt,.rqi,.rtl-stop,.rtl-stop .dot{transition:none}.rquick .rqt:hover .rqi{transform:none}}
+body.nomotion .rquick .rqt:hover .rqi{transform:none}
 /* Last chances band */
 .lastband{background:#7d2a1c;color:#fff8e6;border-radius:18px;padding:18px 18px 8px;margin:6px 0 30px;box-shadow:0 10px 26px -14px rgba(90,25,10,.55)}
 .lastband .sec{color:#fff8e6;margin-top:0}.lastband .secn{background:rgba(255,248,230,.16);color:#fff8e6}.lastband .secnote{color:#f6d6cf}
@@ -4243,7 +4243,7 @@ function setLook(l,save){window.DMV_LOOK=l;if(save)try{localStorage.setItem("dmv
    if(l!=="map")footLayout(l);
    const fr=document.querySelector("footer .frow");let sp=document.getElementById("lookSep");if(b&&fr){if(l==="map"){if(!sp){sp=document.createElement("span");sp.id="lookSep";sp.className="fsep";sp.setAttribute("aria-hidden","true");sp.textContent="·";}fr.append(sp,b);}else{if(sp)sp.remove();if(b.parentNode===fr)fr.after(b);}}
    if(l==="map")footLayout(l);}
-  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=589045ea";document.head.appendChild(s);}if(!document.getElementById("phoneJs")){const q=document.createElement("script");q.id="phoneJs";q.src="phone.js?v=1d897cec";document.head.appendChild(q);}}else if(save)render();
+  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=dd8c81ee";document.head.appendChild(s);}if(!document.getElementById("phoneJs")){const q=document.createElement("script");q.id="phoneJs";q.src="phone.js?v=1d897cec";document.head.appendChild(q);}}else if(save)render();
   // map look only: the headline font (Caprasimo), the browser's bar colour, and the top bar's search state
   let tc=document.getElementById("lookTheme");if(l==="map"){if(!tc){tc=document.createElement("meta");tc.id="lookTheme";tc.name="theme-color";tc.content="#fff8e6";document.head.prepend(tc);}
     if(!document.getElementById("capFont")){const k=document.createElement("link");k.id="capFont";k.rel="stylesheet";k.href="https://fonts.googleapis.com/css2?family=Caprasimo&display=swap";
