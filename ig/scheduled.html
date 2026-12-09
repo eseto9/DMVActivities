@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Scheduled Instagram posts · DMV Tonight</title>
+<style>
+  :root { --navy:#14213d; --red:#e63946; --ink:#1d1d1f; --muted:#6b7280; --line:#e5e7eb; --bg:#f7f5f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--navy); color:#fff; padding:20px 16px; }
+  header h1 { margin:0; font-size:22px; }
+  header p { margin:4px 0 0; opacity:.8; font-size:14px; }
+  main { max-width:900px; margin:0 auto; padding:16px; }
+  .bar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:12px; color:var(--muted); font-size:14px; }
+  .day { margin:22px 0 8px; font-weight:700; font-size:16px; color:var(--navy); }
+  .post { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px; }
+  .post.past { opacity:.55; }
+  .top { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .time { font-weight:700; font-size:17px; }
+  .kind { font-weight:600; }
+  .tag { font-size:12px; padding:2px 8px; border-radius:999px; background:#eef2ff; color:#3730a3; }
+  .tag.soon { background:#fef3c7; color:#92400e; }
+  .tag.done { background:#e5e7eb; color:#374151; }
+  .slides { display:flex; gap:8px; overflow-x:auto; padding:10px 0 4px; }
+  .slides a { flex:0 0 auto; }
+  .slides img { height:170px; width:auto; aspect-ratio:4/5; object-fit:cover; border-radius:8px; border:1px solid var(--line); background:#eee; }
+  details { margin-top:6px; }
+  summary { cursor:pointer; color:var(--navy); font-weight:600; }
+  pre { white-space:pre-wrap; font:inherit; margin:8px 0 0; background:var(--bg); padding:10px; border-radius:8px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .err { color:var(--red); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Scheduled Instagram posts</h1>
+  <p>@dmvactivitiestonight · every time is Eastern · GitHub posts each one within ~10 minutes of its time</p>
+</header>
+<main>
+  <div class="bar">
+    <label><input type="checkbox" id="showPast"> Show posts whose time has passed</label>
+    <span id="status">Loading…</span>
+  </div>
+  <div id="list"></div>
+  <p class="muted">To cancel a post, ask Claude, or delete its <code>post.json</code> in the repo's <code>ig/</code> folder. This page reads the queue live, so it always matches what will go out.</p>
+</main>
+<script>
+(async () => {
+  const REPO = "eseto9/DMVActivities";
+  const $ = id => document.getElementById(id);
+  const etDay = d => new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "long", month: "short", day: "numeric" }).format(d);
+  const etTime = d => new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }).format(d);
+  const etDate = d => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(d);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // the caption as it will read when it goes out (same swap as tools/ig_post.js)
+  const captionAt = (q, at) => etDate(at) < q.date
+    ? q.caption.replace(/\bToday\b/g, "Tomorrow").replace(/\btoday\b/g, "tomorrow").replace(/\bTonight\b/g, "Tomorrow night").replace(/\btonight\b/g, "tomorrow night")
+    : q.caption;
+
+  let posts = [];
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/ig?ref=main`, { cache: "no-store" });
+    if (!r.ok) throw new Error("GitHub said " + r.status);
+    const dirs = (await r.json()).filter(e => e.type === "dir").map(e => e.name);
+    const got = await Promise.all(dirs.map(async slot => {
+      const p = await fetch(`https://raw.githubusercontent.com/${REPO}/main/ig/${slot}/post.json?v=${Date.now()}`, { cache: "no-store" });
+      if (!p.ok) return null;
+      const q = await p.json().catch(() => null);
+      return q && !q.cancel ? { slot, ...q, at: new Date(q.post_at) } : null;
+    }));
+    posts = got.filter(Boolean).sort((a, b) => a.at - b.at);
+  } catch (e) {
+    $("status").innerHTML = `<span class="err">Couldn't load the queue (${esc(e.message)}). Try again in a minute.</span>`;
+    return;
+  }
+
+  function render() {
+    const now = new Date(), showPast = $("showPast").checked;
+    const shown = posts.filter(p => showPast || p.at > now - 15 * 6e4);
+    const upcoming = posts.filter(p => p.at > now).length;
+    $("status").textContent = `${upcoming} scheduled · updated ${etTime(now)}`;
+    let html = "", lastDay = "";
+    for (const p of shown) {
+      const day = etDay(p.at);
+      if (day !== lastDay) { html += `<div class="day">${esc(day)}</div>`; lastDay = day; }
+      const mins = (p.at - now) / 6e4;
+      const tag = mins > 60 ? `<span class="tag">Scheduled</span>`
+        : mins > -15 ? `<span class="tag soon">Going out now</span>` : `<span class="tag done">Time passed</span>`;
+      const cap = captionAt(p, p.at);
+      html += `<div class="post${mins < -15 ? " past" : ""}">
+        <div class="top"><span class="time">${esc(etTime(p.at))}</span><span class="kind">${esc(p.kind || "post")}</span>
+          <span class="muted">for ${esc(p.date)} · ${(p.slides || []).length} slides</span>${tag}</div>
+        <div class="slides">${(p.slides || []).map(s => `<a href="${esc(p.slot)}/${esc(s)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(p.slot)}/${esc(s)}" alt=""></a>`).join("")}</div>
+        <div><b>${esc(cap.split("\n")[0])}</b></div>
+        <details><summary>Full caption</summary><pre>${esc(cap)}</pre></details>
+      </div>`;
+    }
+    $("list").innerHTML = html || `<p class="muted">Nothing scheduled right now.</p>`;
+  }
+  $("showPast").addEventListener("change", render);
+  render();
+  setInterval(render, 60000);
+})();
+</script>
+</body>
+</html>
