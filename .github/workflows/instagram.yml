@@ -1,0 +1,37 @@
+# Posts queued Instagram carousels to @dmvactivitiestonight at their set time, even when the laptop is off.
+# The laptop builds each post and pushes ig/<slot>/post.json with its time; tools/ig_post.js posts the due ones.
+# Set times (Eastern): event carousel 8:30 PM the night before, daily mix post 12 PM, Sunday roundup 10 AM.
+# Needs the IG_TOKEN secret (Settings > Secrets and variables > Actions). TELEGRAM_TOKEN / TELEGRAM_CHAT_ID optional.
+name: Instagram posts
+
+on:
+  schedule:
+    - cron: "5,35 * * * *"   # every 30 minutes; a post goes up at the first run after its time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            tools/ig_post.js
+            ig
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Post what is due
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node tools/ig_post.js
