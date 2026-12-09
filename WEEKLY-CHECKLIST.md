@@ -4,7 +4,7 @@ What the automatic update does for DMV Tonight (formerly Date Nights in the DMV)
 
 **Is the page full?** Each night starts by counting what's on the site and comparing it with minimums: 50+ events on each of the next 7 days (4+ family, 7+ fitness across the week), a minimum per area, 100+ restaurants opening soon and 30+ opened in the last 30 days, 35+ deals on every weekday, 150+ menu drops out now. Anything below its minimum gets an extra helper that night, aimed only at that gap. It also tracks the backlog (restaurants missing a real price, events with estimated prices, entries without a photo) and works it down every night.
 
-**Every night:** home-area event sweep (Rockville & Bethesda, Tysons & Fairfax), a re-check of every event in the next 7 days in all areas, restaurant openings/closings and the "opening date not confirmed" re-check, all-you-can-eat search, expired deals and new chain promos, new menu drops, and at least 15 restaurant prices, 5 estimated event prices and every missing photo.
+**Every night:** home-area event sweep (Rockville & Bethesda, Tysons & Fairfax), a re-check of every event in the next 7 days in all areas, restaurant openings/closings and the "opening date not confirmed" re-check, all-you-can-eat search, expired deals and new chain promos, new menu drops, the local news accounts on X (Twitter), and at least 15 restaurant prices, 5 estimated event prices and every missing photo.
 
 **Plus one deep focus by night:**
 | Night starts | Deep focus |
@@ -73,6 +73,24 @@ Every run searches **all nine areas**, going source by source through each area'
 **Every night: the accounts you follow** (you asked on Dec 9, 2026: "they update about DMV news daily"). The nightly refresh opens each one's recent posts (the last ~3 days) in the built-in browser: @aprilshappyeats, @dcfamilyfinds, @urnovafoodie, @bringemoutdc, @thedmvlist, @happilyeverexploring, @dcspot, @yourdcbestie, @clockoutdc, @washingtonbucketlist, @snackolator, @nomtastickim, @nova_nomz, @cityemprise, @thosehungrytwins, @dmvsidequests, @dcnowevents, @snackwire, @dmvfreeevents. Posts are leads: each event, opening or menu drop is confirmed on the venue's or chain's own site before it goes in. Leads it couldn't confirm are listed in the report.
 
 **Who you follow on Instagram:** on the Wednesday full run it opens the list of accounts @dmvactivitiestonight follows and picks up any that post DMV activities, restaurant news or new snacks and menu items at chains. New ones join the lists above (or the Menu drops sources) and their recent posts get checked. It only reads the list; it never follows, likes or messages anyone. If Instagram asks for a sign-in, it skips this and says so in the report.
+
+**Every night: local news accounts on X (Twitter)** (you asked on Dec 9, 2026, after ARLnow posted "Wagamama closes after two years in Clarendon" there first). Local outlets often post openings, closings and events on X before their sites' roundups catch up. The nightly refresh opens each profile's posts from the last ~2 days in the built-in browser (x.com/<handle>), home areas first:
+- **Rockville & Bethesda:** @TheMoCoShow, @BethesdaRow (Robert Dyer), @MontgomeryParks
+- **Tysons, Fairfax and NoVA:** @ffxnow, @NorthernVAMag, @LoudounNow
+- **Arlington & Alexandria:** @ARLnowDOTcom, @AlexandriaNow
+- **DC and region:** @PoPville, @Eater_DC, @washingtonian, @wcp, @districtfray, @washingtondc (Visit Washington DC), @WTOP, @WBJonline (Washington Business Journal)
+- **Prince George's:** @HyattsvilleWire, @pgparks
+- **Baltimore & Howard:** @BaltimoreBanner, @Baltimoremag, @HowardCountyMD
+- **Annapolis:** @eyeonannapolis, @capgaznews
+- **Menu drops and sodas (national chains):** @snackolator, @markie_devo, @fastfoodpost, @foodbeast, @QSRmagazine. These break new menu items, limited-time flavors and new sodas days before the chains' own pages; each drop is confirmed on the chain's or brand's site and only kept if it's sold in the DMV
+- **Food deals:** @Hip2Save, @slickdeals and @DealNews (food and restaurant deals only, everything else skipped), @dchappyhours (food specials only; drink-only happy hours stay out, as with every deal). Each deal is confirmed on the restaurant's or chain's own site or app page with its price and dates before it goes on the Deals page
+- **Frederick:** no active local account found on Dec 9, 2026 (the Frederick News-Post's X account stopped posting in 2016), so Frederick stays on its websites
+
+What it looks for:
+- **Closings:** a restaurant on the site that closed gets removed (or its card marked closed) the same night, once the outlet's article confirms it.
+- **Openings and grand openings:** new restaurants and opening dates go to the Restaurants tab; bars, breweries and drink-only spots are skipped, as with every other source.
+- **Events, deals and menu drops:** each is a lead, confirmed on the venue's or chain's own site before it goes in.
+Sponsored posts, press releases and replies are skipped. It only reads; it never follows, likes, reposts or replies. If X asks for a sign-in or hides the posts, it opens the outlet's own site instead and lists the account under "Needed you (skipped)". Good new local accounts get added here, and ones that go quiet get dropped.
 
 Accounts that go quiet get dropped, and good new ones get added. Their posts are only leads: each pick is confirmed on the venue's own page (date, time, price, real photo) before it goes in, and drink-focused posts are skipped.
 
