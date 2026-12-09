@@ -1,12 +1,13 @@
 # Posts queued Instagram carousels to @dmvactivitiestonight at their set time, even when the laptop is off.
 # The laptop builds each post and pushes ig/<slot>/post.json with its time; tools/ig_post.js posts the due ones.
-# Set times (Eastern): event carousel 8:30 PM the night before, daily mix post 12 PM, Sunday roundup 10 AM.
+# Set times (Eastern): event carousel 8:30 PM the night before, daily mix post 12 PM, Sunday roundup 10 AM,
+# each moved to a random time up to 2 hours either side. See them all at /ig/scheduled.html.
 # Needs the IG_TOKEN secret (Settings > Secrets and variables > Actions). TELEGRAM_TOKEN / TELEGRAM_CHAT_ID optional.
 name: Instagram posts
 
 on:
   schedule:
-    - cron: "5,35 * * * *"   # every 30 minutes; a post goes up at the first run after its time
+    - cron: "*/10 * * * *"   # every 10 minutes; a post goes up at the first run after its (random) time
   workflow_dispatch:
 
 permissions:
