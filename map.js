@@ -514,23 +514,24 @@ const isOn=(e,h)=>{const w=e.w;if(!w)return true;if(w.e==null)return h>=w.s&&h<w
 // Returns true when the day's events (which ones, their times, scores and top picks) differ from the last render. When nothing differs the
 // old list is kept as it is, with its previews and their places, so a repeated render changes nothing on the map.
 // Restaurants mode: the previews take turns, one at a time (the user, Dec 9). The order deals closing, new and opening-soon in turn, each
-// group best first (closing soonest first). The map fills up one preview at a time, then every few seconds the one that has been up longest
-// folds away and the next in the order pops in. A pill in the corner counts down to the next one; it pauses while the pointer is on the map.
-let RORD=[],SH=[],ROTP=0,NEXT_AT=0,PER=1,PLEFT=0;const TICK=5000,FILLT=1500;
+// group best first (closing soonest first). The map opens full, then every few seconds the one that has been up longest
+// folds away and the next in the order pops in. A pill in the corner counts down to the next one; it pauses while the pointer is on a restaurant.
+let RORD=[],SH=[],ROTP=0,NEXT_AT=0,PER=1,PLEFT=0,FILLED=false;const TICK=5000,FILLT=1500;
 function rotOrder(){const g={closing:[],new:[],soon:[]};EV.forEach(e=>{(g[e.st]||g.soon).push(e);});for(const k in g)g[k].sort((a,b)=>b.sc-a.sc);
   RORD=[];const n=Math.max(g.closing.length,g.new.length,g.soon.length);for(let i=0;i<n;i++)for(const k of ["closing","new","soon"])if(g[k][i])RORD.push(g[k][i]);}
-function rotReset(){EV.forEach(e=>{e.top=false;e.rk=0;});SH=[];ROTP=0;PER=FILLT;NEXT_AT=performance.now()+500;PLEFT=0;}
+function rotReset(){EV.forEach(e=>{e.top=false;e.rk=0;});SH=[];ROTP=0;PER=TICK;NEXT_AT=performance.now()+TICK;PLEFT=0;FILLED=false;}
 function rotStep(){const N=CAP();if(!RORD.length||!N)return;SH=SH.filter(e=>e.top);
   while(SH.length>=N){const o=SH.shift();o.top=false;}
   const towns=new Set(SH.map(townId));let added=false;
   for(let t=0;t<Math.min(RORD.length,40)&&!added;t++){const e=RORD[ROTP%RORD.length];ROTP++;if(e.top||towns.has(townId(e))||!e.t)continue;
     e.top=true;e.rk=10;SH.push(e);EPOCH++;onSig=null;popSync();if(e.up)added=true;else{e.top=false;SH.pop();}}
   if(!added)popSync();}
-setInterval(()=>{const pill=$("mhNext");if(!RM()||!ready||!host.offsetWidth){return;}const now=performance.now(),paused=!visible||document.hidden||!!sel||host.matches(":hover");
+setInterval(()=>{const pill=$("mhNext");if(!RM()||!ready||!host.offsetWidth){return;}const now=performance.now(),paused=!visible||document.hidden||!!host.querySelector(".m-pv:hover,#mhPanel .m-row:hover"); // only a pointer on a restaurant holds it (the user, Dec 9)
+  if(!FILLED){FILLED=true;for(let i=0;i<CAP()+6&&SH.filter(e=>e.up).length<CAP();i++)rotStep();PER=TICK;NEXT_AT=now+TICK;} // the map opens already full
   if(paused){if(!PLEFT)PLEFT=Math.max(1,NEXT_AT-now);NEXT_AT=now+PLEFT;}else PLEFT=0;
-  if(!paused&&now>=NEXT_AT){rotStep();PER=SH.length<CAP()?FILLT:TICK;NEXT_AT=now+PER;}
+  if(!paused&&now>=NEXT_AT){rotStep();PER=TICK;NEXT_AT=now+PER;}
   if(pill){const left=Math.max(0,NEXT_AT-now),f=1-left/PER,sec=Math.max(1,Math.ceil(left/1000));pill.classList.toggle("paused",paused);
-   const tx=paused?"Paused while you look":`Next restaurant in ${sec}s`;if(pill._t!==tx){pill._t=tx;pill.querySelector("span").textContent=tx;}
+   const tx=paused?"Paused":`Next restaurant in ${sec}s`;if(pill._t!==tx){pill._t=tx;pill.querySelector("span").textContent=tx;}
    pill.querySelector(".m-nr").style.strokeDashoffset=(56.5*(1-Math.min(1,Math.max(0,f)))).toFixed(1);}},150);
 function collect(){const tk=iso(TODAY);
   if(RM()){day=tk;const L=typeof window.restMapList==="function"?window.restMapList():[];
