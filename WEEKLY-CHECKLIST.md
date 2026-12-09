@@ -74,7 +74,17 @@ Every run searches **all nine areas**, going source by source through each area'
 
 **Who you follow on Instagram:** on the Wednesday full run it opens the list of accounts @dmvactivitiestonight follows and picks up any that post DMV activities, restaurant news or new snacks and menu items at chains. New ones join the lists above (or the Menu drops sources) and their recent posts get checked. It only reads the list; it never follows, likes or messages anyone. If Instagram asks for a sign-in, it skips this and says so in the report.
 
-**Every night: local news accounts on X (Twitter)** (you asked on Dec 9, 2026, after ARLnow posted "Wagamama closes after two years in Clarendon" there first). Local outlets often post openings, closings and events on X before their sites' roundups catch up. The nightly refresh opens each profile's posts from the last ~2 days in the built-in browser (x.com/<handle>): @ARLnowDOTcom, @AlexandriaNow, @ffxnow, @TheMoCoShow, @BethesdaRow (Robert Dyer), @PoPville, @Eater_DC, @washingtonian, @wcp. What it looks for:
+**Every night: local news accounts on X (Twitter)** (you asked on Dec 9, 2026, after ARLnow posted "Wagamama closes after two years in Clarendon" there first). Local outlets often post openings, closings and events on X before their sites' roundups catch up. The nightly refresh opens each profile's posts from the last ~2 days in the built-in browser (x.com/<handle>), home areas first:
+- **Rockville & Bethesda:** @TheMoCoShow, @BethesdaRow (Robert Dyer), @MontgomeryParks
+- **Tysons, Fairfax and NoVA:** @ffxnow, @NorthernVAMag, @LoudounNow
+- **Arlington & Alexandria:** @ARLnowDOTcom, @AlexandriaNow
+- **DC and region:** @PoPville, @Eater_DC, @washingtonian, @wcp, @districtfray, @washingtondc (Visit Washington DC), @WTOP, @WBJonline (Washington Business Journal)
+- **Prince George's:** @HyattsvilleWire, @pgparks
+- **Baltimore & Howard:** @BaltimoreBanner, @Baltimoremag, @HowardCountyMD
+- **Annapolis:** @eyeonannapolis, @capgaznews
+- **Frederick:** no active local account found on Dec 9, 2026 (the Frederick News-Post's X account stopped posting in 2016), so Frederick stays on its websites
+
+What it looks for:
 - **Closings:** a restaurant on the site that closed gets removed (or its card marked closed) the same night, once the outlet's article confirms it.
 - **Openings and grand openings:** new restaurants and opening dates go to the Restaurants tab; bars, breweries and drink-only spots are skipped, as with every other source.
 - **Events, deals and menu drops:** each is a lead, confirmed on the venue's or chain's own site before it goes in.
