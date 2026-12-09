@@ -82,6 +82,8 @@ Every run searches **all nine areas**, going source by source through each area'
 - **Prince George's:** @HyattsvilleWire, @pgparks
 - **Baltimore & Howard:** @BaltimoreBanner, @Baltimoremag, @HowardCountyMD
 - **Annapolis:** @eyeonannapolis, @capgaznews
+- **Menu drops and sodas (national chains):** @snackolator, @markie_devo, @fastfoodpost, @foodbeast, @QSRmagazine. These break new menu items, limited-time flavors and new sodas days before the chains' own pages; each drop is confirmed on the chain's or brand's site and only kept if it's sold in the DMV
+- **Food deals:** @Hip2Save, @slickdeals and @DealNews (food and restaurant deals only, everything else skipped), @dchappyhours (food specials only; drink-only happy hours stay out, as with every deal). Each deal is confirmed on the restaurant's or chain's own site or app page with its price and dates before it goes on the Deals page
 - **Frederick:** no active local account found on Dec 9, 2026 (the Frederick News-Post's X account stopped posting in 2016), so Frederick stays on its websites
 
 What it looks for:
