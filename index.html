@@ -4340,7 +4340,8 @@ window.restMapList=()=>{const g=restGroups(),l=rtl?g[rtl]:[...g.closing,...g.two
 window.openRestFromMap=id=>{const t=[...document.querySelectorAll("#restLists .list > .tile")].find(x=>x.dataset.id===id&&x.offsetParent);
   const go=el=>el&&el.scrollIntoView({block:"center",behavior:motionOff()?"auto":"smooth"});
   if(t){if(openId!==id)t.querySelector(".topen").click();setTimeout(()=>go(document.querySelector(".dpanel.lpanel")||t),40);return;}
-  location.hash="r="+id;setTimeout(()=>{const s=document.getElementById("shared");if(s&&!s.hidden)s.scrollIntoView({block:"start",behavior:motionOff()?"auto":"smooth"});},80);};
+  /* open it as a card without a hashchange: on phones the Back handler took that hashchange for "close the sheet" and shut it at once (the user, 2026-12-09: tapping Pasta di Guy did nothing) */
+  try{history.replaceState(null,"",location.pathname+location.search+"#r="+id);}catch(x){}lastHref=location.href;ownNav=true;applyHash();setTimeout(()=>{const s=document.getElementById("shared");if(s&&!s.hidden)s.scrollIntoView({block:"start",behavior:motionOff()?"auto":"smooth"});},80);};
 // the timeline sits in the map's bar when the map shows (wide screens, map look), otherwise at the top of the tab
 function placeTL(){const tl=document.getElementById("restTL"),rv=document.getElementById("restView"),bar=document.getElementById("mhBar");if(!tl||!rv)return;
   const b=document.body,inMap=!!(bar&&bar.closest("#restView")&&b.classList.contains("look-map")&&!b.classList.contains("drops")&&!b.classList.contains("deals")&&matchMedia("(min-width:860px)").matches);
@@ -4386,6 +4387,11 @@ function eventsNear(p){if(!p||!p.town)return [];const isDC=p.town.endsWith(", DC
     if(p.ll&&it.ll){d=miles(p.ll,it.ll);if(d>maxMi)continue;}else if(isDC||tw!==p.town)continue;
     out.push({it,k,d,dc:isDC,sc:tnScore(it,k)});}
   return out.sort((a,b)=>a.k.localeCompare(b.k)||b.sc-a.sc).slice(0,3);}
+/* an event link inside an open restaurant goes straight to the event, with no hashchange for the phone's Back handler to take as "close" */
+document.addEventListener("click",e=>{const a=e.target.closest("a.evpc");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();
+  const h=a.getAttribute("href"),go=()=>{try{history.replaceState(null,"",location.pathname+location.search+h);}catch(x){}lastHref=location.href;ownNav=true;applyHash();};
+  const sh=document.getElementById("shared"),x=sh&&!sh.hidden&&sh.contains(a)?sh.querySelector("[data-shclose]"):a.closest(".dpanel.lpanel")?.querySelector(".pclose"); // close the restaurant first (on phones that steps Back out of its sheet)
+  if(x){x.click();setTimeout(go,180);}else go();});
 function evNearHtml(p){const l=eventsNear(p);if(!l.length)return "";const tk=iso(TODAY);
   return `<div class="pair evpair"><div class="pairh">Make a night of it: on nearby this week</div><p class="pairsub">Events close to this restaurant in the next 7 days. Tap one to see it on the Calendar.</p><div class="pairl">${l.map(({it,k,d,dc})=>{const dist=d!=null?(dc?(d<0.1?"Steps away":d.toFixed(1)+" mi away"):"~"+driveMin(d)+" min drive"):"";const src=it.img?imgSized(it.img,200):"";
     return `<a class="evpc" href="#e=${esc(it.id)}&amp;d=${k}">${src?`<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span><b>${esc(it.t)}</b><small>${k===tk?"Today":esc(fmtD(k))} · ${esc(timeStr(it,k))}</small>${dist?`<em class="dist">${esc(dist)}</em>`:""}<em>${esc(shortPrice(priceStr(it,k)))}</em></span></a>`;}).join("")}</div></div>`;}
