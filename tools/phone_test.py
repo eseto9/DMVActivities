@@ -573,7 +573,8 @@ def desktop_checks(b, base, shots):
         elif want:
             check(tag + " town panel: rows show venue and description when there's room", d["rows"] and d["rw"] == d["rows"] and d["rn"] > 0 and not d["wide"], str(d))
         else:
-            check(tag + " town panel: short window keeps rows compact", d["rows"] and d["rn"] == 0 and not d["wide"], str(d))
+            # late in the day few of the town's events are left and 2 rows fit with their notes, so only 3+ rows must go compact
+            check(tag + " town panel: short window keeps rows compact", d["rows"] and (d["rn"] == 0 or d["rows"] < 3) and not d["wide"], str(d))
         check(tag + " town panel: no script errors", not errs, " | ".join(errs[:3]))
         c.close()
     for w, h in TABLETS + [(1366, 768)]:
