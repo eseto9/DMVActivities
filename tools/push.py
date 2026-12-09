@@ -1,4 +1,4 @@
-"""The one way to push DMV Tonight. Use it for every push: interactive sessions, the morning refresh, anything.
+"""The one way to push Flyer & Fork DMV. Use it for every push: interactive sessions, the morning refresh, anything.
 
 usage:  python -I tools/push.py              push, then wait for the live site and screenshot it
         python -I tools/push.py --no-live    push only

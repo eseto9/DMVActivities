@@ -1,4 +1,4 @@
-"""DMV Tonight regression test: the bugs the user has caught on a phone, checked automatically.
+"""Flyer & Fork DMV regression test: the bugs the user has caught on a phone, checked automatically.
 
 usage:  python -I tools/phone_test.py            run every check (about a minute)
         python -I tools/phone_test.py --shots    also save phone screenshots to tools/out/

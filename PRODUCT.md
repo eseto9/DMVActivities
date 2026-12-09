@@ -14,7 +14,7 @@ web
 
 ## Product Purpose
 
-DMV Tonight answers "What should we do tonight?" for Washington DC, Maryland and Virginia. It is a hand-checked calendar of things to do, with real times, real prices and the forecast, plus restaurant openings and closings, any-day ideas and movies.
+Flyer & Fork DMV answers "What should we do tonight?" for Washington DC, Maryland and Virginia. It is a hand-checked calendar of things to do, with real times, real prices and the forecast, plus restaurant openings and closings, any-day ideas and movies.
 
 A visit succeeds when:
 - the visitor finds something worth doing for a chosen day in about a minute;
@@ -23,7 +23,7 @@ A visit succeeds when:
 
 ## Positioning
 
-DMV Tonight is the complete guide to what's going on in the DMV, not a hand-picked short list (repositioned on 2026-12-01). The goal is every event that can be confirmed: festivals, classes, family and kids' events, races and fitness, games, culture and more. Every listing is still checked each week against the venue's own site or booking flow, with a confirmed date, clock time and price ("Free" counts), and nothing is listed as TBA or sold out. The top three picks and Coming up are highlights within the full list. Each event can suggest a nearby restaurant ("Make it a date"), within about 1.2 miles in DC or about 15 minutes' drive in the suburbs.
+Flyer & Fork DMV is the complete guide to what's going on in the DMV, not a hand-picked short list (repositioned on 2026-12-01). The goal is every event that can be confirmed: festivals, classes, family and kids' events, races and fitness, games, culture and more. Every listing is still checked each week against the venue's own site or booking flow, with a confirmed date, clock time and price ("Free" counts), and nothing is listed as TBA or sold out. The top three picks and Coming up are highlights within the full list. Each event can suggest a nearby restaurant ("Make it a date"), within about 1.2 miles in DC or about 15 minutes' drive in the suburbs.
 
 ## Operating Context
 
@@ -42,8 +42,8 @@ DMV Tonight is the complete guide to what's going on in the DMV, not a hand-pick
 
 ## Brand Commitments
 
-- The name is **DMV Tonight**, renamed from "Date nights in the DMV" on Nov 30, 2026. Wording stays audience-neutral: it's for friends, dates and family, not only couples.
-- The brand mark is a calendar page reading "DMV" under a red "TONIGHT" header, defined in `../DMV Tonight social/brand/mark.js`. It's used for the favicon, the apple-touch icon, og.png, the Instagram profile picture and the carousels.
+- The name is **Flyer & Fork DMV** (renamed from DMV Tonight on Dec 9, 2026; earlier "Date nights in the DMV"). "Flyer & Fork" is the brand meant to expand to other cities, and "DMV" marks this city's edition. The domain flyerandfork.com is not bought yet. Wording stays audience-neutral: it's for friends, dates and family, not only couples.
+- The brand mark is a fork stabbed into a small stack of flyers (top flyer reads "TONIGHT"), navy #1F2A44 and coral #FF5A4E on cream #FFF6EC. Full logo: `brand/flyer-and-fork-logo.svg`; icon: `favicon.svg` (also the header mark in index.html and `MARK` in build-pages.js). favicon-64, apple-touch-icon, icon-192/512, the maskable icon and og.png are rendered from it.
 - Never use obelisks, monuments, domes or crescents in the brand (logo, icons, carousel art). Exception: the pale DC landmark skyline behind the site's hero headline, which the owner approved on 2026-12-01. Never crescents anywhere.
 - Voice: plain, direct, local ("What should we do tonight?", "Send a text").
 

@@ -1,5 +1,5 @@
 ---
-name: DMV Tonight
+name: Flyer & Fork DMV
 description: A hand-checked calendar of things to do around DC, Maryland and Virginia.
 colors:
   stone: "#F1F4F2"
@@ -119,13 +119,13 @@ components:
     padding: "12px 110px 12px 42px"
 ---
 
-# Design System: DMV Tonight
+# Design System: Flyer & Fork DMV
 
 ## Overview
 
 **Creative North Star: "The Evening Planner"**
 
-DMV Tonight looks like a calm, well-kept planner for going out. Each listing has been checked by hand, and the page should feel that way: cool stone, quiet lines, and a single deep green that marks what matters. Bold Bricolage Grotesque headlines give it a confident, local voice, while Public Sans (designed by the US government in DC) keeps times, prices and places easy to scan. Photos of real places do the exciting work, so the chrome around them stays quiet.
+Flyer & Fork DMV looks like a calm, well-kept planner for going out. Each listing has been checked by hand, and the page should feel that way: cool stone, quiet lines, and a single deep green that marks what matters. Bold Bricolage Grotesque headlines give it a confident, local voice, while Public Sans (designed by the US government in DC) keeps times, prices and places easy to scan. Photos of real places do the exciting work, so the chrome around them stays quiet.
 
 Content is dense, but the page should never feel crowded. Cards sit in a loose grid with generous gaps. Category, price and status are carried by small soft tags rather than loud color. Light and dark themes are equal citizens, and every token has a dark-mode pair.
 

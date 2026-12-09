@@ -1,7 +1,7 @@
-// DMV Tonight service worker.
+// Flyer & Fork DMV service worker.
 // Network first: a visitor online always gets the newest page. The copy saved
 // here is only used when the network fails, so the last list still opens offline.
-const CACHE = "dmvtonight-v1";
+const CACHE = "flyerandfork-dmv-v1";
 
 self.addEventListener("install", () => self.skipWaiting());
 

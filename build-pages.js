@@ -112,7 +112,7 @@ const CSS = `:root{--bg:#F1F4F2;--surface:#fff;--ink:#1D2125;--muted:#5F6368;--l
 @media(prefers-color-scheme:dark){:root{--bg:#111416;--surface:#181C1F;--ink:#ECE9E2;--muted:#A3A8AC;--line:#2A3034;--green:#8DBDB1;--gold:#D2AE6E}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Public Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 .w{max-width:760px;margin:0 auto;padding:16px 20px 56px}a{color:var(--green);text-underline-offset:3px}
-.b{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-weight:700;text-decoration:none}.b svg{width:30px;height:30px}
+.b{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-weight:700;text-decoration:none}.b svg{width:30px;height:30px}.b em{font-style:normal;color:#FF5A4E}.b small{margin-left:3px;padding:2px 5px 1px;border-radius:5px;background:#1F2A44;color:#FFF6EC;font-size:.62em;letter-spacing:.12em;vertical-align:.18em}
 h1,h2{font-family:"Bricolage Grotesque","Public Sans",ui-sans-serif,sans-serif;letter-spacing:-.025em;line-height:1.05}
 h1{font-size:clamp(1.9rem,6vw,2.7rem);font-weight:800;margin:18px 0 10px}h2{font-size:1.3rem;margin:34px 0 4px}
 .lede{color:var(--muted);margin:0 0 16px;max-width:60ch}.c{color:var(--gold);font-size:.86rem;margin:0 0 8px}
@@ -121,7 +121,7 @@ ul{list-style:none;margin:0;padding:0}li{background:var(--surface);border:1px so
 li a{font-weight:700;font-size:1.02rem;color:var(--ink)}.m{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}li p{margin:6px 0 0;font-size:.93rem}
 nav{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:0 16px}nav b{flex:0 0 100%}nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 footer{margin-top:20px;color:var(--muted);font-size:.8rem}`;
-const MARK = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2E5B53"/><rect x="11" y="17" width="44" height="40" rx="7" fill="#132823" opacity=".45"/><rect x="10" y="15" width="44" height="40" rx="7" fill="#F6F4EF"/><path d="M10 22a7 7 0 0 1 7-7h30a7 7 0 0 1 7 7v6H10z" fill="#C8553D"/><text x="32" y="49" text-anchor="middle" font-family="'Instrument Serif',Georgia,serif" font-size="21" fill="#1D2125">DMV</text><rect x="19.5" y="9.5" width="5" height="11" rx="2.5" fill="#C9D3DA"/><rect x="39.5" y="9.5" width="5" height="11" rx="2.5" fill="#C9D3DA"/></svg>`;
+const MARK = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F2A44"/><rect x="18" y="18" width="31" height="39" rx="2" fill="#C9D1DC" transform="rotate(7 33 37)"/><g transform="rotate(-7 31 37)"><rect x="14" y="17" width="31" height="39" rx="2" fill="#FFFFFF"/><rect x="18" y="30" width="23" height="7" rx="1.5" fill="#FF5A4E"/><rect x="18" y="42" width="21" height="3" rx="1.5" fill="#1F2A44"/><rect x="18" y="48" width="15" height="3" rx="1.5" fill="#1F2A44" opacity=".35"/></g><g transform="translate(37 22) rotate(28) scale(.82)" fill="#FF5A4E"><rect x="-2" y="-30" width="4" height="20" rx="2"/><path d="M-2 -13 L-7.5 -8 V-3 H7.5 V-8 L2 -13 Z"/><rect x="-7.5" y="-4" width="3.4" height="7" rx="1.2"/><rect x="-1.7" y="-4" width="3.4" height="7" rx="1.2"/><rect x="4.1" y="-4" width="3.4" height="7" rx="1.2"/><rect x="-8.5" y="2.6" width="17" height="1.6" rx=".8" fill="#1F2A44" opacity=".45"/></g></svg>`;
 
 function buildPage(pg) {
   const keys = pg.kind === "weekend" ? weekendKeys() : range(TODAY, pg.kind === "free" ? 7 : WINDOW_DAYS);
@@ -148,7 +148,7 @@ function buildPage(pg) {
   }
   const total = pool.length;
   const span = keys.length > 1 ? `${dayShort(keys[0])} to ${dayShort(keys[keys.length - 1])}` : dayLong(keys[0]);
-  const title = `${pg.h1}${pg.area ? " this week" : ""} | DMV Tonight`;
+  const title = `${pg.h1}${pg.area ? " this week" : ""} | Flyer & Fork DMV`;
   const desc = `${total} ${pg.kind === "free" ? "free " : ""}events ${pg.area ? "around " + pg.nav.replace("’", "'") : "around DC, Maryland and Virginia"}, ${span}, each with a real time and price. Checked by hand every week.`;
   const url = SITE + pg.slug + "/";
   const home = pg.area ? `../#area=${pg.area}&amp;every=1` : pg.kind === "free" ? "../#free=1" : "../";
@@ -164,17 +164,17 @@ function buildPage(pg) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-<link rel="icon" href="../favicon.svg?v=4" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=4">
+<link rel="icon" href="../favicon.svg?v=5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=5">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#F1F4F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111416" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DMV Tonight">
+<meta property="og:site_name" content="Flyer &amp; Fork DMV">
 <meta property="og:title" content="${esc(pg.h1)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}og.png?v=4">
+<meta property="og:image" content="${SITE}og.png?v=5">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,7 +184,7 @@ function buildPage(pg) {
 </head>
 <body>
 <div class="w">
-<a class="b" href="../">${MARK}<span>DMV Tonight</span></a>
+<a class="b" href="../">${MARK}<span>Flyer <em>&amp;</em> Fork <small>DMV</small></span></a>
 <h1>${esc(pg.h1)}</h1>
 <p class="lede">${total} ${pg.kind === "free" ? "free " : ""}events, ${span}. Every one has a confirmed time and price.</p>
 ${CHECKED ? `<p class="c">Checked ${esc(CHECKED)}</p>` : ""}
@@ -231,17 +231,17 @@ function shell({ up, title, desc, url, h1, img, ld, body, robots }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-${robots ? `<meta name="robots" content="${robots}">\n` : ""}<link rel="icon" href="${up}favicon.svg?v=4" type="image/svg+xml">
-<link rel="apple-touch-icon" href="${up}apple-touch-icon.png?v=4">
+${robots ? `<meta name="robots" content="${robots}">\n` : ""}<link rel="icon" href="${up}favicon.svg?v=5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png?v=5">
 <link rel="manifest" href="${up}manifest.webmanifest">
 <meta name="theme-color" content="#F1F4F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111416" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DMV Tonight">
+<meta property="og:site_name" content="Flyer &amp; Fork DMV">
 <meta property="og:title" content="${esc(h1)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${esc(img || SITE + "og.png?v=4")}">
+<meta property="og:image" content="${esc(img || SITE + "og.png?v=5")}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,7 +251,7 @@ ${GC ? `<script async data-goatcounter="https://${GC}.goatcounter.com/count" src
 ` : ""}${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` : ""}</head>
 <body>
 <div class="w">
-<a class="b" href="${up}">${MARK}<span>DMV Tonight</span></a>
+<a class="b" href="${up}">${MARK}<span>Flyer <em>&amp;</em> Fork <small>DMV</small></span></a>
 ${body}
 ${FOOT(up)}
 </div>
@@ -291,11 +291,11 @@ ${it.tfull || D.timeStr(it, k) ? `<p><b>Time</b> ${esc(it.tfull || D.timeStr(it,
 ${it.w ? `<p><b>Where</b> <a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(it.w)}">${esc(it.w)}</a></p>` : ""}
 ${ds.length > 1 && ds.length <= 12 ? `<div class="dates">${ds.map(d => `<span data-day="${d}">${dayShort(d)}</span>`).join("")}</div>` : ""}
 </div>
-<div class="row"><a class="go" href="${up}#e=${encodeURIComponent(it.id)}&amp;d=${k}">Open in DMV Tonight</a>${it.u ? `<a class="go2" href="${esc(it.u)}" rel="noopener">Event website</a>` : ""}</div>
+<div class="row"><a class="go" href="${up}#e=${encodeURIComponent(it.id)}&amp;d=${k}">Open in Flyer &amp; Fork</a>${it.u ? `<a class="go2" href="${esc(it.u)}" rel="noopener">Event website</a>` : ""}</div>
 <p class="m">Something wrong (time, price, sold out, cancelled)? <a href="${IG_DM}">Tell us on Instagram</a>.</p>
 ${same.length ? `<h2>More in ${esc(town.split(",")[0])}</h2><ul>${same.map(x => entryUp(up, x, upcoming(x)[0])).join("")}</ul>` : ""}
 <nav aria-label="More lists"><b>More</b><a href="${up}">Full calendar</a><a href="${up}this-weekend/">This weekend</a>${townPages.has(town) ? `<a href="${up}t/${townPages.get(town)}/">${esc(town.split(",")[0])} this week</a>` : ""}${GUIDES.map(g => `<a href="${up}g/${g.slug}/">${esc(g.nav)}</a>`).join("")}</nav>`;
-    writePage(path.join("e", it.id), shell({ up, title: `${it.t} (${town}) | DMV Tonight`, desc, url: evUrl(it), h1: it.t, img: it.img ? imgOf(it.img, 1200) : "", ld: { "@context": "https://schema.org", ...eventLdFor(it, k) }, body }));
+    writePage(path.join("e", it.id), shell({ up, title: `${it.t} (${town}) | Flyer & Fork DMV`, desc, url: evUrl(it), h1: it.t, img: it.img ? imgOf(it.img, 1200) : "", ld: { "@context": "https://schema.org", ...eventLdFor(it, k) }, body }));
   }
   prune("e", new Set(list.map(it => it.id)));
   return list.map(evUrl);
@@ -322,7 +322,7 @@ function buildTowns() {
     const others = [...townPages].filter(([t]) => t !== town).sort((a, b) => a[0].localeCompare(b[0]));
     const h1 = `Things to do in ${town} this week`;
     const desc = `${pool.length} events in ${town}, ${dayShort(keys[0])} to ${dayShort(keys[keys.length - 1])}, each with a real time and price. Checked by hand every week.`;
-    writePage(path.join("t", slug), shell({ up, title: `${h1} | DMV Tonight`, desc, url: SITE + "t/" + slug + "/", h1,
+    writePage(path.join("t", slug), shell({ up, title: `${h1} | Flyer & Fork DMV`, desc, url: SITE + "t/" + slug + "/", h1,
       ld: { "@context": "https://schema.org", "@graph": pool.map(it => eventLdFor(it, it.days.find(k => keys.includes(k)))) },
       body: `<h1>${esc(h1)}</h1><p class="lede">${pool.length} events in the next two weeks. Every one has a confirmed time and price.</p>${CHECKED ? `<p class="c">Checked ${esc(CHECKED)}</p>` : ""}
 <p><a class="go" href="${up}">Open the full calendar</a></p>
@@ -370,7 +370,7 @@ function buildGuides() {
       if (l.length) body += `<section data-day="${k}"><h2>${dayLong(k)}</h2><ul>${l.map(it => entryUp(up, it, k)).join("")}</ul></section>\n`;
     }
     const desc = `${g.intro[0]} ${pool.length} events, checked by hand.`.slice(0, 300);
-    writePage(path.join("g", g.slug), shell({ up, title: `${g.h1} | DMV Tonight`, desc, url: SITE + "g/" + g.slug + "/", h1: g.h1,
+    writePage(path.join("g", g.slug), shell({ up, title: `${g.h1} | Flyer & Fork DMV`, desc, url: SITE + "g/" + g.slug + "/", h1: g.h1,
       ld: { "@context": "https://schema.org", "@graph": pool.slice(0, 60).map(it => eventLdFor(it, it.days.find(k => keys.includes(k)))) },
       body: `<h1>${esc(g.h1)}</h1><div class="prose">${g.intro.map(p => `<p>${esc(p)}</p>`).join("")}</div>${CHECKED ? `<p class="c">${pool.length} events · checked ${esc(CHECKED)}</p>` : ""}
 ${body || "<p>Nothing confirmed yet. Check back soon.</p>"}
@@ -384,8 +384,8 @@ ${body || "<p>Nothing confirmed yet. Check back soon.</p>"}
 function buildInfo() {
   const up = "../", nav = `<nav aria-label="More"><b>More</b><a href="${up}">Full calendar</a><a href="${up}about/">About</a><a href="${up}submit/">Submit an event</a><a href="${up}privacy/">Privacy</a></nav>`;
   const pages = [
-    { slug: "about", h1: "About DMV Tonight", desc: "DMV Tonight is a free, hand-checked guide to things to do tonight and this week in DC, Maryland and Virginia.",
-      body: `<p>DMV Tonight is a free guide to what’s on tonight and this week around DC, Maryland and Virginia: food festivals, holiday lights, classes, comedy, trivia, family days, races, volunteer shifts and new restaurants.</p>
+    { slug: "about", h1: "About Flyer & Fork DMV", desc: "Flyer & Fork DMV is a free, hand-checked guide to things to do tonight and this week in DC, Maryland and Virginia.",
+      body: `<p>Flyer &amp; Fork DMV is a free guide to what’s on tonight and this week around DC, Maryland and Virginia: food festivals, holiday lights, classes, comedy, trivia, family days, races, volunteer shifts and new restaurants.</p>
 <h2>How we check</h2>
 <p>Every event on the calendar has a confirmed date, a clock time and a price (or says it’s free). We take those from the venue’s or organizer’s own website or booking page, not from a news snippet, and we re-check the list every week. Things that are sold out or still “TBA” stay off until they’re real.</p>
 <p>Restaurant openings and closings come from the restaurant itself or local news, with a link to the source. Places (things you can do any day) show the place’s own hours and prices.</p>
@@ -395,15 +395,15 @@ function buildInfo() {
 <p>If a time, price or date is off, or something was cancelled or sold out, <a href="${IG_DM}">send us a message on Instagram</a> and we’ll fix it.</p>
 <h2>Follow along</h2>
 <p>Every day’s top picks go up on <a href="${IG}">@dmvactivitiestonight</a>.</p>` },
-    { slug: "submit", h1: "Submit an event", desc: "Running an event in DC, Maryland or Virginia? Send it to DMV Tonight. Listing is free.",
-      body: `<p>Running something in DC, Maryland or Virginia? Listing on DMV Tonight is free.</p>
+    { slug: "submit", h1: "Submit an event", desc: "Running an event in DC, Maryland or Virginia? Send it to Flyer & Fork DMV. Listing is free.",
+      body: `<p>Running something in DC, Maryland or Virginia? Listing on Flyer &amp; Fork DMV is free.</p>
 <p><a class="go" href="${IG_DM}">Send it to us on Instagram</a></p>
 <h2>What to include</h2>
 <ul class="prose" style="list-style:disc;padding-left:1.2em"><li style="background:none;border:0;padding:2px 0;margin:0">The event name and a link to its page (your own site or ticket page)</li><li style="background:none;border:0;padding:2px 0;margin:0">The date or dates, and the start and end time</li><li style="background:none;border:0;padding:2px 0;margin:0">The price, or that it’s free (and whether people need to RSVP)</li><li style="background:none;border:0;padding:2px 0;margin:0">The full street address</li><li style="background:none;border:0;padding:2px 0;margin:0">A photo of the event or the place (not a flyer or a logo)</li></ul>
 <h2>What we list</h2>
 <p>Food events, fairs and markets, holiday lights, classes, comedy, trivia and game nights, family and kids events, races and fitness, culture and volunteer shifts, anywhere from Frederick and Baltimore down to Springfield and out to Dulles. We check every listing against your own page before it goes up, and we leave out drinking-first events, concerts and theater.</p>` },
-    { slug: "privacy", h1: "Privacy", desc: "What DMV Tonight stores and what it doesn't.",
-      body: `<p>DMV Tonight has no accounts and no ads, and doesn’t sell or share anything about you.</p>
+    { slug: "privacy", h1: "Privacy", desc: "What Flyer & Fork DMV stores and what it doesn't.",
+      body: `<p>Flyer &amp; Fork DMV has no accounts and no ads, and doesn’t sell or share anything about you.</p>
 <h2>Stored on your device only</h2>
 <p>Your saved events (hearts), the area and filters you picked, the calendar look you chose and the date of your last visit (used to mark what’s new) are kept in your own browser’s storage. They never leave your device, and clearing your browser data removes them.</p>
 <h2>Services the page loads</h2>
@@ -413,7 +413,7 @@ function buildInfo() {
 <h2>Questions</h2>
 <p><a href="${IG_DM}">Message us on Instagram</a>.</p>` },
   ];
-  for (const p of pages) writePage(p.slug, shell({ up, title: `${p.h1} | DMV Tonight`, desc: p.desc, url: SITE + p.slug + "/", h1: p.h1, body: `<h1>${esc(p.h1)}</h1><div class="prose">${p.body}</div>${nav}` }));
+  for (const p of pages) writePage(p.slug, shell({ up, title: `${p.h1} | Flyer & Fork DMV`, desc: p.desc, url: SITE + p.slug + "/", h1: p.h1, body: `<h1>${esc(p.h1)}</h1><div class="prose">${p.body}</div>${nav}` }));
   return pages.map(p => SITE + p.slug + "/");
 }
 
