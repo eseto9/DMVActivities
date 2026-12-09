@@ -1221,7 +1221,7 @@ body.nomotion .rquick .rqt:hover,body.nomotion .rquick .rqt:hover .rqi{transform
 /* Last chances band */
 .lastband{background:#7d2a1c;color:#fff8e6;border-radius:18px;padding:18px 18px 8px;margin:6px 0 30px;box-shadow:0 10px 26px -14px rgba(90,25,10,.55)}
 .lastband .sec{color:#fff8e6;margin-top:0}.lastband .secn{background:rgba(255,248,230,.16);color:#fff8e6}.lastband .secnote{color:#f6d6cf}
-.lastband .list.lastrow{scrollbar-color:rgba(255,248,230,.4) transparent}
+.lastband .more{background:#fff8e6;color:#0e1a30;border-color:transparent;margin-bottom:10px}
 .lastband :is(.tile,.dpanel){color:var(--ink)}
 .cdown{position:absolute;left:10px;top:10px;z-index:2;display:flex;flex-direction:column;align-items:center;min-width:62px;padding:6px 8px 6px;border-radius:12px;background:#C8322B;color:#fff8e6;box-shadow:0 0 0 2px #fff8e6,0 4px 10px rgba(60,15,5,.35);line-height:1;pointer-events:none}
 .cdown b{font-family:var(--display);font-size:1.75rem;font-weight:800;letter-spacing:-.02em}
@@ -1235,7 +1235,7 @@ body.cap .cdown b{font-family:"Caprasimo",var(--display);font-weight:400}
 .pklist>p{margin:3px 0 10px;font-size:.8rem;color:var(--muted)}
 .pkc{display:flex;gap:11px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);padding:9px 0;cursor:pointer}
 .pkimg{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:var(--chip)}
-.pkno{display:block}
+.pkimg{display:block;overflow:hidden;position:relative}.pkimg .thumb{width:100%!important;height:100%!important;margin:0!important;border-radius:inherit!important;aspect-ratio:auto!important}
 .pkc.big{flex-direction:column;align-items:stretch;border-top:0;padding:2px 0 12px;gap:9px}
 .pkc.big .pkimg{width:100%;height:160px;border-radius:12px}
 .pkb{display:flex;flex-direction:column;min-width:0;gap:1px}
@@ -3834,7 +3834,7 @@ function renderRest0(){
   {const isD=rcat==="drops",isL=rcat==="deals",sub=isD||isL;if(curView==="restView"&&(document.body.classList.contains("drops")!==isD||document.body.classList.contains("deals")!==isL))heroFor("restView");document.querySelectorAll(".vmenu a").forEach(a=>a.setAttribute("aria-current",String(curView==="restView"&&a.dataset.vm===(isD?"drops":isL?"deals":"all"))));document.getElementById("drpWrap").hidden=!isD;document.getElementById("dlsWrap").hidden=!isL;el.hidden=sub;document.getElementById("restQuick").hidden=sub;document.getElementById("restQ").closest(".rsearch").hidden=sub;}
   const {stale,soon,fresh,closing,closed}=restBuckets(RESTAURANTS.filter(r=>areaOk(r)&&rqOk(r)));
   const total=stale.length+soon.length+fresh.length+closing.length+closed.length;
-  const sec=(title,arr,note,cnt)=>{if(!arr.length)return "";const lim=restLim[title]||(rq?999:rcat==="all"&&innerWidth<=640?(title==="Closing soon & just opened"?8:4):RBATCH),left=arr.length-lim;return `<h2 class="sec">${title} <span class="secn">${cnt??arr.length}</span></h2>${note?`<p class="secnote">${note}</p>`:""}`+`<div class="list">${arr.slice(0,lim).map(restCard).join("")}</div>`+(left>0?`<button class="more" data-sec="${esc(title)}">Show ${Math.min(left,RBATCH)} more <span>(${left} left)</span></button>`:"");};
+  const sec=(title,arr,note,cnt)=>{if(!arr.length)return "";const lim=restLim[title]||(rq?999:rcat==="all"?8:RBATCH),left=arr.length-lim;return `<h2 class="sec">${title} <span class="secn">${cnt??arr.length}</span></h2>${note?`<p class="secnote">${note}</p>`:""}`+`<div class="list">${arr.slice(0,lim).map(restCard).join("")}</div>`+(left>0?`<button class="more" data-sec="${esc(title)}">Show ${Math.min(left,RBATCH)} more <span>(${left} left)</span></button>`:"");};
   {const rc=document.getElementById("restCount");if(rc){rc.textContent=rq?`${total} match${total===1?"":"es"}`:"";rc.parentElement.classList.toggle("has",!!rq);}}
   const cnt={all:total,soon:soon.length,new:fresh.length,closing:closing.length,drops:DROPS.filter(d=>d.dmv!==false&&(!d.end||d.end>=iso(TODAY))).length};const b2=iso(addD(TODAY,-14)),fresh2=fresh.filter(r=>r.date&&r.date>=b2),freshOld=fresh.filter(r=>!r.date||r.date<b2);
   document.querySelectorAll("#restChips button").forEach(b=>{const c=b.querySelector(".cn");if(c)c.textContent=cnt[b.dataset.c]??"";b.disabled=cnt[b.dataset.c]===0&&b.dataset.c!==rcat;});
@@ -3852,8 +3852,8 @@ function renderRest0(){
   if(rcat==="all"){const G=restGroups();
     if(rtl){const a=G[rtl];el.innerHTML=linkBar+(a.length?(rtl==="closing"?lastBand(a)+fold("Recently closed",closed):sec(RTL_TITLE[rtl],a)+(rtl==="later"?fold("Opening date not confirmed yet",stale,"The last date we heard has passed. We'll move these up once a new date is announced."):"")):`<div class="rempty">${EMPTY_PLATE}<p><b>Nothing here${area!=="all"?" in this area":""} right now.</b></p><div class="racts"><button class="pri" type="button" data-tlreset="1">Show everything</button></div></div>`);return;}
     const jo=[...fresh2].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||a.name.localeCompare(b.name));
-    const row=(t,a,n)=>a.length?`<h2 class="sec">${t} <span class="secn">${a.length}</span></h2><p class="secnote">${n}</p><div class="list lastrow">${a.map(restCard).join("")}</div>`:"";
-    el.innerHTML=linkBar+lastBand(closing)+row("Just opened",jo,"Opened in the last 2 weeks, newest first. Swipe for more.")+row("Opening soon",soon,"Soonest first. Swipe for more.")+(rq?"":pickLists(fresh))+row("Opened earlier this season",freshOld,"Newest first. Swipe for more.")+fold("Recently closed",closed)+fold("Opening date not confirmed yet",stale,"The last date we heard has passed. We'll move these up once a new date is announced.");return;}
+    const row=(t,a,n)=>{if(!a.length)return "";const lim=restLim[t]||(rq?999:8),left=a.length-lim;return `<h2 class="sec">${t} <span class="secn">${a.length}</span></h2><p class="secnote">${n}</p><div class="list">${a.slice(0,lim).map(restCard).join("")}</div>`+(left>0?`<button class="more" data-sec="${esc(t)}">Show ${Math.min(left,RBATCH)} more <span>(${left} left)</span></button>`:"");};
+    el.innerHTML=linkBar+lastBand(closing)+row("Just opened",jo,"Opened in the last 2 weeks, newest first.")+row("Opening soon",soon,"Soonest first.")+(rq?"":pickLists(fresh))+row("Opened earlier this season",freshOld,"Newest first.")+fold("Recently closed",closed)+fold("Opening date not confirmed yet",stale,"The last date we heard has passed. We'll move these up once a new date is announced.");return;}
   el.innerHTML=(rcat==="soon"?sec("Opening soon",soon)+notConfirmed:"")+(rcat==="new"?justOpened:"")+(rcat==="closing"?sec("Closing soon: last chance",closing)+sec("Recently closed",closed):"");
 }
 /* ---- food tiles (2026-12-09): one flat drawing per RQUICK entry, same order, in the map's colours ---- */
@@ -3928,14 +3928,15 @@ function renderRestTL(g){const el=document.getElementById("restTL");if(!el)retur
 function lastCard(r){const d=restDays(restNorm(r)),big=d==null?"Soon":d<=0?"Today":String(d),sm=d==null?"closing":d<=0?"last day":d===1?"day left":"days left";
   return restCard(r).replace(/(<div class="thumb"[^>]*>)/,`$1<span class="cdown"><b>${big}</b><small>${sm}</small></span>`);}
 function lastBand(arr,note){if(!arr.length)return "";const l=[...arr].sort((a,b)=>((a.date?0:1)-(b.date?0:1))||(a.date||"").localeCompare(b.date||"")||a.name.localeCompare(b.name));
-  return `<section class="lastband" aria-label="Last chances"><h2 class="sec">Last chances <span class="secn">${l.length}</span></h2><p class="secnote">${note||"Closing soon, soonest first. Go before they’re gone."}</p><div class="list lastrow">${l.map(lastCard).join("")}</div></section>`;}
+  const lim=restLim["Last chances"]||8,left=l.length-lim;
+  return `<section class="lastband" aria-label="Last chances"><h2 class="sec">Last chances <span class="secn">${l.length}</span></h2><p class="secnote">${note||"Closing soon, soonest first. Go before they’re gone."}</p><div class="list">${l.slice(0,lim).map(lastCard).join("")}</div>${left>0?`<button class="more" data-sec="Last chances">Show ${Math.min(left,RBATCH)} more <span>(${left} left)</span></button>`:""}</section>`;}
 // three short lists: cheap, date night, sweets. The first with a photo leads each list.
 const pNums=p=>(String(p||"").match(/\$\s?\d+(?:\.\d+)?/g)||[]).map(x=>+x.replace(/[^\d.]/g,""));
 const pCheap=r=>{const p=String(r.p||"").trim();if(p==="$")return true;const n=pNums(p);return n.length>0&&Math.max(...n)<=15;};
 const pSweet=r=>SNACK.test((r.cuisine||"")+" "+r.name);
 const pFancy=r=>{if(pSweet(r))return false;const p=String(r.p||"").trim();if(/^\${3,4}$/.test(p))return true;const n=pNums(p);return n.length>0&&Math.max(...n)>=30;};
-function pickCard(r,big){const src=r.img?imgSized(r.img,big?700:200):"";
-  return `<button type="button" class="pkc${big?" big":""}" data-rid="${esc(r.id)}">${src?`<img class="pkimg" src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pkimg pkno'}))">`:`<span class="pkimg pkno"></span>`}<span class="pkb">${big?`<i class="pkw">Pick of the week</i>`:""}<b>${esc(restTitle(r))}</b><small>${esc(r.cuisine||"Restaurant")} · ${esc(townOf(r).split(",")[0])}</small><em>${esc(restMapLab(r))}</em></span></button>`;}
+function pickCard(r,big){ // the list's own thumb(), so photos get the same fallbacks (smaller copy, image proxy) as the cards
+  return `<button type="button" class="pkc${big?" big":""}" data-rid="${esc(r.id)}"><span class="pkimg">${thumb({img:r.img,c:"food",id:"pk"+r.id,hiRes:big})}</span><span class="pkb">${big?`<i class="pkw">Pick of the week</i>`:""}<b>${esc(restTitle(r))}</b><small>${esc(r.cuisine||"Restaurant")} · ${esc(townOf(r).split(",")[0])}</small><em>${esc(restMapLab(r))}</em></span></button>`;}
 function pickLists(fresh){const by=a=>[...a].sort((x,y)=>(y.date||"").localeCompare(x.date||"")||x.name.localeCompare(y.name));
   const L=[["New and under $15","Cheap eats that opened this season.",by(fresh.filter(r=>pCheap(r)&&!pSweet(r)))],["New date-night spots","Sit-down places worth dressing up for.",by(fresh.filter(pFancy))],["New bakeries, coffee and sweets","A morning stop or dessert after dinner.",by(fresh.filter(pSweet))]].filter(x=>x[2].length>=3);
   if(!L.length)return "";
@@ -4066,7 +4067,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".pairc");if(!b)r
 document.getElementById("list").addEventListener("click",e=>{const bb=e.target.closest(".more[data-band]");if(bb){const nm=bb.dataset.band,sec=bb.closest(".band"),cnt=sec.querySelectorAll(".list > .tile").length;bandLim[nm]=9999;render();const ns=[...document.querySelectorAll("#list .band")].find(x=>x.getAttribute("aria-label")===nm);ns?.querySelectorAll(".list > .tile .topen")[cnt]?.focus();return;}const sb=e.target.closest(".more[data-season]");if(sb){seasonLim.n+=12;render();return;}const b=e.target.closest(".more[data-cal]");if(!b)return;const was=calLim.n;calLim.n=9999;render();document.querySelectorAll("#list > .tile .topen")[was]?.focus();});
 document.getElementById("list").addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("seasonfold"))seasonOpen=e.target.open;},true);
 document.getElementById("restLists").addEventListener("toggle",e=>{const d=e.target;if(!d.classList||!d.classList.contains("rfold"))return;const t=d.querySelector(".rft")?.textContent;if(t)d.open?restOpen.add(t):restOpen.delete(t);},true);
-document.getElementById("restLists").addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;const k=b.dataset.sec;restLim[k]=(restLim[k]||(rcat==="all"&&innerWidth<=640?4:RBATCH))+RBATCH;renderRest();});
+document.getElementById("restLists").addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;const k=b.dataset.sec;restLim[k]=(restLim[k]||(rcat==="all"?8:RBATCH))+RBATCH;renderRest();});
 document.getElementById("restChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;restLim={};rcat=b.dataset.c;document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===rcat));renderRest();});
 document.getElementById("anyList").addEventListener("click",e=>{if(!e.target.closest("[data-anyreset]"))return;acat="all";anyFree=false;document.getElementById("anyFree")?.setAttribute("aria-pressed","false");document.querySelectorAll("#anyChips button[data-c]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));if(area!=="all"){area="all";renderAreas();render();}renderAny();});
 document.getElementById("anyChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="anyFree"){anyFree=!anyFree;b.setAttribute("aria-pressed",String(anyFree));renderAny();return;}acat=b.dataset.c;document.querySelectorAll("#anyChips button[data-c]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===acat));renderAny();});
