@@ -1204,18 +1204,20 @@ body.cap .rtl-head h2{font-family:"Caprasimo",var(--display);font-weight:400;fon
 /* food tiles */
 .rquick.rqgrid{display:block;margin:0 0 14px;padding:0;overflow:visible}
 .rqgrid .sec{margin-top:0}
-.rqtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.rqnav{display:flex;margin-bottom:10px}.rqnav button{width:34px;height:34px}
+.rqhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.rqhead .sec{margin-bottom:10px}
+.rqtiles{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px 2px 8px;margin:0 -2px}.rqtiles::-webkit-scrollbar{display:none}.rquick .rqt{flex:0 0 92px;scroll-snap-align:start}
 .rquick .rqt,body.look-map .rquick .rqt{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px 10px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;white-space:normal;transition:transform .16s var(--ease-out),box-shadow .16s}
 body.look-map .rquick .rqt{border-color:transparent;box-shadow:var(--phlift)}
-.rqi{width:58px;height:58px;border-radius:50%;background:var(--rq);display:grid;place-items:center;transition:transform .2s var(--ease-out)}
-.rqi svg{width:42px;height:42px}
+.rqi{width:50px;height:50px;border-radius:50%;background:var(--rq);display:grid;place-items:center;transition:transform .2s var(--ease-out)}
+.rqi svg{width:36px;height:36px}
 .rql{font-size:.8rem;font-weight:600;line-height:1.2;text-align:center}
 .rqn{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .rquick .rqt:hover{transform:translateY(-2px)}.rquick .rqt:hover .rqi{transform:rotate(-6deg) scale(1.05)}
 .rquick .rqt[aria-pressed="true"],body.look-map .rquick .rqt[aria-pressed="true"]{background:var(--ink);color:var(--cream,#fff8e6);border-color:var(--ink)}
 .rquick .rqt[aria-pressed="true"] .rqn{color:#f1e8cf}
 .rquick .rqt.zero:not([aria-pressed="true"]){opacity:.55}
-@media (max-width:640px){.rqtiles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px 10px;scroll-snap-type:x proximity}.rqtiles::-webkit-scrollbar{display:none}.rquick .rqt{scroll-snap-align:start}}
+@media (max-width:640px){.rqtiles{margin:0 -20px;padding:2px 20px 10px;scroll-padding-inline:20px}.rquick .rqt{flex-basis:84px}.rqnav{display:none}}
 @media (prefers-reduced-motion:reduce){.rquick .rqt,.rqi,.rtl-stop,.rtl-stop .dot{transition:none}.rquick .rqt:hover,.rquick .rqt:hover .rqi{transform:none}}
 body.nomotion .rquick .rqt:hover,body.nomotion .rquick .rqt:hover .rqi{transform:none}
 /* Last chances band */
@@ -1326,7 +1328,7 @@ a.evpc{text-decoration:none}
     <div class="rtl" id="restTL"></div>
     <div class="chips" id="restChips" role="group" aria-label="Filter restaurants"></div>
     <div class="rquick" id="restQuick" role="group" aria-label="Popular kinds of food"></div>
-    <div class="rsearch"><span class="rsi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" id="restQ" placeholder="Search by food: sushi, pizza, Korean, bagels…" aria-label="Search restaurants by type of food" autocomplete="off"><span class="rcount" id="restCount"></span></div>
+    <div class="rsearch"><span class="rsi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" id="restQ" placeholder="Search a food or a place: sushi, Bethesda, Korean…" aria-label="Search restaurants by food, town or address" autocomplete="off"><span class="rcount" id="restCount"></span></div>
     <div id="restLists"></div>
     <div id="drpWrap" hidden>
     <div class="chips" id="drpChips" role="group" aria-label="Filter fast food drops"></div>
@@ -2657,7 +2659,8 @@ const RESTCATS=[["all","All"],["new","Opened this season"],["soon","Opening soon
 let rcat="all",rq="",restLim={},rqLink=false;const RBATCH=12,restOpen=new Set();
 const RQUICK=[["All you can eat","all-you-can-eat|ayce"],["Pizza","pizza"],["Sushi & Japanese","sushi|japanese|ramen|izakaya"],["Korean","korean"],["Chinese","chinese|dumpling|sichuan|hunan|cantonese"],["Thai","thai"],["Vietnamese","vietnam|pho|banh"],["Indian","indian|biryani|desi|himalayan|nepal"],["Mexican & tacos","mexican|taco|taqueria|burrito|tex-mex"],["Latin","peruv|colombi|salvador|arepa|empanada|latin|cuban|brazil"],["Middle Eastern","middle eastern|lebanese|mediterranean|persian|afghan|turkish|shawarma|kabob|kebab|halal|greek|falafel"],["Italian","italian|pasta|trattoria|osteria"],["Burgers","burger"],["Chicken","chicken|wings"],["Seafood","seafood|crab|oyster|fish"],["BBQ & steak","bbq|barbecue|smokehouse|steak"],["Bagels & bakery","bagel|bakery|bake|pastr|bread|croissant"],["Coffee & tea","coffee|espresso|tea|boba|matcha"],["Dessert","dessert|ice cream|gelato|cookie|donut|doughnut|cake|creamery|sweet|chocolate"],["Vegetarian","vegan|vegetarian|plant"],["Breakfast & brunch","breakfast|brunch"]];
 const rqTerms=q=>q.toLowerCase().split(/\s+/).filter(Boolean);
-const rqOk=r=>{if(!rq)return true;const hay=(r.name+" "+(r.cuisine||"")+" "+(r.n||"")+(r.ayce?" all-you-can-eat":"")).toLowerCase();return rqTerms(rq).every(t=>t.split("|").some(a=>a&&hay.includes(a)));};
+/* a typed search also matches the town and address (the user, Dec 9); a food tile matches food only */
+const rqOk=r=>{if(!rq)return true;const food=RQUICK.some(x=>x[1]===rq),hay=(r.name+" "+(r.cuisine||"")+" "+(r.n||"")+(r.ayce?" all-you-can-eat":"")+(food?"":" "+(r.w||"")+" "+(r.loc||"")+" "+townOf(r))).toLowerCase();return rqTerms(rq).every(t=>t.split("|").some(a=>a&&hay.includes(a)));};
 const RESTAURANTS=[
 {"id": "r-chez-mamie-bethesda", "ll": [38.99067, -77.09812], "name": "Chez Mamie (Bethesda)", "status": "soon", "date": "", "sk": "2027-03-15", "when": "Expected March 2027", "cuisine": "Café & wine bar (family play café)", "w": "4841 Del Ray Ave., Bethesda", "loc": "Bethesda, MD", "p": "$$", "n": "A European-style play café for families with kids up to 6, with Lost Sock coffee, pastries from Boulangerie Christophe and Bien Cuit, and a small wine and beer bar. Permits are issued and construction is underway.", "site": "https://chezmamiecafe.com/", "u": "https://mocoshow.com/2026/12/05/european-style-play-cafe-and-wine-bar-targeting-march-opening-in-bethesda/", "s": "The MoCo Show", "img": "https://chezmamiecafe.com/__l5e/assets-v1/848e4b61-eda8-48c5-9103-faa670d107a8/chez-mamie-interior-window.jpg"},
 {"id": "r-watershed-bwi", "ll": [39.1774, -76.6684], "name": "Watershed (BWI Airport)", "status": "soon", "date": "", "sk": "2027-03-15", "when": "Expected March 2027", "cuisine": "Maryland seafood", "w": "BWI Marshall Airport, Terminal A (former Miss Shirley's Cafe), 7050 Friendship Rd, Linthicum", "loc": "Linthicum, MD", "p": "Mains $29–$52, sandwiches $19–$39 (prices from its Cross Street Market restaurant)", "n": "Atlas Restaurant Group is bringing an 85-seat version of its Cross Street Market seafood spot to Terminal A, with rockfish, Eastern Shore-style fried chicken, jumbo lump crab cakes and orange crushes. It replaces Miss Shirley's Cafe.", "site": "https://www.watershedbaltimore.com/", "u": "https://www.thebanner.com/culture/food-drink/bwi-airport-restaurants-atlas-group-EDFFO4GS5RFGLBAFGKUPCX4QYI/", "s": "The Baltimore Banner", "img": "https://www.thebanner.com/resizer/v2/YAYMKVHMNZEAPESD5BHFQ6A5OM.jpg?auth=eb82942630775219068834c21b1ec8276ea57ab5768cdfa55ae5f76f38398b91&quality=85&width=768&height=512&smart=true"},
@@ -4037,11 +4040,11 @@ document.getElementById("anyChips").innerHTML=ANYCATS.map(([k,l])=>`<button data
 document.getElementById("restChips").innerHTML=RESTCATS.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===rcat}">${l}<span class="cn"></span></button>`).join("");
 {const qi=document.getElementById("restQ"),qk=document.getElementById("restQuick");
   qk.className="rquick rqgrid all";qk.setAttribute("aria-label","Kinds of food");
-  qk.innerHTML=`<h2 class="sec">What are you craving?</h2><div class="rqtiles">${RQUICK.map(([l,q],i)=>`<button type="button" class="rqt" data-q="${q}" aria-pressed="false"><span class="rqi" style="--rq:${RQC[i]}">${RQI[i]}</span><span class="rql">${l}</span><span class="rqn"></span></button>`).join("")}</div>`;
+  qk.innerHTML=`<div class="rqhead"><h2 class="sec">What are you craving?</h2><div class="bignav rqnav"><button type="button" data-rqdir="-1" aria-label="Scroll foods back"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-rqdir="1" aria-label="Scroll foods forward"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="rqtiles">${RQUICK.map(([l,q],i)=>`<button type="button" class="rqt" data-q="${q}" aria-pressed="false"><span class="rqi" style="--rq:${RQC[i]}">${RQI[i]}</span><span class="rql">${l}</span><span class="rqn"></span></button>`).join("")}</div>`;
   const sync=()=>{qk.querySelectorAll("button[data-q]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.q===rq)));};
   qi.addEventListener("rsync",sync);
   let qt=0;qi.addEventListener("input",()=>{rqLink=false;clearTimeout(qt);qt=setTimeout(()=>{restLim={};const v=qi.value.trim(),m=RQUICK.find(([l])=>l.toLowerCase()===v.toLowerCase());rq=m?m[1]:v;sync();renderRest();},120);});
-  qk.addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;restLim={};rqLink=false;const on=rq===b.dataset.q;rq=on?"":b.dataset.q;qi.value=on?"":b.querySelector(".rql").textContent;sync();renderRest();});}
+  qk.addEventListener("click",e=>{const d=e.target.closest("[data-rqdir]");if(d){const t=qk.querySelector(".rqtiles");t.scrollBy({left:+d.dataset.rqdir*t.clientWidth*.8,behavior:motionOff()?"auto":"smooth"});return;}const b=e.target.closest("button[data-q]");if(!b)return;restLim={};rqLink=false;const on=rq===b.dataset.q;rq=on?"":b.dataset.q;qi.value=on?"":b.querySelector(".rql").textContent;sync();renderRest();});}
 // how many live restaurants (new, opening or closing) each food tile would show, in the chosen area
 function rqCounts(){const qk=document.getElementById("restQuick");if(!qk)return;const b=restBuckets(RESTAURANTS.filter(areaOk)),live=[...b.fresh,...b.soon,...b.closing];
   qk.querySelectorAll("button[data-q]").forEach(btn=>{const ts=btn.dataset.q.split("|"),n=live.filter(r=>{const h=(r.name+" "+(r.cuisine||"")+" "+(r.n||"")+(r.ayce?" all-you-can-eat":"")).toLowerCase();return ts.some(t=>t&&h.includes(t));}).length;
