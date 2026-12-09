@@ -1249,6 +1249,73 @@ body.cap .cdown b{font-family:"Caprasimo",var(--display);font-weight:400}
 .pkc:hover b{text-decoration:underline;text-underline-offset:2px}
 .pkc:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
 a.evpc{text-decoration:none}
+/* ---- Menu drops and Deals makeover (2026-12-09): summary band, week strip, icon tiles, sideways rows, coloured bands, card stickers ---- */
+#drpWrap .rsearch,#dlsWrap .rsearch{margin-bottom:22px}
+.rtl.fxsum{grid-template-columns:minmax(170px,auto) minmax(0,1fr);gap:10px 24px}
+.rtl.fxsum.nohead{grid-template-columns:minmax(0,1fr)}
+.rtl.fxweek{grid-template-columns:minmax(160px,auto) minmax(0,1.6fr) minmax(0,auto)}
+.fxstats{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;min-width:0}
+.fxweek .fxstats{flex-direction:column;align-items:stretch;gap:2px}
+.fxstat{display:flex;align-items:center;gap:10px;font:inherit;color:inherit;background:none;border:0;border-radius:12px;padding:7px 12px 7px 8px;cursor:pointer;text-align:left;transition:background-color .16s}
+.fxstat .dot{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--cream,#fff8e6),0 0 0 4.5px var(--c);flex:0 0 auto}
+.fxstat b{font-size:1.4rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.fxstat>span{display:flex;flex-direction:column;font-size:.86rem;font-weight:700;line-height:1.15}
+.fxstat small{font-size:.72rem;font-weight:500;color:var(--muted)}
+.fxstat:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.fxstat:disabled{opacity:.45;cursor:default}
+.fxstat:focus-visible,.fxday:focus-visible,.fxall:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.fxstat.new{--c:#2f8f4e}.fxstat.soon{--c:#ffb648}.fxstat.closing{--c:#C8322B}.fxstat.ink{--c:var(--ink)}
+.fxdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;min-width:0}
+.fxday{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 2px 8px;cursor:pointer;transition:border-color .16s,background-color .16s}
+.fxday small{font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.fxday.today small{color:#a33c26}
+.fxday b{font-family:var(--display);font-size:1.4rem;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.fxday span{font-size:.7rem;color:var(--muted);white-space:nowrap}
+.fxday:hover:not([aria-pressed="true"]){border-color:var(--ink)}
+.fxday[aria-pressed="true"]{background:#0e1a30;color:#fff8e6;border-color:#0e1a30}
+.fxday[aria-pressed="true"] :is(small,span){color:#f1e8cf}
+.fxtiles{margin-bottom:12px!important}
+.rqi.txt{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;color:#0e1a30}
+/* rows */
+.fxsec{margin:0 0 28px}
+.fxhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.fxht{min-width:0}
+.fxctl{display:flex;align-items:center;gap:12px;flex:0 0 auto;margin-bottom:12px}
+.fxall{font:inherit;font-size:.84rem;font-weight:600;background:none;border:0;padding:4px 2px;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.fxnav{display:none;gap:6px}
+.fxnav button{width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .15s,opacity .15s}
+.fxnav button:hover:not(:disabled){border-color:var(--ink)}.fxnav button:disabled{opacity:.35;cursor:default}
+.fxnav .ico{width:17px;height:17px}
+.fxtnav{display:none}@media (hover:hover) and (pointer:fine) and (min-width:561px){.fxtnav{display:flex}}.fxnav.fxfits,.fxtnav.fxfits{visibility:hidden}
+.thumb:has(.fxst) .drph{padding-top:52px}.fxtnav button{width:34px;height:34px}
+@media (hover:hover) and (pointer:fine) and (min-width:561px){.fxnav{display:flex}.fxrow{scrollbar-width:none}.fxrow::-webkit-scrollbar{display:none}}
+.fxrow{scroll-behavior:auto}
+.sec.fxbig{margin-top:6px}
+.fxsub .sec{font-size:1.2rem}
+.fxsub .secnote{margin-bottom:10px}
+/* coloured bands: red Last chances, green day specials, gold Coming soon */
+.fxband{border-radius:18px;padding:18px 18px 10px;margin:6px 0 30px}
+.fxband .sec{margin-top:0}
+.fxband .fxnav button{background:#fff8e6;color:#0e1a30;border-color:transparent}
+.fxband :is(.tile,.dpanel){color:var(--ink)}
+.lastband.fxband .fxall{color:#fff8e6}
+.dayband{background:#1f4d3f;color:#fff8e6;box-shadow:0 10px 26px -14px rgba(10,50,35,.55)}
+.dayband .sec{color:#fff8e6}.dayband .secn{background:rgba(255,248,230,.16);color:#fff8e6}.dayband .secnote{color:#cfe3d8}
+.dayband.fxempty{padding-bottom:6px}
+.soonband{background:color-mix(in srgb,#ffb648 24%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,#ffb648 45%,var(--line))}
+@media (max-width:560px){.fxband{margin-left:-20px;margin-right:-20px;border-radius:0;padding:16px 20px 8px}}
+/* stickers on card photos */
+.cdown.fxst.green{background:#2f8f4e}
+.cdown.fxst.gold{background:#ffb648;color:#0e1a30}
+.cdown.fxst.price b{font-size:1.4rem}
+.cdown.fxst b{white-space:nowrap}
+body .tile .drph[style]{background:var(--ph);color:#0e1a30}
+@media (max-width:1060px){.rtl.fxweek{grid-template-columns:minmax(0,1fr)}.fxweek .fxstats{flex-direction:row}}
+@media (max-width:640px){.rtl.fxsum{grid-template-columns:minmax(0,1fr);padding:12px 12px 10px}.fxsum .fxstats{display:grid;grid-template-columns:1fr 1fr;gap:2px}.fxstat{padding:6px 6px}.fxstat b{font-size:1.2rem}.fxdays{gap:4px}.fxday{padding:6px 0 7px;border-radius:10px}.fxday b{font-size:1.15rem}.fxday span{font-size:.62rem}.fxday small{font-size:.6rem;letter-spacing:.03em}
+  body.look-map .rtl.fxweek .rtl-head{display:block}.fxweek .rtl-head p{display:none}.fxhead{align-items:flex-start;flex-direction:column;gap:0}.fxctl{margin:-6px 0 10px}}
+@media (max-width:560px){.cdown.fxst{left:6px;top:6px;min-width:0;padding:4px 6px;border-radius:9px;box-shadow:0 0 0 1.5px #fff8e6,0 3px 8px rgba(60,15,5,.3)}.cdown.fxst b,.cdown.fxst.price b{font-size:1.05rem}.cdown.fxst small{font-size:.5rem;margin-top:2px}.thumb:has(.fxst) .drph{padding:34px 6px 6px;font-size:.82rem}
+  body.drops .fxsum.nohead{display:none}.fxsec{margin-bottom:14px}.fxsec.fxband{margin-bottom:24px}}
+@media (prefers-reduced-motion:reduce){.fxstat,.fxday,.fxnav button{transition:none}}
 </style>
 </head>
 <body>
@@ -1331,12 +1398,12 @@ a.evpc{text-decoration:none}
     <div class="rsearch"><span class="rsi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" id="restQ" placeholder="Search a food or a place: sushi, Bethesda, Korean…" aria-label="Search restaurants by food, town or address" autocomplete="off"><span class="rcount" id="restCount"></span></div>
     <div id="restLists"></div>
     <div id="drpWrap" hidden>
-    <div class="chips" id="drpChips" role="group" aria-label="Filter fast food drops"></div>
+    <div id="drpTop"></div>
     <div class="rsearch"><span class="rsi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" id="drpQ" placeholder="Search a chain or item, like Starbucks or peppermint" aria-label="Search fast food drops" autocomplete="off"></div>
     <div id="drpList"></div>
     </div>
     <div id="dlsWrap" hidden>
-    <div class="chips" id="dlsChips" role="group" aria-label="Filter restaurant deals"></div>
+    <div id="dlsTop"></div>
     <div class="rsearch"><span class="rsi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" id="dlsQ" placeholder="Search pizza, kids, a restaurant" aria-label="Search restaurant deals" autocomplete="off"></div>
     <div id="dlsList"></div>
     </div>
@@ -3972,12 +4039,50 @@ const fmtM=n=>n>=1e9?"$"+(n/1e9).toFixed(2)+"B":n>=1e6?"$"+(n/1e6).toFixed(n>=1e
 const boLine=b=>[b.wk!=null?fmtM(b.wk)+" "+(b.lbl||"weekend"):"",b.tot!=null?fmtM(b.tot)+" total":""].filter(Boolean).join(" · ");
 const DRTYPES=[["all","All"],["drinks","Drinks"],["sweets","Sweets"],["food","Food"],["collab","Collabs"],["soda","Soda"],["merch","Merch"]];let drpType="all",drpQ="",drpLim={};
 const drpKind=d=>{if(d.kind==="merch")return "merch";if(d.kind==="soda")return "soda";const t=(d.item+" "+(d.desc||"")).toLowerCase();if(/shake|blizzard|frosty|mcflurry|concrete|sundae|cake|cookie|donut|doughnut|munchkin|brownie|ice cream|gelato|cinnamon roll|cinnabon|pie\b|cobbler|crisp\b|bar\b|pastry|croissant|macaron|tart|cupcake|swirl|pretzel/.test(t)&&!/latte|coffee|cold brew|chai|matcha|mocha/.test(d.item.toLowerCase()))return "sweets";if(/latte|coffee|cold brew|espresso|tea\b|chai|matcha|mocha|cocoa|hot chocolate|refresher|lemonade|soda|sprite|red bull|frosted|chiller|smoothie|freeze|horchata|fresher|drink|cider|frappuccino|macchiato|americano|slush|boba|milk\b/.test(t))return "drinks";return "food";};
-function renderDrops(){const el=document.getElementById("drpList");if(!el)return;const today=iso(TODAY),md=k=>MS[P(k).getMonth()]+" "+P(k).getDate();
-  const ch=document.getElementById("drpChips");
+/* ---- Menu drops and Deals makeover (2026-12-09, the user asked for the same treatment as Restaurants): a summary band, icon tiles for
+   kinds and chains instead of pills, a red Last chances band with a countdown, and sideways rows so every kind can be browsed by
+   scrolling, with no taps. Cards get a sticker (days left, NEW, arrives in, price). ---- */
+const FX_ARR=d=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d<0?"M15 5l-7 7 7 7":"M9 5l7 7-7 7"}"/></svg>`;
+const fxNav=t=>`<div class="fxnav"><button type="button" data-fxdir="-1" aria-label="Scroll ${esc(t)} back">${FX_ARR(-1)}</button><button type="button" data-fxdir="1" aria-label="Scroll ${esc(t)} forward">${FX_ARR(1)}</button></div>`;
+const fxSlug=t=>"fx-"+String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+// a sticker on a card's photo: tone is red (days left), green (new), gold (soon or price)
+const fxSticker=(h,big,small,tone)=>h.replace(/(<div class="thumb"[^>]*>)/,m=>`${m}<span class="cdown fxst ${tone||""}"><b>${esc(big)}</b>${small?`<small>${esc(small)}</small>`:""}</span>`);
+const fxDays=k=>Math.round((P(k)-P(iso(TODAY)))/864e5);
+const fxLeft=k=>{const d=fxDays(k);return d<=0?["Today","last day"]:[String(d),d===1?"day left":"days left"];};
+const fxIn=k=>{const d=fxDays(k);return d<=0?["Today",""]:[String(d),d===1?"day away":"days away"];};
+// soft placeholder colour per name, so cards without a photo don't all look alike
+const FX_PH=["#ffe2a8","#d8ecd9","#ffd9cc","#d6e6f0","#e8dfc4","#ffd9e1","#f6d6cf"];
+const fxPh=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return FX_PH[h%FX_PH.length];};
+const fxNoImg=(h,name)=>h.replace(PLACEHOLDER,()=>`<span class="drph" style="--ph:${fxPh(name)}">${esc(name)}</span>`);
+// a sideways row (wide screens get arrows); "See all" turns it into a grid
+function fxRow(lim,key,title,note,arr,card,cls){if(!arr.length)return "";const all=lim[key]===999,shown=all?arr:arr.slice(0,24);
+  return `<section class="fxsec${cls?" "+cls:""}" id="${fxSlug(key)}" aria-label="${esc(title)}"><div class="fxhead"><div class="fxht"><h2 class="sec">${title} <span class="secn">${arr.length}</span></h2>${note?`<p class="secnote">${note}</p>`:""}</div>${arr.length>4?`<div class="fxctl">${arr.length>shown.length||all?`<button type="button" class="fxall" data-fxall="${esc(key)}">${all?"Show as a row":"See all "+arr.length}</button>`:""}${all?"":fxNav(title)}</div>`:""}</div><div class="list${all?"":" lastrow fxrow"}">${shown.map(card).join("")}</div></section>`;}
+// icon tiles, the same look as "What are you craving?"
+function fxTiles(head,attr,items,cur){return `<div class="rquick rqgrid all fxtiles"><div class="rqhead"><h2 class="sec">${head}</h2>${items.length>7?`<div class="bignav rqnav fxtnav">${fxNav(head).replace(/^<div class="fxnav">|<\/div>$/g,"")}</div>`:""}</div><div class="rqtiles">${items.map(([k,l,ic,bg,n])=>`<button type="button" class="rqt${n?"":" zero"}" ${attr}="${esc(k)}" aria-pressed="${k===cur}" aria-label="${esc(l)}: ${n}"><span class="rqi${ic.startsWith("<svg")?"":" txt"}" style="--rq:${bg}">${ic.startsWith("<svg")?ic:esc(ic)}</span><span class="rql">${esc(l)}</span><span class="rqn">${n}</span></button>`).join("")}</div></div>`;}
+// summary band: big numbers that jump to their row
+const fxStat=(cls,n,lab,sub,key)=>`<button type="button" class="fxstat ${cls}" data-fxgo="${fxSlug(key)}"${n?"":" disabled"}><i class="dot" aria-hidden="true"></i><b>${n}</b><span>${lab}<small>${sub}</small></span></button>`;
+const fxBand=(h,em,p,stats)=>`<div class="rtl fxsum${h?"":" nohead"}" role="region" aria-label="${esc(h?h+" "+em:"At a glance")}">${h?`<div class="rtl-head"><h2>${h} <em>${em}</em></h2><p>${p}</p></div>`:""}<div class="fxstats">${stats}</div></div>`;
+const FXI={
+  all:RQI_(`<rect x="9" y="9" width="12" height="12" rx="3" fill="#ffb648"/><rect x="27" y="9" width="12" height="12" rx="3" fill="#8fc79a"/><rect x="9" y="27" width="12" height="12" rx="3" fill="#ff8a5c"/><rect x="27" y="27" width="12" height="12" rx="3" fill="#9cc3dd"/>`),
+  drinks:RQI_(`<path d="M14 16h20l-2.4 22a3 3 0 0 1-3 2.6h-9.2a3 3 0 0 1-3-2.6z" fill="#fff8e6"/><path d="M15 24h18l-1.5 14a3 3 0 0 1-3 2.6h-9a3 3 0 0 1-3-2.6z" fill="#b5764a"/><path d="M12 16h24M27 16l4-9h5" /><circle cx="20" cy="30" r="1.3" fill="#fff8e6" stroke="none"/><circle cx="27" cy="33" r="1.3" fill="#fff8e6" stroke="none"/>`),
+  sweets:RQI_(`<path d="M12 25h24l-3.5 14h-17z" fill="#ff8a5c"/><path d="M17 25v14M24 25v14M31 25v14" stroke="#C8322B"/><path d="M11 25c0-6 4-11 9-11 1-4 7-4 8 0 5 0 9 5 9 11z" fill="#ffd9e1"/><circle cx="24" cy="9.5" r="2.8" fill="#C8322B"/>`),
+  food:RQI_(`<path d="M9 21c0-7 7-11 15-11s15 4 15 11z" fill="#ffb648"/><path d="M8 25h32" stroke="#2f8f4e" stroke-width="3.4"/><path d="M9 29h30v1.5a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z" fill="#7d3b1e"/><path d="M9 36h30a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4z" fill="#ffb648"/><circle cx="19" cy="15" r=".9" fill="#fff8e6" stroke="none"/><circle cx="27" cy="14" r=".9" fill="#fff8e6" stroke="none"/>`),
+  collab:RQI_(`<path d="M24 7l3.6 9.4L37 20l-9.4 3.6L24 33l-3.6-9.4L11 20l9.4-3.6z" fill="#ffd27a"/><path d="M36 30l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6zM11 33l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#ff8a5c"/>`),
+  soda:RQI_(`<path d="M15 12c0-2 2-3 4-3h10c2 0 4 1 4 3v26c0 2-2 3-4 3H19c-2 0-4-1-4-3z" fill="#C8322B"/><path d="M15 17h18M15 34h18"/><path d="M19 23c3 2 7-2 10 0" stroke="#fff8e6" stroke-width="2.4"/><path d="M21 6h6"/>`),
+  merch:RQI_(`<path d="M17 9l-9 5 3 8 4-2v19h18V20l4 2 3-8-9-5c-1 3-4 5-7 5s-6-2-7-5z" fill="#9cc3dd"/><path d="M20 26h8" stroke="#fff8e6" stroke-width="2.4"/>`),
+  kids:RQI_(`<circle cx="24" cy="20" r="11" fill="#ffd27a"/><circle cx="20" cy="19" r="1.4" fill="${RQK}" stroke="none"/><circle cx="28" cy="19" r="1.4" fill="${RQK}" stroke="none"/><path d="M19.5 24c2.5 2.6 6.5 2.6 9 0"/><path d="M15 12c2-5 8-6 11-3 3-3 9-1 8 4" fill="#b5764a"/><path d="M14 41c1-6 5-9 10-9s9 3 10 9" fill="#8fc79a"/>`),
+  bogo:RQI_(`<path d="M8 15h13l13 13-10 10-13-13z" fill="#ffb648"/><path d="M15 9h13l13 13-10 10" fill="#ffd9cc"/><circle cx="13.5" cy="20" r="2"/><path d="M20 26l7 7M23 23l7 7" stroke="#7d3b1e"/>`),
+  happyhour:RQI_(`<circle cx="30" cy="18" r="10" fill="#fff8e6"/><path d="M30 12v6l4 3"/><path d="M8 26h16l-2.4 14H10.4z" fill="#C8322B"/><path d="M10 26l-1-9M14 26v-11M18 26l1-10M22 26l2-8" stroke="#ffb648" stroke-width="2.6"/>`),
+  value:RQI_(`<circle cx="24" cy="24" r="15" fill="#ffd27a"/><circle cx="24" cy="24" r="11" fill="#ffe2a8"/><path d="M28 18.5c-1-1.5-2.6-2-4-2-2.6 0-4.4 1.4-4.4 3.4 0 4.6 8.8 2.6 8.8 7.6 0 2-1.8 3.6-4.6 3.6-1.8 0-3.6-.8-4.6-2.4M24 13.5v3M24 31v3.5" stroke="#7d3b1e" stroke-width="2.2"/>`),
+  app:RQI_(`<rect x="14" y="6" width="20" height="36" rx="4" fill="#0e1a30"/><rect x="16.5" y="10" width="15" height="25" rx="1.5" fill="#d6e6f0" stroke="none"/><path d="M20 22l3 3 6-7" stroke="#2f8f4e" stroke-width="2.6"/><path d="M22 38.5h4" stroke="#fff8e6"/>`),
+  local:RQI_(`<path d="M24 41s12-11 12-21a12 12 0 0 0-24 0c0 10 12 21 12 21z" fill="#ff8a5c"/><path d="M18 24v-5l6-4 6 4v5z" fill="#fff8e6"/><path d="M22.5 24v-3h3v3"/>`),
+  chain:RQI_(`<path d="M8 19l3-9h26l3 9" fill="#d6e6f0"/><path d="M8 19c0 3 2.6 4.6 5.3 4.6S18.6 22 18.6 19c0 3 2.6 4.6 5.4 4.6s5.4-1.6 5.4-4.6c0 3 2.6 4.6 5.3 4.6S40 22 40 19z" fill="#C8322B"/><path d="M11 24v15h26V24" fill="#fff8e6"/><path d="M20 39v-9h8v9"/>`),
+};
+
+function renderDrops(){const el=document.getElementById("drpList"),top=document.getElementById("drpTop");if(!el)return;const today=iso(TODAY),md=k=>MS[P(k).getMonth()]+" "+P(k).getDate();
   const base=DROPS.map((d,i)=>({...d,id:"dr"+i,k:drpKind(d)})).filter(d=>!d.end||d.end>=today);
   const q=drpQ.trim().toLowerCase(),qOk=d=>!q||(d.chain+" "+d.item+" "+(d.desc||"")).toLowerCase().includes(q);
   const typeOk=(d,t)=>t==="all"||(t==="collab"?d.kind==="collab":d.k===t);
-  ch.innerHTML=DRTYPES.map(([k,l])=>`<button data-dt="${k}" aria-pressed="${k===drpType}">${l}<span class="cn"> ${base.filter(d=>d.dmv!==false&&qOk(d)&&typeOk(d,k)).length}</span></button>`).join("");
   const all=base.filter(d=>qOk(d)&&typeOk(d,drpType)),l=all.filter(d=>d.dmv!==false),far=all.filter(d=>d.dmv===false);
   const soon=l.filter(d=>d.start&&d.start>today).sort((a,b)=>a.start.localeCompare(b.start)||a.chain.localeCompare(b.chain));
   const wk=iso(addD(TODAY,-7));
@@ -3987,13 +4092,47 @@ function renderDrops(){const el=document.getElementById("drpList");if(!el)return
   const KIND={new:"New",limited:"Limited time",collab:"Collab",returning:"Back again","holiday meal":"Holiday meal","holiday drink":"Holiday drink","holiday dessert":"Holiday dessert",merch:"Merch",soda:"New soda"};
   const dc=d=>{const out=!d.start||d.start<=today;const st=out?(d.end?"Until "+md(d.end):d.start&&d.start>=wk?"New "+md(d.start):"Out now"):"Arrives "+md(d.start);
     const when=(d.start?(out?"Out since "+fmtD(d.start):"Arrives "+fmtD(d.start)):"Out now")+(d.end?"; ends "+fmtD(d.end):d.endNote?"; "+d.endNote:"")+".";
-    const h=tile({id:d.id,c:"food",img:d.img,t:d.item,w:d.chain,heart:false,badge:`<span class="mstat${out?"":" soon"}">${esc(st)}</span><span class="cuis">${esc(KIND[d.kind]||"New")}</span>`,time:"",price:d.price||undefined,when,note:d.desc,u:d.source,src:"Details from "+d.chain});
-    return d.img?h:h.replace(PLACEHOLDER,`<span class="drph">${esc(d.chain)}</span>`);};
-  const sec=(t,a,n)=>{if(!a.length)return "";const lim=drpLim[t]||(q?999:12),left=a.length-lim;return `<h2 class="sec">${t} <span class="secn">${a.length}</span></h2>${n?`<p class="secnote">${n}</p>`:""}<div class="list">${a.slice(0,lim).map(dc).join("")}</div>`+(left>0?`<button class="more" data-dsec="${esc(t)}">Show ${Math.min(left,24)} more <span>(${left} left)</span></button>`:"");};
-  el.innerHTML=l.length||far.length?/* order picked by the user, Dec 8: Ending soon, Just dropped, Out now, Coming soon, then Not in the DMV */sec("Ending soon",ending,"Gone within two weeks, soonest first.")+sec("Just dropped",fresh,"Out in the last week, newest first.")+sec("Out now",rest,"Everything else on menus now, by chain.")+sec("Coming soon",soon,"Announced by the chain, soonest first.")+(far.length?`<details class="rfold"><summary><span class="rft">Not in the DMV yet</span> <span class="secn">${far.length}</span></summary><p class="secnote">These chains have no locations in DC, Maryland or Northern Virginia.</p><div class="list">${far.map(dc).join("")}</div></details>`:""):`<div class="emptymonth">${EMPTY_CAL}Nothing matches that. Try another chain or switch to All.</div>`;}
-document.getElementById("drpChips").addEventListener("click",e=>{const b=e.target.closest("[data-dt]");if(!b)return;drpType=b.dataset.dt;drpLim={};renderDrops();});
-document.getElementById("drpList").addEventListener("click",e=>{const b=e.target.closest("[data-dsec]");if(!b)return;const k=b.dataset.dsec;drpLim[k]=(drpLim[k]||12)+24;renderDrops();});
+    let h=tile({id:d.id,c:"food",img:d.img,t:d.item,w:d.chain,heart:false,badge:`<span class="mstat${out?"":" soon"}">${esc(st)}</span><span class="cuis">${esc(KIND[d.kind]||"New")}</span>`,time:"",price:d.price||undefined,when,note:d.desc,u:d.source,src:"Details from "+d.chain});
+    if(!d.img)h=fxNoImg(h,d.chain);
+    if(!out)return fxSticker(h,...fxIn(d.start),"gold");
+    if(d.end&&d.end<=iso(addD(TODAY,14)))return fxSticker(h,...fxLeft(d.end),"");
+    if(d.start&&d.start>=wk)return fxSticker(h,"New",d.start===today?"today":md(d.start),"green");
+    return h;};
+  // the top: summary band, kind tiles, chain tiles (counts follow the search, not the kind)
+  if(top){const lq=base.filter(d=>d.dmv!==false&&qOk(d));
+    const nT=k=>lq.filter(d=>typeOk(d,k)).length;
+    const chains={};base.filter(d=>d.dmv!==false&&typeOk(d,drpType)).forEach(d=>{chains[d.chain]=(chains[d.chain]||0)+1;});
+    const CL=Object.entries(chains).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+    const ini=n=>n.replace(/[^A-Za-z0-9 &]/g,"").split(/\s+/).filter(w=>w&&w!=="&").slice(0,2).map(w=>w[0]).join("").toUpperCase()||n[0];
+    const chainOn=CL.find(([c])=>c.toLowerCase()===q);
+    top.innerHTML=fxBand("","","",
+        fxStat("closing",ending.length,"Ending soon","within 2 weeks","Last chances")+fxStat("new",fresh.length,"Just dropped","in the last week","Just dropped")+fxStat("soon",soon.length,"Coming soon","announced","Coming soon")+fxStat("ink",l.length,"On menus",(drpType==="all"&&!q?"":"matching, ")+CL.length+" chains","Out now"))
+      +fxTiles("What are you in the mood for?","data-dt",DRTYPES.map(([k,lab])=>[k,k==="all"?"Everything":lab,FXI[k]||FXI.food,{all:"#e8dfc4",drinks:"#f6d6cf",sweets:"#ffd9e1",food:"#ffe2a8",collab:"#d8ecd9",soda:"#ffd9cc",merch:"#d6e6f0"}[k]||"#e8dfc4",nT(k)]),drpType)
+      +(CL.length>2?fxTiles("Browse by chain","data-dchain",CL.map(([c,n])=>[c,c,ini(c),fxPh(c),n]),chainOn?chainOn[0]:""):"");}
+  // Out now, one sideways row per kind, biggest first, so every kind can be browsed by scrolling
+  const OUT=[["drinks","Drinks","Coffee, tea, shakes and more."],["sweets","Sweets","Desserts, donuts, cookies and treats."],["food","Food","Burgers, chicken, sandwiches and sides."],["collab","Collabs","Team-ups with brands, shows and games."],["soda","Soda","New sodas and soft drinks."],["merch","Merch","Things to wear, carry and collect."]];
+  const kOf=d=>d.kind==="collab"?"collab":d.k;
+  const outRows=OUT.map(([k,t,n])=>[k,t,n,rest.filter(d=>kOf(d)===k)]).filter(x=>x[3].length).sort((a,b)=>b[3].length-a[3].length);
+  const lastBandD=ending.length?fxRow(drpLim,"Last chances","Last chances",`Gone within two weeks, soonest first.`,ending,dc,"lastband fxband"):"";
+  el.innerHTML=l.length||far.length?lastBandD+fxRow(drpLim,"Just dropped","Just dropped","Out in the last week, newest first.",fresh,dc)+fxRow(drpLim,"Coming soon","Coming soon","Announced by the chain, soonest first.",soon,dc,"soonband fxband")
+      +(outRows.length?`<h2 class="sec fxbig" id="fx-out-now">On menus now <span class="secn">${rest.length}</span></h2><p class="secnote">Everything else you can order today, by kind. Scroll each row.</p>`:"")
+      +outRows.map(([k,t,n,a])=>fxRow(drpLim,"out-"+k,t,n,a,dc,"fxsub")).join("")
+      +(far.length?`<details class="rfold"><summary><span class="rft">Not in the DMV yet</span> <span class="secn">${far.length}</span></summary><p class="secnote">These chains have no locations in DC, Maryland or Northern Virginia.</p><div class="list">${far.map(dc).join("")}</div></details>`:"")
+    :`<div class="emptymonth">${EMPTY_CAL}Nothing matches that. Try another chain or switch to Everything.</div>`;
+  fxSync(el.parentElement);}
+document.getElementById("drpTop").addEventListener("click",e=>{const t=e.target.closest("[data-dt]"),c=e.target.closest("[data-dchain]"),qi=document.getElementById("drpQ");
+  if(t){drpType=t.dataset.dt;drpLim={};renderDrops();return;}
+  if(c){const on=drpQ.trim().toLowerCase()===c.dataset.dchain.toLowerCase();drpQ=on?"":c.dataset.dchain;qi.value=drpQ;drpLim={};renderDrops();}});
 {let t=0;document.getElementById("drpQ").addEventListener("input",e=>{clearTimeout(t);t=setTimeout(()=>{drpQ=e.target.value;drpLim={};renderDrops();},150);});}
+// shared by both tabs: row arrows, "See all", and the summary numbers that jump to their row
+function fxSync(root){(root||document).querySelectorAll(".fxsec,.fxtiles").forEach(s=>{const r=s.querySelector(".fxrow,.rqtiles"),b=s.querySelectorAll("[data-fxdir]");if(!r||b.length<2)return;b[0].disabled=r.scrollLeft<=2;b[1].disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-2;b[0].parentElement.classList.toggle("fxfits",r.scrollWidth<=r.clientWidth+2);});}
+document.querySelectorAll("#drpWrap,#dlsWrap").forEach(w=>{
+  w.addEventListener("click",e=>{const nav=e.target.closest("[data-fxdir]");
+    if(nav){const box=nav.closest(".fxsec,.fxtiles"),r=box&&box.querySelector(".fxrow,.rqtiles");if(r)r.scrollBy({left:+nav.dataset.fxdir*Math.max(200,r.clientWidth*.85),behavior:motionOff()?"auto":"smooth"});return;}
+    const a=e.target.closest("[data-fxall]");if(a){const k=a.dataset.fxall,L=w.id==="drpWrap"?drpLim:dlLim;L[k]=L[k]===999?0:999;w.id==="drpWrap"?renderDrops():renderDeals();if(L[k]!==999)document.getElementById(fxSlug(k))?.scrollIntoView({block:"nearest"});return;}
+    const g=e.target.closest("[data-fxgo]");if(g){const s=document.getElementById(g.dataset.fxgo);if(s)s.scrollIntoView({block:"start",behavior:motionOff()?"auto":"smooth"});}});
+  w.addEventListener("scroll",e=>{if(e.target.classList&&(e.target.classList.contains("fxrow")||e.target.classList.contains("rqtiles")))fxSync(w);},true);});
+addEventListener("resize",()=>fxSync());
 /* ---- Restaurant deals (Restaurants menu > Deals, #deals; added 2026-12-07 at the user's request): chain promos, local weekly specials,
    kids eat free and food happy hours (no drink-only deals). Every entry confirmed on the restaurant's or chain's own site (source).
    days: null or weekday numbers 0=Sun..6=Sat; start/end ISO or null. kind: bogo free value app kids happyhour weekly rw holiday ---- */
@@ -4006,33 +4145,56 @@ const dlDays=a=>{if(!a||!a.length||a.length===7)return "Every day";const s=[...a
 const dlOn=(d,k)=>(!d.start||d.start<=k)&&(!d.end||d.end>=k)&&(!d.days||d.days.includes(P(k).getDay()));
 const dlNext=(d,k)=>{for(let i=0;i<8;i++){const x=iso(addD(P(k),i));if(dlOn(d,x))return i;}return 9;};
 const dlTown=d=>{if(d.chain||!d.where)return "";const m=String(d.where).split(",").map(x=>x.trim()).filter(Boolean);return m.length>=2?m[m.length-2].replace(/\s+\d{5}$/,""):"";};
-function renderDeals(){const el=document.getElementById("dlsList");if(!el||typeof DEALS==="undefined")return;const today=iso(TODAY),md=k=>MS[P(k).getMonth()]+" "+P(k).getDate();
+let dlDay=null; // the day picked on the Deals week strip (ISO); null means today
+function renderDeals(dayOnly){const el=document.getElementById("dlsList"),top=document.getElementById("dlsTop");if(!el||typeof DEALS==="undefined")return;const today=iso(TODAY),md=k=>MS[P(k).getMonth()]+" "+P(k).getDate();
+  const day=dlDay&&dlDay>=today?dlDay:today;
   const base=DEALS.map((d,i)=>({...d,id:d.id||"dl"+i})).filter(d=>!d.end||d.end>=today);
   const q=dlQ.trim().toLowerCase(),qOk=d=>!q||q.split(/\s+/).every(w=>(d.name+" "+d.deal+" "+(d.desc||"")+" "+(d.where||"")+" "+(DLKIND[d.kind]||"")+" "+(d.terms||"")).toLowerCase().includes(w));
   const typeOk=(d,t)=>t==="all"||(t==="today"?dlOn(d,today):t==="bogo"?d.kind==="bogo"||d.kind==="free":t==="app"?d.kind==="app"||/\bapp\b|rewards/i.test(d.terms||""):t==="local"?!d.chain:t==="chain"?!!d.chain:d.kind===t);
-  const ch=document.getElementById("dlsChips");
-  ch.innerHTML=DLTYPES.map(([k,l])=>`<button data-lt="${k}" aria-pressed="${k===dlType}">${l}<span class="cn"> ${base.filter(d=>d.dmv!==false&&qOk(d)&&typeOk(d,k)).length}</span></button>`).join("");
   const all=base.filter(d=>qOk(d)&&typeOk(d,dlType)),l=all.filter(d=>d.dmv!==false),far=all.filter(d=>d.dmv===false);
   const two=iso(addD(TODAY,14)),by=(a,b)=>a.name.localeCompare(b.name);
+  const special=(d,k)=>dlOn(d,k)&&(d.days&&d.days.length<7||d.start&&d.start===d.end); // a weekly or one-day deal running that day
   const soon=l.filter(d=>d.start&&d.start>today).sort((a,b)=>a.start.localeCompare(b.start)||by(a,b));
-  const tod=l.filter(d=>!soon.includes(d)&&dlOn(d,today)&&(d.days&&d.days.length<7||d.start&&d.start===d.end)).sort((a,b)=>(a.chain?1:0)-(b.chain?1:0)||by(a,b));
-  const ending=l.filter(d=>!soon.includes(d)&&!tod.includes(d)&&d.end&&d.end<=two).sort((a,b)=>a.end.localeCompare(b.end)||by(a,b));
-  const weekly=l.filter(d=>!soon.includes(d)&&!tod.includes(d)&&!ending.includes(d)&&d.days&&d.days.length<7).sort((a,b)=>dlNext(a,today)-dlNext(b,today)||by(a,b));
-  const limited=l.filter(d=>!soon.includes(d)&&!tod.includes(d)&&!ending.includes(d)&&!weekly.includes(d)&&(d.end||d.endNote)).sort((a,b)=>(a.end||"9").localeCompare(b.end||"9")||by(a,b));
-  const daily=l.filter(d=>![soon,tod,ending,weekly,limited].some(a=>a.includes(d))).sort(by);
-  const dc=d=>{const st=d.start&&d.start>today?"Starts "+md(d.start):dlOn(d,today)&&(d.days&&d.days.length<7||d.start&&d.start===d.end)?"Today":d.days&&d.days.length<7?dlDays(d.days):d.end?"Until "+md(d.end):d.endNote?"Limited time":"Every day";
+  const live=l.filter(d=>!soon.includes(d));
+  const onDay=l.filter(d=>special(d,day)).sort((a,b)=>(a.chain?1:0)-(b.chain?1:0)||(a.time&&b.time?0:a.time?-1:b.time?1:0)||by(a,b));
+  const ending=live.filter(d=>d.end&&d.end<=two&&!(d.start&&d.start===d.end)).sort((a,b)=>a.end.localeCompare(b.end)||by(a,b));
+  const sticker=d=>{const p=String(d.price||"").trim();if(p&&p.length<=7)return [p.replace(/^free$/i,"Free"),""];if(d.kind==="bogo")return ["BOGO",""];if(d.kind==="free")return ["Free",""];if(d.kind==="kids")return ["Kids","eat free"];return null;};
+  const dc0=(d,mode)=>{const st=d.start&&d.start>today?"Starts "+md(d.start):special(d,today)?"Today":d.days&&d.days.length<7?dlDays(d.days):d.end?"Until "+md(d.end):d.endNote?"Limited time":"Every day";
     const when=(d.days&&d.days.length<7?dlDays(d.days):d.start&&d.end&&d.start===d.end?fmtD(d.start)+" only":"Every day")+(d.time?", "+d.time:"")+(d.start&&d.start>today?"; starts "+fmtD(d.start):"")+(d.end&&d.start!==d.end?"; ends "+fmtD(d.end):d.endNote?"; "+d.endNote:"")+".";
     const town=dlTown(d),note=(d.chain?d.name+(d.where?", "+d.where.replace(/^./,c=>c.toLowerCase()):"")+". ":"At "+d.name+". ")+(d.desc||"")+(d.terms?(d.desc?" ":"")+d.terms.replace(/^./,c=>c.toUpperCase())+(/[.!?]$/.test(d.terms)?"":"."):"");
-    const h=tile({id:d.id,c:"food",img:d.img,ifocus:d.ifocus,fit:d.fit,t:d.deal,w:d.chain?d.name+(d.where?" · "+d.where:""):d.where,town:d.chain?undefined:d.name+(town?", "+town:""),mapName:d.chain?undefined:d.name,heart:false,
+    let h=tile({id:d.id,c:"food",img:d.img,ifocus:d.ifocus,fit:d.fit,t:d.deal,w:d.chain?d.name+(d.where?" · "+d.where:""):d.where,town:d.chain?undefined:d.name+(town?", "+town:""),mapName:d.chain?undefined:d.name,heart:false,
       badge:`<span class="mstat${d.start&&d.start>today?" soon":""}">${esc(st)}</span><span class="cuis">${esc(DLKIND[d.kind]||"Deal")}</span>`,time:d.time||"",price:d.price||undefined,when,note,u:d.source,src:d.name,srcPre:"Confirmed via"});
-    return d.img?h:h.replace(PLACEHOLDER,`<span class="drph">${esc(d.name)}</span>`);};
-  const sec=(t,a,n)=>{if(!a.length)return "";const lim=dlLim[t]||(q?999:12),left=a.length-lim;return `<h2 class="sec">${t} <span class="secn">${a.length}</span></h2>${n?`<p class="secnote">${n}</p>`:""}<div class="list">${a.slice(0,lim).map(dc).join("")}</div>`+(left>0?`<button class="more" data-lsec="${esc(t)}">Show ${Math.min(left,24)} more <span>(${left} left)</span></button>`:"");};
-  const dn=P(today).toLocaleDateString("en-US",{weekday:"long"});
-  el.innerHTML=l.length||far.length?sec("Today, "+dn,tod,"Weekly specials running today, local spots first.")+sec("Ending soon",ending,"Over within two weeks, soonest first.")+sec("Every week",weekly,"Weekly specials, by the next day they run.")+sec("Limited time",limited,"Running now, with an end date or until the restaurant stops it.")+sec("Every day",daily,"Running every day with no end date given.")+sec("Coming soon",soon,"Announced, soonest first.")
-    +(far.length?`<details class="rfold"><summary><span class="rft">Not in the DMV yet</span> <span class="secn">${far.length}</span></summary><p class="secnote">These chains have no locations in DC, Maryland or Northern Virginia.</p><div class="list">${far.map(dc).join("")}</div></details>`:"")
-    :`<div class="emptymonth">${EMPTY_CAL}Nothing matches that. Try another word or switch to All.</div>`;}
-document.getElementById("dlsChips").addEventListener("click",e=>{const b=e.target.closest("[data-lt]");if(!b)return;dlType=b.dataset.lt;dlLim={};renderDeals();});
-document.getElementById("dlsList").addEventListener("click",e=>{const b=e.target.closest("[data-lsec]");if(!b)return;const k=b.dataset.lsec;dlLim[k]=(dlLim[k]||12)+24;renderDeals();});
+    if(!d.img)h=fxNoImg(h,d.name);
+    if(mode==="end")return fxSticker(h,...fxLeft(d.end),"");
+    if(mode==="soon")return fxSticker(h,...fxIn(d.start),"gold");
+    const s=sticker(d);return s?fxSticker(h,s[0],s[1],"gold price"):h;};
+  const dc=d=>dc0(d),dcEnd=d=>dc0(d,"end"),dcSoon=d=>dc0(d,"soon");
+  // the week strip: how many weekly and one-day specials run each day
+  const dayName=k=>k===today?"Today":k===iso(addD(TODAY,1))?"Tomorrow":P(k).toLocaleDateString("en-US",{weekday:"long"});
+  const week=[...Array(7)].map((_,i)=>iso(addD(TODAY,i)));
+  const lq=base.filter(d=>d.dmv!==false&&qOk(d)),lt=lq.filter(d=>typeOk(d,dlType));
+  if(top&&dayOnly!==true){const nT=k=>lq.filter(d=>typeOk(d,k)).length;
+    top.innerHTML=`<div class="rtl fxsum fxweek" role="region" aria-label="Deals this week"><div class="rtl-head"><h2>Deals <em>this week</em></h2><p>Weekly specials and one-day deals for each of the next seven days. Pick a day.</p></div><div class="fxdays" role="group" aria-label="Pick a day">${week.map((k,i)=>{const n=lt.filter(d=>special(d,k)).length,dt=P(k);
+        return `<button type="button" class="fxday${i?"":" today"}" data-fxday="${k}" aria-pressed="${k===day}" aria-label="${esc(dayName(k))}: ${n} specials"><small>${i?DOW[dt.getDay()]:"Today"}</small><b>${dt.getDate()}</b><span>${n} deal${n===1?"":"s"}</span></button>`;}).join("")}</div>
+      <div class="fxstats">${fxStat("closing",ending.length,"Ending soon","within 2 weeks","Last chances")+fxStat("ink",live.length,"Running now",(dlType==="all"&&!q?"":"matching, ")+"in the DMV","kinds")}</div></div>`
+      +fxTiles("What kind of deal?","data-lt",DLTYPES.filter(([k])=>k!=="today").map(([k,lab])=>[k,k==="all"?"All deals":lab,FXI[k==="happyhour"?"happyhour":k]||FXI.value,{all:"#e8dfc4",kids:"#ffe2a8",bogo:"#ffd9cc",happyhour:"#f6d6cf",value:"#d8ecd9",app:"#d6e6f0",local:"#ffd9e1",chain:"#e8dfc4"}[k]||"#e8dfc4",nT(k)]),dlType);}
+  // every running deal sits in one row by kind, so the rows can be scrolled without tapping a filter
+  const ROWS=[["happyhour","Happy hour food","Food deals at happy hour."],["kids","Kids eat free","Free or cheap kids’ meals."],["bogo","BOGO and free food","Buy one get one, and freebies."],["value","Value meals","Bundles and set prices."],["weekly","Weekly specials","One night a week, by the next day they run."],["app","App and rewards deals","Need the restaurant’s app or rewards account."],["holiday","Holiday deals","For the season."],["rw","Restaurant week","Set menus for restaurant week."]];
+  const kOf=d=>d.kind==="free"?"bogo":ROWS.some(r=>r[0]===d.kind)?d.kind:"value";
+  const rowSort=(a,b)=>(a.chain?1:0)-(b.chain?1:0)||by(a,b),wkSort=(a,b)=>dlNext(a,today)-dlNext(b,today)||rowSort(a,b);
+  const rows=ROWS.map(([k,t,n])=>[k,t,n,live.filter(d=>kOf(d)===k).sort(k==="weekly"?wkSort:rowSort)]).filter(x=>x[3].length);
+  const dn=dayName(day);
+  const dayBand=`<div id="fxDayBand">${onDay.length?fxRow(dlLim,"day-"+day,day===today?"Today’s specials":dn+"’s specials",(day===today?"Running today":"Running "+dn)+", local spots first.",onDay,dc,"dayband fxband"):`<section class="fxsec dayband fxband fxempty" id="fx-day"><h2 class="sec">${day===today?"Today’s specials":esc(dn)+"’s specials"} <span class="secn">0</span></h2><p class="secnote">No weekly specials ${day===today?"today":"on "+esc(dn)}${q||dlType!=="all"?" match that":""}. The everyday deals below still run.</p></section>`}</div>`;
+  if(dayOnly===true){const b=document.getElementById("fxDayBand");if(b){b.outerHTML=dayBand;top.querySelectorAll("[data-fxday]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.fxday===day)));fxSync(el);return;}}
+  el.innerHTML=l.length||far.length?dayBand+fxRow(dlLim,"Last chances","Last chances","Over within two weeks, soonest first.",ending,dcEnd,"lastband fxband")
+      +(rows.length?`<h2 class="sec fxbig" id="fx-kinds">Every deal, by kind <span class="secn">${live.length}</span></h2><p class="secnote">Every deal running now, local spots first. Scroll each row.</p>`:"")
+      +rows.map(([k,t,n,a])=>fxRow(dlLim,"k-"+k,t,n,a,dc,"fxsub")).join("")
+      +fxRow(dlLim,"Coming soon","Coming soon","Announced, soonest first.",soon,dcSoon,"soonband fxband")
+      +(far.length?`<details class="rfold"><summary><span class="rft">Not in the DMV yet</span> <span class="secn">${far.length}</span></summary><p class="secnote">These chains have no locations in DC, Maryland or Northern Virginia.</p><div class="list">${far.map(dc).join("")}</div></details>`:"")
+    :`<div class="emptymonth">${EMPTY_CAL}Nothing matches that. Try another word or switch to All deals.</div>`;
+  fxSync(el.parentElement);}
+document.getElementById("dlsTop").addEventListener("click",e=>{const t=e.target.closest("[data-lt]");if(t){dlType=t.dataset.lt;dlLim={};renderDeals();return;}
+  const d=e.target.closest("[data-fxday]");if(d){dlDay=d.dataset.fxday;renderDeals(true);}});
 {let t=0;document.getElementById("dlsQ").addEventListener("input",e=>{clearTimeout(t);t=setTimeout(()=>{dlQ=e.target.value;dlLim={};renderDeals();},150);});}
 function renderMovies(){const el=document.getElementById("movRow");if(!el)return;const today=iso(TODAY);const l=MOVIES.map((m,i)=>({...m,id:"mv"+i,i})).sort((a,b)=>(a.date>today)-(b.date>today)||(a.date>today?a.date.localeCompare(b.date):((a.bo&&a.bo.rank||99)-(b.bo&&b.bo.rank||99))||a.i-b.i));
   el.innerHTML=l.length?l.map(m=>{const out=m.date<=today;const d=P(m.date);return tile({sms:1,ask:"Want to see this?",sdate:out?"In theaters now"+(m.leaves?", until about "+MS[P(m.leaves).getMonth()]+" "+P(m.leaves).getDate():""):"Opens "+fmtD(m.date),snote:[m.genre,m.rating].filter(Boolean).join(" · ")+(m.n?". "+m.n:""),id:m.id,c:"culture",img:m.img,t:m.t,movie:true,heart:false,badge:`<span class="mstat${out?"":" soon"}">${out?(m.bo&&m.bo.rank?"#"+m.bo.rank+" in theaters":"In theaters"):"Opens "+MS[d.getMonth()]+" "+d.getDate()}</span>`+(out&&m.bo&&boLine(m.bo)?`<span class="bo" title="US box office">${boLine(m.bo)}</span>`:""),time:"",price:undefined,w:[m.genre,m.rating].filter(Boolean).join(" · "),time:m.leaves?(out?"Until about "+MS[P(m.leaves).getMonth()]+" "+P(m.leaves).getDate():""):"",when:(out&&m.bo&&boLine(m.bo)?`Box office: ${m.bo.wk!=null?fmtM(m.bo.wk)+" "+(m.bo.lbl||"weekend")+" ("+m.bo.wkend+(m.bo.rank?", #"+m.bo.rank:"")+")":""}${m.bo.wk!=null&&m.bo.tot!=null?"; ":""}${m.bo.tot!=null?fmtM(m.bo.tot)+" total in the US through "+fmtD(m.bo.asof):""}. `:"")+(out?"In theaters since "+MS[d.getMonth()]+" "+d.getDate():"Opens "+fmtD(m.date))+(m.leaves?"; expected to leave theaters around "+fmtD(m.leaves)+(m.leavesNote?" ("+m.leavesNote+")":""):""),note:m.n,u:m.u,src:"Details"});}).join(""):`<div class="emptymonth">No movies listed yet.</div>`;}
