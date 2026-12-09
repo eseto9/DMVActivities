@@ -504,7 +504,7 @@ function collect(){const tk=iso(TODAY),wk=weekKeys();
   const ev=dayList(day).map(it=>{const time=timeStr(it,day);return {it,id:it.id,k:townKey(it),time,w:timeRange(time),on:false,sc:tnScore(it,day),up:false,top:false};});
   ev.sort((a,b)=>((a.w?a.w.s:99)-(b.w?b.w.s:99))||a.it.t.localeCompare(b.it.t));
   // the same three the page marks "Top pick" for this day
-  const picks=ev.filter(e=>e.id!=="cheapmovietue").sort((a,b)=>b.sc-a.sc).slice(0,3);picks.forEach(e=>{e.top=true;});
+  const picks=ev.slice().sort((a,b)=>b.sc-a.sc).slice(0,3);picks.forEach(e=>{e.top=true;});
   const sig=day+"|"+ev.map(e=>e.id+"~"+e.time+"~"+e.k+"~"+(+e.sc).toFixed(3)+(e.top?"*":"")+"~"+e.it.t+"~"+(e.it.img||"")+"~"+priceOf(e.it)).join("|"),changed=sig!==evSig;
   if(changed){evSig=sig;EV=ev;PICKS=picks;for(const k in T)T[k].ev=[];OUT=0;EV.forEach(e=>{if(e.k)T[e.k].ev.push(e);else OUT++;});}
   if(day!==clockDay){clockDay=day;MEM.clear();setPlay(false);const n=new Date();hour=day===tk?clamp(Math.round((n.getHours()+n.getMinutes()/60)*4)/4,8,24):18;sun=sunFor(day);}
@@ -806,7 +806,7 @@ function railRender(){const cv=$("calView");if(!cv||!ready)return;
     if(ev.target.closest(".mr-map"))host.scrollIntoView({behavior:mOK()?"smooth":"auto",block:"start"});});}
   if(!matchMedia("(min-width:860px)").matches)return;
   const tk=iso(TODAY),today=day===tk,d=P(day),w=WX[day],n=new Date(),nowH=n.getHours()+n.getMinutes()/60;
-  const picks=[...PICKS,...EV.filter(e=>!PICKS.includes(e)&&e.id!=="cheapmovietue"&&!(today&&e.w&&e.w.e!=null&&e.w.e<=nowH)).sort((a,b)=>b.sc-a.sc)].slice(0,6),pk=new Set(picks),started=today?EV.filter(e=>e.w&&isOn(e,nowH)).length:0;
+  const picks=[...PICKS,...EV.filter(e=>!PICKS.includes(e)&&!(today&&e.w&&e.w.e!=null&&e.w.e<=nowH)).sort((a,b)=>b.sc-a.sc)].slice(0,6),pk=new Set(picks),started=today?EV.filter(e=>e.w&&isOn(e,nowH)).length:0;
   let more=[],moreT="";
   if(today){more=EV.filter(e=>e.w&&!pk.has(e)&&e.w.s>=nowH-.01&&e.w.s<=nowH+4).sort((a,b)=>a.w.s-b.w.s).slice(0,3);moreT="Starting soon";}
   else{more=EV.filter(e=>e.w&&!pk.has(e)&&e.w.s>=17).sort((a,b)=>b.sc-a.sc).slice(0,3);moreT="This evening";}
