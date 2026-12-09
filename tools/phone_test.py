@@ -456,6 +456,21 @@ def desktop_checks(b, base, shots):
         if (m && !ok.has(+(m[1] || m[2]))) bad.add(w + ' -> ' + r.slice(-60)); }
       return [...bad].slice(0, 8); })()""")
     check("Wikimedia photos are only asked for at widths Wikimedia serves", not bad, "; ".join(bad))
+    # hovering a card's heart near its lower edge must not move it out from under the cursor
+    # (hover used to set translateY(-50%) on every card's heart, so it flickered; user video, 2026-12-09)
+    pg.evaluate("(()=>{const b=[...document.querySelectorAll('.tile:not(.open) .save')].find(b=>b.offsetParent);if(b)b.scrollIntoView({block:'center'})})()")
+    time.sleep(0.4)
+    r = pg.evaluate("(()=>{const b=[...document.querySelectorAll('.tile:not(.open) .save')].find(b=>b.offsetParent);if(!b)return null;window.__hb=b;const r=b.getBoundingClientRect();return [r.left+r.width/2,r.bottom-3,r.top]})()")
+    if r:
+        pg.mouse.move(r[0], r[1])
+        time.sleep(0.3)
+        # sample for ~0.8 s: a flickering heart bounces, so one sample can land mid-bounce
+        d = pg.evaluate("""(async()=>{const b=window.__hb;let worst=0,lost=0;
+          for(let i=0;i<14;i++){const t=b.getBoundingClientRect().top-%f;if(Math.abs(t)>Math.abs(worst))worst=t;if(!b.matches(':hover'))lost++;await new Promise(r=>setTimeout(r,60))}
+          return Math.abs(worst)<4&&!lost?'':'heart moved up to '+Math.round(worst)+'px, lost hover '+lost+'/14 times'})()""" % r[2])
+        check("1366x768 card heart stays under the cursor when hovered at its edge", not d, d)
+    else:
+        check("1366x768 card heart: no card with a heart (nothing to test)", True)
     c.close()
     # the wide-screen side rail ("Got plans tonight?") stays put and never scrolls on its own (the user, 2026-12-07)
     for w, h in [(1920, 1080), (1920, 760)]:

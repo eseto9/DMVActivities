@@ -256,7 +256,7 @@ body.hasback #toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){.swapin,.dpanel.enter,.dpanel.enter .tile.open .thumb img{animation-name:fadeOnly}.save.burst::after{animation:none}#toast{transform:translate(-50%,0)!important;transition:opacity 400ms ease}}
 body.nomotion .swapin,body.nomotion .dpanel.enter,body.nomotion .dpanel.enter .tile.open .thumb img,body.nomotion .save.burst::after{animation:none!important}
 /* ---- motion (Emil Kowalski animate skill) ---- */
-@media (hover:hover) and (pointer:fine){.tncard:hover{transform:translateY(-2px)}.tile:not(.open):hover .thumb[data-focus] img.tfg,.bigcard:hover .thumb[data-focus] img.tfg,.opcard:hover .thumb[data-focus] img.tfg{transform:scale(1.22)}.bigcard:hover{transform:translateY(-2px)}.bigcard:hover .thumb img:not(.tbg){transform:scale(1.04)}.save:hover{transform:scale(1.06)}.tile:not(.open):hover{transform:translateY(-2px)}.tile:not(.open):hover .thumb img:not(.tbg){transform:scale(1.04)}.tile:not(.open) .save:hover{transform:translateY(-50%) scale(1.06)}.opcard:hover{transform:translateY(-2px)}.opcard:hover .thumb img:not(.tbg){transform:scale(1.04)}}
+@media (hover:hover) and (pointer:fine){.tncard:hover{transform:translateY(-2px)}.tile:not(.open):hover .thumb[data-focus] img.tfg,.bigcard:hover .thumb[data-focus] img.tfg,.opcard:hover .thumb[data-focus] img.tfg{transform:scale(1.22)}.bigcard:hover{transform:translateY(-2px)}.bigcard:hover .thumb img:not(.tbg){transform:scale(1.04)}.save:hover{scale:1.06}.tile:not(.open):hover{transform:translateY(-2px)}.tile:not(.open):hover .thumb img:not(.tbg){transform:scale(1.04)}.opcard:hover{transform:translateY(-2px)}.opcard:hover .thumb img:not(.tbg){transform:scale(1.04)}}
 .views button:active,.tnseg button:active,.nav button:active:not(:disabled),.chips button:active,.freet:active,.rquick button:active,.more:active,.pairc:active,.tncard:active,.bigcard:active{transform:scale(.97)}
 #hmenu{transform-origin:top right;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
 @starting-style{#hmenu{opacity:0;transform:scale(.95)}}
@@ -719,7 +719,7 @@ section > p.status{display:block;text-wrap:pretty}
 .price.est{background:var(--gold-soft);color:var(--gold-ink);border:1px dashed color-mix(in srgb,var(--gold) 60%,transparent)}
 .tag{font-size:.78rem;color:var(--muted)}
 .est{font-size:.78rem;color:var(--gold-ink)}
-.save{width:36px;height:36px;border-radius:50%;border:0;background:var(--surface);cursor:pointer;color:var(--muted);font-size:1.05rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:transform .15s,color .15s}
+.save{width:36px;height:36px;border-radius:50%;border:0;background:var(--surface);cursor:pointer;color:var(--muted);font-size:1.05rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:transform .15s,scale .15s,color .15s}
 .save:hover{color:var(--heart)}
 .save .ico{width:17px;height:17px}
 .save:focus-visible{outline:2px solid var(--blossom);outline-offset:2px}
