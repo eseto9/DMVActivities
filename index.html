@@ -1171,6 +1171,14 @@ body:not(.drops):not(.deals) #restChips{display:none}
 body.cap .rtl-head h2{font-family:"Caprasimo",var(--display);font-weight:400;font-synthesis:none;letter-spacing:0;font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.1}
 .rtl-head p{margin:5px 0 0;font-size:.8rem;line-height:1.35;color:var(--muted);max-width:30ch}
 .rtl-track{position:relative;display:flex;align-items:flex-start;gap:2px;min-width:0}
+.rtl-legend{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;min-width:0}
+.rtl-lg{display:flex;align-items:center;gap:8px;min-width:0}
+.rtl-lg .dot{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff8e6,0 0 0 4.5px var(--c);flex:0 0 auto}
+.rtl-lg b{font-size:1.3rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.rtl-lg>span{display:flex;flex-direction:column;font-size:.84rem;font-weight:700;line-height:1.15}
+.rtl-lg small{font-size:.72rem;font-weight:500;color:var(--muted)}
+@media (max-width:640px){body.look-map .rtl:not(.inmap) .rtl-head{display:none}}
+.rtl-lg.new{--c:#2f8f4e}.rtl-lg.soon{--c:#ffb648}.rtl-lg.closing{--c:#C8322B}
 .rtl-track::before{content:"";position:absolute;left:8%;right:8%;top:15px;height:3px;border-radius:2px;background:#d6c79c}
 .rtl-stop{position:relative;z-index:1;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;background:none;border:0;padding:6px 3px 7px;border-radius:10px;cursor:pointer;color:inherit;text-align:center;transition:background-color .16s,transform .16s var(--ease-out)}
 .rtl-stop .dot{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff8e6,0 0 0 4.5px var(--c);margin:0 0 6px;transition:transform .2s var(--ease-out)}
@@ -1191,7 +1199,7 @@ body.cap .rtl-head h2{font-family:"Caprasimo",var(--display);font-weight:400;fon
 .rtl-all{font:inherit;font-size:.8rem;font-weight:600;background:none;border:0;padding:0;color:#a33c26;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 #mapHero.mid .rtl{grid-template-columns:minmax(170px,auto) minmax(0,1fr) minmax(170px,230px);gap:6px 16px;padding:10px 16px}
 #mapHero.mid .rtl-head p{display:none}
-@media (max-width:1060px){.rtl:not(.inmap){grid-template-columns:1fr 1fr}.rtl:not(.inmap) .rtl-track{grid-column:1/-1;grid-row:2}}
+@media (max-width:1060px){.rtl:not(.inmap){grid-template-columns:1fr 1fr}.rtl:not(.inmap) .rtl-legend{grid-column:1/-1;grid-row:2}}
 @media (max-width:640px){.rtl:not(.inmap){grid-template-columns:1fr;gap:10px;padding:14px 14px 12px;margin:0 -6px 18px}.rtl:not(.inmap) .rtl-track{grid-row:auto;overflow-x:auto;scrollbar-width:none;margin:0 -8px;padding:0 4px}.rtl-track::-webkit-scrollbar{display:none}.rtl-stop{min-width:62px}.rtl-stop span{font-size:.7rem}.rtl-head p{max-width:none}.rtl-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px}}
 /* food tiles */
 .rquick.rqgrid{display:block;margin:0 0 14px;padding:0;overflow:visible}
@@ -3843,8 +3851,9 @@ function renderRest0(){
   const soonRest=soon.filter(r=>!shownTop.includes(r.id));
   if(rcat==="all"){const G=restGroups();
     if(rtl){const a=G[rtl];el.innerHTML=linkBar+(a.length?(rtl==="closing"?lastBand(a)+fold("Recently closed",closed):sec(RTL_TITLE[rtl],a)+(rtl==="later"?fold("Opening date not confirmed yet",stale,"The last date we heard has passed. We'll move these up once a new date is announced."):"")):`<div class="rempty">${EMPTY_PLATE}<p><b>Nothing here${area!=="all"?" in this area":""} right now.</b></p><div class="racts"><button class="pri" type="button" data-tlreset="1">Show everything</button></div></div>`);return;}
-    const wk1=iso(addD(TODAY,-6)),jo=[...fresh2].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||a.name.localeCompare(b.name));const joGroups=[["This week",jo.filter(r=>r.date>=wk1)],["Last week",jo.filter(r=>r.date<wk1)]].filter(g=>g[1].length);const joHtml=jo.length?`<h2 class="sec">Just opened <span class="secn">${jo.length}</span></h2>${joGroups.map(([t,a])=>`<h3 class="subsec">${t}</h3><div class="list">${a.map(restCard).join("")}</div>`).join("")}`:"";
-    el.innerHTML=linkBar+lastBand(closing)+(rq?"":pickLists(fresh))+joHtml+fold("Opened earlier this season",freshOld)+sec("Opening soon",soonRest,shownTop.length?`The ${shownTop.length} opening this week are at the top of the page.`:"",soon.length)+fold("Recently closed",closed)+fold("Opening date not confirmed yet",stale,"The last date we heard has passed. We'll move these up once a new date is announced.");return;}
+    const jo=[...fresh2].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||a.name.localeCompare(b.name));
+    const row=(t,a,n)=>a.length?`<h2 class="sec">${t} <span class="secn">${a.length}</span></h2><p class="secnote">${n}</p><div class="list lastrow">${a.map(restCard).join("")}</div>`:"";
+    el.innerHTML=linkBar+lastBand(closing)+row("Just opened",jo,"Opened in the last 2 weeks, newest first. Swipe for more.")+row("Opening soon",soon,"Soonest first. Swipe for more.")+(rq?"":pickLists(fresh))+row("Opened earlier this season",freshOld,"Newest first. Swipe for more.")+fold("Recently closed",closed)+fold("Opening date not confirmed yet",stale,"The last date we heard has passed. We'll move these up once a new date is announced.");return;}
   el.innerHTML=(rcat==="soon"?sec("Opening soon",soon)+notConfirmed:"")+(rcat==="new"?justOpened:"")+(rcat==="closing"?sec("Closing soon: last chance",closing)+sec("Recently closed",closed):"");
 }
 /* ---- food tiles (2026-12-09): one flat drawing per RQUICK entry, same order, in the map's colours ---- */
@@ -3907,11 +3916,11 @@ function placeMap(v){const mh=document.getElementById("mapHero"),rv=document.get
 {let pt=0;addEventListener("resize",()=>{clearTimeout(pt);pt=setTimeout(()=>{if(curView==="restView"){placeTL();if(window.DMVMap)DMVMap.render();}},160);});}
 function renderRestTL(g){const el=document.getElementById("restTL");if(!el)return;
   if(!el.firstChild){el.setAttribute("role","region");el.setAttribute("aria-label","Restaurant timeline");
-    el.innerHTML=`<div class="rtl-head"><h2>Hungry <em>tonight?</em></h2><p>New restaurants, last chances and what opens next. Pick a stop to filter the map and the list.</p></div><div class="rtl-track" role="group" aria-label="Filter by when"></div><div class="rtl-side"><p class="rtl-cnt"></p><div class="rtl-area" id="rtlArea"></div><button type="button" class="rtl-all" data-tl="" hidden>Show everything</button></div>`;
+    el.innerHTML=`<div class="rtl-head"><h2>Craving something <em>new?</em></h2><p>Every restaurant that just opened, is opening soon or is about to close around the DMV.</p></div><div class="rtl-legend"></div><div class="rtl-side"><p class="rtl-cnt"></p><div class="rtl-area" id="rtlArea"></div><button type="button" class="rtl-all" data-tl="" hidden>Show everything</button></div>`;
     el.addEventListener("click",e=>{const b=e.target.closest("[data-tl]");if(!b||b.disabled)return;const k=b.dataset.tl||null;rtl=rtl===k?null:k;restLim={};renderRest();});
     if(curView==="restView")placeAreas("restView");}
-  const st=k=>{const [key,lab,cls]=RTL_STOPS.find(s=>s[0]===k),n=g[key].length;return `<button type="button" class="rtl-stop ${cls}" data-tl="${key}" aria-pressed="${rtl===key}"${n?"":" disabled"} aria-label="${lab}: ${n}"><i class="dot" aria-hidden="true"></i><b>${n}</b><span>${lab}</span></button>`;};
-  setHtml(el.querySelector(".rtl-track"),st("season")+st("two")+`<span class="rtl-today" aria-hidden="true"><i></i>Today</span>`+st("closing")+st("month")+st("later"));
+  const lg=(cls,n,lab,sub)=>`<span class="rtl-lg ${cls}"><i class="dot" aria-hidden="true"></i><b>${n}</b><span>${lab}<small>${sub}</small></span></span>`;
+  setHtml(el.querySelector(".rtl-legend"),lg("new",g.two.length,"Just opened","last 2 weeks")+lg("soon",g.soon.length,"Opening soon",g.month.length+" in the next 30 days")+lg("closing",g.closing.length,"Closing soon","last chances"));
   const tot=g.season.length+g.two.length+g.closing.length+g.month.length+g.later.length,qv=document.getElementById("restQ").value.trim(),n=rtl?g[rtl].length:tot;
   setHtml(el.querySelector(".rtl-cnt"),`<b>${n}</b> ${rtl?esc(RTL_STOPS.find(s=>s[0]===rtl)[1].toLowerCase()):"new, opening or closing"}${qv?` · “${esc(qv)}”`:""}`);
   el.querySelector(".rtl-all").hidden=!rtl;}
