@@ -1316,6 +1316,30 @@ body .tile .drph[style]{background:var(--ph);color:#0e1a30}
 @media (max-width:560px){.cdown.fxst{left:6px;top:6px;min-width:0;padding:4px 6px;border-radius:9px;box-shadow:0 0 0 1.5px #fff8e6,0 3px 8px rgba(60,15,5,.3)}.cdown.fxst b,.cdown.fxst.price b{font-size:1.05rem}.cdown.fxst small{font-size:.5rem;margin-top:2px}.thumb:has(.fxst) .drph{padding:34px 6px 6px;font-size:.82rem}
   body.drops .fxsum.nohead{display:none}.fxsec{margin-bottom:14px}.fxsec.fxband{margin-bottom:24px}}
 @media (prefers-reduced-motion:reduce){.fxstat,.fxday,.fxnav button{transition:none}}
+/* restaurant side columns on wide screens (2026-12-09), the same layout as the Calendar's */
+#restRail,#restRail2{display:none}
+#restRail h2{margin:0;font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
+body.cap #restRail h2{font-family:"Caprasimo",var(--display);font-weight:400;letter-spacing:0;font-size:1.85rem;line-height:1.1}
+#restRail h2 em{font-style:normal;color:var(--mbrick,#a33c26)}
+#restRail .mr-map{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-weight:600;font-size:.86rem;cursor:pointer}
+#restRail .mr-map:hover{background:var(--ink);color:var(--surface)}#restRail .mr-map svg{width:15px;height:15px}
+:is(#restRail,#restRail2) h3{margin:0 6px 4px;font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+:is(#restRail,#restRail2) .mr-row{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:none;border:0;border-radius:10px;padding:6px;color:inherit;font:inherit;cursor:pointer}
+:is(#restRail,#restRail2) .mr-row:hover{background:var(--chip)}
+:is(#restRail,#restRail2) .mr-row:focus-visible,#restRail .mr-map:focus-visible{outline:2px solid var(--blossom);outline-offset:2px}
+#restRail .mr-in{gap:12px}#restRail .mr-cnt{margin:0}#restRail .mr-cnt+.mr-cnt{margin-top:-6px}
+#restRail2 .mr-sec{gap:4px}
+@media (min-width:1820px){
+body.look-map #restView.rrails{position:relative}
+body.look-map #restView.rrails>#restRail{display:block;position:absolute;right:calc(100% + 40px);top:var(--rtop0,900px);bottom:0;width:min(320px,calc((100vw - 1200px)/2 - 28px));font-family:var(--sans);color:var(--ink)}
+body.look-map #restView.rrails>#restRail2{display:block;position:absolute;left:calc(100% + 40px);top:var(--rtop0,900px);bottom:0;overflow:hidden;width:min(320px,calc((100vw - 1200px)/2 - 28px));font-family:var(--sans);color:var(--ink)}}
+@media (min-width:860px) and (max-width:1819px){
+body.look-map .wrap:has(>#restView.rrails:not([hidden])){max-width:1640px}
+body.look-map #restView.rrails{position:relative;--rw:clamp(230px,21vw,300px);--rg:28px}
+body.look-map #restView.rrails>#restRail{display:block;position:absolute;left:0;top:var(--rtop0,900px);bottom:0;width:var(--rw);font-family:var(--sans);color:var(--ink)}
+body.look-map #restView.rrails>:not(#mapHero):not(#restRail):not(#restRail2):not(.rtl){margin-left:calc(var(--rw) + var(--rg))}
+body.look-map #restView.rrails>.rtl:not(.inmap){margin-left:calc(var(--rw) + var(--rg))}}
+@media (min-width:860px) and (max-width:1279px){body.look-map .wrap:has(>#restView.rrails:not([hidden])){padding-left:24px;padding-right:24px}body.look-map #restView.rrails{--rw:200px;--rg:22px}}
 </style>
 </head>
 <body>
@@ -4027,8 +4051,48 @@ function renderRest(){
   if(rcat==="new"||rcat==="soon"||rcat==="closing"){const g=restGroups();rtl=rcat==="new"?(g.two.length?"two":"season"):rcat==="soon"?(g.month.length?"month":"later"):"closing";rcat="all";document.querySelectorAll("#restChips button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.c==="all")));}
   renderRest0();
   if(rcat!=="drops"&&rcat!=="deals"){renderRestTL(restGroups());rqCounts();}
-  placeTL();if(curView==="restView"&&window.DMVMap&&!document.getElementById("restView").hidden)DMVMap.render();}
+  placeTL();if(curView==="restView"&&window.DMVMap&&!document.getElementById("restView").hidden)DMVMap.render();restRails();}
 document.getElementById("restLists").addEventListener("click",e=>{if(!e.target.closest("[data-tlreset]"))return;rtl=null;restLim={};renderRest();});
+/* side columns on wide screens, like the Calendar's (the user, 2026-12-09): the week at a glance on the left, every opening coming up on the right */
+let rr1=null,rr2=null;
+const RR_MAP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+const rrTown=r=>String(townOf(r)).split(",")[0];
+const rrRow=r=>`<button type="button" class="mr-row" data-rid="${esc(r.id)}">${thumb({img:r.img,c:"food",id:"rr"+r.id})}<span><b>${esc(restTitle(r))}</b><small>${esc(restMapLab(r))} · ${esc(rrTown(r))}</small></span></button>`;
+const rrUp=r=>{const n=String(r.n||"").split(/(?<=[.!?])\s/)[0];return `<button type="button" class="mr-row mr-up" data-rid="${esc(r.id)}">${thumb({img:r.img,c:"food",id:"ru"+r.id})}<span><i>${esc(restMapLab(r))}</i><b>${esc(restTitle(r))}</b><small>${esc(r.cuisine||"Restaurant")} · ${esc(rrTown(r))}</small>${n?`<p>${esc(n)}</p>`:""}</span></button>`;};
+function restRails(){const rv=document.getElementById("restView"),b=document.body;if(!rv)return;
+  const on=curView==="restView"&&b.classList.contains("look-map")&&!b.classList.contains("drops")&&!b.classList.contains("deals")&&matchMedia("(min-width:860px)").matches;
+  rv.classList.toggle("rrails",on);if(!on)return;
+  if(!rr1){rr1=document.createElement("aside");rr1.id="restRail";rr1.setAttribute("aria-label","This week at a glance");rv.appendChild(rr1);
+    rr2=document.createElement("aside");rr2.id="restRail2";rr2.setAttribute("aria-label","Openings coming up");rv.appendChild(rr2);
+    const ck=e=>{const r=e.target.closest("[data-rid]");if(r){window.openRestFromMap(r.dataset.rid);return;}
+      if(e.target.closest(".mr-map")){const mh=document.getElementById("mapHero");if(mh)mh.scrollIntoView({behavior:motionOff()?"auto":"smooth",block:"start"});}};
+    rr1.addEventListener("click",ck);rr2.addEventListener("click",ck);
+    const mh=document.getElementById("mapHero");if(mh&&window.ResizeObserver)new ResizeObserver(()=>restRailTop()).observe(mh);}
+  const g=restGroups(),tk=iso(TODAY),wk=iso(addD(TODAY,7)),dk=r=>r.date||r.sk||"zzzz";
+  const soonIn=lim=>g.soon.filter(r=>r.date&&r.date>=tk&&r.date<=lim).sort((a,c)=>a.date.localeCompare(c.date)||restMapScore(c)-restMapScore(a)).slice(0,6);
+  let week=soonIn(wk),wT="Opening this week",wN="in the next 7 days";if(week.length<3){week=soonIn(iso(addD(TODAY,14)));wT="Opening in the next 2 weeks";wN="in the next 2 weeks";}
+  const fresh=[...g.two].sort((a,c)=>(c.date||"").localeCompare(a.date||"")||(c.img?1:0)-(a.img?1:0)).slice(0,4);
+  const closing=[...g.closing].sort((a,c)=>(a.date||"9").localeCompare(c.date||"9")).slice(0,3);
+  const ws=new Set(week.map(r=>r.id)),up=g.soon.filter(r=>!ws.has(r.id)).sort((a,c)=>dk(a).localeCompare(dk(c))||(c.img?1:0)-(a.img?1:0)).slice(0,60);
+  const sec=(t,l)=>l.length?`<section class="mr-sec"><h3>${t}</h3>${l.map(rrRow).join("")}</section>`:"";
+  const dn=TODAY.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
+  {const sz=innerWidth+"x"+innerHeight;if(rr1._sz!==sz){rr1._sz=sz;rr1._h="";}}
+  setHtml(rr1,`<div class="mr-in"><h2>Hungry <em>this week?</em></h2><p class="mr-cnt">Today, ${esc(dn)}</p>
+    <p class="mr-cnt"><b>${week.length}</b> opening ${wN} · <b>${g.closing.length}</b> closing soon</p>
+    <button type="button" class="mr-map">${RR_MAP}Back to the map</button>
+    ${sec(wT,week)}${sec("Closing soonest",closing)}${sec("Just opened",fresh)}</div>`);
+  setHtml(rr2,up.length?`<section class="mr-sec"><h3>Opening later</h3>${up.map(rrUp).join("")}</section>`:"");
+  restRailTop();}
+function restRailTop(){if(!rr1||!rr1.offsetParent)return;const rv=document.getElementById("restView"),mh=document.getElementById("mapHero"),rq=document.getElementById("restQuick");
+  const ref=mh&&mh.parentElement===rv&&mh.offsetHeight?mh:rq;if(!ref)return;
+  const top=Math.round(ref.getBoundingClientRect().bottom-rv.getBoundingClientRect().top+(ref===mh?24:-ref.offsetHeight))+"px";
+  rr1.style.setProperty("--rtop0",top);rr2.style.setProperty("--rtop0",top);
+  rr1.style.setProperty("--rtop",Math.round((parseFloat(getComputedStyle(b0()).getPropertyValue("--tbh"))||67)+20)+"px");
+  // no scrollbar in the left column: drop rows from the bottom until it fits the window
+  const inn=rr1.querySelector(".mr-in");if(!inn)return;const room=innerHeight-(parseFloat(getComputedStyle(rr1).getPropertyValue("--rtop"))||90)-16;
+  for(let i=0;i<40&&inn.scrollHeight>room;i++){const secs=inn.querySelectorAll(".mr-sec"),last=secs[secs.length-1];if(!last)break;const rows=last.querySelectorAll(".mr-row");if(rows.length>1)rows[rows.length-1].remove();else last.remove();}}
+const b0=()=>document.body;
+{let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(rr1)rr1._h="";restRails();},180);});}
 document.getElementById("restLists").addEventListener("click",e=>{const b=e.target.closest("[data-rx],[data-rq]");if(!b)return;const qi=document.getElementById("restQ");restLim={};
   if(b.dataset.rx==="clear"){rq="";qi.value="";rqLink=false;}
   else if(b.dataset.rx==="areas"){area="all";renderAreas();render();}
