@@ -70,6 +70,8 @@ Every run searches **all nine areas**, going source by source through each area'
 - **Tysons, Fairfax and NoVA:** The Fairfax Girl site, @northernvirginiamag, Fun in Fairfax VA
 - **Baltimore and day trips:** @baltimorecity.events, @itssummerssomewhere, @wechoseadventures
 
+**Every night: the accounts you follow** (you asked on Dec 9, 2026: "they update about DMV news daily"). The nightly refresh opens each one's recent posts (the last ~3 days) in the built-in browser: @aprilshappyeats, @dcfamilyfinds, @urnovafoodie, @bringemoutdc, @thedmvlist, @happilyeverexploring, @dcspot, @yourdcbestie, @clockoutdc, @washingtonbucketlist, @snackolator, @nomtastickim, @nova_nomz, @cityemprise, @thosehungrytwins, @dmvsidequests, @dcnowevents, @snackwire, @dmvfreeevents. Posts are leads: each event, opening or menu drop is confirmed on the venue's or chain's own site before it goes in. Leads it couldn't confirm are listed in the report.
+
 **Who you follow on Instagram:** on the Wednesday full run it opens the list of accounts @dmvactivitiestonight follows and picks up any that post DMV activities, restaurant news or new snacks and menu items at chains. New ones join the lists above (or the Menu drops sources) and their recent posts get checked. It only reads the list; it never follows, likes or messages anyone. If Instagram asks for a sign-in, it skips this and says so in the report.
 
 Accounts that go quiet get dropped, and good new ones get added. Their posts are only leads: each pick is confirmed on the venue's own page (date, time, price, real photo) before it goes in, and drink-focused posts are skipped.
