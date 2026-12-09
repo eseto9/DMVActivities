@@ -22,6 +22,11 @@ html:has(body.look-map){scroll-padding-top:calc(150px + env(safe-area-inset-top,
 body.look-map #mapHero{background:var(--land)}body.look-map #mapHero.sel{background:var(--water)}
 #mapHero *{box-sizing:border-box}
 #mapHero [hidden]{display:none!important}
+#mapHero .m-next{position:absolute;z-index:7;top:12px;left:12px;display:none;align-items:center;gap:8px;background:#fff8e6;color:#0e1a30;border-radius:999px;padding:5px 13px 5px 6px;font-weight:700;font-size:12.5px;box-shadow:0 0 0 1.5px #0e1a30,0 4px 12px rgba(40,30,10,.2);font-variant-numeric:tabular-nums;pointer-events:none}
+#mapHero.rest .m-next{display:flex}
+#mapHero .m-next svg{width:22px;height:22px;transform:rotate(-90deg)}
+#mapHero .m-nb{fill:none;stroke:#e8dfc4;stroke-width:3}#mapHero .m-nr{fill:none;stroke:#C8322B;stroke-width:3;stroke-linecap:round;stroke-dasharray:56.5;stroke-dashoffset:56.5;transition:stroke-dashoffset .15s linear}
+#mapHero .m-next.paused .m-nr{stroke:#8a8f9c}
 #mapHero.rest .m-bar{display:block;min-height:0;padding:0;background:none;box-shadow:none}#mapHero.rest .m-bar>:not(.rtl){display:none!important}
 #mapHero .m-pv .m-tp.st-n{background:#2f8f4e;color:#fff8e6}#mapHero .m-pv .m-tp.st-c{background:#C8322B;color:#fff8e6}
 #mapHero.rest .m-pv small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -310,6 +315,7 @@ host.innerHTML=`<p class="m-hint" id="mhHint" hidden>Pinch to zoom · drag to mo
 </div>`;
 world.innerHTML=`<svg id="mhBase" aria-hidden="true"></svg><canvas id="mhCloud" aria-hidden="true" hidden></canvas><canvas id="mhRain" aria-hidden="true"></canvas><div id="mhShade"></div><div id="mhOver"><div id="mhGlows" aria-hidden="true"></div><svg id="mhLead" aria-hidden="true"></svg><div id="mhTowns"></div><div id="mhCards"></div></div>`;
 host.prepend(world);
+{const n=document.createElement("div");n.className="m-next";n.id="mhNext";n.setAttribute("aria-hidden","true");n.innerHTML=`<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" class="m-nb"/><circle cx="11" cy="11" r="9" class="m-nr"/></svg><span></span>`;host.appendChild(n);}
 const base=$("mhBase"),over=$("mhOver"),panel=$("mhPanel"),bar=$("mhBar"),range=$("mhRange");
 function draw(){seed=11;let pk='',dots='';const rd=sm(BELT,1)+ROADS.map(a=>sm(a)).join('');
  PARKS.forEach(([la,ln,rx,ry])=>{const cx=X(ln),cy=Y(la);pk+=`<ellipse cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" rx="${rx}" ry="${ry}"/>`;for(let i=0;i<7;i++)dots+=`<circle cx="${(cx+(rnd()*2-1)*rx*.8).toFixed(0)}" cy="${(cy+(rnd()*2-1)*ry*.7).toFixed(0)}" r="${(3+rnd()*3).toFixed(1)}"/>`});
@@ -507,20 +513,31 @@ const dayList=k=>{const tk=iso(TODAY),qw=qNow().toLowerCase().split(/\s+/).filte
 const isOn=(e,h)=>{const w=e.w;if(!w)return true;if(w.e==null)return h>=w.s&&h<w.s+2;return h>=w.s&&(h<w.e||(w.e>=24&&h>=24));};
 // Returns true when the day's events (which ones, their times, scores and top picks) differ from the last render. When nothing differs the
 // old list is kept as it is, with its previews and their places, so a repeated render changes nothing on the map.
-// Restaurants mode: the previews take turns (the user, Dec 9). The order deals closing, new and opening-soon in turn, each group best first
-// (closing soonest first), and every 12 seconds the next window of that order stands up while the last one folds away.
-let ROT=0,RORD=[],ROTW=0;
+// Restaurants mode: the previews take turns, one at a time (the user, Dec 9). The order deals closing, new and opening-soon in turn, each
+// group best first (closing soonest first). The map fills up one preview at a time, then every few seconds the one that has been up longest
+// folds away and the next in the order pops in. A pill in the corner counts down to the next one; it pauses while the pointer is on the map.
+let RORD=[],SH=[],ROTP=0,NEXT_AT=0,PER=1,PLEFT=0;const TICK=5000,FILLT=1500;
 function rotOrder(){const g={closing:[],new:[],soon:[]};EV.forEach(e=>{(g[e.st]||g.soon).push(e);});for(const k in g)g[k].sort((a,b)=>b.sc-a.sc);
   RORD=[];const n=Math.max(g.closing.length,g.new.length,g.soon.length);for(let i=0;i<n;i++)for(const k of ["closing","new","soon"])if(g[k][i])RORD.push(g[k][i]);}
-function rotApply(){EPOCH++;const W=ROTW=Math.max(6,CAP()*2),L=RORD.length;EV.forEach(e=>{e.top=false;e.rk=0;});if(!L)return;
-  const s=(ROT*W)%L;for(let i=0;i<Math.min(W,L);i++){const e=RORD[(s+i)%L];e.top=true;e.rk=10-i*.1;}}
-setInterval(()=>{if(!RM()||!ready||!visible||document.hidden||sel||!host.offsetWidth||host.matches(":hover"))return;ROT++;rotApply();EV.forEach(e=>{e.keep=false;});onSig=null;popSync();},12000);
+function rotReset(){EV.forEach(e=>{e.top=false;e.rk=0;});SH=[];ROTP=0;PER=FILLT;NEXT_AT=performance.now()+500;PLEFT=0;}
+function rotStep(){const N=CAP();if(!RORD.length||!N)return;SH=SH.filter(e=>e.top);
+  while(SH.length>=N){const o=SH.shift();o.top=false;}
+  const towns=new Set(SH.map(townId));let added=false;
+  for(let t=0;t<Math.min(RORD.length,40)&&!added;t++){const e=RORD[ROTP%RORD.length];ROTP++;if(e.top||towns.has(townId(e))||!e.t)continue;
+    e.top=true;e.rk=10;SH.push(e);EPOCH++;onSig=null;popSync();if(e.up)added=true;else{e.top=false;SH.pop();}}
+  if(!added)popSync();}
+setInterval(()=>{const pill=$("mhNext");if(!RM()||!ready||!host.offsetWidth){return;}const now=performance.now(),paused=!visible||document.hidden||!!sel||host.matches(":hover");
+  if(paused){if(!PLEFT)PLEFT=Math.max(1,NEXT_AT-now);NEXT_AT=now+PLEFT;}else PLEFT=0;
+  if(!paused&&now>=NEXT_AT){rotStep();PER=SH.length<CAP()?FILLT:TICK;NEXT_AT=now+PER;}
+  if(pill){const left=Math.max(0,NEXT_AT-now),f=1-left/PER,sec=Math.max(1,Math.ceil(left/1000));pill.classList.toggle("paused",paused);
+   const tx=paused?"Paused while you look":`Next restaurant in ${sec}s`;if(pill._t!==tx){pill._t=tx;pill.querySelector("span").textContent=tx;}
+   pill.querySelector(".m-nr").style.strokeDashoffset=(56.5*(1-Math.min(1,Math.max(0,f)))).toFixed(1);}},150);
 function collect(){const tk=iso(TODAY);
   if(RM()){day=tk;const L=typeof window.restMapList==="function"?window.restMapList():[];
    const ev=L.map(x=>({it:x.it,id:x.it.id,k:townKey(x.it),time:x.lab,w:null,on:true,sc:x.sc,up:false,top:!!x.top,st:x.st,rest:1}));
    ev.sort((a,b)=>b.sc-a.sc||a.it.t.localeCompare(b.it.t));
    const sig="R|"+ev.map(e=>e.id+"~"+e.k+"~"+e.st+"~"+e.time+"~"+(e.it.img||"")).join("|"),changed=sig!==evSig;
-   if(changed){evSig=sig;EV=ev;rotOrder();ROT=0;rotApply();PICKS=ev.filter(e=>e.top);for(const k in T)T[k].ev=[];OUT=0;EV.forEach(e=>{if(e.k)T[e.k].ev.push(e);else OUT++;});}
+   if(changed){evSig=sig;EV=ev;rotOrder();rotReset();PICKS=[];for(const k in T)T[k].ev=[];OUT=0;EV.forEach(e=>{if(e.k)T[e.k].ev.push(e);else OUT++;});}
    if(clockDay!=="R"){clockDay="R";MEM.clear();setPlay(false);setAll(false);}
    return changed;}
   const wk=weekKeys();
@@ -904,12 +921,9 @@ function paint(){if(!document.body.classList.contains("look-map"))return;
   setH($("mhH"),"Got plans <em>"+(day===iso(TODAY)?"tonight":P(day).toLocaleDateString("en-US",{weekday:"long"}))+"?</em>");
   {const ob=$("mhOut"),tx=panMode?`+${OUT} below`:`${OUT} more outside these towns, in the list below`,b=$("mhOutB");if(ob.hidden!==!OUT)ob.hidden=!OUT;if(OUT&&b.textContent!==tx)b.textContent=tx;}
   if(sized||changed||force){force=false;
-   if(rm)rotApply(); // the window size depends on the measured width
    refocus(()=>{if(sel&&!T[sel].ev.length){sel=null;host.classList.remove("sel");panel.hidden=true;}buildTowns();fitLabels();popReset();EV.forEach(e=>{e.on=ALL||e.rest||isOn(e,hour);});popSync();renderPanel();});
    probeW=T.ba.lb?T.ba.lb.offsetWidth:0;lastTxt="";}
   else if(sel)renderPanel(); // saved hearts in the open panel
-  if(rm&&Math.max(6,CAP()*2)!==ROTW){rotApply();onSig=null;}
-  if(rm&&!paint.rt)paint.rt=setTimeout(()=>{paint.rt=0;if(RM()&&ready&&UP.length<CAP()){EPOCH++;popSync();}},700); // a preview that found no room while the page was still settling gets one more try
   marks();scene();railRender();
   if(!hookDone){hookDone=true;const mh=parseFloat(QS.get("maphour")),mt=QS.get("maptown"); // checking hooks: ?maphour=18 sets the clock, ?maptown=Rockville opens a town
    if(mh>=8&&mh<=24){hour=mh;firstPop=true;scene();}if(mt){const k=Object.keys(T).find(q=>T[q].nm.toLowerCase()===mt.toLowerCase());if(k){firstPop=true;openTown(k,false);}}
