@@ -11,8 +11,7 @@ What the automatic update does for DMV Tonight (formerly Date Nights in the DMV)
 |---|---|
 | Monday | Events in DC (with Georgetown), Arlington & Alexandria, Prince George's, up to 8 weeks out |
 | Tuesday | Restaurants in every area, every source; 60+ new real prices |
-| Wednesday (midnight) | Nothing extra: the every-night part only, saving usage for the afternoon |
-| **Wednesday 1 PM to 7:45 PM** | **Full run below** (its own task): every source on this page, helpers never stop early for time. Timed to use up the rest of the week's usage before it resets at 8 PM; it pushes after each part so nothing is lost if usage runs out |
+| **Wednesday (midnight): full run** | **Full run below**, in place of the normal night: every source on this page, helpers never stop early for time. It runs unless weekly usage is 97% or more, may go past 7 AM, and pushes after each part so nothing is lost if usage runs out |
 | Thursday | Deals (chain and local) and Menu drops (all chains + soda), ready for the weekend |
 | Friday (Thursday night) | This weekend: every roundup and creator account (Thursday's weekend roundups are out), then events in Baltimore & Howard, Annapolis, Frederick, Reston & Dulles; Places and Movies |
 | Saturday | Pictures and prices: every photo not yet reviewed, dead photo links, estimated prices, 60+ restaurant prices |
