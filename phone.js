@@ -374,7 +374,9 @@ html:is(.phv-any,.phv-mov,.phv-sav,.phv-deal) ${P} header.hero h1 em{font-style:
     const today = iso(TODAY), k = (typeof selKey !== "undefined" && selKey) || today;
     if (k !== lastSel) { if (lastSel !== undefined || k !== today) pickMode = "d"; lastSel = k; }
     else if (mode && pickMode !== "d" && pickMode !== "w" && pickMode !== "k") pickMode = "d";
-    let L, word, dayLab = "Tonight";
+    // late at night the "tonight" picks roll over to tomorrow's; the first button then says Tomorrow too (the user, 2026-12-08)
+    const rolled = k === today && ((lastList || []).find(x => x.g === "t") || {}).kick === "Tomorrow";
+    let L, word, dayLab = rolled ? "Tomorrow" : "Tonight";
     if (pickMode === "k") { L = weekPicks(); word = "this week?"; if (k !== today) dayLab = fmtD(k); }
     else if (pickMode === "w") { L = lastList.filter(x => x.g === "w"); word = "this weekend?"; if (k !== today) dayLab = fmtD(k); }
     else if (k === today || !onFn) { L = lastList.filter(x => x.g === "t"); word = L[0] && L[0].kick === "Tomorrow" ? "tomorrow?" : "tonight?"; }
@@ -397,7 +399,7 @@ html:is(.phv-any,.phv-mov,.phv-sav,.phv-deal) ${P} header.hero h1 em{font-style:
     hero.innerHTML = `<h1>Got plans ${word.startsWith("on ") ? "on " : ""}<em>${E(word.replace(/^on /, ""))}</em></h1>`
       + `<div class="phseg" role="group" aria-label="Show top picks for"><button type="button" data-tn="tonight" aria-pressed="${pickMode !== "w" && pickMode !== "k"}">${E(dayLab)}</button><button type="button" data-tn="week" aria-pressed="${pickMode === "k"}">This week</button><button type="button" data-tn="weekend" aria-pressed="${pickMode === "w"}">This weekend</button></div>`
       + (L.length ? `<div class="phpicks" aria-label="${E(L[0].head || "Top picks")}">${cards}</div>${L.length > 1 ? `<div class="phdots" aria-hidden="true">${L.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>` : ""}`
-        : `<p class="phnone">Nothing confirmed for ${pickMode === "w" ? "this weekend" : pickMode === "k" ? "this week" : dayLab === "Tonight" ? "tonight" : dayLab} yet. Pick another day below.</p>`);
+        : `<p class="phnone">Nothing confirmed for ${pickMode === "w" ? "this weekend" : pickMode === "k" ? "this week" : dayLab === "Tonight" || dayLab === "Tomorrow" ? dayLab.toLowerCase() : dayLab} yet. Pick another day below.</p>`);
     const row = hero.querySelector(".phpicks");
     if (row) row.addEventListener("scroll", () => { const w = row.firstElementChild.offsetWidth + 12, i = Math.round(row.scrollLeft / w); hero.querySelectorAll(".phdots i").forEach((d, j) => d.classList.toggle("on", j === i)); }, { passive: true });
     fitSoon();

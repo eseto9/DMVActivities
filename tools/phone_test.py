@@ -634,6 +634,29 @@ def wiki_429_check(b, base):
     c.close()
 
 
+# At 9:20 PM the picks roll over to tomorrow: the first switch button must say Tomorrow like the headline (the user, Dec 8)
+LATE_CLOCK = """(()=>{const RD=Date,fix=new RD(2026,11,8,21,20).getTime(),off=fix-RD.now();
+class D extends RD{constructor(...a){if(!a.length)super(RD.now()+off);else super(...a);}static now(){return RD.now()+off;}}window.Date=D;})();"""
+LATE_WORDS = """(() => { const vis = e => e && e.getBoundingClientRect().width > 0;
+  const b = [...document.querySelectorAll('[data-tn="tonight"]')].find(vis), h = [...document.querySelectorAll('h1')].find(h => vis(h) && /plans/i.test(h.textContent));
+  if (!b || !h) return 'no switch or headline';
+  const tm = /tomorrow/i.test(h.textContent);
+  return (tm ? b.textContent === 'Tomorrow' : b.textContent === 'Tonight') ? '' : 'headline "' + h.textContent.trim() + '" but button "' + b.textContent + '"'; })()"""
+
+
+def late_check(b, base):
+    for w, h, path, ph in [(390, 844, "?look=map", True), (1366, 850, "?look=classic", False)]:
+        c = new_ctx(b, viewport={"width": w, "height": h}, is_mobile=ph, has_touch=ph, device_scale_factor=1)
+        c.add_init_script(LATE_CLOCK)
+        pg = c.new_page()
+        pg.goto(base + path)
+        pg.wait_for_load_state("load")
+        time.sleep(3)
+        d = pg.evaluate(LATE_WORDS)
+        check("%dx%d %s 9:20 PM: switch button matches the headline" % (w, h, path[6:]), not d, d)
+        c.close()
+
+
 def photo_urls():
     html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     return sorted(set(re.findall(r'\bimg\s*:\s*"(https?://[^"]+)"', html)))
@@ -673,6 +696,7 @@ def main():
             phone_checks(b, base, shots)
             desktop_checks(b, base, shots)
             wiki_429_check(b, base)
+            late_check(b, base)
             if "--photos" in sys.argv:
                 photos_check(b)
             b.close()
