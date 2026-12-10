@@ -3,7 +3,7 @@ name: Photos test run
 on:
   push:
     branches: [claude/project-thread-u04ago]
-    paths: [".github/workflows/photos-test.yml", "tools/save_photos.py"]
+    paths: [".github/workflows/photos-test.yml", "tools/save_photos.py", ".github/workflows/photos.yml"]
 permissions:
   contents: read
 jobs:
@@ -12,8 +12,12 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v6
-      - run: pip install --quiet --disable-pip-version-check pillow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install --quiet --disable-pip-version-check pillow
       - name: Save every photo into a scratch folder
+        shell: bash
         run: python3 -I tools/save_photos.py --store photos --minutes 25 2>&1 | tee photos-log.txt
       - name: Contact sheet of 120 random saved photos
         run: |

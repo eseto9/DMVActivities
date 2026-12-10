@@ -28,8 +28,12 @@ jobs:
             tools
           sparse-checkout-cone-mode: false
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Install the image library
-        run: pip install --quiet --disable-pip-version-check pillow
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow
 
       - name: Get the photos branch
         run: |
@@ -40,6 +44,7 @@ jobs:
           fi
 
       - name: Save new photos
+        shell: bash
         run: python3 -I tools/save_photos.py --store photos --minutes 25 | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Push them to the photos branch
