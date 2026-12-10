@@ -18,6 +18,8 @@ self.addEventListener("fetch", e => {
   // Only this site's own pages and files. Photos, fonts, map tiles and the
   // forecast go straight to the network as before.
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  // Saved photos (photos/) are left to the browser's own cache, so this one doesn't fill up with hundreds of them.
+  if (new URL(req.url).pathname.includes("/photos/")) return;
   e.respondWith(
     fetch(req)
       .then(res => {

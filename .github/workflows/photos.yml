@@ -1,0 +1,64 @@
+# Saves a copy of every listing photo on the "photos" branch, so the site stops loading photos from other sites
+# (they break when a site moves or deletes them, and Wikimedia turns away busy phones).
+# The publish workflow runs this first on every push to main and every morning, so photos the nightly research
+# adds are saved the same day; the published site then uses the copies. Nothing changes in the nightly work:
+# it keeps writing each photo's own address in img. Details: tools/save_photos.py.
+# The photos branch only ever holds photos, so main stays small and nothing on the laptop has to pull them.
+# Like the wx branch, it is one commit that is replaced each run (only the new photos are uploaded), so photos
+# that are no longer used don't pile up in its history.
+name: Save photos
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    concurrency:
+      group: photos
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            index.html
+            tools
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the image library
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow
+
+      - name: Get the photos branch
+        run: |
+          mkdir photos && cd photos && git init -q -b photos
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code origin refs/heads/photos >/dev/null; then
+            git fetch -q --depth 1 origin +refs/heads/photos:refs/remotes/origin/photos
+            git checkout -q -B photos origin/photos
+          fi
+
+      - name: Save new photos
+        shell: bash
+        run: python3 -I tools/save_photos.py --store photos --minutes 25 | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Push them to the photos branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd photos
+          git add -A
+          if git rev-parse -q --verify origin/photos >/dev/null && git diff --cached --quiet origin/photos; then
+            echo "No new photos."; exit 0
+          fi
+          # one fresh commit with no parent; git only uploads the photos the old commit doesn't already have
+          c=$(git -c user.name="photo bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                commit-tree "$(git write-tree)" -m "Photos $(date -u +%FT%TZ)")
+          git push -q -f origin "$c:refs/heads/photos"
