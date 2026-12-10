@@ -1,0 +1,43 @@
+# Keeps the Instagram token (IG_TOKEN) from running out, so scheduled posts never stop without warning.
+# Once a day it checks the token. A 60-day Facebook User token gets swapped (once) for a Page token with no
+# end date; an Instagram-login token gets renewed. If the token is broken or will run out within 14 days and
+# can't be fixed here, it texts you on Telegram and the run fails (GitHub emails you about failed runs).
+# Missing a day or two is harmless, so a late or skipped run doesn't matter.
+#
+# Needs GH_SECRETS_TOKEN to save a new token: a fine-grained GitHub token (github.com/settings/personal-access-tokens)
+# for only this repo with "Secrets: Read and write". Uses IG_TOKEN, and TELEGRAM_TOKEN / TELEGRAM_CHAT_ID if set.
+name: Instagram token
+
+on:
+  schedule:
+    - cron: "17 14 * * *"   # about 9 AM Eastern
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/ig-token.yml", "tools/ig_token.js"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ig-token
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: tools/ig_token.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check and renew the token
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node tools/ig_token.js
