@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "20 9 * * *"   # 4:20 AM Eastern in winter, 5:20 AM in summer
+    - cron: "20 9 * * *"   # backup only: cron-job.org starts it at this time through clock.yml (4:20 AM Eastern in winter)
   workflow_dispatch:
 
 permissions:

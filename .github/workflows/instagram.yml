@@ -7,7 +7,7 @@ name: Instagram posts
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # every 10 minutes; a post goes up at the first run after its (random) time
+    - cron: "*/10 * * * *"   # backup only: GitHub often skips this. cron-job.org starts it every 10 minutes through clock.yml
   workflow_dispatch:
 
 permissions:
