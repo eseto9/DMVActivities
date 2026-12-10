@@ -127,6 +127,7 @@ def wiki_credits(files):
 
 # ---------- download ----------
 def fetch(url, ua, timeout=25):
+    url = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")   # addresses with accents or © in them
     req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         data = r.read(MAX_BYTES + 1)
