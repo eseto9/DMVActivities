@@ -1,0 +1,40 @@
+# The site's clock. cron-job.org starts this workflow every 10 minutes, because GitHub's own
+# schedules run late or not at all (the 10-minute Instagram schedule never fired, weather ran ~4 of 18 times).
+# Each tick it starts the workflows that are due:
+#   Instagram posts   every tick (posts whatever is due; it skips anything already on Instagram)
+#   Weather file      every 3 hours, on the hour (UTC 00, 03, 06, ...)
+#   Build and publish once a day at 09:20 UTC (4:20 AM Eastern in winter, 5:20 AM in summer)
+# The GitHub schedules in those workflows stay on as a backup; running one twice does no harm.
+# Setup (cron-job.org job and GitHub token): docs/cron-job-org.md
+name: Clock
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: clock
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start what is due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Use the time cron-job.org called, not the time a runner picked this up.
+          at=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          h=$((10#$(date -u -d "$at" +%H))); m=$((10#$(date -u -d "$at" +%M)))
+          echo "Tick at $at (UTC)"
+          gh workflow run instagram.yml --ref main && echo "started Instagram posts"
+          if [ $((h % 3)) -eq 0 ] && [ "$m" -lt 10 ]; then
+            gh workflow run weather.yml --ref main && echo "started Weather file"
+          fi
+          if [ "$h" -eq 9 ] && [ "$m" -ge 20 ] && [ "$m" -lt 30 ]; then
+            gh workflow run publish.yml --ref main && echo "started Build list pages and publish"
+          fi
