@@ -3,7 +3,7 @@
 // The laptop builds each post and pushes it here as ig/<slot>/NN.jpg plus ig/<slot>/post.json:
 //   { "date": "2026-12-10", "kind": "daily mix post", "post_at": "2026-12-10T12:00:00-05:00",
 //     "until": "2026-12-10T21:00:00-05:00", "caption": "...", "slides": ["01.jpg", ...] }
-// Every run (every 30 minutes) posts each queued post whose post_at has passed and whose "until" hasn't.
+// Every run (every 10 minutes) posts each queued post whose post_at has passed and whose "until" hasn't.
 // To cancel a queued post, delete its post.json (or set "cancel": true).
 //
 // It never posts twice: before posting it looks at the account's posts from the last 36 hours and skips any
@@ -125,7 +125,8 @@ async function main() {
     } catch (e) {
       failed++;
       console.error(`${slot}: FAILED: ${e.message}`);
-      await telegram(`Instagram scheduled post FAILED (${kind}) for ${q.date}: ${e.message}\nIt will try again in 30 minutes until ${q.until || q.post_at}.`);
+      // text only the first failure, not every 10-minute retry
+      if (now - Date.parse(q.post_at) < 11 * 6e4) await telegram(`Instagram scheduled post FAILED (${kind}) for ${q.date}: ${e.message}\nIt will try again in 10 minutes until ${q.until || q.post_at}.`);
     }
   }
   if (failed) process.exit(1);

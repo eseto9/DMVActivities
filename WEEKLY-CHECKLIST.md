@@ -93,7 +93,7 @@ Sponsored posts, press releases and replies are skipped. It only reads; it never
 
 Accounts that go quiet get dropped, and good new ones get added. Their posts are only leads: each pick is confirmed on the venue's own page (date, time, price, real photo) before it goes in, and drink-focused posts are skipped.
 
-**Also checked across the whole region:** tourism sites (Visit Baltimore, Visit Annapolis, Visit Frederick, Visit Fairfax, Visit Montgomery, Visit Alexandria, Stay Arlington, Visit Prince William, Visit Loudoun, Visit Howard County), NOVA Parks, and venue pages for comedy, sports and non-music events: DC Improv, DC Comedy Loft, Hotbed, Magooby's, Rams Head comedy, Capital One Arena, CFG Bank Arena, Capital One Hall, MGM and Live! Casino.
+**Also checked across the whole region:** tourism sites (Visit Baltimore, Visit Annapolis, Visit Frederick, Visit Fairfax, Visit Montgomery, Visit Alexandria, Stay Arlington, Visit Prince William, Visit Loudoun, Visit Howard County), NOVA Parks, and venue pages for comedy, sports and non-music events: DC Improv, DC Comedy Loft, Hotbed, Magooby's, Rams Head comedy, Capital One Arena, CFG Bank Arena, Capital One Hall, MGM and Live! Casino. For the top concerts and theatre: those venues plus the ones listed under "Top concerts and theatre only".
 
 ### New restaurant openings
 New restaurants get added as an event on their **opening day**, but only when a specific date is confirmed by the restaurant or a reliable outlet. Each one shows opening-day hours, the menu's price range, and what's notable about it. Sources: Eater DC, Washingtonian, Washington City Paper, PoPville, Bethesda Magazine, MoCo360, FFXnow, ARLnow, ALXnow, Northern Virginia Magazine, Loudoun Now, Washington Business Journal, the Baltimore Banner and Baltimore Magazine, the Capital Gazette and the Frederick News-Post. It also checks the "coming soon" pages at Pike & Rose, Rockville Town Square, The Boro, Mosaic, Capital One Center and One Loudoun. It also searches hyperlocal sources, since many openings only show up there: The MoCo Show, Bethesda Today, Robert Dyer's Bethesda Row blog, Rockville Nights and town Patch pages. It also covers The Connection, Sun Gazette, Fairfax County Times, Falls Church News-Press, Arlington Magazine and Alexandria Living. Plus city business news, mall "new stores" pages, business-district newsletters and local Reddit. Rockville, Bethesda and Tysons are searched hardest. Bars, breweries and fast-food franchises are skipped. Openings that get delayed have their date moved.
@@ -128,11 +128,16 @@ Eventbrite's search pages get swept for food festivals, festivals, fairs, market
 
 The site is now the complete DMV guide, so the goal is coverage: every event that meets the standard below, not a short list.
 
+### Top concerts and theatre only (since Dec 10, 2026)
+Only the big names, not every show. Category `shows` (the "Concerts & theatre" chip). Keep about 10 concerts and 10 theatre runs listed at a time; when there are more, keep the ones with the biggest crowds.
+- **Concerts:** headliners at the big rooms only: Capital One Arena, Nationals Park, Northwest Stadium, Audi Field, Jiffy Lube Live, Merriweather Post Pavilion, The Anthem, EagleBank Arena, CFG Bank Arena, Pier Six Pavilion, Wolf Trap's Filene Center, and the NSO's big holiday and pops nights at the Kennedy Center. Skip club and bar shows, tribute acts and open mics.
+- **Theatre:** Broadway tours at the Kennedy Center Opera House, the National Theatre and the Hippodrome; the main-stage productions at Arena Stage, Shakespeare Theatre, Signature, Ford's, Folger and Olney; and the big holiday classics (A Christmas Carol, The Washington Ballet's Nutcracker, Washington National Opera). One listing per run, with every show date in `days`.
+- Same standard as every event: real dates and times, the price from the ticket page ("From $X"), a real photo, and nothing sold out. Prices come from the official box office or Ticketmaster, never resale sites.
+
 ### Never added
 - Events where alcohol is the main thing: beer, wine or spirits festivals, bar crawls, brewery or distillery tours, tastings. Drinks mentioned in passing are fine.
 - Drag shows
-- Live-music concerts
-- Theater, musicals, ballet and opera
+- Live-music concerts and theater, musicals, ballet and opera, **except the top ones below**
 - Basketball other than the Wizards
 
 ### What every new event needs
@@ -180,7 +185,7 @@ Every new event, place and restaurant gets map coordinates from its street addre
 - Add a line to the footer saying how many were added, like "December 3, 2026: 14 new events added." (Calendar) and "… 5 new restaurants added." (Restaurants). A script counts them, and older updates stay listed under "Earlier updates".
 - Check for garbled accents (like "cafÃ©" instead of "café") and fix them.
 - The plain list pages (`this-weekend/`, `free/`, and one folder per area such as `dc/` and `rockville-bethesda/`) and `sitemap.xml` are rebuilt from `index.html` by GitHub itself: the workflow in `.github/workflows/publish.yml` runs `node build-pages.js` after every push to `main` and every morning, then publishes the site. It never commits to the repository, so there is nothing to pull. Running `node build-pages.js` locally is optional and is a quick way to check the data loads; if it stops with an error, fix the data it names before pushing.
-- **Page weight:** the same script prints the size of `index.html` and how many finished events are still in `ITEMS`. If it warns that the page is over budget (500 KB gzipped), remove the finished events first. The next step after that is loading the Restaurants, Places and Menu drops data only when their tab opens, which needs a matching change in the carousel's `extract.js`.
+- **Page weight:** the same script prints the size of `index.html` and how many finished events are still in `ITEMS`. If it warns that `index.html` is over budget (500 KB gzipped), remove the finished events first. Visitors no longer download `index.html` as it is: when GitHub publishes, `tools/split-data.js` moves the listings into `data/core.json` (the next 14 days of events, plus restaurants, deals, drops, places and movies) and `data/later.json` (everything later), and the code into `app.js`. Keep editing the lists in `index.html` exactly as before; nothing in the nightly work changes.
 - Make sure the page loads with no errors, then commit and push to GitHub. It never force-pushes, and it skips the commit if nothing changed.
 - Report back with:
   - usage at the start and the end (also logged to usage-log.txt in the task folder)
