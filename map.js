@@ -853,7 +853,7 @@ function railPick(e){const it=e.it,town=e.k?T[e.k].nm:String(townOf(it)).split("
 function railRow(e){const it=e.it,town=e.k?T[e.k].nm:String(townOf(it)).split(",")[0];return `<button type="button" class="mr-row" data-e="${esc(it.id)}">${thumb(it)}<span><b>${esc(it.t)}</b><small>${esc(e.time)} · ${esc(shortPrice(priceOf(it)))} · ${esc(town)}</small></span></button>`;}
 // Coming up: the page's big upcoming events (the same ones as its Coming up row), each with its whole paragraph, since the margin has the room
 function railUp(x){const {it,k}=x,town=String(townOf(it)).split(",")[0];return `<button type="button" class="mr-row mr-up" data-e="${esc(it.id)}" data-k="${k}">${thumb(it)}<span><i>${esc(fmtD(k))}${it.days.length>1&&it.days.filter(q=>q>k).length?` · +${it.days.filter(q=>q>k).length} more days`:""}</i><b>${esc(it.t)}</b><small>${esc(town)} · ${esc(shortPrice(priceStr(it,k)))}</small><p>${esc(whyText(it,k))}</p></span></button>`;}
-function railRender(){const cv=$("calView");if(!cv||!ready||RM())return;
+function railRender(){const cv=$("calView");if(!cv||!(ready||document.body.classList.contains("nomap"))||RM())return; // map switched off: the rails still show, beside the strip
   if(!rail){rail=document.createElement("aside");rail.id="mapRail";rail.setAttribute("aria-label","The day at a glance");cv.appendChild(rail);
    rail.addEventListener("click",ev=>{const r=ev.target.closest("[data-e]");if(r){openInList(r.dataset.e,r.dataset.k||day);return;}
     if(ev.target.closest(".mr-map"))host.scrollIntoView({behavior:mOK()?"smooth":"auto",block:"start"});});}
@@ -913,7 +913,7 @@ const sizeNow=()=>host.clientWidth+"x"+host.clientHeight+"x"+bar.offsetHeight;
 let probeW=0;
 function paint(){if(!document.body.classList.contains("look-map"))return;
   if(window.tbSync)tbSync();
-  if(!host.offsetWidth||!host.offsetHeight){pending=true;if(stripEl.offsetWidth&&!RM()){collect();buildStrip();}return;} // a phone shows no map but still uses the day strip // hidden (another tab): draw when it is back, at its real size
+  if(!host.offsetWidth||!host.offsetHeight){pending=true;if(stripEl.offsetWidth&&!RM()){collect();buildStrip();if(document.body.classList.contains("nomap"))railRender();}return;} // a phone shows no map but still uses the day strip // hidden (another tab): draw when it is back, at its real size
   pending=false;const rm=RM();host.classList.toggle("srch",!rm&&!!qNow());host.classList.toggle("rest",rm);host.setAttribute("aria-label",rm?"Map of new restaurants and last chances, town by town":"Map of the day’s events, town by town");
   if(rm&&typeof window.restTLPlace==="function")window.restTLPlace(); // the page's timeline bar goes into #mhBar before the map is measured
   const changed=collect();if(!rm)buildStrip();let sized=false;

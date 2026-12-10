@@ -914,6 +914,21 @@ body.hasback .wrap{padding-bottom:110px}
  :root:not([data-view]) .hero.split .lede,:root[data-view="calView"] .hero.split .lede{display:none}
  :root:not([data-view]) .hero.split #tonight:not(:has(.tncard.active)),:root[data-view="calView"] .hero.split #tonight:not(:has(.tncard.active)){display:none}
 }
+/* ---- map on/off (the user, Dec 10): a switch in the top bar on wide screens; body.nomap hides the map on Calendar and Restaurants,
+   leaving the same layout phones get (day strip, rails and list). Saved in localStorage.dmvMap ("off"). ---- */
+.maptog{display:none}
+@media (min-width:860px){:root:is([data-view="calView"],[data-view="restView"],:not([data-view])) body.look-map:not(.drops):not(.deals) .maptog{display:inline-flex}}
+.maptog{flex:0 0 auto;align-items:center;gap:7px;height:40px;padding:0 10px 0 13px;border:0;border-radius:999px;background:var(--tbfill,var(--chip));color:var(--ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.maptog .ico{width:18px;height:18px}
+.maptog:hover{background:#e8dcb9}
+.maptog .mtk{position:relative;width:30px;height:18px;border-radius:999px;background:#9aa1ad;transition:background .15s}
+.maptog .mtk::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.maptog[aria-checked="true"] .mtk{background:#2d6a3e}
+.maptog[aria-checked="true"] .mtk::after{transform:translateX(12px)}
+body.nomotion .maptog .mtk,body.nomotion .maptog .mtk::after{transition:none}
+.maptog:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+body.look-map.nomap #mapHero{display:none!important}
+body.nomap .mr-map{display:none!important}
 /* ---- map look: map.js draws #mapHero and #mapStrip; without body.look-map nothing here applies ---- */
 #mapHero,#mapStrip{display:none}
 body.look-map #mapHero{display:block;position:relative;width:var(--mapw,100vw);margin-left:calc(50% - var(--mapw,100vw)/2);height:calc(100vh - var(--maptop,67px));height:calc(100dvh - var(--maptop,67px));min-height:520px;background:#15305a;overflow:hidden}
@@ -1345,7 +1360,7 @@ body.look-map #restView.rrails>.rtl:not(.inmap){margin-left:calc(var(--rw) + var
 </style>
 </head>
 <body>
-<script>(function(){var l=null;try{var q=new URLSearchParams(location.search).get("look");if(q==="map"||q==="classic"){l=q;localStorage.setItem("dmvLook",q);}else l=localStorage.getItem("dmvLook");}catch(e){}window.DMV_LOOK=l==="classic"?"classic":"map";document.body.classList.toggle("look-map",window.DMV_LOOK==="map");if(window.DMV_LOOK==="map")document.documentElement.setAttribute("data-theme","light");})();</script>
+<script>(function(){var l=null;try{var q=new URLSearchParams(location.search).get("look");if(q==="map"||q==="classic"){l=q;localStorage.setItem("dmvLook",q);}else l=localStorage.getItem("dmvLook");}catch(e){}window.DMV_LOOK=l==="classic"?"classic":"map";document.body.classList.toggle("look-map",window.DMV_LOOK==="map");if(window.DMV_LOOK==="map")document.documentElement.setAttribute("data-theme","light");try{document.body.classList.toggle("nomap",localStorage.getItem("dmvMap")==="off");}catch(e){}})();</script>
 <a class="skip" href="#calFilt">Skip to filters and the day list</a>
 <div class="wrap">
   <div class="topbar">
@@ -1358,7 +1373,7 @@ body.look-map #restView.rrails>.rtl:not(.inmap){margin-left:calc(var(--rw) + var
       <button id="vUpd" data-v="updView" aria-pressed="false" hidden>Updates</button>
     </div>
     <div class="tbr"><div class="tbsearch" role="search"><button class="iglink tbsb" id="tbSB" type="button" aria-label="Search events" aria-expanded="false" aria-controls="tbSF"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><div class="tbsf" id="tbSF"><svg class="ico tbsi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="tbQ" placeholder="Search events" aria-label="Search events" aria-keyshortcuts="/" autocomplete="off" enterkeyhint="search"><button class="tbsx" id="tbSX" type="button" aria-label="Clear search"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
-    <button class="iglink savedbtn" id="savedBtn" type="button" aria-pressed="false" aria-label="Saved picks" title="Your saved picks"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><span class="scount" id="savedCount" hidden></span></button>
+    <button class="maptog" id="mapTog" type="button" role="switch" aria-checked="true" title="Turn the map off"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Map</span><i class="mtk" aria-hidden="true"></i></button><button class="iglink savedbtn" id="savedBtn" type="button" aria-pressed="false" aria-label="Saved picks" title="Your saved picks"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><span class="scount" id="savedCount" hidden></span></button>
     <a class="iglink" href="https://www.instagram.com/dmvactivitiestonight/" target="_blank" rel="noopener" aria-label="Flyer &amp; Fork DMV on Instagram" title="Follow @dmvactivitiestonight on Instagram"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a></div>
   </div>
   <header class="hero">
@@ -4341,10 +4356,11 @@ window.restMapList=()=>{const g=restGroups(),l=rtl?g[rtl]:[...g.closing,...g.two
 window.openRestFromMap=id=>{const t=[...document.querySelectorAll("#restLists .list > .tile")].find(x=>x.dataset.id===id&&x.offsetParent);
   const go=el=>el&&el.scrollIntoView({block:"center",behavior:motionOff()?"auto":"smooth"});
   if(t){if(openId!==id)t.querySelector(".topen").click();setTimeout(()=>go(document.querySelector(".dpanel.lpanel")||t),40);return;}
-  location.hash="r="+id;setTimeout(()=>{const s=document.getElementById("shared");if(s&&!s.hidden)s.scrollIntoView({block:"start",behavior:motionOff()?"auto":"smooth"});},80);};
+  /* open it as a card without a hashchange: on phones the Back handler took that hashchange for "close the sheet" and shut it at once (the user, 2026-12-09: tapping Pasta di Guy did nothing) */
+  try{history.replaceState(null,"",location.pathname+location.search+"#r="+id);}catch(x){}lastHref=location.href;ownNav=true;applyHash();setTimeout(()=>{const s=document.getElementById("shared");if(s&&!s.hidden)s.scrollIntoView({block:"start",behavior:motionOff()?"auto":"smooth"});},80);};
 // the timeline sits in the map's bar when the map shows (wide screens, map look), otherwise at the top of the tab
 function placeTL(){const tl=document.getElementById("restTL"),rv=document.getElementById("restView"),bar=document.getElementById("mhBar");if(!tl||!rv)return;
-  const b=document.body,inMap=!!(bar&&bar.closest("#restView")&&b.classList.contains("look-map")&&!b.classList.contains("drops")&&!b.classList.contains("deals")&&matchMedia("(min-width:860px)").matches);
+  const b=document.body,inMap=!!(bar&&bar.closest("#restView")&&b.classList.contains("look-map")&&!b.classList.contains("nomap")&&!b.classList.contains("drops")&&!b.classList.contains("deals")&&matchMedia("(min-width:860px)").matches);
   if(inMap){if(tl.parentElement!==bar)bar.appendChild(tl);}else if(tl.parentElement!==rv){const mh=document.getElementById("mapHero");if(mh&&mh.parentElement===rv)mh.after(tl);else rv.prepend(tl);}
   tl.classList.toggle("inmap",inMap);}
 window.restTLPlace=placeTL;
@@ -4387,6 +4403,11 @@ function eventsNear(p){if(!p||!p.town)return [];const isDC=p.town.endsWith(", DC
     if(p.ll&&it.ll){d=miles(p.ll,it.ll);if(d>maxMi)continue;}else if(isDC||tw!==p.town)continue;
     out.push({it,k,d,dc:isDC,sc:tnScore(it,k)});}
   return out.sort((a,b)=>a.k.localeCompare(b.k)||b.sc-a.sc).slice(0,3);}
+/* an event link inside an open restaurant goes straight to the event, with no hashchange for the phone's Back handler to take as "close" */
+document.addEventListener("click",e=>{const a=e.target.closest("a.evpc");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();
+  const h=a.getAttribute("href"),go=()=>{try{history.replaceState(null,"",location.pathname+location.search+h);}catch(x){}lastHref=location.href;ownNav=true;applyHash();};
+  const sh=document.getElementById("shared"),x=sh&&!sh.hidden&&sh.contains(a)?sh.querySelector("[data-shclose]"):a.closest(".dpanel.lpanel")?.querySelector(".pclose"); // close the restaurant first (on phones that steps Back out of its sheet)
+  if(x){x.click();setTimeout(go,180);}else go();});
 function evNearHtml(p){const l=eventsNear(p);if(!l.length)return "";const tk=iso(TODAY);
   return `<div class="pair evpair"><div class="pairh">Make a night of it: on nearby this week</div><p class="pairsub">Events close to this restaurant in the next 7 days. Tap one to see it on the Calendar.</p><div class="pairl">${l.map(({it,k,d,dc})=>{const dist=d!=null?(dc?(d<0.1?"Steps away":d.toFixed(1)+" mi away"):"~"+driveMin(d)+" min drive"):"";const src=it.img?imgSized(it.img,200):"";
     return `<a class="evpc" href="#e=${esc(it.id)}&amp;d=${k}">${src?`<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span><b>${esc(it.t)}</b><small>${k===tk?"Today":esc(fmtD(k))} · ${esc(timeStr(it,k))}</small>${dist?`<em class="dist">${esc(dist)}</em>`:""}<em>${esc(shortPrice(priceStr(it,k)))}</em></span></a>`;}).join("")}</div></div>`;}
@@ -4816,7 +4837,7 @@ function setLook(l,save){window.DMV_LOOK=l;if(save)try{localStorage.setItem("dmv
    if(l!=="map")footLayout(l);
    const fr=document.querySelector("footer .frow");let sp=document.getElementById("lookSep");if(b&&fr){if(l==="map"){if(!sp){sp=document.createElement("span");sp.id="lookSep";sp.className="fsep";sp.setAttribute("aria-hidden","true");sp.textContent="·";}fr.append(sp,b);}else{if(sp)sp.remove();if(b.parentNode===fr)fr.after(b);}}
    if(l==="map")footLayout(l);}
-  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=d679f322";document.head.appendChild(s);}if(!document.getElementById("phoneJs")){const q=document.createElement("script");q.id="phoneJs";q.src="phone.js?v=1d897cec";document.head.appendChild(q);}}else if(save)render();
+  if(l==="map"){if(window.DMVMap)DMVMap.render();else if(!document.getElementById("mapJs")){const s=document.createElement("script");s.id="mapJs";s.src="map.js?v=38bd59d5";document.head.appendChild(s);}if(!document.getElementById("phoneJs")){const q=document.createElement("script");q.id="phoneJs";q.src="phone.js?v=1d897cec";document.head.appendChild(q);}}else if(save)render();
   // map look only: the headline font (Caprasimo), the browser's bar colour, and the top bar's search state
   let tc=document.getElementById("lookTheme");if(l==="map"){if(!tc){tc=document.createElement("meta");tc.id="lookTheme";tc.name="theme-color";tc.content="#fff8e6";document.head.prepend(tc);}
     if(!document.getElementById("capFont")){const k=document.createElement("link");k.id="capFont";k.rel="stylesheet";k.href="https://fonts.googleapis.com/css2?family=Caprasimo&display=swap";
@@ -4840,6 +4861,12 @@ function setLook(l,save){window.DMV_LOOK=l;if(save)try{localStorage.setItem("dmv
  sx.addEventListener("click",()=>{if(tq.value){tq.value="";push();tq.focus();}else{open(false);sb.focus();}});
  window.addEventListener("keydown",e=>{if(e.key!=="/"||e.metaKey||e.ctrlKey||e.altKey||!isMap())return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();e.stopImmediatePropagation();open(true);tq.focus();},true);
  window.tbSync=()=>{if(document.activeElement!==tq&&tq.value.trim()!==calQ)tq.value=calQ;mark();if(!tq.value&&document.activeElement!==tq)open(false);};}
+// Map on/off switch (the user, Dec 10). Off hides the illustrated map on Calendar and Restaurants; the strip, rails and lists stay.
+function mapSync(){const off=document.body.classList.contains("nomap"),t=document.getElementById("mapTog");if(t){t.setAttribute("aria-checked",String(!off));t.title=off?"Turn the map on":"Turn the map off";}}
+function setMapOn(on){document.body.classList.toggle("nomap",!on);try{if(on)localStorage.removeItem("dmvMap");else localStorage.setItem("dmvMap","off");}catch(x){}mapSync();
+  placeTL();if(window.DMVMap)DMVMap.render();if(curView==="restView"){restRails();}if(typeof restRailTop==="function")requestAnimationFrame(()=>restRailTop());
+  if(on){const mh=document.getElementById("mapHero");if(mh&&mh.offsetHeight&&mh.getBoundingClientRect().top<0)window.scrollTo({top:0,behavior:motionOff()?"auto":"smooth"});}}
+document.getElementById("mapTog")?.addEventListener("click",()=>setMapOn(document.body.classList.contains("nomap")));mapSync();
 document.getElementById("lookBtn")?.addEventListener("click",()=>{setLook(window.DMV_LOOK==="map"?"classic":"map",true);try{heroFor(curView);}catch(x){}window.scrollTo({top:0});});setLook(window.DMV_LOOK);
 function applyHash(){const h=location.hash||"";fromPop=true;try{
   if(/^#(restaurants|places|anyday|movies|drops|deals|updates|calendar|saved)$/.test(h)||/^#[ear]=/.test(h)||/^#(d|w|every|area|free|cat|when|sort|map)=/.test(h)){if(/^#e=/.test(h)){const pp=new URLSearchParams(h.slice(1)),eid=pp.get("e"),it=ITEMS.find(x=>x.id===eid);if(it){if(curView!=="calView"||!document.getElementById("savedView").hidden)document.getElementById("vCal").click();sharedOpen=null;renderShared();const k=pp.get("d")&&it.days.includes(pp.get("d"))?pp.get("d"):(it.days.find(d=>d>=iso(TODAY))||it.days[0]);openInList(eid,k);return;}}
