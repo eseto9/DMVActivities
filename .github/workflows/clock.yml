@@ -4,6 +4,7 @@
 #   Instagram posts   every tick (posts whatever is due; it skips anything already on Instagram)
 #   Weather file      every 3 hours, on the hour (UTC 00, 03, 06, ...)
 #   Build and publish once a day at 09:20 UTC (4:20 AM Eastern in winter, 5:20 AM in summer)
+#   Instagram token   once a day at 14:10 UTC (checks and renews IG_TOKEN)
 # The GitHub schedules in those workflows stay on as a backup; running one twice does no harm.
 # Setup (cron-job.org job and GitHub token): docs/cron-job-org.md
 name: Clock
@@ -37,4 +38,7 @@ jobs:
           fi
           if [ "$h" -eq 9 ] && [ "$m" -ge 20 ] && [ "$m" -lt 30 ]; then
             gh workflow run publish.yml --ref main && echo "started Build list pages and publish"
+          fi
+          if [ "$h" -eq 14 ] && [ "$m" -ge 10 ] && [ "$m" -lt 20 ]; then
+            gh workflow run ig-token.yml --ref main && echo "started Instagram token"
           fi

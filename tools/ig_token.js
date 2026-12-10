@@ -55,10 +55,25 @@ function save(token) {
   return true;
 }
 
-// { type, valid, expires (unix sec, 0 = never), dataAccess (unix sec or 0) } for an EAA token
+// { type: "USER"|"PAGE", valid, expires (unix sec, 0 = never, null = unknown), dataAccess (unix sec or 0) }
+// debug_token only answers for the app's own developers, so when it refuses, ask the token about itself instead.
 async function fbInfo(t) {
-  const d = (await get(FB, "/debug_token", { input_token: t, access_token: t })).data || {};
-  return { type: d.type, valid: !!d.is_valid, expires: d.expires_at || 0, dataAccess: d.data_access_expires_at || 0 };
+  try {
+    const d = (await get(FB, "/debug_token", { input_token: t, access_token: t })).data || {};
+    return { type: d.type, valid: !!d.is_valid, expires: d.expires_at || 0, dataAccess: d.data_access_expires_at || 0 };
+  } catch (e) { log(`debug_token not allowed (${e.message}), checking another way`); }
+  let me;
+  try { me = await get(FB, "/me", { fields: "id", metadata: "1", access_token: t }); }
+  catch (e) { return { valid: false, why: e.message }; }
+  let type = ((me.metadata || {}).type || "").toUpperCase();
+  if (!type) type = await get(FB, "/me/accounts", { limit: "1", access_token: t }).then(() => "USER", () => "PAGE");
+  let expires = null;
+  try {
+    const j = await get(FB, "/oauth/access_token_info", { access_token: t });
+    expires = j.expires_in ? Math.floor(Date.now() / 1000) + j.expires_in : 0;
+  } catch (e) { log(`couldn't read the end date (${e.message})`); }
+  if (expires === null && type === "PAGE") expires = 0; // Meta: Page tokens from a long-lived User token have no end date
+  return { type, valid: true, expires, dataAccess: 0 };
 }
 
 // the Page token for the Page linked to the Instagram account, made from a User token
@@ -81,15 +96,15 @@ async function main() {
 
   if (token.startsWith("EAA")) {
     let info = await fbInfo(token);
-    if (!info.valid) throw new Error("the Instagram token no longer works (Meta says it is not valid). Make a new one and update IG_TOKEN.");
-    log(`${info.type} token, ${info.expires ? `ends ${when(info.expires)} (${days(info.expires).toFixed(0)} days)` : "no end date"}`);
+    if (!info.valid) throw new Error(`the Instagram token no longer works (${info.why || "Meta says it is not valid"}). Make a new one and update IG_TOKEN.`);
+    log(`${info.type} token, ${info.expires === null ? "end date unknown" : info.expires ? `ends ${when(info.expires)} (${days(info.expires).toFixed(0)} days)` : "no end date"}`);
 
     if (info.type === "USER") {
       try {
         const page = await pageToken(token);
         const pinfo = await fbInfo(page.token);
         log(`Page token for "${page.name}": ${pinfo.expires ? `ends ${when(pinfo.expires)}` : "no end date"}`);
-        if (pinfo.expires && pinfo.expires <= info.expires) log("the Page token doesn't last longer, keeping the User token");
+        if (pinfo.expires && info.expires !== null && pinfo.expires <= info.expires) log("the Page token doesn't last longer, keeping the User token");
         else if (DRY) log("dry run: would save the Page token to IG_TOKEN");
         else if (save(page.token)) { log("saved the Page token to IG_TOKEN"); info = pinfo; await telegram("Instagram token: switched IG_TOKEN to a Page token with no end date. Nothing for you to do."); }
         else problems.push("it can swap the token for one that never runs out, but the GH_SECRETS_TOKEN secret isn't set, so it can't save it");
@@ -97,6 +112,8 @@ async function main() {
         // still warns below if the User token is close to running out
         log(`couldn't switch to a Page token: ${e.message}`);
         swapError = e.message;
+        // with no end date to watch, the only safe thing is to say so now
+        if (info.expires === null) problems.push("it can't tell when the token runs out");
       }
     }
 
