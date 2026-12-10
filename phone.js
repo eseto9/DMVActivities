@@ -1,4 +1,4 @@
-/* DMV Tonight: phone layout for the map look (widths up to 640px). Loaded only in the map look (setLook in index.html).
+/* Flyer & Fork DMV: phone layout for the map look (widths up to 640px). Loaded only in the map look (setLook in index.html).
    Desktop, tablet and the classic look never see any of this: every rule is inside the phone media query and keyed off body.look-map,
    and every behaviour checks ph() first.
    Parts: bottom tab bar, slim top bar, "Got plans tonight?" with tonight's / this weekend's top 3 as big photo cards,

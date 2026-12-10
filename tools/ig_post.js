@@ -122,7 +122,7 @@ async function main() {
     if (recent.includes(key(q.caption || ""))) { log(`${slot}: already on Instagram, skipping`); continue; }
     try {
       const link = await post(slot, q, now);
-      if (link) { log(`${slot}: posted ${link}`); recent.push(key(q.caption)); await telegram(`Posted the DMV Tonight ${kind} for ${q.date}: ${link}`); }
+      if (link) { log(`${slot}: posted ${link}`); recent.push(key(q.caption)); await telegram(`Posted the Flyer & Fork DMV ${kind} for ${q.date}: ${link}`); }
     } catch (e) {
       failed++;
       console.error(`${slot}: FAILED: ${e.message}`);

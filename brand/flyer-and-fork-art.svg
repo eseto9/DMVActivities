@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 0 320 320" width="320" height="320"><g transform="translate(200 184) scale(0.98) translate(-205 -168)"><g transform="translate(212 186) rotate(3)"><rect x="-76" y="-92" width="152" height="190" fill="#FFFFFF" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(190 182) rotate(-12)"><rect x="-76" y="-92" width="152" height="190" fill="#FFFFFF" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(198 172) rotate(-8)"><rect x="-76" y="-92" width="152" height="190" fill="#1F2A44" opacity="0.12" transform="translate(6 7)"/>
+<path d="M-76 -92 H76 V76 L54 98 H-76 Z" fill="#FFFFFF" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/>
+<path d="M76 76 L54 76 L54 98 Z" fill="#E9DED2" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/>
+<rect x="-60" y="-46" width="120" height="30" rx="3" fill="#FF5A4E"/>
+<text x="0" y="-24" text-anchor="middle" font-family="'Poppins','Montserrat','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="800" fill="#FFF6EC" letter-spacing="3">TONIGHT</text>
+<rect x="-60" y="10" width="120" height="7" rx="3.5" fill="#1F2A44"/>
+<rect x="-60" y="26" width="96" height="7" rx="3.5" fill="#1F2A44" opacity="0.35"/>
+<rect x="-60" y="42" width="108" height="7" rx="3.5" fill="#1F2A44" opacity="0.35"/>
+<rect x="-60" y="58" width="70" height="7" rx="3.5" fill="#1F2A44" opacity="0.35"/>
+</g><g transform="translate(238 50) rotate(200)"><clipPath id="b" clipPathUnits="userSpaceOnUse"><rect x="-60" y="-50" width="120" height="160"/></clipPath>
+<g fill="#1F2A44" clip-path="url(#b)"><rect x="-14.5" y="-62" width="5" height="38" rx="2.5"/><rect x="-6.5" y="-62" width="5" height="38" rx="2.5"/><rect x="1.5" y="-62" width="5" height="38" rx="2.5"/><rect x="9.5" y="-62" width="5" height="38" rx="2.5"/><path d="M -14.5 -28 H 14.5 V -22 Q 14.5 -8 4.5 -3 V 58 Q 0 66 -4.5 58 V -3 Q -14.5 -8 -14.5 -22 Z"/></g>
+<g fill="#1F2A44" opacity="0.7"><rect x="-16" y="-52" width="8" height="3.5" rx="1.5"/><rect x="-8" y="-52" width="8" height="3.5" rx="1.5"/><rect x="0" y="-52" width="8" height="3.5" rx="1.5"/><rect x="8" y="-52" width="8" height="3.5" rx="1.5"/></g><g fill="#FFFFFF" stroke="#1F2A44" stroke-width="1.6" stroke-linejoin="round">
+<path d="M-18 -50 L-24 -41 L-13 -46 Z"/><path d="M18 -50 L25 -42 L13 -46 Z"/><path d="M-6 -50 L-8 -41 L-2 -47 Z"/><path d="M6 -50 L9 -42 L3 -47 Z"/></g></g></g>
+</svg>

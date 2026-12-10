@@ -1,4 +1,4 @@
-/* DMV Tonight: the map look (top of the Calendar tab).
+/* Flyer & Fork DMV: the map look (top of the Calendar tab).
    Loaded only when body.look-map is on. It draws into #mapHero and #mapStrip and reads the page's own data and
    functions (ITEMS, WX, selKey, weekKeys, catOk, whenOk, timeStr, timeRange, priceStr, townOf, imgSized, tnScore,
    openInList ...), so the map, the day strip and the list below always agree. index.html calls DMVMap.render()
