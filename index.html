@@ -1356,6 +1356,14 @@ body.look-map #restView.rrails>#restRail{display:block;position:absolute;left:0;
 body.look-map #restView.rrails>:not(#mapHero):not(#restRail):not(#restRail2):not(.rtl){margin-left:calc(var(--rw) + var(--rg))}
 body.look-map #restView.rrails>.rtl:not(.inmap){margin-left:calc(var(--rw) + var(--rg))}}
 @media (min-width:860px) and (max-width:1279px){body.look-map .wrap:has(>#restView.rrails:not([hidden])){padding-left:24px;padding-right:24px}body.look-map #restView.rrails{--rw:200px;--rg:22px}}
+/* restaurant pop-up on wider screens (2026-12-10) */
+@media (min-width:641px){
+html.rpop-on{overflow:hidden}
+#shared.rpop{position:fixed;inset:0;z-index:300;display:block;margin:0;max-width:none;overflow-y:auto;overscroll-behavior:contain;background:rgba(18,22,26,.5);padding:7vh 24px 40px;animation:rpopFade .18s ease-out}
+#shared.rpop>:not(.tnpanel){display:none!important}
+#shared.rpop .tnpanel{max-width:900px;margin:0 auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}}
+@keyframes rpopFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#shared.rpop{animation:none}}
 </style>
 </head>
 <body>
@@ -4440,7 +4448,18 @@ window.openRestFromMap=id=>{const t=[...document.querySelectorAll("#restLists .l
   const go=el=>el&&el.scrollIntoView({block:"center",behavior:motionOff()?"auto":"smooth"});
   if(t){if(openId!==id)t.querySelector(".topen").click();setTimeout(()=>go(document.querySelector(".dpanel.lpanel")||t),40);return;}
   /* open it as a card without a hashchange: on phones the Back handler took that hashchange for "close the sheet" and shut it at once (the user, 2026-12-09: tapping Pasta di Guy did nothing) */
-  try{history.replaceState(null,"",location.pathname+location.search+"#r="+id);}catch(x){}lastHref=location.href;ownNav=true;applyHash();setTimeout(()=>{const s=document.getElementById("shared");if(s&&!s.hidden)s.scrollIntoView({block:"start",behavior:motionOff()?"auto":"smooth"});},80);};
+  try{history.replaceState(null,"",location.pathname+location.search+"#r="+id);}catch(x){}lastHref=location.href;ownNav=true;
+  /* wider screens: a centered pop-up over the page, not a panel at the top of it (the user, 2026-12-10: "this opens up in a weird spot") */
+  if(!matchMedia("(max-width:640px)").matches&&curView==="restView"&&RESTAURANTS.some(x=>x.id===id)){openId=null;sharedOpen={kind:"r",id,fresh:true,own:true,modal:true};renderShared();setTimeout(()=>document.querySelector("#shared .tnclose")?.focus({preventScroll:true}),30);return;}
+  applyHash();setTimeout(()=>{const s=document.getElementById("shared");if(s&&!s.hidden)s.scrollIntoView({block:"start",behavior:motionOff()?"auto":"smooth"});},80);};
+{const o=renderShared;renderShared=function(){const r=o.apply(this,arguments),el=document.getElementById("shared"),on=!!(sharedOpen&&sharedOpen.modal&&el&&!el.hidden);
+  if(el){el.classList.toggle("rpop",on); // the page box sits in the hero, which the map hides: lift it to <body> while it is a pop-up
+    if(on&&el.parentNode!==document.body){el._home=[el.parentNode,el.nextSibling];document.body.appendChild(el);}
+    else if(!on&&el._home){const [par,nx]=el._home;el._home=null;if(nx&&nx.parentNode===par)par.insertBefore(el,nx);else par.appendChild(el);}}
+  const was=document.documentElement.classList.contains("rpop-on");document.documentElement.classList.toggle("rpop-on",on);
+  if(was&&!on&&/^#r=/.test(location.hash)){try{history.replaceState(null,"",location.pathname+location.search+"#restaurants");}catch(x){}lastHref=location.href;}return r;};}
+document.getElementById("shared").addEventListener("mousedown",e=>{const el=e.currentTarget;if(el.classList.contains("rpop")&&e.target===el)el.querySelector("[data-shclose]")?.click();});
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;const el=document.getElementById("shared");if(el&&el.classList.contains("rpop"))el.querySelector("[data-shclose]")?.click();});
 // the timeline sits in the map's bar when the map shows (wide screens, map look), otherwise at the top of the tab
 function placeTL(){const tl=document.getElementById("restTL"),rv=document.getElementById("restView"),bar=document.getElementById("mhBar");if(!tl||!rv)return;
   const b=document.body,inMap=!!(bar&&bar.closest("#restView")&&b.classList.contains("look-map")&&!b.classList.contains("nomap")&&!b.classList.contains("drops")&&!b.classList.contains("deals")&&matchMedia("(min-width:860px)").matches);
