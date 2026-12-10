@@ -83,7 +83,8 @@ jobs:
   # Publishing is its own job: the upload has to be finished before the deploy step looks for it.
   deploy:
     needs: build
-    if: needs.build.outputs.type == 'workflow'
+    # !cancelled(): still publish when only the photo step failed
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.build.outputs.type == 'workflow' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
