@@ -401,7 +401,7 @@ function buildInfo() {
 <h2>What to include</h2>
 <ul class="prose" style="list-style:disc;padding-left:1.2em"><li style="background:none;border:0;padding:2px 0;margin:0">The event name and a link to its page (your own site or ticket page)</li><li style="background:none;border:0;padding:2px 0;margin:0">The date or dates, and the start and end time</li><li style="background:none;border:0;padding:2px 0;margin:0">The price, or that it’s free (and whether people need to RSVP)</li><li style="background:none;border:0;padding:2px 0;margin:0">The full street address</li><li style="background:none;border:0;padding:2px 0;margin:0">A photo of the event or the place (not a flyer or a logo)</li></ul>
 <h2>What we list</h2>
-<p>Food events, fairs and markets, holiday lights, classes, comedy, trivia and game nights, family and kids events, races and fitness, culture and volunteer shifts, anywhere from Frederick and Baltimore down to Springfield and out to Dulles. We check every listing against your own page before it goes up, and we leave out drinking-first events, concerts and theater.</p>` },
+<p>Food events, fairs and markets, holiday lights, classes, comedy, trivia and game nights, family and kids events, races and fitness, culture, the biggest concerts and theatre, and volunteer shifts, anywhere from Frederick and Baltimore down to Springfield and out to Dulles. We check every listing against your own page before it goes up, and we leave out drinking-first events, concerts and theater.</p>` },
     { slug: "privacy", h1: "Privacy", desc: "What DMV Tonight stores and what it doesn't.",
       body: `<p>DMV Tonight has no accounts and no ads, and doesn’t sell or share anything about you.</p>
 <h2>Stored on your device only</h2>

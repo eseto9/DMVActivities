@@ -1,4 +1,5 @@
-# Rebuilds the plain list pages (this-weekend/, free/, dc/, ...) and publishes the site.
+# Rebuilds the plain list pages (this-weekend/, free/, dc/, ...), splits the listings out of the page
+# (tools/split-data.js) and publishes the site.
 # Runs after every push to main, every morning, and on demand from the Actions tab.
 #
 # It only publishes when the repository's Pages source is set to "GitHub Actions"
@@ -45,6 +46,11 @@ jobs:
           if [ "$type" != "workflow" ]; then
             echo "::notice::Pages source is '$type', not GitHub Actions, so nothing was published. Switch it under Settings > Pages to turn this on."
           fi
+
+      # Visitors get the listings in separate files, next 14 days first (index.html itself stays as it is in the repo).
+      - name: Split the listings out of the published page
+        if: steps.mode.outputs.type == 'workflow'
+        run: node tools/split-data.js --out .
 
       - uses: actions/configure-pages@v5
         if: steps.mode.outputs.type == 'workflow'
