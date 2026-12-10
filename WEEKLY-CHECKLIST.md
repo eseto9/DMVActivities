@@ -1,21 +1,21 @@
 # Nightly update checklist
 
-What the automatic update does for DMV Tonight (formerly Date Nights in the DMV). It runs **every night at midnight** and every run is pushed **before 7 AM**. It only runs if there's enough usage left to finish (weekly **88% or below**, 5-hour window **50% or below**); above 75% weekly it does a light night (everything under "Every night", no deep focus). It ends by committing and pushing to GitHub and texting you a summary.
+What the automatic update does for DMV Tonight (formerly Date Nights in the DMV). It runs **every night at 9 PM** (since Dec 9, 2026; was midnight) and every run is pushed **before 7 AM** the next morning. It only runs if there's enough usage left to finish (weekly **88% or below**, 5-hour window **50% or below**); above 75% weekly it does a light night (everything under "Every night", no deep focus). It ends by committing and pushing to GitHub and texting you a summary.
 
 **Is the page full?** Each night starts by counting what's on the site and comparing it with minimums: 50+ events on each of the next 7 days (4+ family, 7+ fitness across the week), a minimum per area, 100+ restaurants opening soon and 30+ opened in the last 30 days, 35+ deals on every weekday, 150+ menu drops out now. Anything below its minimum gets an extra helper that night, aimed only at that gap. It also tracks the backlog (restaurants missing a real price, events with estimated prices, entries without a photo) and works it down every night.
 
 **Every night:** home-area event sweep (Rockville & Bethesda, Tysons & Fairfax), a re-check of every event in the next 7 days in all areas, restaurant openings/closings and the "opening date not confirmed" re-check, all-you-can-eat search, expired deals and new chain promos, new menu drops, the local news accounts on X (Twitter), and at least 15 restaurant prices, 5 estimated event prices and every missing photo.
 
 **Plus one deep focus by night:**
-| Night starts | Deep focus |
+| Night starts (9 PM) | Deep focus |
 |---|---|
-| Monday | Events in DC (with Georgetown), Arlington & Alexandria, Prince George's, up to 8 weeks out |
-| Tuesday | Restaurants in every area, every source; 60+ new real prices |
-| **Wednesday (midnight): full run** | **Full run below**, in place of the normal night: every source on this page, helpers never stop early for time. It runs unless weekly usage is 97% or more, may go past 7 AM, and pushes after each part so nothing is lost if usage runs out |
-| Thursday | Deals (chain and local) and Menu drops (all chains + soda), ready for the weekend |
-| Friday (Thursday night) | This weekend: every roundup and creator account (Thursday's weekend roundups are out), then events in Baltimore & Howard, Annapolis, Frederick, Reston & Dulles; Places and Movies |
-| Saturday | Pictures and prices: every photo not yet reviewed, dead photo links, estimated prices, 60+ restaurant prices |
-| Sunday | Looking ahead 2–8 weeks in all nine areas, Eventbrite sweep, every roundup and creator account, Coming up picks |
+| Sunday | Events in DC (with Georgetown), Arlington & Alexandria, Prince George's, up to 8 weeks out |
+| Monday | Restaurants in every area, every source; 60+ new real prices |
+| **Tuesday: full run** | **Full run below**, in place of the normal night: every source on this page, helpers never stop early for time. It runs unless weekly usage is 97% or more, may go past 7 AM, and pushes after each part so nothing is lost if usage runs out; final push by 7:30 PM Wednesday, before the weekly usage reset (8 PM) and the Wednesday 9 PM run |
+| Wednesday | Deals (chain and local) and Menu drops (all chains + soda), ready for the weekend |
+| Thursday | This weekend: every roundup and creator account (Thursday's weekend roundups are out), then events in Baltimore & Howard, Annapolis, Frederick, Reston & Dulles; Places and Movies |
+| Friday | Pictures and prices: every photo not yet reviewed, dead photo links, estimated prices, 60+ restaurant prices |
+| Saturday | Looking ahead 2–8 weeks in all nine areas, Eventbrite sweep, every roundup and creator account, Coming up picks |
 
 **It never needs you.** It never stops to ask a question or wait for an approval. If something would need you (a site that asks to be allowed in the browser, a sign-in, a blocked tool), it skips just that item and lists it in its report under "Needed you (skipped)".
 
@@ -71,7 +71,7 @@ Every run searches **all nine areas**, going source by source through each area'
 
 **Every night: the accounts you follow** (you asked on Dec 9, 2026: "they update about DMV news daily"). The nightly refresh opens each one's recent posts (the last ~3 days) in the built-in browser: @aprilshappyeats, @dcfamilyfinds, @urnovafoodie, @bringemoutdc, @thedmvlist, @happilyeverexploring, @dcspot, @yourdcbestie, @clockoutdc, @washingtonbucketlist, @snackolator, @nomtastickim, @nova_nomz, @cityemprise, @thosehungrytwins, @dmvsidequests, @dcnowevents, @snackwire, @dmvfreeevents. Posts are leads: each event, opening or menu drop is confirmed on the venue's or chain's own site before it goes in. Leads it couldn't confirm are listed in the report.
 
-**Who you follow on Instagram:** on the Wednesday full run it opens the list of accounts @dmvactivitiestonight follows and picks up any that post DMV activities, restaurant news or new snacks and menu items at chains. New ones join the lists above (or the Menu drops sources) and their recent posts get checked. It only reads the list; it never follows, likes or messages anyone. If Instagram asks for a sign-in, it skips this and says so in the report.
+**Who you follow on Instagram:** on the Tuesday full run it opens the list of accounts @dmvactivitiestonight follows and picks up any that post DMV activities, restaurant news or new snacks and menu items at chains. New ones join the lists above (or the Menu drops sources) and their recent posts get checked. It only reads the list; it never follows, likes or messages anyone. If Instagram asks for a sign-in, it skips this and says so in the report.
 
 **Every night: local news accounts on X (Twitter)** (you asked on Dec 9, 2026, after ARLnow posted "Wagamama closes after two years in Clarendon" there first). Local outlets often post openings, closings and events on X before their sites' roundups catch up. The nightly refresh opens each profile's posts from the last ~2 days in the built-in browser (x.com/<handle>), home areas first:
 - **Rockville & Bethesda:** @TheMoCoShow, @BethesdaRow (Robert Dyer), @MontgomeryParks
