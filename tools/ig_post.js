@@ -8,7 +8,8 @@
 //
 // It never posts twice: before posting it looks at the account's posts from the last 36 hours and skips any
 // post whose caption starts the same way. Needs the IG_TOKEN secret (the "EAA..." token from the laptop's
-// C:\Users\setoe\Claude\.secrets\instagram_token.txt). TELEGRAM_TOKEN and TELEGRAM_CHAT_ID are optional.
+// C:\Users\setoe\Claude\.secrets\instagram_token.txt). tools/ig_token.js keeps it from running out.
+// TELEGRAM_TOKEN and TELEGRAM_CHAT_ID are optional.
 //
 //   node tools/ig_post.js            post whatever is due
 //   node tools/ig_post.js --dry      show what is due, post nothing
