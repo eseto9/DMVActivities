@@ -1,0 +1,56 @@
+# Saves a copy of every listing photo on the "photos" branch, so the site stops loading photos from other sites
+# (they break when a site moves or deletes them, and Wikimedia turns away busy phones).
+# The publish workflow runs this first on every push to main and every morning, so photos the nightly research
+# adds are saved the same day; the published site then uses the copies. Nothing changes in the nightly work:
+# it keeps writing each photo's own address in img. Details: tools/save_photos.py.
+# The photos branch only ever holds photos, so main stays small and nothing on the laptop has to pull them.
+name: Save photos
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    concurrency:
+      group: photos
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            index.html
+            tools
+          sparse-checkout-cone-mode: false
+
+      - name: Install the image library
+        run: pip install --quiet --disable-pip-version-check pillow
+
+      - name: Get the photos branch
+        run: |
+          mkdir photos && cd photos && git init -q -b photos
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code origin refs/heads/photos >/dev/null; then
+            git fetch -q --depth 1 origin photos && git checkout -q -B photos FETCH_HEAD
+          fi
+
+      - name: Save new photos
+        run: python3 -I tools/save_photos.py --store photos --minutes 25 | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Push them to the photos branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd photos
+          git add -A
+          if git diff --cached --quiet; then echo "No new photos."; exit 0; fi
+          git -c user.name="photo bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Photos $(date -u +%FT%TZ)"
+          for i in 1 2 3; do
+            git push -q origin HEAD:photos && exit 0
+            sleep 5; git fetch -q --depth 1 origin photos && git rebase -q FETCH_HEAD || exit 1
+          done
+          exit 1

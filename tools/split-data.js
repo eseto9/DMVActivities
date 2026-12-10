@@ -7,6 +7,8 @@
 //   data/core.json   restaurants, deals, menu drops, places, movies, updates, and the events of the next 14 days
 //   data/later.json  every other event (further out, and past ones for the Saved list)
 //   app.js           the page's code, moved out of index.html so browsers can keep it between visits
+//   photos           each photo saved by tools/save_photos.py loads from photos/ instead of its original site
+//                    (the original stays in isrc as a fallback); Commons photos get their credit line (icr, icl)
 // index.html keeps the page itself plus a small loader. The loader fetches core.json and app.js, starts the
 // page, then fetches later.json and adds those events in. A shared link to a later event waits for both.
 //
@@ -80,6 +82,11 @@ for (const n of NAMES) if (!Array.isArray(D[n])) fail(n + " is not a list.");
 if (!D.ITEMS.length) fail("no events found.");
 D = JSON.parse(JSON.stringify(D)); // plain copies, exactly what the browser will get back from JSON
 
+// ---------- 3b. saved photo copies (photos/, from the "photos" branch) and photo credits ----------
+const { loadPhotos, usePhotos } = require("./photos-lib.js");
+const PHOTOS = loadPhotos(ROOT);
+const nPhotos = usePhotos(D, PHOTOS);
+
 // ---------- 4. events of the next 14 days (Eastern time) go in core, the rest in later ----------
 const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const endD = new Date(today + "T12:00:00Z"); endD.setUTCDate(endD.getUTCDate() + DAYS - 1);
@@ -133,5 +140,6 @@ fs.writeFileSync(path.join(OUT, "app.js"), code);
 fs.writeFileSync(path.join(OUT, "index.html"), html);
 
 const zlib = require("zlib"), kb = t => Math.round(Buffer.byteLength(t) / 1024), gz = t => Math.round(zlib.gzipSync(t).length / 1024);
+console.log(`split-data: ${nPhotos} photos use the saved copy (${PHOTOS.size} saved)`);
 console.log(`split-data: events ${soon.length} in the next ${DAYS} days (through ${end}), ${later.length} later or past`);
 console.log(`  index.html ${kb(html)} KB (${gz(html)} KB gzipped) · app.js ${kb(code)} KB (${gz(code)}) · core.json ${kb(coreJson)} KB (${gz(coreJson)}) · later.json ${kb(laterJson)} KB (${gz(laterJson)})`);

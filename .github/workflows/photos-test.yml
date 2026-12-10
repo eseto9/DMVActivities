@@ -1,0 +1,42 @@
+# TEMPORARY (removed before merge): a dry run of the photo saver on the pull request branch. Pushes nothing.
+name: Photos test run
+on:
+  push:
+    branches: [claude/project-thread-u04ago]
+    paths: [".github/workflows/photos-test.yml", "tools/save_photos.py"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - run: pip install --quiet --disable-pip-version-check pillow
+      - name: Save every photo into a scratch folder
+        run: python3 -I tools/save_photos.py --store photos --minutes 25 2>&1 | tee photos-log.txt
+      - name: Contact sheet of 120 random saved photos
+        run: |
+          python3 - <<'PY'
+          import json, random
+          from PIL import Image, ImageDraw
+          m = json.load(open("photos/photos.json")); ks = random.Random(1).sample(sorted(m), min(120, len(m)))
+          W, H, C = 200, 134, 12
+          sheet = Image.new("RGB", (W * C, H * ((len(ks) + C - 1) // C)), "white")
+          for i, k in enumerate(ks):
+              im = Image.open(f"photos/{k}.s.webp").convert("RGB"); im.thumbnail((W - 4, H - 4))
+              sheet.paste(im, ((i % C) * W + 2, (i // C) * H + 2))
+          sheet.save("contact-sheet.jpg", quality=80)
+          cr = [v for v in m.values() if "lic" in v]
+          print(len(m), "saved;", len(cr), "with Commons credits"); [print(v["by"], "|", v["lic"]) for v in cr[:15]]
+          PY
+          du -sh photos; ls photos | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photos-test
+          path: |
+            contact-sheet.jpg
+            photos-log.txt
+            photos/photos.json
+            photos/failed.json
+          retention-days: 3

@@ -211,12 +211,17 @@ ${body || "<p>Nothing confirmed for these days yet.</p>"}
 // visit counts: the same GoatCounter code as index.html (empty = off)
 const GC = (html.match(/const GC_CODE="([a-z0-9-]*)"/) || [])[1] || "";
 const IG = "https://www.instagram.com/dmvactivitiestonight/", IG_DM = "https://ig.me/m/dmvactivitiestonight";
-const imgOf = (u, w) => !u ? "" : /upload\.wikimedia\.org/.test(u) ? u : "https://wsrv.nl/?url=" + encodeURIComponent(u) + "&w=" + w + "&output=webp";
+// A saved copy of the photo when publishing (photos/, from the "photos" branch: tools/save_photos.py), else the original.
+const { loadPhotos, creditFor } = require("./tools/photos-lib.js");
+const PHOTOS = loadPhotos(__dirname);
+const imgOf = (u, w) => !u ? "" : PHOTOS.has(u) ? SITE + (w <= 520 ? PHOTOS.get(u).small : PHOTOS.get(u).file) : /upload\.wikimedia\.org/.test(u) ? u : "https://wsrv.nl/?url=" + encodeURIComponent(u) + "&w=" + w + "&output=webp";
+const creditHtml = it => { const c = creditFor(it.img, PHOTOS.get(it.img), it); return c ? `<p class="pcred">${c.link ? `<a href="${esc(c.link)}" rel="noopener">${esc(c.text)}</a>` : esc(c.text)}</p>` : ""; };
 const slugify = s => String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const upcoming = it => it.days.filter(k => k >= TODAY);
 const CATN = { holiday: "Holiday & lights", food: "Food & drink", family: "Family & kids", fitness: "Fitness & wellness", culture: "Culture", outdoors: "Outdoors", class: "Classes", sports: "Wizards & Capitals", volunteer: "Volunteer" };
 const FOOT = up => `<footer>Times and prices come from each venue’s own site and are re-checked every week. <a href="${up}about/">About</a> · <a href="${up}submit/">Submit an event</a> · <a href="${up}privacy/">Privacy</a> · <a href="${IG}">@dmvactivitiestonight</a></footer>`;
 const EXTRA_CSS = `.hero{display:block;max-width:100%;width:auto;height:auto;max-height:460px;border-radius:16px;border:1px solid var(--line);background:var(--surface);margin:6px 0 14px} /* whole photo, never cropped */
+.pcred{margin:-8px 0 14px;font-size:12px;color:var(--muted)}.pcred a{color:inherit}
 .facts{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin:12px 0}.facts p{margin:8px 0}.facts b{display:inline-block;min-width:4.5em;color:var(--muted);font-weight:600}
 .dates{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0}.dates span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 10px;font-size:.86rem}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.go2{display:inline-block;padding:11px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;text-decoration:none}
@@ -282,7 +287,7 @@ function buildEvents() {
     const same = D.ITEMS.filter(x => x !== it && upcoming(x).length && D.townOf(x) === town && x.days.some(d => d >= TODAY && d <= addDays(TODAY, 13))).slice(0, 5);
     const body = `<p class="c"><span class="tag">${esc(CATN[it.c] || "Event")}</span>${esc(town)}</p>
 <h1>${esc(it.t)}</h1>
-${it.img ? `<img class="hero" src="${esc(imgOf(it.img, 960))}" alt="" loading="eager" referrerpolicy="no-referrer">` : ""}
+${it.img ? `<img class="hero" src="${esc(imgOf(it.img, 960))}" alt="" loading="eager" referrerpolicy="no-referrer">${creditHtml(it)}` : ""}
 <div class="prose"><p>${esc(it.why || it.n || "")}</p></div>
 <div class="facts">
 <p><b>When</b> ${esc(when)}</p>

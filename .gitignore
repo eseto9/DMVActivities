@@ -17,3 +17,6 @@ tools/out/
 /e/
 /t/
 /g/
+
+# saved photo copies live on the "photos" branch (tools/save_photos.py); the publish workflow adds them
+/photos/

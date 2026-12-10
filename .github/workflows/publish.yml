@@ -1,11 +1,11 @@
-# Rebuilds the plain list pages (this-weekend/, free/, dc/, ...), splits the listings out of the page
-# (tools/split-data.js) and publishes the site.
+# Saves new listing photos (photos.yml), rebuilds the plain list pages (this-weekend/, free/, dc/, ...),
+# splits the listings out of the page (tools/split-data.js) and publishes the site with the saved photos.
 # Runs after every push to main, every morning, and on demand from the Actions tab.
 #
 # It only publishes when the repository's Pages source is set to "GitHub Actions"
 # (Settings > Pages > Build and deployment > Source). While the source is still
 # "Deploy from a branch", it builds, publishes nothing and finishes green.
-# It never commits to the repository.
+# It never commits to main; new photos go to the separate "photos" branch.
 name: Build list pages and publish
 
 on:
@@ -26,12 +26,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Copies any new photo into the "photos" branch first, so this publish already uses it.
+  photos:
+    uses: ./.github/workflows/photos.yml
+    permissions:
+      contents: write
+
   build:
+    needs: photos
+    # publish even if saving photos failed: photos not saved yet load from their own sites, as before
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     outputs:
       type: ${{ steps.mode.outputs.type }}
     steps:
       - uses: actions/checkout@v6
+
+      # photos/ is only in the published copy (it is in .gitignore on main)
+      - name: Add the saved photos
+        run: |
+          if git ls-remote --exit-code origin refs/heads/photos >/dev/null; then
+            git fetch -q --depth 1 origin photos
+            mkdir -p photos && git archive FETCH_HEAD | tar -x -C photos
+            echo "$(ls photos | grep -c '\.s\.webp$') saved photos added"
+          else
+            echo "No photos branch yet; photos load from their own sites."
+          fi
 
       - name: Build the list pages from index.html
         run: node build-pages.js
