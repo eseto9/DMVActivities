@@ -30,7 +30,11 @@ jobs:
           for i, k in enumerate(ks):
               im = Image.open(f"photos/{k}.s.webp").convert("RGB"); im.thumbnail((W - 4, H - 4))
               sheet.paste(im, ((i % C) * W + 2, (i // C) * H + 2))
-          sheet.save("contact-sheet.jpg", quality=80)
+          sheet.thumbnail((1600, 2000)); sheet.save("contact-sheet.jpg", quality=72)
+          import base64, os; print("SHEET-B64:" + base64.b64encode(open("contact-sheet.jpg", "rb").read()).decode())
+          big = sum(os.path.getsize("photos/" + f) for f in os.listdir("photos") if f.endswith(".webp") and not f.endswith(".s.webp"))
+          small = sum(os.path.getsize("photos/" + f) for f in os.listdir("photos") if f.endswith(".s.webp"))
+          print("big MB", big / 1e6, "small MB", small / 1e6)
           cr = [v for v in m.values() if "lic" in v]
           print(len(m), "saved;", len(cr), "with Commons credits"); [print(v["by"], "|", v["lic"]) for v in cr[:15]]
           PY

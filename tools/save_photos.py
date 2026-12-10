@@ -10,14 +10,15 @@ in `img` in index.html as before. <folder> is a checkout of the "photos" branch,
                    {"src": original address, "w": .., "h": .., "saved": "YYYY-MM-DD",
                     and for Wikimedia Commons photos "by" (author), "lic" (license), "page" (file page)}
   failed.json      photos that could not be saved: {"<src>": {"n": tries, "last": "YYYY-MM-DD", "why": ".."}}
-  <name>.webp      the photo, at most 1024 px wide (open listings, the slideshow, event pages)
-  <name>.s.webp    a smaller copy, at most 520 px wide (cards, map pins, short lists)
+  <name>.webp      the photo, at most 960 px wide (open listings, the slideshow, event pages)
+  <name>.s.webp    a smaller copy, at most 480 px wide (cards, map pins, short lists)
 
 <name> is the first 12 characters of the SHA-1 of the original address, so the same photo is saved once.
 tools/split-data.js and build-pages.js swap in the saved copy when they publish; a photo that isn't saved yet
 (or failed) keeps loading from its original address, as before.
 
-Photos no longer used by any listing are removed from the folder (they stay in the branch's history).
+Photos no longer used by any listing are removed. The workflow replaces the branch with a single commit each
+run (like the wx branch), so old photos don't pile up in its history.
 """
 import argparse, concurrent.futures as cf, datetime, hashlib, html, io, json, os, re, sys, threading, time
 import urllib.error, urllib.parse, urllib.request
@@ -25,8 +26,9 @@ import urllib.error, urllib.parse, urllib.request
 from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BIG, SMALL = (1024, 1400), (520, 720)        # max width, max height
-Q_BIG, Q_SMALL = 74, 70
+BIG, SMALL = (960, 1200), (480, 640)         # max width, max height
+Q_BIG, Q_SMALL = 70, 66
+Image.MAX_IMAGE_PIXELS = 400_000_000          # some venue photos are huge; they are only ever shrunk
 MAX_BYTES = 40 * 1024 * 1024
 BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 # Wikimedia asks scripts to name themselves rather than pose as a browser.
@@ -133,45 +135,51 @@ def fetch(url, ua, timeout=25):
         return data, r.headers.get("Content-Type", "")
 
 
-wiki_lock = threading.Semaphore(2)   # Wikimedia throttles busy clients: at most 2 at a time
+wiki_lock = threading.Lock()   # Wikimedia throttles busy clients (GitHub's runners share addresses): one at a time
+
+
+wiki_busy = [0.0]   # after a "too many requests", skip Wikimedia itself for a minute and use the CDN copy
+
+
+def wiki_get(u):
+    """Fetch from Wikimedia politely: one request at a time with a short pause, backing off when told to."""
+    with wiki_lock:
+        if time.time() < wiki_busy[0]:
+            raise RuntimeError("429 (backing off)")
+        try:
+            return fetch(u, WIKI_UA)[0]
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                wiki_busy[0] = time.time() + 60
+            raise
+        finally:
+            time.sleep(0.5)
+
+
+def via_photon(src):
+    """The same photo through WordPress's free image CDN (i0.wp.com), which the site already uses as a fallback."""
+    p = urllib.parse.urlsplit(src)
+    return f"https://i0.wp.com/{p.netloc}{p.path}?w=1280&quality=90&strip=all"
 
 
 def download(src):
-    """Image bytes for src, trying the original server, then the wsrv.nl image proxy the site already uses."""
+    """Image bytes for src: from its own server, then through the image CDNs the site already falls back to."""
     wf = wiki_file(src)
     errors = []
-    if wf:
-        for u in wf[1]:
-            for attempt in range(3):
-                try:
-                    with wiki_lock:
-                        return fetch(u, WIKI_UA)[0]
-                except urllib.error.HTTPError as e:
-                    errors.append(f"{e.code}")
-                    if e.code == 429:
-                        time.sleep(5 * (attempt + 1))
-                        continue
-                    break
-                except Exception as e:
-                    errors.append(type(e).__name__)
-                    break
-    else:
+    tries = [(u, wiki_get) for u in wf[1]] if wf else [(src, wiki_get if "wikimedia.org/" in src else lambda u: fetch(u, BROWSER_UA)[0])]
+    tries += [(via_photon(src), lambda u: fetch(u, BROWSER_UA, 40)[0]),
+              ("https://wsrv.nl/?url=" + urllib.parse.quote(src, safe="") + "&w=1280&output=png", lambda u: fetch(u, BROWSER_UA, 40)[0])]
+    for n, (u, get) in enumerate(tries):
         try:
-            if "wikimedia.org/" in src:    # English Wikipedia movie posters
-                with wiki_lock:
-                    return fetch(src, WIKI_UA)[0]
-            return fetch(src, BROWSER_UA)[0]
+            data = get(u)
+            Image.open(io.BytesIO(data)).verify()   # an HTML error page is not a photo
+            return data
         except urllib.error.HTTPError as e:
-            errors.append(f"{e.code}")
+            errors.append(str(e.code))
+        except RuntimeError as e:
+            errors.append(str(e))
         except Exception as e:
             errors.append(type(e).__name__)
-    try:
-        u = "https://wsrv.nl/?url=" + urllib.parse.quote(src, safe="") + "&w=1280&output=png"
-        return fetch(u, BROWSER_UA, 40)[0]
-    except urllib.error.HTTPError as e:
-        errors.append(f"proxy {e.code}")
-    except Exception as e:
-        errors.append("proxy " + type(e).__name__)
     raise RuntimeError(", ".join(errors) or "no image")
 
 
@@ -179,6 +187,8 @@ def save_one(src, store):
     data = download(src)
     im = Image.open(io.BytesIO(data))
     im.seek(0)
+    if im.format == "JPEG":
+        im.draft("RGB", (BIG[0] * 2, BIG[1] * 2))   # decode big JPEGs at a smaller size: much faster
     im = ImageOps.exif_transpose(im)
     if im.width < 40 or im.height < 40:
         raise RuntimeError(f"too small ({im.width}x{im.height})")
@@ -187,10 +197,10 @@ def save_one(src, store):
     n = name_for(src)
     big = im.copy()
     big.thumbnail(BIG, Image.LANCZOS)
-    big.save(os.path.join(store, n + ".webp"), "WEBP", quality=Q_BIG, method=6)
+    big.save(os.path.join(store, n + ".webp"), "WEBP", quality=Q_BIG, method=4)
     small = im.copy()
     small.thumbnail(SMALL, Image.LANCZOS)
-    small.save(os.path.join(store, n + ".s.webp"), "WEBP", quality=Q_SMALL, method=6)
+    small.save(os.path.join(store, n + ".s.webp"), "WEBP", quality=Q_SMALL, method=4)
     return n, {"src": src, "w": big.width, "h": big.height, "saved": TODAY}
 
 
@@ -210,6 +220,8 @@ def dump(p, obj):
 
 
 def due(fail):
+    if "429" in fail.get("why", ""):      # Wikimedia said "too many requests": try again on the next run
+        return True
     days = (datetime.date.today() - datetime.date.fromisoformat(fail.get("last", "2000-01-01"))).days
     return days >= (30 if fail.get("n", 0) >= GIVE_UP else RETRY_DAYS)
 
