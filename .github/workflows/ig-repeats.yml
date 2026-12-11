@@ -1,6 +1,7 @@
 # Checks the queued Instagram posts for picks that repeat too soon (tools/ig_repeats.js) after every push to ig/.
-# If any queued post repeats a pick from the last 7 days (2 days for the Sunday weekly roundup), this run fails
-# and texts the list on Telegram so the laptop can swap the picks and rebuild those posts before they go out.
+# If any queued post repeats a pick from the last 7 days (2 days for the Sunday weekly roundup), it texts the list
+# on Telegram and shows it as warnings on the run, so the laptop can swap the picks and rebuild those posts.
+# Repeats don't fail the run (that only sent GitHub "Run failed" emails on top of Telegram); a real error still does.
 name: Instagram repeats
 
 on:
@@ -30,11 +31,16 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          if node tools/ig_repeats.js > repeats.txt; then cat repeats.txt; exit 0; fi
+          set +e
+          node tools/ig_repeats.js > repeats.txt
+          code=$?
+          set -e
           cat repeats.txt
+          if [ $code -eq 0 ]; then exit 0; fi
+          if ! grep -q "^  ig/" repeats.txt; then echo "::error::the repeat check itself broke (exit $code)"; exit $code; fi
+          grep "^  ig/" repeats.txt | sed 's/^  /::warning title=Repeated pick::/'
           if [ -n "$TELEGRAM_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
             curl -s -o /dev/null https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage \
               --data-urlencode chat_id="$TELEGRAM_CHAT_ID" \
               --data-urlencode text="DMV Tonight: queued Instagram posts repeat recent picks. $(cat repeats.txt)"
           fi
-          exit 1
