@@ -184,7 +184,7 @@ Every new event, place and restaurant gets map coordinates from its street addre
 You asked on Dec 11, 2026 ("You shouldn't be recommending the same thing back to back") after the Kris Kringle Procession ran in the Dec 10 "$0 weekend" post and again in the next evening's carousel.
 - When picking for a daily carousel or a daily mix post, skip anything already used in any post (carousel, mix or weekly roundup) dated in the last **7 days**, including posts still queued in `ig/`. Same event under a shorter name counts ("Eastport Lights Parade" = "Eastport Yacht Club Lights Parade"). The Sunday weekly roundup lists the whole week, so its picks only block the next **2 days**.
 - Pick the next-best new item instead. If a day runs short, use fewer slides rather than a repeat.
-- After building posts and before pushing, run `node tools/ig_repeats.js`. It must say "No repeats"; if it lists any, swap those picks and rebuild those posts. GitHub runs the same check after every push to `ig/` and texts the list on Telegram if something slips through.
+- After building posts and before pushing, run `node tools/ig_repeats.js`. It must say "No repeats"; if it lists any, swap those picks and rebuild those posts. GitHub runs the same check after every push to `ig/` and texts the list on Telegram if something slips through (it shows as warnings on the run, not a failed run).
 
 ## 6. Check, publish and report
 - Keep the calendar covering about 4 months ahead and drop past months.
