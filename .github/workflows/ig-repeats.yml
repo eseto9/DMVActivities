@@ -1,0 +1,40 @@
+# Checks the queued Instagram posts for picks that repeat too soon (tools/ig_repeats.js) after every push to ig/.
+# If any queued post repeats a pick from the last 7 days (2 days for the Sunday weekly roundup), this run fails
+# and texts the list on Telegram so the laptop can swap the picks and rebuild those posts before they go out.
+name: Instagram repeats
+
+on:
+  push:
+    branches: [main]
+    paths: ["ig/**", "tools/ig_repeats.js", ".github/workflows/ig-repeats.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            tools/ig_repeats.js
+            ig/*/post.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Look for repeats in queued posts
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if node tools/ig_repeats.js > repeats.txt; then cat repeats.txt; exit 0; fi
+          cat repeats.txt
+          if [ -n "$TELEGRAM_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            curl -s -o /dev/null https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage \
+              --data-urlencode chat_id="$TELEGRAM_CHAT_ID" \
+              --data-urlencode text="DMV Tonight: queued Instagram posts repeat recent picks. $(cat repeats.txt)"
+          fi
+          exit 1
