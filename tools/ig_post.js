@@ -13,6 +13,9 @@
 //
 //   node tools/ig_post.js            post whatever is due
 //   node tools/ig_post.js --dry      show what is due, post nothing
+//
+// After each post it reads the post back from Instagram (carousel, every slide loads, caption matches) and
+// texts the result on Telegram: a ✅ when all is well, a ⚠️ with what is wrong when not.
 "use strict";
 const fs = require("fs"), path = require("path");
 
@@ -43,7 +46,8 @@ async function api(method, p, params = {}) {
 async function telegram(text) {
   const t = process.env.TELEGRAM_TOKEN, c = process.env.TELEGRAM_CHAT_ID;
   if (!t || !c || DRY) return;
-  await fetch(`https://api.telegram.org/bot${t}/sendMessage`, { method: "POST", body: new URLSearchParams({ chat_id: c, text }) }).catch(() => {});
+  const r = await fetch(`https://api.telegram.org/bot${t}/sendMessage`, { method: "POST", body: new URLSearchParams({ chat_id: c, text, disable_web_page_preview: "true" }) }).catch(e => ({ ok: false, status: e.message }));
+  if (!r.ok) console.error(`Telegram message not sent (${r.status})`);
 }
 
 // "2026-12-10" in Eastern time, for any instant
@@ -91,8 +95,38 @@ async function post(slot, q, now) {
   const car = await api("POST", `/${IG_USER_ID}/media`, { media_type: "CAROUSEL", children: children.join(","), caption });
   await waitFinished(car.id);
   const pub = await api("POST", `/${IG_USER_ID}/media_publish`, { creation_id: car.id });
-  const info = await api("GET", `/${pub.id}`, { fields: "permalink" }).catch(() => ({}));
-  return info.permalink || pub.id;
+  return { id: pub.id, caption, slides: slides.length };
+}
+
+// After publishing, read the post back from Instagram and check it came out right:
+// it is a carousel, every slide is there and loads, and the caption is the one we sent.
+// Returns { link, problems: [] }. Retries for about a minute, since a new post can take a moment to settle.
+async function verify(p) {
+  let problems = [], link = "";
+  for (let t = 0; t < 4; t++) {
+    if (t) await sleep(20000);
+    problems = [];
+    let m;
+    try {
+      m = await api("GET", `/${p.id}`, { fields: "permalink,media_type,caption,timestamp,children{id,media_type,media_url}" });
+    } catch (e) { problems = [`could not read the post back: ${e.message}`]; continue; }
+    link = m.permalink || link;
+    if (!m.permalink) problems.push("no link yet");
+    if (m.media_type !== "CAROUSEL_ALBUM") problems.push(`it is a ${m.media_type || "?"}, not a carousel`);
+    const kids = (m.children && m.children.data) || [];
+    if (kids.length !== p.slides) problems.push(`${kids.length} of ${p.slides} slides are on it`);
+    const bad = [];
+    for (const [i, k] of kids.entries()) {
+      if (!k.media_url) { bad.push(i + 1); continue; }
+      const r = await fetch(k.media_url).catch(() => null);
+      if (!r || !r.ok || !/^image\//.test(r.headers.get("content-type") || "")) bad.push(i + 1);
+    }
+    if (bad.length) problems.push(`slide${bad.length > 1 ? "s" : ""} ${bad.join(", ")} did not load`);
+    const norm = s => (s || "").replace(/\s+/g, " ").trim();
+    if (norm(m.caption) !== norm(p.caption)) problems.push(m.caption ? "the caption differs from the one sent" : "the caption is missing");
+    if (!problems.length) break;
+  }
+  return { link: link || `post id ${p.id}`, problems };
 }
 
 async function main() {
@@ -121,8 +155,17 @@ async function main() {
     const kind = q.kind || "post";
     if (recent.includes(key(q.caption || ""))) { log(`${slot}: already on Instagram, skipping`); continue; }
     try {
-      const link = await post(slot, q, now);
-      if (link) { log(`${slot}: posted ${link}`); recent.push(key(q.caption)); await telegram(`Posted the DMV Tonight ${kind} for ${q.date}: ${link}`); }
+      const p = await post(slot, q, now);
+      if (!p) continue;
+      recent.push(key(q.caption));
+      const { link, problems } = await verify(p);
+      log(`${slot}: posted ${link}${problems.length ? " - CHECK FAILED: " + problems.join("; ") : " - checked OK"}`);
+      if (!problems.length) {
+        await telegram(`✅ Posted and checked: the DMV Tonight ${kind} for ${q.date}\n${p.slides} slides all loaded, caption matches.\n${link}`);
+      } else {
+        failed++; // mark the run red so GitHub emails too; it won't repost, since the caption is now on the account
+        await telegram(`⚠️ Posted the DMV Tonight ${kind} for ${q.date}, but the check found a problem:\n- ${problems.join("\n- ")}\nTake a look: ${link}`);
+      }
     } catch (e) {
       failed++;
       console.error(`${slot}: FAILED: ${e.message}`);
