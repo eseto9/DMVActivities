@@ -180,6 +180,12 @@ Every new event, place and restaurant gets map coordinates from its street addre
 - **Saved copies (since Dec 10, 2026):** keep writing each photo's own address in `img`, exactly as before. After every push, GitHub copies any new photo onto the site (`photos` branch, `tools/save_photos.py`, run by `.github/workflows/photos.yml`), so it keeps showing even if the source site moves or deletes it. Photos it couldn't copy are listed in `failed.json` on the `photos` branch (most are sites that block downloads; a "404" there means the photo link is dead and needs replacing). Open listings and event pages show a "Photo:" credit line; Wikimedia Commons photos get their author and license automatically.
 - **Photo check before every push:** `photo_check.py sheets` makes labelled contact sheets of every new or changed photo; each one is looked at, wrong ones are marked `bad` and replaced, then `okrest` records the rest. `photo_check.py status` has to show nothing bad or unreviewed.
 
+## Instagram posts: no repeats
+You asked on Dec 11, 2026 ("You shouldn't be recommending the same thing back to back") after the Kris Kringle Procession ran in the Dec 10 "$0 weekend" post and again in the next evening's carousel.
+- When picking for a daily carousel or a daily mix post, skip anything already used in any post (carousel, mix or weekly roundup) dated in the last **7 days**, including posts still queued in `ig/`. Same event under a shorter name counts ("Eastport Lights Parade" = "Eastport Yacht Club Lights Parade"). The Sunday weekly roundup lists the whole week, so its picks only block the next **2 days**.
+- Pick the next-best new item instead. If a day runs short, use fewer slides rather than a repeat.
+- After building posts and before pushing, run `node tools/ig_repeats.js`. It must say "No repeats"; if it lists any, swap those picks and rebuild those posts. GitHub runs the same check after every push to `ig/` and texts the list on Telegram if something slips through.
+
 ## 6. Check, publish and report
 - Keep the calendar covering about 4 months ahead and drop past months.
 - Update the "Checked" date in the footer.
